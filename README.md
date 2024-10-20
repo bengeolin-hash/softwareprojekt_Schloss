@@ -5,7 +5,7 @@
 
 ## Gruppe
 
-NAME1, NAME2, NAME3,...
+Hagen
 
 Gruppentreffen: DATE_TIME_PLACE
 
