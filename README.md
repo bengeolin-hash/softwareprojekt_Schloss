@@ -6,6 +6,7 @@
 ## Gruppe
 
 Hagen; ...
+Ben;
 
 Gruppentreffen: DATE_TIME_PLACE
 
