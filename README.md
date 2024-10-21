@@ -5,7 +5,7 @@
 
 ## Gruppe
 
-Hagen
+Hagen; ...
 
 Gruppentreffen: DATE_TIME_PLACE
 
