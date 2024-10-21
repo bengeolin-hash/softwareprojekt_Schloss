@@ -7,6 +7,7 @@
 
 Hagen; ...
 Ben;
+Ayiza;
 
 Gruppentreffen: DATE_TIME_PLACE
 
