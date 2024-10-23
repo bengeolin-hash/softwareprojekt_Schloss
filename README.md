@@ -5,10 +5,9 @@
 
 ## Gruppe
 
-Hagen; ...
-Ben;
+Franka; Ben; Mohammed; Ayiza; Emilias; Hagen
 
-Gruppentreffen: DATE_TIME_PLACE
+Gruppentreffen: Mittwochs, 12:00 - 14:00
 
 * Product Owner: NAME_HIER
 * Architektur: NAME_HIER
