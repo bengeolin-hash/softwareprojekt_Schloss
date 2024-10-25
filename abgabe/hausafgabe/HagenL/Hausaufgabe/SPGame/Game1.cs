@@ -17,7 +17,7 @@ public class Game1 : Game
     
     private Sprite _sprite; // Sprite hinzufügen
     
-    // Logo Variablen:
+    // Logo Variablen
     private int _degree = 0;
     private int _radius = 0;
     public int _screenWidth;
@@ -143,4 +143,3 @@ public class Game1 : Game
         return (x, y);
     }
 }
-
