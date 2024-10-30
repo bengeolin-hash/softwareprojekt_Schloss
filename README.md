@@ -7,7 +7,10 @@
 
 Franka; Ben; Mohammed; Ayiza; Emilias; Hagen
 
-Gruppentreffen: Mittwochs, 12:00 - 14:00
+Gruppentreffen:
+Zeit       Mittwochs, 12:00 - 14:00 Uhr
+Gebäude    076 (Uni Radio-Gebäude)
+Raum       PC-Pool Räume
 
 * Product Owner: NAME_HIER
 * Architektur: NAME_HIER
