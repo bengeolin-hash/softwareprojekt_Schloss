@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+// importiert um 'List'-Klasse nutzen zu können
+using System.Collections.Generic;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 // Package hinzugefügt, um mit Json Dateien arbeiten zu können
 using System;
@@ -23,6 +25,10 @@ public class Game1 : Game
 
     private World world; // This class holds the relative position of all World Objects
     private Floor floor; // This class holds information about the floor and it's tiles
+    private Texture2D _tutorialOverlay; //variable für Overlay-Bild
+    private Texture2D _projectileTexture; // Variable für das Projektil-Bild
+    private List<Projectile> _projectiles; // Liste, um alle abgeschossenen Projektile zu speichern
+    private Vector2 _playerPosition; // Position des Spielers (festgelegt als Startpunkt der Projektile)
     
     
     // Zum Speichern und Laden
@@ -43,6 +49,11 @@ public class Game1 : Game
     {
         // DONE: Add your initialization logic here
         _rectanglePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2, _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2); // Startposition der Spielfigur
+
+        _projectiles = new List<Projectile>();
+        // Initialisiert die Liste der Projektile
+        _playerPosition = new Vector2(400, 240);
+        // Festlegen Startposition des Spielers (zentriert auf Bildschirm)
 
         base.Initialize();
 
@@ -69,6 +80,11 @@ public class Game1 : Game
         Color[] data = new Color[RectangleSize * RectangleSize];
         for (int i = 0; i < data.Length; ++i) data[i] = Color.Yellow;
         _rectangleTexture.SetData(data);
+
+        _tutorialOverlay = Content.Load<Texture2D>("Tutorial");
+        // Overlay-Bild laden
+        _projectileTexture = Content.Load<Texture2D>("Projektil");
+        // Projektil-Bildes laden
     }
 
     protected override void Update(GameTime gameTime)
@@ -95,6 +111,31 @@ public class Game1 : Game
         }
 
         if (keyboardState.IsKeyUp(Keys.X)) keyPress = false;
+
+    // Steuerung von Projektilen
+        if (Mouse.GetState().RightButton == ButtonState.Pressed)
+        // Prüfen, ob die rechte Maustaste gedrückt wurde
+        {
+            Vector2 mousePosition = Mouse.GetState().Position.ToVector2();
+            // Mausposition im Spiel-Fenster ermitteln
+            Vector2 direction = mousePosition - _playerPosition;
+            // Richtung berechnen: von Spielerposition zur Mausposition
+            direction.Normalize();
+            // Normalisiert Vektor, sodass er Länge 1 hat
+            var projectile = new Projectile(_projectileTexture, _playerPosition, direction);
+            _projectiles.Add(projectile);
+            // Neues Projektil erstellen und der Liste hinzufügen
+        }
+
+        // Liste Projektile durchgehen und jedes aktualisieren
+        for (int i = _projectiles.Count - 1; i >= 0; i--)
+        {
+            _projectiles[i].Update(gameTime);
+            // Wenn Projektil inaktiv ist (Maximale Distanz erreicht), aus der Liste entfernen
+            if (!_projectiles[i].IsActive)
+            {
+                _projectiles.RemoveAt(i);
+            }
         
 
         base.Update(gameTime);
@@ -136,6 +177,14 @@ public class Game1 : Game
         
         // Draw Spielfigur-Rechteck
         _spriteBatch.Draw(_rectangleTexture, _rectanglePosition, Color.White);
+
+        _spriteBatch.Draw(_tutorialOverlay, new Vector2(0, 0), Color.White);
+            // Zeichnet Overlay-Bild oben links in der Ecke
+            // Alle aktiven Projektile zeichnen
+            foreach (var projectile in _projectiles)
+            {
+            projectile.Draw(_spriteBatch);
+            }
         
         _spriteBatch.End();        
 
@@ -169,6 +218,63 @@ public class Game1 : Game
             _savedData = new SavedData();
             Save();
             return _savedData;
+        }
+    }
+        // Klasse für Projektile //
+    public class Projectile
+    {
+        public Vector2 Position;
+        // Aktuelle Position Projektils
+        public Vector2 Velocity;
+        // Geschwindigkeit und Richtung Projektils
+        public Texture2D Texture;
+        // Bild des Projektils
+        public bool IsActive;
+        // Status des Projektils (aktiv oder inaktiv)
+
+        private float MaxDistance = 500f;
+        // Maximale Distanz, die Projektil fliegen kann
+        private float DistanceTraveled = 0f;
+        // Bereits zurückgelegte Distanz
+
+        // Konstruktor der Klasse
+        public Projectile(Texture2D texture, Vector2 startPosition, Vector2 direction)
+        {
+            Texture = texture;
+            Position = startPosition;
+            Velocity = direction * 5f;
+            // Geschwindigkeit des Projektils
+            IsActive = true;
+            // Projektil zu Beginn aktiv
+        }
+
+        // Methode zum Aktualisieren der Projektilposition
+        public void Update(GameTime gameTime)
+        {
+            if (IsActive)
+            {
+                // Position des Projektils basierend auf Geschwindigkeit aktualisieren
+                Position += Velocity;
+                
+                // Zurückgelegte Distanz berechnen
+                DistanceTraveled += Velocity.Length();
+
+                // Wenn maximale Distanz erreicht, Projektil deaktivieren
+                if (DistanceTraveled >= MaxDistance)
+                {
+                    IsActive = false;
+                }
+            }
+        }
+
+        // Methode zum Zeichnen des Projektils
+        public void Draw(SpriteBatch spriteBatch)
+        {
+            if (IsActive)
+            {
+                // Zeichnet Projektil an aktuellen Position
+                spriteBatch.Draw(Texture, Position, Color.White);
+            }
         }
     }
 }
