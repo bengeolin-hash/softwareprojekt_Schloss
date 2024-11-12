@@ -2,6 +2,11 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
+// Package hinzugefügt, um mit Json Dateien arbeiten zu können
+using System;
+using System.Text.Json;
+using System.IO;
+
 
 namespace Issue75;
 
@@ -19,6 +24,13 @@ public class Game1 : Game
     private World world; // This class holds the relative position of all World Objects
     private Floor floor; // This class holds information about the floor and it's tiles
     
+    
+    // Zum Speichern und Laden
+    private SavedData _savedData;
+    private const string PATH = "savedData.json";
+    
+    private bool keyPress = false; // Bool um zu gucken, dass ein Button nur einmal als gedrückt zählt, auch wenn man drauf gedrückt hält
+    
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -33,6 +45,12 @@ public class Game1 : Game
         _rectanglePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2, _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2); // Startposition der Spielfigur
 
         base.Initialize();
+
+        // Lade alle Daten von der Speicher datei, beim initialisieren des Spiels
+        _savedData = Load();
+        // Gegebenenfalls, wird es mehr Daten geben, die gespeichert werden müssen, aber für das Beispiel reicht auch,
+        // wenn die Position des Spielers gespeichert wird
+        world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
     }
 
     protected override void LoadContent()
@@ -68,6 +86,16 @@ public class Game1 : Game
         if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
         if (keyboardState.IsKeyDown(Keys.A)) world.position.X -= 2f;
         if (keyboardState.IsKeyDown(Keys.D)) world.position.X += 2f;
+        
+        // Zum Speichern X drücken
+        if (keyboardState.IsKeyDown(Keys.X) && keyPress == false)
+        {
+            Save();
+            keyPress = true;
+        }
+
+        if (keyboardState.IsKeyUp(Keys.X)) keyPress = false;
+        
 
         base.Update(gameTime);
     }
@@ -112,5 +140,35 @@ public class Game1 : Game
         _spriteBatch.End();        
 
         base.Draw(gameTime);
+    }
+    
+    /////////// SAVE AND LOAD ////////////
+    
+    // Eine Funktion zum Speichern von Daten in einer .json Datei
+    private void Save()
+    {
+        _savedData.X_position = world.position.X;
+        _savedData.Y_position = world.position.Y;
+        var serializedData = JsonSerializer.Serialize(_savedData);
+        File.WriteAllText(PATH, serializedData);
+        
+        Console.WriteLine("Saved: " + _savedData.X_position + "; " + _savedData.Y_position);
+    }
+
+    // Eine Funktion um Daten aus einer .json Datei zu laden
+    private SavedData Load()
+    {
+        try
+        {
+            var fileContents = File.ReadAllText(PATH);
+            return JsonSerializer.Deserialize<SavedData>(fileContents);
+        }
+        // Wenn es keine Speicherdatei gibt, dann erstell eine neue Speicherdatei mit ein paar placeholder Stats
+        catch (Exception)
+        {
+            _savedData = new SavedData();
+            Save();
+            return _savedData;
+        }
     }
 }
