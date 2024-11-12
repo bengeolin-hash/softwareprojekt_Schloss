@@ -19,7 +19,7 @@ public class Game1 : Game
 
     private Texture2D _backgroundTexture; // Holds the floor tile texture
     private Texture2D _rectangleTexture; // Texture of the Spielfigur
-    private Vector2 _playerposition; // The middle of the screen where the Spielfigur is drawn
+    private Vector2 _playerPosition; // The middle of the screen where the Spielfigur is drawn
 
     private const int RectangleSize = 50; // Used for the size yellow rectangle Spielfigur
 
@@ -28,10 +28,9 @@ public class Game1 : Game
     private Texture2D _tutorialOverlay; //variable für Overlay-Bild
     private Texture2D _projectileTexture; // Variable für das Projektil-Bild
     private List<Projectile> _projectiles; // Liste, um alle abgeschossenen Projektile zu speichern
-    private Vector2 _playerPosition; // Position des Spielers (festgelegt als Startpunkt der Projektile)
-
 
     // Zum Speichern und Laden
+   
     private SavedData _savedData;
     private const string PATH = "savedData.json";
 
@@ -51,13 +50,10 @@ public class Game1 : Game
     protected override void Initialize()
     {
         // DONE: Add your initialization logic here
-        _playerposition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
+        _playerPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
             _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2); // Startposition der Spielfigur
 
         _projectiles = new List<Projectile>(); // Initialisiert die Liste der Projektile
-
-        _playerPosition = new Vector2(400, 240); // Festlegen Startposition des Spielers (zentriert auf Bildschirm)
-
 
         base.Initialize();
 
@@ -146,11 +142,11 @@ public class Game1 : Game
             
             Vector2 mousePosition = Mouse.GetState().Position.ToVector2(); // Mausposition im Spiel-Fenster ermitteln
 
-            Vector2 direction = mousePosition - _playerPosition; // Richtung berechnen: von Spielerposition zur Mausposition
+            Vector2 direction = (mousePosition - world.position) - (_playerPosition - world.position); // Richtung berechnen: von Spielerposition zur Mausposition
             
             direction.Normalize(); // Normalisiert Vektor, sodass er Länge 1 hat
 
-            var projectile = new Projectile(_projectileTexture, new Vector2(400, 240), direction);
+            var projectile = new Projectile(_projectileTexture, new Vector2(_playerPosition.X - _projectileTexture.Width * 0.3f / 2, _playerPosition.Y - _projectileTexture.Height * 0.3f / 2), direction);
             
             _projectiles.Add(projectile); // Neues Projektil erstellen und der Liste hinzufügen
         }
@@ -195,7 +191,7 @@ public class Game1 : Game
 
         
         // Draw Spielfigur-Rechteck
-        _spriteBatch.Draw(_rectangleTexture, _playerposition, Color.White);
+        _spriteBatch.Draw(_rectangleTexture, _playerPosition, Color.White);
 
         
         // Zeichnet Overlay-Bild oben links in der Ecke
