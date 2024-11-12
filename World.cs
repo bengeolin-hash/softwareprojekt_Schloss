@@ -1,10 +1,10 @@
 ﻿using System.Numerics;
-using Issue75;
+using Schloss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
-namespace Issue75;
+namespace Schloss;
 
 public class World
 {

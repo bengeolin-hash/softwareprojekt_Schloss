@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Issue75", "Issue75.csproj", "{6FE0EBDC-8A7E-4523-8F6B-B7EDFF6E0B0C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Schloss", "Schloss.csproj", "{6FE0EBDC-8A7E-4523-8F6B-B7EDFF6E0B0C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace Issue75;
+namespace Schloss;
 
 using System.Text.Json.Serialization;
 

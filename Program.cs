@@ -1,2 +1,2 @@
-﻿using var game = new Issue75.Game1();
+﻿using var game = new Schloss.Game1();
 game.Run();

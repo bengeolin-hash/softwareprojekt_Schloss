@@ -8,7 +8,7 @@ using System.Text.Json;
 using System.IO;
 
 
-namespace Issue75;
+namespace Schloss;
 
 public class Game1 : Game
 {
