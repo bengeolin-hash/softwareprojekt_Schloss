@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 // importiert um 'List'-Klasse nutzen zu können
@@ -18,7 +18,8 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
 
     private Texture2D _backgroundTexture; // Holds the floor tile texture
-    private Texture2D _rectangleTexture; // Texture of the Spielfigur
+    private Player _player;     // player animation object
+    private Texture2D _playerSpriteSheet;
     private Vector2 _playerposition; // The middle of the screen where the Spielfigur is drawn
 
     private const int RectangleSize = 50; // Used for the size yellow rectangle Spielfigur
@@ -79,12 +80,10 @@ public class Game1 : Game
         floor = new Floor(10,
             Content.Load<Texture2D>("background")); // Floor Class initialization -> used for the Floor Tile Calculation
 
-        _rectangleTexture = new Texture2D(GraphicsDevice, RectangleSize, RectangleSize);
-
-        // Create a yellow rectangle > Spielfigur
-        Color[] data = new Color[RectangleSize * RectangleSize];
-        for (int i = 0; i < data.Length; ++i) data[i] = Color.Yellow;
-        _rectangleTexture.SetData(data);
+        // load player sprite sheet
+        _playerSpriteSheet = Content.Load<Texture2D>("playerSprites");
+        // Create Spielfigur
+        _player = new Player(_playerSpriteSheet, 4, 1);
 
         _tutorialOverlay = Content.Load<Texture2D>("Tutorial"); // Overlay-Bild laden
         _projectileTexture = Content.Load<Texture2D>("Projektil"); // Projektil-Bildes laden
@@ -96,6 +95,9 @@ public class Game1 : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
             Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
+
+        // player update
+        _player.Update(gameTime);
 
         Input(gameTime);
         
@@ -194,10 +196,6 @@ public class Game1 : Game
         _spriteBatch.Draw(_backgroundTexture, new Vector2(143 - world.position.X, 234 - world.position.Y), Color.Red);
 
         
-        // Draw Spielfigur-Rechteck
-        _spriteBatch.Draw(_rectangleTexture, _playerposition, Color.White);
-
-        
         // Zeichnet Overlay-Bild oben links in der Ecke
         _spriteBatch.Draw(_tutorialOverlay, new Vector2(0, 0), Color.White);
         
@@ -209,6 +207,9 @@ public class Game1 : Game
         }
 
         _spriteBatch.End();
+
+        // Draw Spielfigur
+        _player.Draw(_spriteBatch, _playerposition);
 
         base.Draw(gameTime);
     }
