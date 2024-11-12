@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
+
 // importiert um 'List'-Klasse nutzen zu können
 using System.Collections.Generic;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
@@ -29,6 +31,9 @@ public class Game1 : Game
     private Texture2D _projectileTexture; // Variable für das Projektil-Bild
     private List<Projectile> _projectiles; // Liste, um alle abgeschossenen Projektile zu speichern
 
+    private Song swordHit;
+    private Song gunShot;
+    private Song collision;
     // Zum Speichern und Laden
    
     private SavedData _savedData;
@@ -84,7 +89,10 @@ public class Game1 : Game
 
         _tutorialOverlay = Content.Load<Texture2D>("Tutorial"); // Overlay-Bild laden
         _projectileTexture = Content.Load<Texture2D>("Projektil"); // Projektil-Bildes laden
-        
+        swordHit = Content.Load<Song>("sword");
+        gunShot = Content.Load<Song>("shot1");
+        collision = Content.Load<Song>("collision2");
+
     }
 
     protected override void Update(GameTime gameTime)
@@ -103,9 +111,15 @@ public class Game1 : Game
             // Wenn Projektil inaktiv ist (Maximale Distanz erreicht), aus der Liste entfernen
             if (!_projectiles[i].IsActive)
             {
-                _projectiles.RemoveAt(i);
+               // _projectiles.RemoveAt(i);
             }
+            if(_projectiles[i].CheckCollisionWithWall(_graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight))
+            {
+                // removing projectile and playing sound effect
+                _projectiles.RemoveAt(i);
+                MediaPlayer.Play(collision);
 
+            }
             base.Update(gameTime);
         }
     }
@@ -149,6 +163,9 @@ public class Game1 : Game
             var projectile = new Projectile(_projectileTexture, new Vector2(_playerPosition.X - _projectileTexture.Width * 0.3f / 2, _playerPosition.Y - _projectileTexture.Height * 0.3f / 2), direction);
             
             _projectiles.Add(projectile); // Neues Projektil erstellen und der Liste hinzufügen
+            
+            MediaPlayer.Play(gunShot); //sound effect
+
         }
         if (mouseState.RightButton == ButtonState.Released) keyPressRigthMouse = false;
     }

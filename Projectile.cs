@@ -21,7 +21,7 @@ public class Projectile
         Position = screenCenter;
         Velocity = direction * 5f; // Geschwindigkeit des Projektils
         IsActive = true; // Projektil zu Beginn aktiv
-        
+
     }
 
     // Methode zum Aktualisieren der Projektilposition
@@ -43,7 +43,7 @@ public class Projectile
 
     public void ProjectilePhysics(GameTime gameTime)
     {
-        
+
     }
 
     // Methode zum Zeichnen des Projektils
@@ -54,5 +54,12 @@ public class Projectile
             // Zeichnet Projektil an aktuellen Position
             spriteBatch.Draw(Texture, Position, null, Color.White, 0f, Vector2.Zero, 0.3f, SpriteEffects.None, 0f);
         }
+    }
+
+
+    public bool CheckCollisionWithWall(int width, int height)
+    {
+        return (this.Position.X <= 0 || this.Position.X > width) && (this.Position.Y >= 0 || this.Position.Y < height);
+
     }
 }

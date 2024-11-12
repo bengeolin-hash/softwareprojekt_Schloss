@@ -25,6 +25,24 @@
 /processorParam:TextureFormat=Color
 /build:background.png
 
+#begin collision1.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:collision1.mp3
+
+#begin collision2.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:collision2.mp3
+
+#begin footstep_normal.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:footstep_normal.mp3
+
 #begin Projektil.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -36,6 +54,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Projektil.png
+
+#begin shot1.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:shot1.mp3
+
+#begin sword.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:sword.mp3
 
 #begin Tutorial.png
 /importer:TextureImporter
