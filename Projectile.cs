@@ -11,7 +11,7 @@ public class Projectile
     public Texture2D Texture; // Bild des Projektils
     public bool IsActive; // Status des Projektils (aktiv oder inaktiv)
     
-    public float scaling; // fit picture to wanted size (needed for use of  right Texture-Width etc)
+    public float scaling =0.3f / 2; // fit picture to wanted size (needed for use of  right Texture-Width etc)
 
     private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled = 0f; // Bereits zurückgelegte Distanz
@@ -23,7 +23,7 @@ public class Projectile
         Position = screenCenter;
         Velocity = direction * 5f; // Geschwindigkeit des Projektils
         IsActive = true; // Projektil zu Beginn aktiv
-        scaling = 0.3f / 2;
+ 
 
     }
 

@@ -68,6 +68,11 @@ public class Game1 : Game
         
         // Gegebenenfalls, wird es mehr Daten geben, die gespeichert werden müssen, aber für das Beispiel reicht auch, wenn die Position des Spielers gespeichert wird
         world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
+        
+        //TEST Projectile to test collsion between Projectiles, this one doesnt move and is added only once 
+        var projectile = new Projectile(_projectileTexture, new Vector2(_playerPosition.X - _projectileTexture.Width * 0.3f / 2, _playerPosition.Y - _projectileTexture.Height * 0.3f / 2),
+            new Vector2(0,0));
+        _projectiles.Add(projectile); // Neues Projektil erstellen und der Liste hinzufügen
     }
 
     protected override void LoadContent()
@@ -113,16 +118,35 @@ public class Game1 : Game
             // Wenn Projektil inaktiv ist (Maximale Distanz erreicht), aus der Liste entfernen
             if (!_projectiles[i].IsActive)
             {
-               // _projectiles.RemoveAt(i);
+                _projectiles[i].IsActive = false;
             }
             // will be deleted later, since walls will be game objects itself, noww its just to check collsion
             if(_projectiles[i].CheckCollisionWithWall(_graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight))
             {
-                // removing projectile and playing sound effect
-                _projectiles.RemoveAt(i);
+                _projectiles[i].IsActive = false;
                 MediaPlayer.Play(collision);
 
             }
+
+            if (i != 0)
+            {
+                for (int k = _projectiles.Count - 1; k >= 0; k--)
+                {
+                    //going through all existing projectiles
+                    if (i!=k &&_projectiles[i].CheckCollisionWithProjectile(_projectiles[k]))
+                    {
+                        _projectiles[i].IsActive = false;
+                        MediaPlayer.Play(collision);
+                    }
+
+                }
+            }
+
+            if (!_projectiles[i].IsActive)
+            {
+                _projectiles.RemoveAt(i);
+            }
+
             base.Update(gameTime);
         }
     }
@@ -139,6 +163,13 @@ public class Game1 : Game
         if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
         if (keyboardState.IsKeyDown(Keys.A)) world.position.X -= 2f;
         if (keyboardState.IsKeyDown(Keys.D)) world.position.X += 2f;
+        
+        // move TEST projectile (will be removed after test) 
+        if (keyboardState.IsKeyDown(Keys.W)) _projectiles[0].Position.Y -= 2f;
+        if (keyboardState.IsKeyDown(Keys.S)) _projectiles[0].Position.Y += 2f;
+        if (keyboardState.IsKeyDown(Keys.A))_projectiles[0].Position.X -= 2f;
+        if (keyboardState.IsKeyDown(Keys.D)) _projectiles[0].Position.X += 2f;
+        
 
         // Zum Speichern M drücken
         if (keyboardState.IsKeyDown(Keys.M) && keyPressM == false)
