@@ -115,6 +115,7 @@ public class Game1 : Game
             {
                // _projectiles.RemoveAt(i);
             }
+            // will be deleted later, since walls will be game objects itself, noww its just to check collsion
             if(_projectiles[i].CheckCollisionWithWall(_graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight))
             {
                 // removing projectile and playing sound effect
