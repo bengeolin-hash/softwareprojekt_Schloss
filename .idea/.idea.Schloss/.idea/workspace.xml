@@ -8,9 +8,179 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Architecture.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Architecture_Diagramm.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/Sounds/Footsteps.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/Sounds/MagicProjectile.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/Sounds/openChest.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/down.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/downLeft.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/downRight.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/midPiece.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/up.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/upLeft.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/WallSprites/upRight.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/allSprites.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/chestSprites.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/enemySprites.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/playerSprites.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Player.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/gdd/gruppe01-Schloss.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/.config/dotnet-tools" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/.idea/.idea.Hausaufgabe/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Content/Background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Content/Logo_hit.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Content/Logo_miss.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Content/Unilogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Content/testfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Game.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Hausaufgabe.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/Test" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ayiza/Hausaufgabe00/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/.config/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Content/Background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Content/Logo_hit.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Content/Logo_miss.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Content/Unilogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Hausaufgabe0.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Hausaufgabe0.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Ben/Hausaufgabe0/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/GameProjekt.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/GameProjekt.csproj.nuget.dgspec.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/GameProjekt.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/COMMIT_EDITMSG" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Background.mgcontent" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Background.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Logo_hit.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Logo_hit.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Logo_miss.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Logo_miss.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Unilogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Content/Unilogo.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/MeinSpiel" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/MeinSpiel.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/MeinSpiel.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/Background.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/Logo_hit.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/Logo_miss.xnb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/MeinSpiel.deps.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/MeinSpiel.dll" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/MeinSpiel.exe" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/MeinSpiel.pdb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/MeinSpiel.runtimeconfig.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/MonoGame.Framework.dll" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/bin/NVorbis.dll" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/config" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Hausaufgaben00/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/.config/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Content/Images/Projektil.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Content/Images/Tutorial.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/GameProjekt.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/GameProjekt.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/Sprint03/GameProjekt/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Emilia/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/.idea/.idea.sp/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/.idea/.idea.sp/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/.idea/.idea.sp/.idea/indexLayout.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/.idea/.idea.sp/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/.config/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/.idea/.idea.SPGame.dir/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/.idea/.idea.SPGame.dir/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/.idea/.idea.SPGame.dir/.idea/indexLayout.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/.idea/.idea.SPGame.dir/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Logo_hit.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Logo_miss.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/SPGame.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Sprite.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/Unilogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/SPGame/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/HagenL/Hausaufgabe/sp.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/.config/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Content/Background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Content/Logo_hit.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Content/Logo_miss.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Content/Unilogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Hausaufgabe.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/Mohammed/Hausaufgabe/Hausaufgabe/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/.config/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/.idea/.idea.hausaufgabe/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/.idea/.idea.hausaufgabe/.idea/indexLayout.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/.idea/.idea.hausaufgabe/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Content/Background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Content/Logo_hit.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Content/Logo_miss.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Content/Unilogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/app.manifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/hausaufgabe.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/hausafgabe/fm385/hausaufgabe/hausaufgabe.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/.config/dotnet-tools.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/.idea/.idea.CollisionAndSound/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/.idea/.idea.CollisionAndSound/.idea/indexLayout.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/.idea/.idea.CollisionAndSound/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/CollisionAndSound.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/CollisionAndSound.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/Content.mgcb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/File.fx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/collision1.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/comet.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/cosmos.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/footstep_normal.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/shot1.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Content/sword.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Game1.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Icon.bmp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Icon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/Program.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/abgabe/sprint03/CollisionAndSound/app.manifest" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Projectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Projectile.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,7 +205,7 @@
   "keyToString": {
     ".NET Project.Schloss.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "Merging master",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -72,7 +242,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1731451219763</updated>
-      <workItem from="1731451221759" duration="3032000" />
+      <workItem from="1731451221759" duration="3482000" />
     </task>
     <servers />
   </component>
