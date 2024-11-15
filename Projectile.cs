@@ -10,6 +10,8 @@ public class Projectile
     public Vector2 Velocity; // Geschwindigkeit und Richtung Projektils
     public Texture2D Texture; // Bild des Projektils
     public bool IsActive; // Status des Projektils (aktiv oder inaktiv)
+    
+    public float scaling =0.3f / 2; // fit picture to wanted size (needed for use of  right Texture-Width etc)
 
     private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled = 0f; // Bereits zurückgelegte Distanz
@@ -21,6 +23,7 @@ public class Projectile
         Position = screenCenter;
         Velocity = direction * 5f; // Geschwindigkeit des Projektils
         IsActive = true; // Projektil zu Beginn aktiv
+ 
 
     }
 
@@ -29,8 +32,7 @@ public class Projectile
     {
         if (IsActive)
         {
-            Position += Velocity; // Position des Projektils basierend auf Geschwindigkeit aktualisieren
-
+            Position += Velocity ; // Position des Projektils basierend auf Geschwindigkeit aktualisieren
             _distanceTraveled += Velocity.Length(); // Zurückgelegte Distanz berechnen
 
             // Wenn maximale Distanz erreicht, Projektil deaktivieren
@@ -50,11 +52,33 @@ public class Projectile
             spriteBatch.Draw(Texture, Position, null, Color.White, 0f, Vector2.Zero, 0.3f, SpriteEffects.None, 0f);
         }
     }
-
-
+// get the center of the object
+    public Vector2 GetCenter()
+    {
+        return Position + new Vector2(Texture.Width / 2f, Texture.Height / 2f);
+    }
     public bool CheckCollisionWithWall(int width, int height)
     {
-        return (this.Position.X <= 0 || this.Position.X > width) && (this.Position.Y >= 0 || this.Position.Y < height);
+        return ((this.Position.X <= (0- this.Texture.Width * this.scaling)) || (this.Position.X > (width-  this.Texture.Width * this.scaling))
+            || (this.Position.Y <= (0- this.Texture.Height * this.scaling)) || this.Position.Y > (height-  this.Texture.Height * this.scaling));
 
+    }
+    public bool CheckCollisionWithProjectile(Projectile other)
+    {
+        // Calculate the center of the current projectile
+        Vector2 thisCenter = Position + new Vector2(Texture.Width * scaling / 2f, Texture.Height * scaling / 2f);
+
+        // Calculate the center of the other projectile
+        Vector2 otherCenter = other.Position + new Vector2(other.Texture.Width * other.scaling / 2f, other.Texture.Height * other.scaling / 2f);
+
+        // Calculate the distance between the two centers
+        float distance = Vector2.Distance(thisCenter, otherCenter);
+
+        // Calculate the combined radius (approximation based on scaled width and height)
+        float thisRadius = (Texture.Width * scaling + Texture.Height * scaling) / 4f;
+        float otherRadius = (other.Texture.Width * other.scaling + other.Texture.Height * other.scaling) / 4f;
+
+        // Check if the distance is less than the sum of the radii (indicating a collision)
+        return distance < (thisRadius + otherRadius);
     }
 }
