@@ -10,8 +10,8 @@ namespace Schloss
         private int frameWidth;
         private int frameHeight;
         private int currentFrame;           // aktueller Frame
-        private double timeCounter;         // Zeit für den Frame wechsel
-        private double frameRate = 0.1;     // Sekunden pro Frame (z.B 0.1s für 10 fps)
+        private double timeCounter;         // Zeit fï¿½r den Frame wechsel
+        private double frameRate = 0.1;     // Sekunden pro Frame (z.B 0.1s fï¿½r 10 fps)
         private int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
         private float scale;                // skalierung
 
@@ -27,14 +27,14 @@ namespace Schloss
         }
         public void Update(GameTime gameTime)
         {
-            // Zeit für das nächste Frame-Update berechnen
+            // Zeit fï¿½r das nï¿½chste Frame-Update berechnen
             timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
             if (timeCounter > frameRate)
             {
-                currentFrame++;             // nächster Frame
-                timeCounter -= frameRate;   // Zeit zurücksetzen
+                currentFrame++;             // nï¿½chster Frame
+                timeCounter -= frameRate;   // Zeit zurï¿½cksetzen
 
-                if (currentFrame >= totalFrames)    // Zurück zum Anfang wenn Frames durch sind
+                if (currentFrame >= totalFrames)    // Zurï¿½ck zum Anfang wenn Frames durch sind
                     currentFrame = 0;
             }
         }
@@ -45,13 +45,13 @@ namespace Schloss
             int row = currentFrame / columns;
             int column = currentFrame % columns;
 
-            // bereich für aktuellen Frame berechnen
+            // bereich fï¿½r aktuellen Frame berechnen
             Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
 
             // Spieler-Sprite zeichnen
-            spriteBatch.Begin(SpriteSortMode.Deferred,
+            /* spriteBatch.Begin(SpriteSortMode.Deferred,
                 BlendState.AlphaBlend,
-                SamplerState.PointWrap, null, null);
+                SamplerState.PointWrap, null, null); */
 
             spriteBatch.Draw(spriteSheet,
                         playerPosition,
@@ -63,7 +63,7 @@ namespace Schloss
                         SpriteEffects.None,
                         0f);
 
-            spriteBatch.End();
+            // spriteBatch.End();
         }
     }
 }
