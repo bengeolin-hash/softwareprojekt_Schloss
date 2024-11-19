@@ -21,12 +21,15 @@ public class LevelScene
     private Texture2D _backgroundTexture; // Holds the floor tile texture
     private Player _player;     // player animation object
     private Texture2D _playerSpriteSheet;
+    private Texture2D _enemySpriteSheet;
     private Vector2 _playerPosition; // The middle of the screen where the Spielfigur is drawn
 
     private const int RectangleSize = 50; // Used for the size yellow rectangle Spielfigur
 
     private World world; // This class holds the relative position of all World Objects
     private Floor floor; // This class holds information about the floor and it's tiles
+    private Room _room; // current sub-room if not null (== main-room)
+    private ContentManager _content; // needed for room-constructor
     private Inventory _inventory;
     private Texture2D _tutorialOverlay; //variable für Overlay-Bild
     private Texture2D _projectileTexture; // Variable für das Projektil-Bild
@@ -70,7 +73,10 @@ public class LevelScene
         _playerSpriteSheet = content.Load<Texture2D>("playerSprites");
         // Create Spielfigur
         _player = new Player(_playerSpriteSheet, 4, 1);
-        
+
+        // load and create enemy sprite sheet
+        _enemySpriteSheet = content.Load<Texture2D>("enemySprites");
+
         world = new(Vector2.Zero);
 
         _tutorialOverlay = content.Load<Texture2D>("Tutorial"); // Overlay-Bild laden
@@ -88,6 +94,7 @@ public class LevelScene
         
         world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
         
+        _content = content;
     }
     
     
@@ -95,6 +102,8 @@ public class LevelScene
     {
         _player.Update(gameTime);
         Input(gameTime);
+
+        if (_room != null) { _room.Update(gameTime); }
         
         // Liste Projektile durchgehen und jedes aktualisieren
         for (int i = _projectiles.Count - 1; i >= 0; i--)
@@ -124,6 +133,16 @@ public class LevelScene
         int endX = (int)(world.position.X / floor.tileSize) + floor.viewDistance;
         int startY = (int)(world.position.Y / floor.tileSize) - floor.viewDistance;
         int endY = (int)(world.position.Y / floor.tileSize) + floor.viewDistance;
+
+        // Color-vars for floortiles
+        Color green = Color.Green;
+        Color white = Color.White;
+
+        if (_room != null)
+        {
+            green = Color.Blue;
+            white = Color.Blue;
+        }
         
         // Only draw tiles that in range:
         for (int x = startX; x <= endX; x++)
@@ -132,7 +151,7 @@ public class LevelScene
             {
                 Vector2 tilePosition = new Vector2(x * floor.tileSize - world.position.X,
                     y * floor.tileSize - world.position.Y);
-                spriteBatch.Draw(floor.tile, tilePosition, Color.Green);
+                spriteBatch.Draw(floor.tile, tilePosition, green);
             }
         }
         
@@ -142,7 +161,7 @@ public class LevelScene
             for (int y = 0; y < _graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
             {
                 spriteBatch.Draw(_backgroundTexture, new Vector2(x - world.position.X, y - world.position.Y),
-                    Color.White);
+                    white);
             }
         }
         
@@ -156,9 +175,13 @@ public class LevelScene
             projectile.Draw(spriteBatch);
         }
 
+        // Draw sub-room if any
+        if (_room != null) _room.Draw(spriteBatch, _playerPosition, world.position);
+
         // Draw Spielfigur
         _player.Draw(spriteBatch, _playerPosition);
-        
+
+
         // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
         if (_inventory.TextureOfCurrentWeapon() != null)
         {
@@ -180,8 +203,17 @@ public class LevelScene
         var keyboardState = Keyboard.GetState();
         var mouseState = Mouse.GetState();
 
-        // Falls Spieler einen Nebenraum betritt
-        if (keyboardState.IsKeyDown(Keys.F)) { };
+        // if player enters sub-room (simulate with F)
+        if (keyboardState.IsKeyDown(Keys.F))
+        {
+            if (_room == null)
+            {
+                _room = new Room(3, _enemySpriteSheet);
+                world.position = new Vector2(0, 0);
+                System.Diagnostics.Debug.WriteLine("stop");
+            };
+        }
+
         // Move the position of the world (instead of moving the player)
         if (keyboardState.IsKeyDown(Keys.W)) world.position.Y -= 2f;
         if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
@@ -229,12 +261,6 @@ public class LevelScene
 
         }
         if (mouseState.RightButton == ButtonState.Released) keyPressRigthMouse = false;
-    }
-
-    // Eine Funktion um zwischen Nebenraum und Hauptraum zu unterscheiden
-    bool inRoom(Room room)
-    {
-
     }
     
     // Eine Funktion zum Speichern von Daten in einer .json Datei
