@@ -16,6 +16,9 @@ namespace Schloss;
  
  "Drink" soll Potion (Trank) heißen. Weil Potion so ähnlich zu Position ist, habe ich lieber "Drink" gewählt.
  
+ Public Variablen:
+    • public int countOfCurrentKeys => Aktuell getragene Schlüssel! Kann von außen manipuliert werden.
+ 
  Methoden:
     • EquipWeapon(int weaponNumber) => Packt die Waffe mit der entsprechenden Nummer in den Waffenslot
         (1 = Schwert, 2 = Axt, 3 = Dolch, 4 = Speer)
@@ -28,6 +31,9 @@ namespace Schloss;
     
     • TextureOfCurrentWeapon() => Gibt Texture2D der aktuell getragenen Waffe zurück
     • TextureOfCurrentDrink() => Gibt Texture2D des aktuellen Trankes zurück
+    
+    • ValueOfCurrentWeapon() => Gibt die Zahl (integer/int) der aktuell angelegten Waffe zurück
+    • ValueOfCurrentDrink() => Gibt die Zahl (integer/int) des aktuell getragenen Drinks zurück
  */
 
 // TODO: Reicht diese Funktionalität? Welcher Programmteil kümmert sich darum, eine Waffe, die vor der Spielfigur liegt, in dieses Inventar zu laden?
@@ -35,11 +41,11 @@ namespace Schloss;
 public class Inventory
 {
     // Von außen erreichbar:
-    public int currentWeapon;
-    public int currentDrink;
     public int countOfCurrentKeys;
     
     // Intern:
+    private int _currentWeapon;
+    private int _currentDrink;
     private ContentManager _content;
     private Texture2D _weaponSwordTexture;
     private Texture2D _weaponDaggerTexture;
@@ -51,8 +57,8 @@ public class Inventory
     public Inventory(int currentWeapon, int currentDrink, int countOfCurrentKeys, ContentManager content)
     {
         // TODO: Hier müssen die Daten aus dem Json Speicher geladen werden
-        this.currentWeapon = currentWeapon;
-        this.currentDrink = currentDrink;
+        _currentWeapon = currentWeapon;
+        _currentDrink = currentDrink;
         this.countOfCurrentKeys = countOfCurrentKeys;
 
         _content = content;
@@ -71,16 +77,16 @@ public class Inventory
 
     public Texture2D TextureOfCurrentWeapon()
     {
-        if (this.currentWeapon == 1)
+        if (_currentWeapon == 1)
         {
             return _weaponSwordTexture;
-        } if (this.currentWeapon == 2)
+        } if (_currentWeapon == 2)
         {
             return _weaponDaggerTexture;
-        } if (this.currentWeapon == 3)
+        } if (_currentWeapon == 3)
         {
             return _weaponAxeTexture;
-        } if (this.currentWeapon == 4)
+        } if (_currentWeapon == 4)
         {
             return _weaponSpeerTexture;
         }
@@ -91,7 +97,7 @@ public class Inventory
 
     public Texture2D TextureOfCurrentDrink()
     {
-        if (this.currentDrink == 1)
+        if (_currentDrink == 1)
         {
             return _drinkHealthTexture;
         }
@@ -105,26 +111,36 @@ public class Inventory
     {
         if (weaponNumber >= 0 && weaponNumber <= 4)
         {
-            currentWeapon = weaponNumber;
+            _currentWeapon = weaponNumber;
         }
     }
     
     public void RemoveWeapon()
     {
-        currentWeapon = 0;
+        _currentWeapon = 0;
     }
     
     public void EquipDrink(int drinkNumber)
     {
         if (drinkNumber == 1)
         {
-            currentDrink = 1;
+            _currentDrink = 1;
         }
     }
     
     public void RemoveDrink()
     {
-        currentDrink = 0;
+        _currentDrink = 0;
     }
 
+    public int ValueOfCurrentWeapon()
+    {
+        return _currentWeapon;
+    }
+
+    public int ValueOfCurrentDrink()
+    {
+        return _currentDrink;
+    }
+    
 }
