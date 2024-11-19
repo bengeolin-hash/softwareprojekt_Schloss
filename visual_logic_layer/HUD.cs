@@ -17,10 +17,14 @@ public class HUD
 
     private Inventory _inventory; // Inventar, das Waffen und Tränke enthält
 
-    public HUD(SpriteFont font, Texture2D emptySlotTexture)
+    public HUD(SpriteFont font, Texture2D emptySlotTexture, Texture2D healthTexture, Texture2D timeTexture, Texture2D itemTexture, Texture2D levelTexture)
     {
         _font = font;
         _emptySlotTexture = emptySlotTexture;
+        _healthTexture = healthTexture;
+        _timeTexture = timeTexture;
+        _itemTexture = itemTexture;
+        _levelTexture = levelTexture
         _itemSlots = new List<Rectangle>
         {
             // Position vom Rechteck (horizontale, vertikale, breite, höhe)
@@ -34,6 +38,19 @@ public class HUD
             // Weitere Slots je nach Bedarf hinzufügen
         };
     }
+
+    public void LoadContent(ContentManager content)
+    {
+        _font = content.Load<SpriteFont>("Font");
+        _emptySlotTexture = content.Load<Texture2D>("emptySlotTexture");
+        _healthTexture = content.Load<Texture2D>("healthTexture");
+        _timeTexture = content.Load<Texture2D>("timeTexture");
+        _itemTexture = content.Load<Texture2D>("itemTexture");
+        _levelTexture = content.Load<Texture2D>("levelTexture");
+
+        _hud = new HUD(_font, _emptySlotTexture, _healthTexture, _timeTexture, _itemTexture, _levelTexture);
+    }
+
     public void Draw(SpriteBatch spriteBatch)
     {
         // Slot Leben
