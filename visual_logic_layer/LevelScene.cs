@@ -27,6 +27,7 @@ public class LevelScene
 
     private World world; // This class holds the relative position of all World Objects
     private Floor floor; // This class holds information about the floor and it's tiles
+    private Inventory _inventory;
     private Texture2D _tutorialOverlay; //variable für Overlay-Bild
     private Texture2D _projectileTexture; // Variable für das Projektil-Bild
     private List<Projectile> _projectiles; // Liste, um alle abgeschossenen Projektile zu speichern
@@ -62,6 +63,8 @@ public class LevelScene
 
         floor = new Floor(10,
             content.Load<Texture2D>("background")); // Floor Class initialization -> used for the Floor Tile Calculation
+
+        _inventory = new Inventory(1, 0, 0, content);
 
         // load player sprite sheet
         _playerSpriteSheet = content.Load<Texture2D>("playerSprites");
@@ -132,7 +135,7 @@ public class LevelScene
                 spriteBatch.Draw(floor.tile, tilePosition, Color.Green);
             }
         }
-
+        
         // Draw grey floor the size of the initial screen size (this is not endless):
         for (int x = 0; x < _graphics.PreferredBackBufferWidth; x += _backgroundTexture.Width)
         {
@@ -142,11 +145,9 @@ public class LevelScene
                     Color.White);
             }
         }
-
-        // Single red floor tile for demonstration:
-        spriteBatch.Draw(_backgroundTexture, new Vector2(143 - world.position.X, 234 - world.position.Y), Color.Red);
         
         // Zeichnet Overlay-Bild oben links in der Ecke
+        // TODO: Das Bild mit der Tastaturbelegung durch das HUD ersetzen.
         spriteBatch.Draw(_tutorialOverlay, new Vector2(0, 0), Color.White);
         
         // Alle aktiven Projektile zeichnen
@@ -157,6 +158,21 @@ public class LevelScene
 
         // Draw Spielfigur
         _player.Draw(spriteBatch, _playerPosition);
+        
+        // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
+        if (_inventory.TextureOfCurrentWeapon() != null)
+        {
+            spriteBatch.Draw(_inventory.TextureOfCurrentWeapon(),
+                new Vector2(_playerPosition.X + 48f, _playerPosition.Y + 32f), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+        }
+        // den aktuell im "Inventory" ausgerüsteten Drink auf der Spielfigur malen
+        if (_inventory.TextureOfCurrentDrink() != null)
+        {
+            spriteBatch.Draw(_inventory.TextureOfCurrentDrink(),
+                new Vector2(_playerPosition.X + -48f, _playerPosition.Y + 32f), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+        }
     }
     
     private void Input(GameTime gameTime)
@@ -169,6 +185,16 @@ public class LevelScene
         if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
         if (keyboardState.IsKeyDown(Keys.A)) world.position.X -= 2f;
         if (keyboardState.IsKeyDown(Keys.D)) world.position.X += 2f;
+        
+        // Waffen ausrüsten mit Tastatur
+        // TODO: Nach dem Testen diese Belegungen wieder löschen. (Waffen sollen nur durch Truhen erhalten werden.)
+        if (keyboardState.IsKeyDown(Keys.D0)) _inventory.RemoveWeapon();
+        if (keyboardState.IsKeyDown(Keys.D1)) _inventory.EquipWeapon(1);
+        if (keyboardState.IsKeyDown(Keys.D2)) _inventory.EquipWeapon(2);
+        if (keyboardState.IsKeyDown(Keys.D3)) _inventory.EquipWeapon(3);
+        if (keyboardState.IsKeyDown(Keys.D4)) _inventory.EquipWeapon(4);
+        if (keyboardState.IsKeyDown(Keys.D5)) _inventory.EquipDrink(1);
+        if (keyboardState.IsKeyDown(Keys.D6)) _inventory.RemoveDrink();
 
         // Zum Speichern M drücken
         if (keyboardState.IsKeyDown(Keys.M) && keyPressM == false)
