@@ -180,6 +180,8 @@ public class LevelScene
         var keyboardState = Keyboard.GetState();
         var mouseState = Mouse.GetState();
 
+        // Falls Spieler einen Nebenraum betritt
+        if (keyboardState.IsKeyDown(Keys.F)) { };
         // Move the position of the world (instead of moving the player)
         if (keyboardState.IsKeyDown(Keys.W)) world.position.Y -= 2f;
         if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
@@ -227,6 +229,12 @@ public class LevelScene
 
         }
         if (mouseState.RightButton == ButtonState.Released) keyPressRigthMouse = false;
+    }
+
+    // Eine Funktion um zwischen Nebenraum und Hauptraum zu unterscheiden
+    bool inRoom(Room room)
+    {
+
     }
     
     // Eine Funktion zum Speichern von Daten in einer .json Datei
