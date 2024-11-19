@@ -46,6 +46,7 @@ public class Inventory
     private Texture2D _weaponAxeTexture;
     private Texture2D _weaponSpeerTexture;
     private Texture2D _drinkHealthTexture;
+    private Texture2D _emptyWeaponDrink;
 
     public Inventory(int currentWeapon, int currentDrink, int countOfCurrentKeys, ContentManager content)
     {
@@ -63,6 +64,9 @@ public class Inventory
 
         _drinkHealthTexture = content.Load<Texture2D>("drinkHealth");
 
+        _emptyWeaponDrink = content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+
+        
     }
 
     public Texture2D TextureOfCurrentWeapon()
@@ -81,7 +85,7 @@ public class Inventory
             return _weaponSpeerTexture;
         }
         {
-            return null;
+            return _emptyWeaponDrink;
         }
     }
 
@@ -93,7 +97,7 @@ public class Inventory
         }
         else
         {
-            return null;
+            return _emptyWeaponDrink;
         }
     }
     
