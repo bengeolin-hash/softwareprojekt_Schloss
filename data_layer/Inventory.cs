@@ -54,6 +54,32 @@ public class Inventory
     private Texture2D _drinkHealthTexture;
     private Texture2D _emptyWeaponDrink;
 
+    public class Weapon
+    {
+        public string Name { get; set; }
+        public int Damage { get; set; }
+        public Texture2D Texture { get; set; }
+
+        public Weapon(string name, int damage, Texture2D texture)
+        {
+            Name = "Schwert";
+            Damage = 30; //Beispielschadenswert, kann noch verändert werden
+            Texture = content.Load<Texture2D>("weaponSword");
+
+            Name = "Dolch";
+            Damage = 20; //Beispielschadenswert, kann noch verändert werden
+            Texture = content.Load<Texture2D>("weaponDagger");
+
+            Name = "Speer";
+            Damage = 10; //Beispielschadenswert, kann noch verändert werden
+            Texture = content.Load<Texture2D>("weaponSpeer");
+
+            Name = "Axt";
+            Damage = 40; //Beispielschadenswert, kann noch verändert werden
+            Texture = content.Load<Texture2D>("weaponAxe");
+        }
+    }
+
     public Inventory(int currentWeapon, int currentDrink, int countOfCurrentKeys, ContentManager content)
     {
         // TODO: Hier müssen die Daten aus dem Json Speicher geladen werden

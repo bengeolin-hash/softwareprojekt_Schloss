@@ -45,6 +45,12 @@ public class LevelScene
 
     private bool keyPressRigthMouse = false;
     
+    // HUD, Schriftart, Waffen Icon, Lebensanzeige Icon
+    private HUD _hud;
+    private SpriteFont _font;
+    private Texture2D _weaponIconTexture;
+    private Texture2D _healthBarTexture;
+    
     // SAVING AND LOADING
     private const string PATH = "savedData.json";
 
@@ -90,6 +96,17 @@ public class LevelScene
         
     }
     
+    public void LoadContent()
+    {
+    _font = _content.Load<SpriteFont>("Font"); // Lade Schriftart
+    _weaponIconTexture = _content.Load<Texture2D>("WeaponIcon"); // Lade Waffensymbol
+    _healthBarTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+    _healthBarTexture.SetData(new[] { Color.White }); // Einfache Textur für Lebensleiste
+
+    // Initialisiere das HUD
+    _hud = new HUD(_font, _weaponIconTexture, _healthBarTexture);
+    }
+
     
     public void Update(GameTime gameTime)
     {
@@ -115,6 +132,23 @@ public class LevelScene
             }
             this.Update(gameTime);
         }
+        
+    // Beispiel-Logik für die Werte (später durch echte Spielmechanik ersetzen)
+    if (Keyboard.GetState().IsKeyDown(Keys.Up))
+        _health = Math.Max(0, _health - 1); // Gesundheit verringern
+    if (Keyboard.GetState().IsKeyDown(Keys.Down))
+        _keys++; // Schlüsselanzahl erhöhen
+
+    if (Keyboard.GetState().IsKeyDown(Keys.D1))
+        _currentWeapon = "Sword"; // Waffe wechseln
+    if (Keyboard.GetState().IsKeyDown(Keys.D2))
+        _currentWeapon = "Bow";
+    if (Keyboard.GetState().IsKeyDown(Keys.D3))
+        _currentWeapon = "Magic Staff";
+
+    // Update HUD
+    _hud.Update(_health, _keys, _currentWeapon);
+
     }
     
     public void Draw(SpriteBatch spriteBatch)
