@@ -53,7 +53,6 @@ public class LevelScene
 
     public LevelScene(ContentManager content, SpriteBatch spriteBatch, GraphicsDeviceManager graphics)
     {
-     
         loaded = true;
 
         // DONE: use this.Content to load your game content here
@@ -76,17 +75,14 @@ public class LevelScene
 
         // load and create enemy sprite sheet
         _enemySpriteSheet = content.Load<Texture2D>("enemySprites");
-
-        world = new(Vector2.Zero);
-
         _tutorialOverlay = content.Load<Texture2D>("Tutorial"); // Overlay-Bild laden
         _projectileTexture = content.Load<Texture2D>("Projektil"); // Projektil-Bildes laden
         swordHit = content.Load<Song>("sword");
         gunShot = content.Load<Song>("shot1");
         collision = content.Load<Song>("collision2");
-        
-        world = new(Vector2.Zero);
-        
+
+        world = new World(Vector2.Zero);
+
         _playerPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
             _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2); // Startposition der Spielfigur
 
@@ -120,7 +116,6 @@ public class LevelScene
                 // removing projectile and playing sound effect
                 _projectiles.RemoveAt(i);
                 MediaPlayer.Play(collision);
-
             }
             this.Update(gameTime);
         }
@@ -181,7 +176,6 @@ public class LevelScene
         // Draw Spielfigur
         _player.Draw(spriteBatch, _playerPosition);
 
-
         // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
         if (_inventory.TextureOfCurrentWeapon() != null)
         {
@@ -210,7 +204,6 @@ public class LevelScene
             {
                 _room = new Room(3, _enemySpriteSheet);
                 world.position = new Vector2(0, 0);
-                System.Diagnostics.Debug.WriteLine("stop");
             };
         }
 

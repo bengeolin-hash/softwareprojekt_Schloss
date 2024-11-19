@@ -52,9 +52,6 @@ public class Room
         for (int i = 0; i < enemyCount; i++) { _enemies.Add(new Enemy(enemySpriteSheet, 4, 1)); }  // arguments for enemy: position, texture, type
         _chest = new Chest();   // position and loot of chest as arguments
                                 // PlayerPosition;
-
-        System.Diagnostics.Debug.WriteLine(enemySpriteSheet);
-
     }
 
     public void Update(GameTime gameTime) {
