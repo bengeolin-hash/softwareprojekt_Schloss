@@ -22,6 +22,7 @@ public class LevelScene
     private Player _player;     // player animation object
     private Texture2D _playerSpriteSheet;
     private Texture2D _enemySpriteSheet;
+    private Texture2D _keysTexture;
     private Vector2 _playerPosition; // The middle of the screen where the Spielfigur is drawn
 
     private const int RectangleSize = 50; // Used for the size yellow rectangle Spielfigur
@@ -29,6 +30,7 @@ public class LevelScene
     private World world; // This class holds the relative position of all World Objects
     private Floor floor; // This class holds information about the floor and it's tiles
     private Room _room; // current sub-room if not null (== main-room)
+    private HUD _hud;
     private ContentManager _content; // needed for room-constructor
     private Inventory _inventory;
     private Texture2D _tutorialOverlay; //variable für Overlay-Bild
@@ -66,7 +68,11 @@ public class LevelScene
         floor = new Floor(10,
             content.Load<Texture2D>("background")); // Floor Class initialization -> used for the Floor Tile Calculation
 
+        _keysTexture = content.Load<Texture2D>("keys");
+
         _inventory = new Inventory(1, 0, 0, content);
+
+        _hud = new HUD(content, _spriteBatch, _inventory);
 
         // load player sprite sheet
         _playerSpriteSheet = content.Load<Texture2D>("playerSprites");
@@ -190,6 +196,18 @@ public class LevelScene
                 new Vector2(_playerPosition.X + -48f, _playerPosition.Y + 32f), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
         }
+        
+        // HUD malen:
+        //_hud.DrawHUD();
+        spriteBatch.Draw(_inventory.TextureOfCurrentWeapon(),
+            new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+            new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+        spriteBatch.Draw(_inventory.TextureOfCurrentDrink(),
+            new Vector2(0, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+            new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+        spriteBatch.Draw(_keysTexture,
+            new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
+            new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
     }
     
     private void Input(GameTime gameTime)
