@@ -42,12 +42,7 @@ public class Projectile
             }
         }
     }
-
-    public void ProjectilePhysics(GameTime gameTime)
-    {
-
-    }
-
+    
     // Methode zum Zeichnen des Projektils
     public void Draw(SpriteBatch spriteBatch)
     {

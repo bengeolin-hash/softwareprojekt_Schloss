@@ -1,4 +1,7 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using System.IO;
+using System.Text.Json;
+using Microsoft.Xna.Framework;
 
 namespace Schloss;
 
@@ -17,4 +20,6 @@ public class SavedData
 
     [JsonPropertyName("X Position of the Player")] public float X_position { get; set; } = 0;
     [JsonPropertyName("Y Position of the Player")] public float Y_position { get; set; } = 0;
+    
+    
 }

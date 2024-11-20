@@ -15,10 +15,5 @@ public class World
         this.position = position;
     }
 
-    public Vector2 DrawObjectToWorld(Vector2 xyWhereToDraw)
-    {
-        xyWhereToDraw.X = xyWhereToDraw.X + this.position.X;
-        xyWhereToDraw.Y = xyWhereToDraw.Y + this.position.Y;
-        return xyWhereToDraw;
-    }
+    // Ben: I removed DrawObjectsToWorld because its easier to do world.position + xyWherToDraw
 }
