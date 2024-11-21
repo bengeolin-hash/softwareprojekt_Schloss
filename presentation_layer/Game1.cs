@@ -12,8 +12,8 @@ public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
-
-
+    private Song _backgroundMusic;
+    
     // Scene and Screens Management
     private Scenes activeScene;
     private LevelScene _levelScene; // Das ist der Bildschirm in dem das Level ist und man das Spiel spielt
@@ -42,7 +42,17 @@ public class Game1 : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
+        _backgroundMusic = Content.Load<Song>("backgroundMusic"); // Musikdatei laden
+        MediaPlayer.IsRepeating = true;
+        MediaPlayer.Play(_backgroundMusic);
     }
+    
+    protected override void UnloadContent()
+        {
+            // Stellt sicher, dass Musik gestoppt wird, wenn Spiel beendet wird
+            MediaPlayer.Stop();
+            base.UnloadContent();
+        }
 
     protected override void Update(GameTime gameTime)
     {
@@ -79,11 +89,8 @@ public class Game1 : Game
                 _levelScene.Update(gameTime);
                 break;
         }
-
-
     }
-
-
+    
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.White);
