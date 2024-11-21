@@ -46,7 +46,7 @@ public class Game1 : Game
         MediaPlayer.IsRepeating = true;
         MediaPlayer.Play(_backgroundMusic);
     }
-    
+
     protected override void UnloadContent()
         {
             // Stellt sicher, dass Musik gestoppt wird, wenn Spiel beendet wird
