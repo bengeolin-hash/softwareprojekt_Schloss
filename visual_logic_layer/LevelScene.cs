@@ -93,9 +93,13 @@ public class LevelScene
             _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2); // Startposition der Spielfigur
 
         _projectiles = new List<Projectile>(); // Initialisiert die Liste der Projektile
-        
-        world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
-        
+
+        // check if we already set some data
+        if (_savedData != null)
+        {
+            world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
+        }
+
         _content = content;
     }
     
@@ -276,13 +280,20 @@ public class LevelScene
     
     // Eine Funktion zum Speichern von Daten in einer .json Datei
     void Save()
+    
     {
-        _savedData.X_position = world.position.X;
-        _savedData.Y_position = world.position.Y;
-        var serializedData = JsonSerializer.Serialize(_savedData);
-        File.WriteAllText(PATH, serializedData);
+        // only save if we already set some data for the world (otherwise we get Exeptions)
+        if (world != null)
+        {
 
-        Console.WriteLine("Saved: " + _savedData.X_position + "; " + _savedData.Y_position);
+
+            _savedData.X_position = world.position.X;
+            _savedData.Y_position = world.position.Y;
+            var serializedData = JsonSerializer.Serialize(_savedData);
+            File.WriteAllText(PATH, serializedData);
+
+            Console.WriteLine("Saved: " + _savedData.X_position + "; " + _savedData.Y_position);
+        }
     }
 
     // Eine Funktion um Daten aus einer .json Datei zu laden
