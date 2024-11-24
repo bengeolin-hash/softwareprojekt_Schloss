@@ -12,11 +12,17 @@ namespace Schloss
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
 
+        private const int _scale = 5;
+
+        private Texture2D _background;
+
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics) : base(content, graphics)
         {
             _enemies = new List<Enemy>(4); // number of enemies
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics)); }  // arguments for enemy: position, texture, type
             _chest = new Chest();   // position and loot of chest as arguments
+            _background  = _content.Load<Texture2D>("backgroundRoom");
+
         }
 
         public void Update(GameTime gameTime)
@@ -24,6 +30,7 @@ namespace Schloss
             var keyboardState = Keyboard.GetState();
 
             // Bewegung des Spielers basierend auf Eingabe
+            // && world.position.X - player.position > -500 + 2
             if (keyboardState.IsKeyDown(Keys.W)) world.position.Y -= 2f;
             if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
             if (keyboardState.IsKeyDown(Keys.A)) world.position.X -= 2f;
@@ -47,36 +54,59 @@ namespace Schloss
             }
         }
 
+        private void drawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
+        {
+            spriteBatch.Draw(piece,
+                        new Vector2(x, y) - world.position,
+                        null,
+                        Color.White,
+                        0f,
+                        Vector2.Zero,
+                        _scale,
+                        SpriteEffects.None,
+                        0f);
+        }
+
         private void DrawFloor(SpriteBatch spriteBatch)
         {
-            // Berechne sichtbare Tiles
-            int startX = (int)(world.position.X / floor.tileSize) - floor.viewDistance;
-            int endX = (int)(world.position.X / floor.tileSize) + floor.viewDistance;
-            int startY = (int)(world.position.Y / floor.tileSize) - floor.viewDistance;
-            int endY = (int)(world.position.Y / floor.tileSize) + floor.viewDistance;
-
-            Color tileColor = Color.Blue;
-
-            // Zeichne sichtbare Tiles
-            for (int x = startX; x <= endX; x++)
+            int x, y = 0;
+            // draw floor
+            for (x = -500; x < 500; x += _background.Width * _scale)
             {
-                for (int y = startY; y <= endY; y++)
+                for (y = -300; y < 300; y += _background.Height * _scale)
                 {
-                    Vector2 tilePosition = new Vector2(x * floor.tileSize - world.position.X,
-                        y * floor.tileSize - world.position.Y);
-                    spriteBatch.Draw(floor.tile, tilePosition, tileColor);
+                    drawPiece(spriteBatch, _background, x, y);
                 }
             }
 
-            // Zeichne grauen Boden für den Bildschirmbereich
-            for (int x = 0; x < _graphics.PreferredBackBufferWidth; x += _backgroundTexture.Width)
+            // draw walls arround (-700,-500) ---- (x,-500)
+            //                         |             |
+            //                    (-700,y)    ---- (x,y)
+
+            int wallWidth = 5 * _scale;
+            int x0 = -500 - wallWidth;
+            int y0 = -300 - wallWidth;
+            int y01 = y0;
+            drawPiece(spriteBatch, _upLeft, x0, y0);    // draw upper left edge
+            drawPiece(spriteBatch, _upRight, x, y0);    // draw upper right edge
+            for (y0 += _upLeft.Height * _scale; y0 < y - _midPiece.Height * _scale; y0 += _midPiece.Height * _scale)
             {
-                for (int y = 0; y < _graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
-                {
-                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - world.position.X, y - world.position.Y),
-                        Color.Blue);
-                }
+                drawPiece(spriteBatch, _midPiece, x0, y0);
+                drawPiece(spriteBatch, _midPiece, x, y0);
             }
+            drawPiece(spriteBatch, _smallMidPiece, x0, y0);
+            drawPiece(spriteBatch, _smallMidPiece, x, y0);
+            drawPiece(spriteBatch, _downLeft, x0, y -_scale + wallWidth - _downLeft.Height * _scale);
+            drawPiece(spriteBatch, _downRight, x, y - _scale + wallWidth - _downLeft.Height * _scale);
+            for (x0 += _upLeft.Width * _scale; x0 < x - _down.Width * _scale; x0 += _down.Width * _scale)
+            {
+                drawPiece(spriteBatch, _down, x0, y);
+                drawPiece(spriteBatch, _down, x0, y01);
+            }
+            drawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y);
+            drawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y01);
+
+
         }
     }
 }

@@ -22,6 +22,18 @@ namespace Schloss
         protected Texture2D _keysTexture;
         private SpriteFont font;
 
+        // Wall-Textures
+        protected Texture2D _down;
+        protected Texture2D _smallDown;
+        protected Texture2D _downLeft;
+        protected Texture2D _downRight;
+        protected Texture2D _midPiece;
+        protected Texture2D _smallMidPiece;
+        protected Texture2D _up;
+        protected Texture2D _smallUp;
+        protected Texture2D _upLeft;
+        protected Texture2D _upRight;
+
         private const string PATH = "savedData.json";
         protected SavedData _savedData;
 
@@ -45,6 +57,17 @@ namespace Schloss
             _keysTexture = _content.Load<Texture2D>("keys");
             _tutorialOverlay = _content.Load<Texture2D>("Tutorial");
             font = _content.Load<SpriteFont>("font");
+            // Wall-Sprites
+            _down = content.Load<Texture2D>("WallSprites/down");
+            _smallDown = content.Load<Texture2D>("WallSprites/smallDown");
+            _downLeft = content.Load<Texture2D>("WallSprites/downLeft");
+            _downRight = content.Load<Texture2D>("WallSprites/downRight");
+            _midPiece = content.Load<Texture2D>("WallSprites/midPiece");
+            _smallMidPiece = content.Load<Texture2D>("WallSprites/smallMidPiece");
+            _up = content.Load<Texture2D>("WallSprites/up");
+            _smallUp = content.Load<Texture2D>("WallSprites/smallUp");
+            _upLeft = content.Load<Texture2D>("WallSprites/upLeft");
+            _upRight = content.Load<Texture2D>("WallSprites/upRight");
 
             // Sound laden
             swordHit = _content.Load<Song>("sword");
@@ -132,7 +155,6 @@ namespace Schloss
                     break;
             }
             // Zeichne gemeinsame Inhalte
-            
             _player.Draw(spriteBatch);
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
