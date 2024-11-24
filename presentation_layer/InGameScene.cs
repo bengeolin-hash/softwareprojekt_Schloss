@@ -1,0 +1,229 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
+
+namespace Schloss
+{
+    public class InGameScene
+    {
+        protected Inventory _inventory;
+        protected World world;
+        protected Floor floor;
+        protected GraphicsDeviceManager _graphics;
+        protected Texture2D _backgroundTexture;
+        protected Player _player;
+        protected Texture2D _playerSpriteSheet;
+        protected Texture2D _keysTexture;
+        private SpriteFont font;
+
+        private const string PATH = "savedData.json";
+        protected SavedData _savedData;
+
+        protected ContentManager _content;
+        protected Texture2D _tutorialOverlay;
+
+        private Song swordHit;
+        private Song gunShot;
+        private Song collision;
+        
+        // Szenen wechsel
+        public Scenes _activeScene;
+
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics)
+        {
+            _content = content;
+            _graphics = graphics;
+
+            // Initialisierung von Content und Assets
+            _backgroundTexture = _content.Load<Texture2D>("background");
+            _keysTexture = _content.Load<Texture2D>("keys");
+            _tutorialOverlay = _content.Load<Texture2D>("Tutorial");
+            font = _content.Load<SpriteFont>("font");
+
+            // Sound laden
+            swordHit = _content.Load<Song>("sword");
+            gunShot = _content.Load<Song>("shot1");
+            collision = _content.Load<Song>("collision2");
+
+            // Spieler und Welt initialisieren
+            _player = new Player(4, 1, content, graphics);
+            world = new World(Vector2.Zero);
+            floor = new Floor(10, _backgroundTexture);
+            _inventory = new Inventory(_content);
+
+            // Lade gespeicherte Daten
+            _savedData = Load();
+
+            if (_savedData != null)
+            {
+                world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
+            }
+            
+
+            _activeScene = Scenes.LEVEL;
+        }
+
+        public void Update(Scenes scenes, GameTime gameTime, LevelScene levelScene, RoomScene roomScene)
+        {
+            // Aktualisiere den Spieler
+            _player.Update(gameTime);
+            
+            switch (scenes)
+            {
+                case Scenes.LEVEL:
+                    levelScene.Update(gameTime);
+                    break;
+                case Scenes.ROOM:
+                    roomScene.Update(gameTime);
+                    break;
+            }
+
+            Input();
+        }
+
+        private void Input()
+        {
+            var keyboardState = Keyboard.GetState();
+
+            // Waffen wechseln (Testzwecke)
+            HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
+            HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
+            HandleKeyInput(keyboardState, Keys.D2, () => _inventory.SwitchWeapon(2));
+            HandleKeyInput(keyboardState, Keys.D3, () => _inventory.SwitchWeapon(3));
+            HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
+
+            // Gegenstände aufnehmen
+            HandleKeyInput(keyboardState, Keys.F, () => _inventory.PickUpItem());
+            
+            // Gegenstände aufnehmen
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
+
+            // Spiel speichern
+            HandleKeyInput(keyboardState, Keys.M, () => Save());
+        }
+
+        void ChangeScene()
+        {
+            if (_activeScene == Scenes.LEVEL)
+            {
+                _activeScene = Scenes.ROOM;
+            }
+            else if (_activeScene == Scenes.ROOM)
+            {
+                _activeScene = Scenes.LEVEL;
+            }
+        }
+        
+        public void Draw(Scenes scene, SpriteBatch spriteBatch, LevelScene levelScene, RoomScene roomScene)
+        {
+            switch (scene)
+            {
+                case Scenes.LEVEL:
+                    levelScene.Draw(spriteBatch);
+                    break;
+                case Scenes.ROOM:
+                    roomScene.Draw(spriteBatch);
+                    break;
+            }
+            // Zeichne gemeinsame Inhalte
+            
+            _player.Draw(spriteBatch);
+            DrawInventory(spriteBatch);
+            DrawHud(spriteBatch);
+        }
+
+        
+        private void DrawInventory(SpriteBatch spriteBatch)
+        {
+            // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
+            if (_inventory.CurrentWeapon != null)
+            {
+                spriteBatch.Draw(_inventory.CurrentWeapon.WeaponTexture,
+                    new Vector2(_player.position.X + 48f, _player.position.Y + 32f), null, Color.White, 0f, Vector2.Zero,
+                    new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            }
+        }
+        
+        private void DrawHud(SpriteBatch spriteBatch)
+        {
+            // Zeichne HUD-Elemente (Waffen, Schlüssel)
+            if (_inventory.CurrentWeapon != null)
+            {
+                Vector2 textSize = font.MeasureString(_inventory._currentSlot.ToString());
+
+                spriteBatch.DrawString(font, _inventory._currentSlot.ToString(), new Vector2(
+                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
+                        _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 10 // 10px margin from the bottom
+                    )
+                    , Color.White);
+                spriteBatch.Draw(_inventory.CurrentWeapon.WeaponTexture,
+                    new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64),
+                    null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            }
+
+            spriteBatch.Draw(_keysTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+        }
+
+
+        protected void Save()
+        {
+            if (world != null)
+            {
+                _savedData ??= new SavedData();
+
+                // Nur im Level Menu die Position speichern
+                if (_activeScene == Scenes.LEVEL)
+                {
+                    _savedData.X_position = _player.position.X;
+                    _savedData.Y_position = _player.position.Y;
+                }
+                
+                var serializedData = JsonSerializer.Serialize(_savedData);
+                File.WriteAllText(PATH, serializedData);
+                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position}");
+            }
+        }
+
+        protected SavedData Load()
+        {
+            try
+            {
+                if (File.Exists(PATH))
+                {
+                    var fileContents = File.ReadAllText(PATH);
+                    return JsonSerializer.Deserialize<SavedData>(fileContents);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Load failed: {ex.Message}");
+            }
+            return new SavedData();
+        }
+
+        protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
+        {
+            if (!keyStates.ContainsKey(key)) keyStates[key] = false;
+
+            if (keyboardState.IsKeyDown(key))
+            {
+                keyStates[key] = true;
+            }
+            else if (keyStates[key])
+            {
+                keyStates[key] = false;
+                action.Invoke();
+            }
+        }
+
+        private Dictionary<Keys, bool> keyStates = new();
+    }
+}

@@ -1,0 +1,83 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace Schloss;
+
+public class Entity
+{
+    protected Texture2D SpriteSheet;
+    protected int frameWidth;
+    protected int frameHeight;
+    protected int currentFrame;           // aktueller Frame
+    protected double timeCounter;         // Zeit f�r den Frame wechsel
+    protected double frameRate = 0.1;     // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
+    protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
+    protected float scale;                  // skalierung
+
+    protected ContentManager Content;
+    
+    public Vector2 position;
+    
+    protected GraphicsDeviceManager _graphics;
+    protected const int RectangleSize = 50;
+
+    protected int frameColumns;
+    protected int frameRows;
+    
+    
+    public Entity(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics)
+    {
+        this.frameColumns = frameColumns;
+        this.frameRows = frameRows;
+
+        Content = content;
+        _graphics = graphics;
+    }
+
+    protected void Initialize()
+    {
+        frameWidth = SpriteSheet.Width / frameColumns;
+        frameHeight = SpriteSheet.Height / frameRows;
+        totalFrames = frameColumns * frameRows;
+
+        // skalierung
+        scale = 5f;
+    }
+    
+    public void Update(GameTime gameTime)
+    {
+        // Zeit f�r das n�chste Frame-Update berechnen
+        timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+        if (timeCounter > frameRate)
+        {
+            currentFrame++;             // n�chster Frame
+            timeCounter -= frameRate;   // Zeit zur�cksetzen
+
+            if (currentFrame >= totalFrames)    // Zur�ck zum Anfang wenn Frames durch sind
+                currentFrame = 0;
+        }
+    }
+    
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        int columns = SpriteSheet.Width / frameWidth;
+        int row = currentFrame / columns;
+        int column = currentFrame % columns;
+
+        // bereich f�r aktuellen Frame berechnen
+        Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+        
+        spriteBatch.Draw(SpriteSheet,
+            position,
+            sourceRectangle,
+            Color.White,
+            0f,
+            Vector2.Zero,
+            scale,
+            SpriteEffects.None,
+            0f);
+
+
+    }
+}

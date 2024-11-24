@@ -1,4 +1,6 @@
-﻿using System.Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Net.Mime;
 using System.Numerics;
 using Schloss;
@@ -43,130 +45,94 @@ public class Inventory
     // Von außen erreichbar:
     public int countOfCurrentKeys;
     
+    public List<Weapon> EquippedWeapons;
+
+    private int inventorySlots = 4;
+    
     // Intern:
-    private int _currentWeapon;
-    private int _currentDrink;
+    public Weapon CurrentWeapon;
+    public int _currentSlot;
     private ContentManager _content;
-    private Texture2D _weaponSwordTexture;
-    private Texture2D _weaponDaggerTexture;
-    private Texture2D _weaponAxeTexture;
-    private Texture2D _weaponSpeerTexture;
+
     private Texture2D _drinkHealthTexture;
     private Texture2D _emptyWeaponDrink;
+    
 
-    public class Weapon
+    public Inventory(ContentManager content)
     {
-        public string Name { get; set; }
-        public int Damage { get; set; }
-        public Texture2D Texture { get; set; }
-
-        public Weapon(string name, int damage, Texture2D texture, ContentManager content)
+        // TODO: Lade die Waffen aus dem Speicher
+        if (EquippedWeapons == null)
         {
-            Name = "Schwert";
-            Damage = 30; //Beispielschadenswert, kann noch verändert werden
-            Texture = content.Load<Texture2D>("weaponSword");
+            List<Weapon> emptyInventory = [new Weapon(WeaponType.Sword, content)];
+            for (int i = 0; i < inventorySlots; i++)
+            {
+                emptyInventory.Add(
+                    new Weapon(WeaponType.None, content)
+                );
+            }
 
-            Name = "Dolch";
-            Damage = 20; //Beispielschadenswert, kann noch verändert werden
-            Texture = content.Load<Texture2D>("weaponDagger");
-
-            Name = "Speer";
-            Damage = 10; //Beispielschadenswert, kann noch verändert werden
-            Texture = content.Load<Texture2D>("weaponSpeer");
-
-            Name = "Axt";
-            Damage = 40; //Beispielschadenswert, kann noch verändert werden
-            Texture = content.Load<Texture2D>("weaponAxe");
+            EquippedWeapons = emptyInventory;
         }
-    }
 
-    public Inventory(int currentWeapon, int currentDrink, int countOfCurrentKeys, ContentManager content)
-    {
-        // TODO: Hier müssen die Daten aus dem Json Speicher geladen werden
-        _currentWeapon = currentWeapon;
-        _currentDrink = currentDrink;
-        this.countOfCurrentKeys = countOfCurrentKeys;
+        _currentSlot = 1;
+        CurrentWeapon = EquippedWeapons[_currentSlot];
+
+
+        // _currentDrink = currentDrink;
+        
+        // TODO: The Anzahl der Schlüssel aus dem Speicher laden
 
         _content = content;
-
-        _weaponSwordTexture = content.Load<Texture2D>("weaponSword");
-        _weaponDaggerTexture = content.Load<Texture2D>("weaponDagger");
-        _weaponAxeTexture = content.Load<Texture2D>("weaponAxe");
-        _weaponSpeerTexture = content.Load<Texture2D>("weaponSpeer");
-
+        
         _drinkHealthTexture = content.Load<Texture2D>("drinkHealth");
 
         _emptyWeaponDrink = content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+    }
 
+    public void Update()
+    {
+        // TODO: Switch current Weapon
         
+        
+        // TODO: Pick up Weapon
+        
+        // TODO: Remove Weapon from inventory
     }
 
-    public Texture2D TextureOfCurrentWeapon()
+    public void SwitchWeapon(int slot)
     {
-        if (_currentWeapon == 1)
-        {
-            return _weaponSwordTexture;
-        } if (_currentWeapon == 2)
-        {
-            return _weaponDaggerTexture;
-        } if (_currentWeapon == 3)
-        {
-            return _weaponAxeTexture;
-        } if (_currentWeapon == 4)
-        {
-            return _weaponSpeerTexture;
-        }
-        {
-            return _emptyWeaponDrink;
-        }
+        if (slot > inventorySlots) return;
+        _currentSlot = slot;
+        CurrentWeapon = EquippedWeapons[slot];
+        Console.WriteLine("Current Weapon: " + CurrentWeapon.WeaponType);
     }
 
-    public Texture2D TextureOfCurrentDrink()
+    public void PickUpItem()
     {
-        if (_currentDrink == 1)
-        {
-            return _drinkHealthTexture;
-        }
-        else
-        {
-            return _emptyWeaponDrink;
-        }
-    }
-    
-    public void EquipWeapon(int weaponNumber)
-    {
-        if (weaponNumber >= 0 && weaponNumber <= 4)
-        {
-            _currentWeapon = weaponNumber;
-        }
-    }
-    
-    public void RemoveWeapon()
-    {
-        _currentWeapon = 0;
-    }
-    
-    public void EquipDrink(int drinkNumber)
-    {
-        if (drinkNumber == 1)
-        {
-            _currentDrink = 1;
-        }
-    }
-    
-    public void RemoveDrink()
-    {
-        _currentDrink = 0;
-    }
+        // Wenn der Spieler in der Nähe des Items ist
+        
+        // TODO: Liste mit allen Items auf der Map und deren Distanzen zum Spieler
 
-    public int ValueOfCurrentWeapon()
-    {
-        return _currentWeapon;
-    }
+        var itemToPickUp = new Weapon(WeaponType.Sword, _content);
+        
+        switch (itemToPickUp.itemType)
+        {
+            case ItemType.Weapon:
+            {
+                if (EquippedWeapons[_currentSlot].WeaponType == WeaponType.None && _currentSlot != 0)
+                {
+                    EquippedWeapons[_currentSlot] = itemToPickUp;
+            
+                    SwitchWeapon(_currentSlot);
+                }
 
-    public int ValueOfCurrentDrink()
-    {
-        return _currentDrink;
+                break;
+            }
+            
+            case ItemType.HealingPotion:
+                break;
+            case ItemType.MagicPotion:
+                break;
+        }
     }
-    
 }
