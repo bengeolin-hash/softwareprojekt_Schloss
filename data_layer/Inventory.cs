@@ -60,7 +60,7 @@ public class Inventory
         public int Damage { get; set; }
         public Texture2D Texture { get; set; }
 
-        public Weapon(string name, int damage, Texture2D texture)
+        public Weapon(string name, int damage, Texture2D texture, ContentManager content)
         {
             Name = "Schwert";
             Damage = 30; //Beispielschadenswert, kann noch verändert werden
