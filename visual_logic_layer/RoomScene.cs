@@ -62,6 +62,7 @@ namespace Schloss
             }
         }
 
+        // helper function for DrawFloor
         private void DrawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
         {
             spriteBatch.Draw(piece,
@@ -75,6 +76,7 @@ namespace Schloss
                         0f);
         }
 
+        // draws Floor and Walls
         private void DrawFloor(SpriteBatch spriteBatch)
         {
             int x, y = 0;
