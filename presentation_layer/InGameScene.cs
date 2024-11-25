@@ -101,10 +101,10 @@ namespace Schloss
             // Lade gespeicherte Daten
             _savedData = Load();
 
-            if (_savedData != null)
+            /*if (_savedData != null)
             {
                 world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
-            }
+            }*/
             
 
             _activeScene = Scenes.LEVEL;
