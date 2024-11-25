@@ -59,7 +59,7 @@ namespace Schloss
                 Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            if (activeScene == Scenes.MAINMENU && _mainMenuScene.sceneChanged is false)
+            if (activeScene == Scenes.MAINMENU && _mainMenuScene.MainMenuChoice == MainMenuChoice.STAYMENU)
             {
                 activeScene = Scenes.MAINMENU;
             }
@@ -70,6 +70,14 @@ namespace Schloss
             else if (_inGameScene._activeScene == Scenes.LEVEL)
             {
                 activeScene = Scenes.LEVEL;
+            }
+            else if (_inGameScene._activeScene == Scenes.ACHIEVEMENTS && _mainMenuScene.MainMenuChoice == MainMenuChoice.ACHIEVEMENTS)
+            {
+                activeScene = Scenes.ACHIEVEMENTS;
+            }
+            else if (_inGameScene._activeScene == Scenes.STATISTICS)
+            {
+                activeScene = Scenes.STATISTICS;
             }
 
             // Szenen updaten

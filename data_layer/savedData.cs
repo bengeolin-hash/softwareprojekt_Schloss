@@ -18,8 +18,8 @@ public class SavedData
     [JsonPropertyName("Distance Travelled")]
     public int DistanceRun { get; set; } = 0;
 
-    [JsonPropertyName("X Position of the Player")] public float X_position { get; set; } = 0;
-    [JsonPropertyName("Y Position of the Player")] public float Y_position { get; set; } = 0;
+    [JsonPropertyName("X Position of the World")] public float X_position { get; set; } = 0;
+    [JsonPropertyName("Y Position of the World")] public float Y_position { get; set; } = 0;
     
     
 }
