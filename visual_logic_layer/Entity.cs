@@ -15,7 +15,7 @@ public class Entity : CollidingObject
     protected double timeCounter;         // Zeit f�r den Frame wechsel
     protected double frameRate = 0.1;     // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
     protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
-    protected float scale;                  // skalierung
+    protected const int scale = 5;                  // skalierung
 
     protected ContentManager Content;
     
@@ -42,9 +42,6 @@ public class Entity : CollidingObject
         frameWidth = SpriteSheet.Width / frameColumns;
         frameHeight = SpriteSheet.Height / frameRows;
         totalFrames = frameColumns * frameRows;
-
-        // skalierung
-        scale = 5f;
     }
     
     public void Update(GameTime gameTime)
@@ -98,5 +95,11 @@ public class Entity : CollidingObject
         }
 
 
+    }
+
+    public Rectangle getBoundingBox()
+    {
+        Rectangle r  = new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
+        return r;
     }
 }
