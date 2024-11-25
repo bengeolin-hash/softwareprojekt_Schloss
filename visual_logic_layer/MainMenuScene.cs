@@ -17,17 +17,20 @@ namespace Schloss;
 
 public class MainMenuScene
 {
+    private GraphicsDeviceManager _graphics;
     private Texture2D startButtonPlaceholder;
     public bool sceneChanged;
-
     private Rectangle buttonHitbox;
+    private Vector2 _buttonPosition;
 
-    public MainMenuScene(ContentManager content)
+    public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics)
     {
+        _graphics = graphics;
         startButtonPlaceholder = content.Load<Texture2D>("Start_Button_Placeholder");
         sceneChanged = false;
-
-        buttonHitbox = new Rectangle(0, 0, (int)(startButtonPlaceholder.Width * 0.3f), (int)(startButtonPlaceholder.Height * 0.3f));
+        _buttonPosition.X = _graphics.PreferredBackBufferWidth;
+        _buttonPosition.Y = _graphics.PreferredBackBufferHeight;
+        buttonHitbox = new Rectangle((int)_buttonPosition.X - startButtonPlaceholder.Width / 2, (int)_buttonPosition.Y - startButtonPlaceholder.Height / 2, (int)(startButtonPlaceholder.Width * 0.3f), (int)(startButtonPlaceholder.Height * 0.3f));
 
 
     }
@@ -51,6 +54,6 @@ public class MainMenuScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(startButtonPlaceholder, Vector2.Zero, null, Color.White, 0f, Vector2.Zero, 0.3f, SpriteEffects.None, 0f);
+        spriteBatch.Draw(startButtonPlaceholder, new Vector2((int)_buttonPosition.X - startButtonPlaceholder.Width / 2, (int)_buttonPosition.Y - startButtonPlaceholder.Height / 2), null, Color.White, 0f, Vector2.Zero, 0.3f, SpriteEffects.None, 0f);
     }
 }
