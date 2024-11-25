@@ -1,11 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Schloss.logic_layer;
 
 namespace Schloss;
 
-public class Entity
+public class Entity : CollidingObject
 {
+    public string Type { get; set; }       // e g "player" "enemy" "weapon"
     protected Texture2D SpriteSheet;
     protected int frameWidth;
     protected int frameHeight;

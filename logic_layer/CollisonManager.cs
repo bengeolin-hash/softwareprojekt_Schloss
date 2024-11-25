@@ -13,10 +13,12 @@ public class CollisonManager
         {
             if (object2.Type == "enemy")
             {
+                
                 return false;
             }
             if (object2.Type == "weapon")
             {
+                //checking whether weapon is in inventar?
                 return false;
             }
             if (object2.Type == "curse")

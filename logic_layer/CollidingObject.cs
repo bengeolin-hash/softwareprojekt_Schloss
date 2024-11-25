@@ -8,7 +8,7 @@ public interface CollidingObject
 {
 
         string Type { get; } // "player", "enemy", etc.
-        Microsoft.Xna.Framework.Vector2 Position { get; }     // x-ycoordinate
+        //Microsoft.Xna.Framework.Vector2 Position { get; }     // x-ycoordinate
         //float Width { get; } // Object width?
         //float Height { get; } // Object height?
 
