@@ -11,7 +11,7 @@ namespace Schloss
         public Player(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics) : base(frameColumns,
             frameRows, content, graphics)
         {
-            Type = "player";
+            Type = EntityType.Player;
             SpriteSheet = Content.Load<Texture2D>("playerSprites");
 
             position = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,

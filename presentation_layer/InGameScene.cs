@@ -8,9 +8,23 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 
+
 namespace Schloss
 {
-    public class InGameScene
+    /*
+     * InGameScene ist eine Oberklasse für die LevelScene und die RoomScene und beinhaltet Variablen und Methoden die bei
+     * beiden Klassen gleichen sind.
+     *
+     * Also sind alle Variablen hier in der Klasse die Variablen die von beiden Szenen genutzt werden. In den Klassen
+     * der jeweiligen Szenen findet man dann die Szenen-spezifischen Variablen und Methoden.
+     * 
+     * In der Draw und Update Funktion wird im Switch Statement zwischen LevelScene und RoomScene unterschieden. Nachdem
+     * Switch Statement werden dann Sachen gedrawt / Geupdated die immer geupdated werden müssen. Unabhängig von der Szene
+     * 
+     */
+    
+    
+    public class InGameScene : InputHandler
     {
         protected Inventory _inventory;
         protected World world;
@@ -46,6 +60,10 @@ namespace Schloss
         
         // Szenen wechsel
         public Scenes _activeScene;
+        
+        
+        // Eine Liste mit allen Items die in der Spielwelt liegen
+        private List<Item> allItems;
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics)
         {
@@ -122,13 +140,27 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
 
             // Gegenstände aufnehmen
-            HandleKeyInput(keyboardState, Keys.F, () => _inventory.PickUpItem());
+            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
+            HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
             // Gegenstände aufnehmen
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
+        }
+
+        private void CreateExampleItem()
+        {
+            allItems ??= new List<Item>();
+
+            allItems.Add(new Weapon(WeaponType.Axe, _content, new(50, 50)));
+        }
+
+        void PickUpItem()
+        {
+            _inventory.PickUpItem();
+            // allItems.Remove();
         }
 
         void ChangeScene()
@@ -154,19 +186,31 @@ namespace Schloss
                     roomScene.Draw(spriteBatch);
                     break;
             }
+            
             // Zeichne gemeinsame Inhalte
-            _player.Draw(spriteBatch);
+            _player.Draw(spriteBatch, world.position);
+            
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
+            DrawItems(spriteBatch);
         }
 
+        private void DrawItems(SpriteBatch spriteBatch)
+        {
+            // Zeichne alle Items
+            if (allItems != null)
+                foreach (var item in allItems)
+                {
+                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - world.position, Color.White);
+                }
+        }
         
         private void DrawInventory(SpriteBatch spriteBatch)
         {
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-                spriteBatch.Draw(_inventory.CurrentWeapon.WeaponTexture,
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
                     new Vector2(_player.position.X + 48f, _player.position.Y + 32f), null, Color.White, 0f, Vector2.Zero,
                     new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
@@ -179,15 +223,19 @@ namespace Schloss
             {
                 Vector2 textSize = font.MeasureString(_inventory._currentSlot.ToString());
 
+                // Das hier ist ein Text der anzeigt welchen Waffenslot man gerade ausgerüstet hat
                 spriteBatch.DrawString(font, _inventory._currentSlot.ToString(), new Vector2(
                         _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
                         _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 10 // 10px margin from the bottom
                     )
                     , Color.White);
-                spriteBatch.Draw(_inventory.CurrentWeapon.WeaponTexture,
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
                     new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64),
                     null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
+            
+            Vector2 textSize1 = font.MeasureString(world.position.ToString());
+            spriteBatch.DrawString(font, world.position.ToString(), new (0, _graphics.GraphicsDevice.Viewport.Height - textSize1.Y - 10), Color.White);
 
             spriteBatch.Draw(_keysTexture,
                 new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
@@ -231,21 +279,6 @@ namespace Schloss
             return new SavedData();
         }
 
-        protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
-        {
-            if (!keyStates.ContainsKey(key)) keyStates[key] = false;
 
-            if (keyboardState.IsKeyDown(key))
-            {
-                keyStates[key] = true;
-            }
-            else if (keyStates[key])
-            {
-                keyStates[key] = false;
-                action.Invoke();
-            }
-        }
-
-        private Dictionary<Keys, bool> keyStates = new();
     }
 }
