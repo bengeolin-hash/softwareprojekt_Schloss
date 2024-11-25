@@ -30,8 +30,8 @@ public class HUD
     public HUD(ContentManager content, SpriteBatch spriteBatch, Inventory inventory)
     {
         // TODO: Hier müssen die Daten aus dem Json Speicher geladen werden
-        _currentWeapon = inventory.TextureOfCurrentWeapon();
-        _currentDrink = inventory.TextureOfCurrentDrink();
+        _currentWeapon = inventory.CurrentWeapon.WeaponTexture;
+        // _currentDrink = inventory.TextureOfCurrentDrink();
         _keys = inventory.countOfCurrentKeys;
         _health = 100;
         _content = content;
