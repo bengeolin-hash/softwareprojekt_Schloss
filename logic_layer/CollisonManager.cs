@@ -3,8 +3,97 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss.logic_layer;
 
-public static class CollisonManager
+public class CollisonManager
 {
+// just checking whether colliding (no concequences implemented here)
+    public static bool IsColliding(CollidingObject object1, CollidingObject object2)
+    {
+        // handle exeption Type == null?
+        if (object1.Type == "player")
+        {
+            if (object2.Type == "enemy")
+            {
+                return false;
+            }
+            if (object2.Type == "weapon")
+            {
+                return false;
+            }
+            if (object2.Type == "curse")
+            {
+                return false;
+            }
+            
+            
+        }
+
+        if (object1.Type == "enemy")
+        {
+            if (object2.Type == "player")
+            {
+                return false;
+            }
+            if (object2.Type == "enemy")
+            {
+                return false;
+            }
+            if (object2.Type == "weapon")
+            {
+                return false;
+            }
+            if (object2.Type == "curse")
+            {
+                return false;
+            }
+        }
+        
+        if (object1.Type == "weapon")
+        {
+            if (object2.Type == "player")
+            {
+                return false;
+            }
+            if (object2.Type == "enemy")
+            {
+                return false;
+            }
+            if (object2.Type == "weapon")
+            {
+                return false;
+            }
+            if (object2.Type == "curse")
+            {
+                return false;
+            }
+        }
+        if (object1.Type == "curse")
+        {
+            if (object2.Type == "player")
+            {
+                return false;
+            }
+            if (object2.Type == "enemy")
+            {
+                return false;
+            }
+            if (object2.Type == "weapon")
+            {
+                return false;
+            }
+            if (object2.Type == "curse")
+            {
+                return false;
+            }
+        }
+        
+        return false;
+    }
+
+    // decrease live, play sound when colliding
+    public static void ResolveCollision(CollidingObject object1, CollidingObject object2)
+    {
+        
+    }
     public static bool CheckCollisionWithWall(Vector2 position, Texture2D texture, float scaling, int width, int height)
         {
             return position.X <= (0 - texture.Width * scaling) ||

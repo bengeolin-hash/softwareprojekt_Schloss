@@ -285,8 +285,13 @@ public class LevelScene
         // only save if we already set some data for the world (otherwise we get Exeptions)
         if (world != null)
         {
-
-
+     
+            SavedData testSavedData = _savedData;
+            if (testSavedData == null)
+            {
+                Console.WriteLine("SavedData is null");
+            }
+            _savedData.X_position = 0f;
             _savedData.X_position = world.position.X;
             _savedData.Y_position = world.position.Y;
             var serializedData = JsonSerializer.Serialize(_savedData);

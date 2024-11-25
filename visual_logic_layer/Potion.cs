@@ -1,17 +1,20 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Schloss.logic_layer;
 
-namespace Schloss;
+namespace Schloss.visual_logic_layer;
 
-public class Potion
+public class Potion : CollidingObject
 {
-    public Vector2 Position; // Aktuelle Position
+    public string Type { get; }
+    public Vector2 Position { get; set; } // Aktuelle Position
     public Texture2D Texture; // Bild des Tranks
     public bool InInventar; // whether it can be used or not
     
     // constructor
     public Potion(Texture2D texture, Vector2 position)
     {
+        Type = "potion";
         Texture = texture;
         Position = position;
         InInventar = false; // has to be collected before being in inventar
