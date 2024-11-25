@@ -28,20 +28,23 @@ public class MainMenuScene
     private Vector2 _positionOfFirstButton;
     private int _gapBetweenButtons;
 
-    // Individuelle Buttons
+    // Button Texturen
     private Texture2D _buttonTextureButtonNeuesSpiel;
     private Texture2D _buttonTextureButtonSpielLaden;
     private Texture2D _buttonTextureButtonAchievements;
     private Texture2D _buttonTextureButtonStatistiken;
     private Texture2D _buttonTextureButtonOptionen;
     private Texture2D _buttonTextureButtonSpielBeenden;
-    
+    // Hitboxes der Buttons für den Mausklick
     private Rectangle _buttonHitboxButtonNeuesSpiel;
     private Rectangle _buttonHitboxButtonSpielLaden;
     private Rectangle _buttonHitboxButtonAchievements;
     private Rectangle _buttonHitboxButtonStatistiken;
     private Rectangle _buttonHitboxButtonOptionen;
     private Rectangle _buttonHitboxButtonSpielBeenden;
+
+    private Texture2D _mainMenuBackgroundTexture;
+    private float _stretchBackgroundBy;
 
     public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
@@ -53,8 +56,21 @@ public class MainMenuScene
         _buttonTextureButtonStatistiken = content.Load<Texture2D>("MainMenuButton_Statistiken");
         _buttonTextureButtonOptionen = content.Load<Texture2D>("MainMenuButton_Optionen");
         _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
+
+        // Hintergrundbild über gesamtes Fenster strecken
+        _mainMenuBackgroundTexture = content.Load<Texture2D>("MainMenu_Background");
+        if (_mainMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        {
+            _stretchBackgroundBy = (float)_mainMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
+        } else if (_mainMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+        {
+            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_mainMenuBackgroundTexture.Width;
+        }
+        else
+        {
+            _stretchBackgroundBy = 1;
+        }
         
-        MainMenuChoice = MainMenuChoice.STAYMENU;
         _activeScene = activeScene;
 
         // Positionierung der Buttons
@@ -89,6 +105,7 @@ public class MainMenuScene
             if (_buttonHitboxButtonNeuesSpiel.Contains(mousePosition.X, mousePosition.Y))
             {
                 MainMenuChoice = MainMenuChoice.NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
+                _activeScene.activeScene = Scenes.LEVEL;
             }
             else if (_buttonHitboxButtonSpielLaden.Contains(mousePosition.X, mousePosition.Y))
             {
@@ -109,13 +126,14 @@ public class MainMenuScene
             }
             else if (_buttonHitboxButtonSpielBeenden.Contains(mousePosition.X, mousePosition.Y))
             {
-                _activeScene.activeScene = Scenes.EXIT; // Diese Scene heißt, dass das Spiel gecshlossen wird
+                _activeScene.activeScene = Scenes.EXIT; // Diese Scene führt dazu, dass das Spiel gecshlossen wird
             }
         }
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         spriteBatch.Draw(_buttonTextureButtonNeuesSpiel, new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.Draw(_buttonTextureButtonSpielLaden, new Vector2(_buttonHitboxButtonSpielLaden.X, _buttonHitboxButtonSpielLaden.Y), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.Draw(_buttonTextureButtonAchievements, new Vector2(_buttonHitboxButtonAchievements.X, _buttonHitboxButtonAchievements.Y), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
