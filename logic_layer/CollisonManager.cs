@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss.logic_layer;
@@ -9,15 +10,21 @@ public class CollisonManager
     public static bool IsColliding(CollidingObject object1, CollidingObject object2)
     {
         // handle exeption Type == null?
-        if (object1.Type == "player")
+        if (object1 is Player player)
         {
-            if (object2.Type == "enemy")
+            if (object2 is Enemy enemy)
             {
-                
+                float radius = enemy._enemySpriteSheet.Width / 2f + player.SpriteSheet.Width / 2f;
+                if (Vector2.Distance(player.position, enemy._enemyPosition) < radius)
+                {
+                    Console.Write(("collision of player and enemy \n"));
+                    return true;
+                }
                 return false;
             }
-            if (object2.Type == "weapon")
+            if (object2 is Weapon weapon)
             {
+                // weapon must belong to Enemy 
                 //checking whether weapon is in inventar?
                 return false;
             }
@@ -91,7 +98,7 @@ public class CollisonManager
         return false;
     }
 
-    // decrease live, play sound when colliding
+    // consequemces of a collsion: eg decrease live, play sound when colliding
     public static void ResolveCollision(CollidingObject object1, CollidingObject object2)
     {
         

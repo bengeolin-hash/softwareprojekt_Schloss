@@ -7,8 +7,8 @@ namespace Schloss;
 
 public class Entity : CollidingObject
 {
-    public string Type { get; set; }       // e g "player" "enemy" "weapon"
-    protected Texture2D SpriteSheet;
+    public string Type { get; set; }         // e g "player" "enemy" "weapon"
+    public Texture2D SpriteSheet;
     protected int frameWidth;
     protected int frameHeight;
     protected int currentFrame;           // aktueller Frame
