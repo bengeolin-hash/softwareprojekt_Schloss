@@ -110,12 +110,12 @@ namespace Schloss
             for (x0 += _upLeft.Width * _scale; x0 < x - _down.Width *_scale; x0 += _down.Width * _scale)
             {
                 DrawPiece(spriteBatch, _down, x0, y);
-                DrawPiece(spriteBatch, _down, x0, y01);
+                DrawPiece(spriteBatch, _up, x0, y01);
             }
             DrawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y);
             DrawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y);
-            DrawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y01);
-            DrawPiece(spriteBatch, _smallDown, x -  _smallDown.Width * _scale, y01);
+            //DrawPiece(spriteBatch, _smallUp, x - 2 * _smallUp.Width * _scale, y01);
+            DrawPiece(spriteBatch, _smallUp, x -  _smallUp.Width * _scale, y01);
         }
     }
 }
