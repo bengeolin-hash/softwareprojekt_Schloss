@@ -99,7 +99,6 @@ public class Entity : CollidingObject
 
     public Rectangle getBoundingBox()
     {
-        Rectangle r  = new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
-        return r;
+        return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
     }
 }

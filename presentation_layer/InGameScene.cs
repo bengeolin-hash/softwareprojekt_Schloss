@@ -29,12 +29,14 @@ namespace Schloss
         protected Inventory _inventory;
         protected World world;
         protected Floor floor;
+        protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
         protected Texture2D _backgroundTexture;
         protected Player _player;
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
+        protected Texture2D _doorTexture;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -75,6 +77,7 @@ namespace Schloss
             _keysTexture = _content.Load<Texture2D>("keys");
             _tutorialOverlay = _content.Load<Texture2D>("Tutorial");
             font = _content.Load<SpriteFont>("font");
+            _doorTexture = _content.Load<Texture2D>("door");
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
             _smallDown = content.Load<Texture2D>("WallSprites/smallDown");
@@ -114,21 +117,23 @@ namespace Schloss
         {
             // Aktualisiere den Spieler
             _player.Update(gameTime);
-            
+            InGameScene realScene = this;       // "this" is neither roomScene nor levelScene but we need them to change scene (via door)
             switch (scenes)
             {
                 case Scenes.LEVEL:
                     levelScene.Update(gameTime);
+                    realScene = levelScene;
                     break;
                 case Scenes.ROOM:
                     roomScene.Update(gameTime);
+                    realScene = roomScene;
                     break;
             }
 
-            Input();
+            Input(realScene);
         }
 
-        private void Input()
+        private void Input(InGameScene realScene)
         {
             var keyboardState = Keyboard.GetState();
 
@@ -143,8 +148,8 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
-            // Gegenstände aufnehmen
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
+            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
@@ -163,18 +168,37 @@ namespace Schloss
             // allItems.Remove();
         }
 
-        void ChangeScene()
+        void ChangeScene(InGameScene realScene)
         {
-            if (_activeScene == Scenes.LEVEL)
+            /* check if payer and door overlap for this we need to do:
+             * 1: use realScene to access correct door and correct world.position
+             * 2: transfer _doors Rectancle in same Coordinatespace as player
+             * 3: for this copy of r is needed to be modified without changing the original
+             */
+            Rectangle r = realScene._door.getBoundingBox();
+            Rectangle re = new Rectangle(r.X - (int) realScene.world.position.X,
+                r.Y - (int) realScene.world.position.Y, r.Width, r.Height);
+            if (_activeScene == Scenes.LEVEL &&
+                 CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
                 _activeScene = Scenes.ROOM;
             }
-            else if (_activeScene == Scenes.ROOM)
+            else if (_activeScene == Scenes.ROOM &&
+                CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
                 _activeScene = Scenes.LEVEL;
             }
         }
-        
+
+        // for switching between room and level (we may want to move it to CollisionManager?)
+        // true if Rectancles overlap, false if not
+        private static bool CheckCollisionRectangle(Rectangle r1, Rectangle r2)
+        {
+            if (r1.Y < r2.Y + r2.Height && r1.Y + r1.Height > r2.Y &&
+                r1.X < r2.X + r2.Width && r1.X + r1.Width > r2.X) return true;
+            return false;
+        }
+
         public void Draw(Scenes scene, SpriteBatch spriteBatch, LevelScene levelScene, RoomScene roomScene)
         {
             switch (scene)

@@ -7,6 +7,11 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Schloss
 {
+    /* RoomScene is a Class for "Nebenräume" that holds their Information and deals with room-logic
+     * floor, walls are drawn and enemies, chests are managed here
+     * All coordinates are in World-Coordinatespace
+     */
+
     public class RoomScene : InGameScene
     {
         private  List<Enemy> _enemies; // list of all enemy objects
@@ -14,10 +19,10 @@ namespace Schloss
 
         private const int _scale = 5;
         // dimensions of floor
-        private int _top = -300;
-        private int _bot = 300;     // will be adjusted in draw
-        private int _left = -500;
-        private int _right = 500;   // will be adjusted in draw
+        private int _top = 0;
+        private int _bot = 600;     // will be adjusted in draw
+        private int _left = 0;
+        private int _right = 1000;   // will be adjusted in draw
 
         private Texture2D _background;
 
@@ -26,6 +31,7 @@ namespace Schloss
             _enemies = new List<Enemy>(4); // number of enemies
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics)); }  // arguments for enemy: position, texture, type
             _chest = new Chest();   // position and loot of chest as arguments
+            _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
 
         }
@@ -55,7 +61,7 @@ namespace Schloss
         {
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
-
+            _door.Draw(spriteBatch, world.position);
             foreach (var enemy in _enemies)
             {
                 enemy.Draw(spriteBatch, world.position);
@@ -90,9 +96,9 @@ namespace Schloss
             }
             _bot = y;
             _right = x;
-            // draw walls arround (-500,-300) ---- (x,-300)
+            // draw walls arround (_left,_top) ---- (x,_top)
             //                         |             |
-            //                    (-500,y)    ---- (x,y)
+            //                    (_left,y)    ---- (x,y)
 
             int wallWidth = 5 * _scale;
             int x0 = _left - wallWidth;
