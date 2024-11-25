@@ -24,11 +24,11 @@ public class CollisonManager
             }
             if (object2 is Weapon weapon)
             {
-                // weapon must belong to Enemy 
-                //checking whether weapon is in inventar?
+                // EntityType.Weapon must belong to Enemy 
+                //checking whether EntityType.Weapon is in inventar?
                 return false;
             }
-            if (object2.Type == "curse")
+            if (object2.Type == EntityType.Curse)
             {
                 return false;
             }
@@ -36,60 +36,60 @@ public class CollisonManager
             
         }
 
-        if (object1.Type == "enemy")
+        if (object1.Type == EntityType.Enemy)
         {
-            if (object2.Type == "player")
+            if (object2.Type == EntityType.Player)
             {
                 return false;
             }
-            if (object2.Type == "enemy")
+            if (object2.Type == EntityType.Enemy)
             {
                 return false;
             }
-            if (object2.Type == "weapon")
+            if (object2.Type == EntityType.Weapon)
             {
                 return false;
             }
-            if (object2.Type == "curse")
+            if (object2.Type == EntityType.Curse)
             {
                 return false;
             }
         }
         
-        if (object1.Type == "weapon")
+        if (object1.Type == EntityType.Weapon)
         {
-            if (object2.Type == "player")
+            if (object2.Type == EntityType.Player)
             {
                 return false;
             }
-            if (object2.Type == "enemy")
+            if (object2.Type == EntityType.Enemy)
             {
                 return false;
             }
-            if (object2.Type == "weapon")
+            if (object2.Type == EntityType.Weapon)
             {
                 return false;
             }
-            if (object2.Type == "curse")
+            if (object2.Type == EntityType.Curse)
             {
                 return false;
             }
         }
-        if (object1.Type == "curse")
+        if (object1.Type == EntityType.Curse)
         {
-            if (object2.Type == "player")
+            if (object2.Type == EntityType.Player)
             {
                 return false;
             }
-            if (object2.Type == "enemy")
+            if (object2.Type == EntityType.Enemy)
             {
                 return false;
             }
-            if (object2.Type == "weapon")
+            if (object2.Type == EntityType.Weapon)
             {
                 return false;
             }
-            if (object2.Type == "curse")
+            if (object2.Type == EntityType.Curse)
             {
                 return false;
             }

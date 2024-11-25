@@ -6,7 +6,7 @@ namespace Schloss.visual_logic_layer;
 
 public class Potion : CollidingObject
 {
-    public string Type { get; }
+    public EntityType Type { get; }
     public Vector2 Position { get; set; } // Aktuelle Position
     public Texture2D Texture; // Bild des Tranks
     public bool InInventar; // whether it can be used or not
@@ -14,7 +14,7 @@ public class Potion : CollidingObject
     // constructor
     public Potion(Texture2D texture, Vector2 position)
     {
-        Type = "potion";
+        Type = EntityType.Potion;
         Texture = texture;
         Position = position;
         InInventar = false; // has to be collected before being in inventar

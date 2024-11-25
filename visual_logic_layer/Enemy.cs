@@ -14,7 +14,7 @@ public class Enemy : Entity
     public Enemy(int frameColumns, int frameRows, ContentManager content,  GraphicsDeviceManager graphics):
         base( frameColumns, frameRows, content,graphics)
     {
-        Type = "enemy";
+        Type = EntityType.Enemy;
         SpriteSheet = Content.Load<Texture2D>("enemySprites");
 
         

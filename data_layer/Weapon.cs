@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,17 +13,17 @@ public class Weapon : Item
     private int _range;
     private AttackSpeed _attackSpeed;
 
-    public Texture2D WeaponTexture;
+    
 
     enum AttackSpeed
     {
         Fast, Slow, Medium
     }
 
-    public Weapon(WeaponType weaponType, ContentManager content)
+    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition) : base(itemPosition)
     {
         WeaponType = weaponType;
-        itemType = ItemType.Weapon;
+        ItemType = ItemType.Weapon;
 
         switch (weaponType)
         {
@@ -38,7 +39,7 @@ public class Weapon : Item
                 break;
         }
 
-        WeaponTexture = GetWeaponTexture(content);
+        ItemTexture = GetWeaponTexture(content);
     }
 
     public void Attack()
