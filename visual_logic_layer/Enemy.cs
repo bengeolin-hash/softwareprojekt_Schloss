@@ -7,7 +7,6 @@ namespace Schloss;
 
 public class Enemy : Entity
 {
-    public Vector2 _enemyPosition;
     public Texture2D _enemySpriteSheet;
     // int _enemyType;
 

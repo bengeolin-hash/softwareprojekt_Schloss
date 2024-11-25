@@ -1,0 +1,45 @@
+using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+
+
+namespace Schloss;
+/*
+     * Door ist eine kleine Klasse für die LevelScene und die RoomScene und representiert eine Tür.
+     * Wenn sich der Player in der Nähe einer Tür befindet, kann mit 'space' von level zu room und zurück gewechselt werden.
+     * Alle Koordinaten sind im World-Koordinatenraum.
+     */
+
+public class Door
+{
+    public Vector2 position;
+    private Texture2D _doorTexture;
+    private const int _scale = 5;
+
+    public Door(ContentManager content, Vector2 pos)
+    {
+        _doorTexture = content.Load<Texture2D>("door");
+        position = pos;
+    }
+
+    // return position and size of Door as Rectancle 
+    public Rectangle getBoundingBox()
+    {
+        return new Rectangle((int)position.X, (int)position.Y, _doorTexture.Width * _scale, _doorTexture.Height * _scale);
+    }
+
+    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
+    {
+        spriteBatch.Draw(_doorTexture,
+                position - worldPosition,
+                null,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                _scale,
+                SpriteEffects.None,
+                0f);
+    }
+
+}

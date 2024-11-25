@@ -11,7 +11,7 @@ namespace Schloss
     {
         public LevelScene(ContentManager content, GraphicsDeviceManager graphics) : base(content, graphics)
         {
-            
+            _door = new Door(content, new Vector2(375, -200));
         }
 
         public void Update(GameTime gameTime)
@@ -29,8 +29,8 @@ namespace Schloss
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
-            
-
+            // Zeichne die Tür
+            _door.Draw(spriteBatch, world.position);
             // Zeichne das Overlay (falls nötig)
             spriteBatch.Draw(_tutorialOverlay, new Vector2(0, 0), Color.White);
         }
