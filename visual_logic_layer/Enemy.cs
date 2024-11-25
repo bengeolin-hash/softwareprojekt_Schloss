@@ -7,14 +7,14 @@ namespace Schloss;
 
 public class Enemy : Entity
 {
-    private Vector2 _enemyPosition;
-    private Texture2D _enemySpriteSheet;
+    public Vector2 _enemyPosition;
+    public Texture2D _enemySpriteSheet;
     // int _enemyType;
 
     public Enemy(int frameColumns, int frameRows, ContentManager content,  GraphicsDeviceManager graphics):
         base( frameColumns, frameRows, content,graphics)
     {
-        
+        Type = "enemy";
         SpriteSheet = Content.Load<Texture2D>("enemySprites");
 
         

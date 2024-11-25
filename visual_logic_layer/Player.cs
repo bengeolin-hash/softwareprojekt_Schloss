@@ -7,10 +7,11 @@ namespace Schloss
 {
     public class Player : Entity
     {
-
+        
         public Player(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics) : base(frameColumns,
             frameRows, content, graphics)
         {
+            Type = "player";
             SpriteSheet = Content.Load<Texture2D>("playerSprites");
 
             position = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
