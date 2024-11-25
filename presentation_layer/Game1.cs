@@ -27,13 +27,13 @@ namespace Schloss
             IsMouseVisible = true;
 
             // Startszene festlegen
-            activeScene = Scenes.LEVEL;
+            activeScene = Scenes.MAINMENU;
         }
 
         protected override void Initialize()
         {
             // Szenen initialisieren
-            _mainMenuScene = new MainMenuScene(Content);
+            _mainMenuScene = new MainMenuScene(Content, _graphics);
             _levelScene = new LevelScene(Content, _graphics);
             _roomScene = new RoomScene(Content, _graphics);
             _inGameScene = new InGameScene(Content, _graphics);
@@ -59,12 +59,11 @@ namespace Schloss
                 Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            if (activeScene == Scenes.MAINMENU && _mainMenuScene.sceneChanged)
+            if (activeScene == Scenes.MAINMENU && _mainMenuScene.sceneChanged is false)
             {
-                activeScene = Scenes.LEVEL;
+                activeScene = Scenes.MAINMENU;
             }
-            
-            if (_inGameScene._activeScene == Scenes.ROOM)
+            else if (_inGameScene._activeScene == Scenes.ROOM)
             {
                 activeScene = Scenes.ROOM;
             }

@@ -1,12 +1,14 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Schloss.logic_layer;
 
 namespace Schloss;
 
-public class Entity
+public class Entity : CollidingObject
 {
-    protected Texture2D SpriteSheet;
+    public EntityType Type { get; set; }         // e g "player" "enemy" "weapon"
+    public Texture2D SpriteSheet;
     protected int frameWidth;
     protected int frameHeight;
     protected int currentFrame;           // aktueller Frame
@@ -59,7 +61,7 @@ public class Entity
         }
     }
     
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         int columns = SpriteSheet.Width / frameWidth;
         int row = currentFrame / columns;
@@ -67,16 +69,33 @@ public class Entity
 
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-        
-        spriteBatch.Draw(SpriteSheet,
-            position,
-            sourceRectangle,
-            Color.White,
-            0f,
-            Vector2.Zero,
-            scale,
-            SpriteEffects.None,
-            0f);
+
+        if (Type == EntityType.Enemy)
+        {
+            spriteBatch.Draw(SpriteSheet,
+                position - worldPosition,
+                sourceRectangle,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                scale,
+                SpriteEffects.None,
+                0f);
+
+        }
+        else if (Type == EntityType.Player)
+        {
+            spriteBatch.Draw(SpriteSheet,
+                position,
+                sourceRectangle,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                scale,
+                SpriteEffects.None,
+                0f);
+
+        }
 
 
     }

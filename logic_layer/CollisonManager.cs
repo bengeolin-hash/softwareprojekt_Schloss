@@ -1,10 +1,108 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss.logic_layer;
 
-public static class CollisonManager
+public class CollisonManager
 {
+// just checking whether colliding (no concequences implemented here)
+    public static bool IsColliding(CollidingObject object1, CollidingObject object2)
+    {
+        // handle exeption Type == null?
+        if (object1 is Player player)
+        {
+            if (object2 is Enemy enemy)
+            {
+                float radius = enemy._enemySpriteSheet.Width / 2f + player.SpriteSheet.Width / 2f;
+                if (Vector2.Distance(player.position, enemy._enemyPosition) < radius)
+                {
+                    Console.Write(("collision of player and enemy \n"));
+                    return true;
+                }
+                return false;
+            }
+            if (object2 is Weapon weapon)
+            {
+                // EntityType.Weapon must belong to Enemy 
+                //checking whether EntityType.Weapon is in inventar?
+                return false;
+            }
+            if (object2.Type == EntityType.Curse)
+            {
+                return false;
+            }
+            
+            
+        }
+
+        if (object1.Type == EntityType.Enemy)
+        {
+            if (object2.Type == EntityType.Player)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Enemy)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Weapon)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Curse)
+            {
+                return false;
+            }
+        }
+        
+        if (object1.Type == EntityType.Weapon)
+        {
+            if (object2.Type == EntityType.Player)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Enemy)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Weapon)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Curse)
+            {
+                return false;
+            }
+        }
+        if (object1.Type == EntityType.Curse)
+        {
+            if (object2.Type == EntityType.Player)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Enemy)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Weapon)
+            {
+                return false;
+            }
+            if (object2.Type == EntityType.Curse)
+            {
+                return false;
+            }
+        }
+        
+        return false;
+    }
+
+    // consequemces of a collsion: eg decrease live, play sound when colliding
+    public static void ResolveCollision(CollidingObject object1, CollidingObject object2)
+    {
+        
+    }
     public static bool CheckCollisionWithWall(Vector2 position, Texture2D texture, float scaling, int width, int height)
         {
             return position.X <= (0 - texture.Width * scaling) ||

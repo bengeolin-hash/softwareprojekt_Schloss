@@ -42,7 +42,6 @@ namespace Schloss
                 enemy.Update(gameTime);
             }
         }
-        
 
         public void Draw(SpriteBatch spriteBatch)
         {
@@ -51,11 +50,11 @@ namespace Schloss
 
             foreach (var enemy in _enemies)
             {
-                enemy.Draw(spriteBatch);
+                enemy.Draw(spriteBatch, world.position);
             }
         }
 
-        private void drawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
+        private void DrawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
         {
             spriteBatch.Draw(piece,
                         new Vector2(x, y) - world.position,
@@ -76,7 +75,7 @@ namespace Schloss
             {
                 for (y = -300; y < 300; y += _background.Height * _scale)
                 {
-                    drawPiece(spriteBatch, _background, x, y);
+                    DrawPiece(spriteBatch, _background, x, y);
                 }
             }
 
@@ -88,26 +87,26 @@ namespace Schloss
             int x0 = -500 - wallWidth;
             int y0 = -300 - wallWidth + _scale;
             int y01 = y0;
-            drawPiece(spriteBatch, _upLeft, x0, y0);    // draw upper left edge
-            drawPiece(spriteBatch, _upRight, x, y0);    // draw upper right edge
+            DrawPiece(spriteBatch, _upLeft, x0, y0);    // draw upper left edge
+            DrawPiece(spriteBatch, _upRight, x, y0);    // draw upper right edge
             for (y0 += _upLeft.Height * _scale; y0 < y - _midPiece.Height * _scale; y0 += _midPiece.Height * _scale)
             {
-                drawPiece(spriteBatch, _midPiece, x0, y0);
-                drawPiece(spriteBatch, _midPiece, x, y0);
+                DrawPiece(spriteBatch, _midPiece, x0, y0);
+                DrawPiece(spriteBatch, _midPiece, x, y0);
             }
-            drawPiece(spriteBatch, _smallMidPiece, x0, y0);
-            drawPiece(spriteBatch, _smallMidPiece, x, y0);
-            drawPiece(spriteBatch, _downLeft, x0, y -_scale + wallWidth - _downLeft.Height * _scale);
-            drawPiece(spriteBatch, _downRight, x, y - _scale + wallWidth - _downLeft.Height * _scale);
+            DrawPiece(spriteBatch, _smallMidPiece, x0, y0);
+            DrawPiece(spriteBatch, _smallMidPiece, x, y0);
+            DrawPiece(spriteBatch, _downLeft, x0, y -_scale + wallWidth - _downLeft.Height * _scale);
+            DrawPiece(spriteBatch, _downRight, x, y - _scale + wallWidth - _downLeft.Height * _scale);
             for (x0 += _upLeft.Width * _scale; x0 < x - _down.Width *_scale; x0 += _down.Width * _scale)
             {
-                drawPiece(spriteBatch, _down, x0, y);
-                drawPiece(spriteBatch, _down, x0, y01);
+                DrawPiece(spriteBatch, _down, x0, y);
+                DrawPiece(spriteBatch, _down, x0, y01);
             }
-            drawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y);
-            drawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y);
-            drawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y01);
-            drawPiece(spriteBatch, _smallDown, x -  _smallDown.Width * _scale, y01);
+            DrawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y);
+            DrawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y);
+            DrawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y01);
+            DrawPiece(spriteBatch, _smallDown, x -  _smallDown.Width * _scale, y01);
         }
     }
 }

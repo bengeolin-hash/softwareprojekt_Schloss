@@ -63,11 +63,11 @@ public class Inventory
         // TODO: Lade die Waffen aus dem Speicher
         if (EquippedWeapons == null)
         {
-            List<Weapon> emptyInventory = [new Weapon(WeaponType.Sword, content)];
+            List<Weapon> emptyInventory = [new Weapon(WeaponType.Sword, content, new(0, 0))];
             for (int i = 0; i < inventorySlots; i++)
             {
                 emptyInventory.Add(
-                    new Weapon(WeaponType.None, content)
+                    new Weapon(WeaponType.None, content, new(0,0))
                 );
             }
 
@@ -113,9 +113,9 @@ public class Inventory
         
         // TODO: Liste mit allen Items auf der Map und deren Distanzen zum Spieler
 
-        var itemToPickUp = new Weapon(WeaponType.Sword, _content);
+        var itemToPickUp = new Weapon(WeaponType.Sword, _content,new (0, 0));
         
-        switch (itemToPickUp.itemType)
+        switch (itemToPickUp.ItemType)
         {
             case ItemType.Weapon:
             {

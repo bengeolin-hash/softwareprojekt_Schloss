@@ -1,6 +1,18 @@
-﻿namespace Schloss;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Vector2 = System.Numerics.Vector2;
+
+namespace Schloss;
 
 public class Item
 {
-    public ItemType itemType;
+    public ItemType ItemType;
+    public Texture2D ItemTexture;
+    public Vector2 ItemPosition;
+    public bool PickedUp = false;
+
+    public Item(Vector2 itemPosition)
+    {
+        ItemPosition = itemPosition;
+    }
 }
