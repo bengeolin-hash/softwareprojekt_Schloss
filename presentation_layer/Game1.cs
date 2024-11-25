@@ -10,11 +10,13 @@ namespace Schloss
 {
     public class Game1 : Game
     {
+        
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Song _backgroundMusic;
 
-        private Scenes activeScene;
+        private ScenesClass _activeScene;
+        private Scenes scenes;
         private LevelScene _levelScene;
         private RoomScene _roomScene;
         private MainMenuScene _mainMenuScene;
@@ -27,18 +29,19 @@ namespace Schloss
             IsMouseVisible = true;
 
             // Startszene festlegen
-            activeScene = Scenes.MAINMENU;
+            // _activeScene.activeScene = Scenes.MAINMENU;
         }
 
         protected override void Initialize()
         {
             // Szenen initialisieren
-            _mainMenuScene = new MainMenuScene(Content, _graphics);
+            _activeScene = new ScenesClass(scenes);
+            _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _levelScene = new LevelScene(Content, _graphics);
             _roomScene = new RoomScene(Content, _graphics);
             _inGameScene = new InGameScene(Content, _graphics);
 
-            activeScene = Scenes.MAINMENU;
+            _activeScene.activeScene = Scenes.MAINMENU;
             base.Initialize();
         }
 
@@ -59,38 +62,38 @@ namespace Schloss
                 Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            if (activeScene == Scenes.MAINMENU && _mainMenuScene.MainMenuChoice == MainMenuChoice.STAYMENU)
+            if (_activeScene.activeScene == Scenes.MAINMENU && _mainMenuScene.MainMenuChoice == MainMenuChoice.STAYMENU)
             {
-                activeScene = Scenes.MAINMENU;
+                _activeScene.activeScene = Scenes.MAINMENU;
             }
             else if (_inGameScene._activeScene == Scenes.ROOM)
             {
-                activeScene = Scenes.ROOM;
+                _activeScene.activeScene = Scenes.ROOM;
             }
             else if (_inGameScene._activeScene == Scenes.LEVEL)
             {
-                activeScene = Scenes.LEVEL;
+                _activeScene.activeScene = Scenes.LEVEL;
             }
-            else if (_inGameScene._activeScene == Scenes.ACHIEVEMENTS && _mainMenuScene.MainMenuChoice == MainMenuChoice.ACHIEVEMENTS)
+            else if (_activeScene.activeScene == Scenes.ACHIEVEMENTS)
             {
-                activeScene = Scenes.ACHIEVEMENTS;
+                _activeScene.activeScene = Scenes.ACHIEVEMENTS;
             }
             else if (_inGameScene._activeScene == Scenes.STATISTICS)
             {
-                activeScene = Scenes.STATISTICS;
+                _activeScene.activeScene = Scenes.STATISTICS;
             }
 
             // Szenen updaten
-            switch (activeScene)
+            switch (_activeScene.activeScene)
             {
                 case Scenes.MAINMENU:
                     _mainMenuScene.Update();
                     break;
                 case Scenes.LEVEL:
-                    _inGameScene.Update(activeScene, gameTime, _levelScene, _roomScene);
+                    _inGameScene.Update(_activeScene.activeScene, gameTime, _levelScene, _roomScene);
                     break;
                 case Scenes.ROOM:
-                    _inGameScene.Update(activeScene, gameTime, _levelScene, _roomScene);
+                    _inGameScene.Update(_activeScene.activeScene, gameTime, _levelScene, _roomScene);
                     break;
             }
 
@@ -106,16 +109,16 @@ namespace Schloss
                 SamplerState.PointWrap, null, null);
 
             // Szenen zeichnen
-            switch (activeScene)
+            switch (_activeScene.activeScene)
             {
                 case Scenes.MAINMENU:
                     _mainMenuScene.Draw(_spriteBatch);
                     break;
                 case Scenes.LEVEL:
-                    _inGameScene.Draw(activeScene, _spriteBatch, _levelScene, _roomScene);
+                    _inGameScene.Draw(_activeScene.activeScene, _spriteBatch, _levelScene, _roomScene);
                     break;
                 case Scenes.ROOM:
-                    _inGameScene.Draw(activeScene, _spriteBatch, _levelScene, _roomScene);
+                    _inGameScene.Draw(_activeScene.activeScene, _spriteBatch, _levelScene, _roomScene);
                     break;
             }
 

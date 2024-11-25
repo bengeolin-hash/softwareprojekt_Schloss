@@ -21,6 +21,7 @@ public class MainMenuScene
     
     // Diese Variablen geben nach außen, was gedrückt wurde
     public MainMenuChoice MainMenuChoice;
+    private ScenesClass _activeScene;
     
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
@@ -42,7 +43,7 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonOptionen;
     private Rectangle _buttonHitboxButtonSpielBeenden;
 
-    public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics)
+    public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
         
@@ -54,6 +55,7 @@ public class MainMenuScene
         _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
         
         MainMenuChoice = MainMenuChoice.STAYMENU;
+        _activeScene = activeScene;
 
         // Positionierung der Buttons
         _buttonSize.X = 300;
@@ -86,27 +88,28 @@ public class MainMenuScene
         {
             if (_buttonHitboxButtonNeuesSpiel.Contains(mousePosition.X, mousePosition.Y))
             {
-                MainMenuChoice = MainMenuChoice.NEWGAME;
+                MainMenuChoice = MainMenuChoice.NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
             }
             else if (_buttonHitboxButtonSpielLaden.Contains(mousePosition.X, mousePosition.Y))
             {
-                MainMenuChoice = MainMenuChoice.LOADGAME;
+                MainMenuChoice = MainMenuChoice.LOADGAME; // // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
+                _activeScene.activeScene = Scenes.LEVEL;
             }
             else if (_buttonHitboxButtonAchievements.Contains(mousePosition.X, mousePosition.Y))
             {
-                MainMenuChoice = MainMenuChoice.ACHIEVEMENTS;
+                _activeScene.activeScene = Scenes.ACHIEVEMENTS;
             }
             else if (_buttonHitboxButtonStatistiken.Contains(mousePosition.X, mousePosition.Y))
             {
-                MainMenuChoice = MainMenuChoice.STATISTICS;
+                _activeScene.activeScene = Scenes.STATISTICS;
             }
             else if (_buttonHitboxButtonOptionen.Contains(mousePosition.X, mousePosition.Y))
             {
-                MainMenuChoice = MainMenuChoice.OPTIONS;
+                _activeScene.activeScene = Scenes.OPTIONS;
             }
             else if (_buttonHitboxButtonSpielBeenden.Contains(mousePosition.X, mousePosition.Y))
             {
-                MainMenuChoice = MainMenuChoice.EXIT;
+                _activeScene.activeScene = Scenes.EXIT; // Diese Scene heißt, dass das Spiel gecshlossen wird
             }
         }
     }

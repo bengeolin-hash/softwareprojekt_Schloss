@@ -261,6 +261,23 @@ namespace Schloss
                 Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position}");
             }
         }
+        
+        // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
+        // TODO: Diese Funktion noch auf das Zurücksetzen aller Daten erweitern
+        protected void Reset()
+        {
+            if (world != null)
+            {
+                _savedData ??= new SavedData();
+                
+                _savedData.X_position = _graphics.PreferredBackBufferWidth / 2;
+                _savedData.Y_position = _graphics.PreferredBackBufferHeight / 2;
+                
+                var serializedData = JsonSerializer.Serialize(_savedData);
+                File.WriteAllText(PATH, serializedData);
+                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position}");
+            }
+        }
 
         protected SavedData Load()
         {
