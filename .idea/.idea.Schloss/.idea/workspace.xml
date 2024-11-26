@@ -9,7 +9,9 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data_layer/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/Inventory.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visual_logic_layer/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/visual_logic_layer/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,8 +25,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/moham/Documents/sopra01/data_layer/Inventory.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/moham/Documents/sopra01/visual_logic_layer/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/moham/Documents/sopra01/visual_logic_layer/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -38,21 +39,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.Schloss.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.sourceCode.C#",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.Schloss.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.C#&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="Schloss" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -88,6 +89,7 @@
       <workItem from="1732181744792" duration="9049000" />
       <workItem from="1732206092569" duration="1689000" />
       <workItem from="1732536644743" duration="6904000" />
+      <workItem from="1732632999557" duration="3963000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />

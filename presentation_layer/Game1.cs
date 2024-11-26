@@ -15,6 +15,7 @@ namespace Schloss
         private SpriteBatch _spriteBatch;
         private Song _backgroundMusic;
 
+        private Inventory _inventory;
         private ScenesClass _activeScene;
         private Scenes scenes;
         private LevelScene _levelScene;
@@ -37,17 +38,21 @@ namespace Schloss
 
         protected override void Initialize()
         {
+            // Inventory anlegen
+            _inventory = new Inventory(Content);
+            
             // Szenen initialisieren
             _activeScene = new ScenesClass(scenes);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene);
-            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene);
-            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene);
+            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene, _inventory);
+            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene, _inventory);
+            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory);
 
-            _activeScene.activeScene = Scenes.MAINMENU;
+            // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
+            _activeScene.activeScene = Scenes.ROOM;
             base.Initialize();
         }
 

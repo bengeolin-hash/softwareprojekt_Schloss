@@ -24,7 +24,7 @@ public class Weapon : Item
         Medium
     }
 
-    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition) : base(itemPosition)
+    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;

@@ -26,54 +26,74 @@ namespace Schloss
 
         private Texture2D _background;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene) : base(content, graphics, mainMenuScene)
+        private World _world;
+
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
         {
+            _world = new World(Vector2.Zero);
+            
             _enemies = new List<Enemy>(4); // number of enemies
-            Rectangle r = new Rectangle(_left + (int) world.position.X, _top + (int) world.position.Y, _right - _left, _bot - _top);
+            Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
+            _inventory = inventory;
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics, r)); }  // arguments for enemy: position, texture, type
-            _chest = new Chest();   // position and loot of chest as arguments
+            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
 
         }
 
-        public void Update(GameTime gameTime)
+        public World Update(GameTime gameTime)
         {
             var keyboardState = Keyboard.GetState();
 
             Rectangle bBox = _player.getBoundingBox();
             // Bewegung des Spielers basierend auf Eingabe
-            if (world.position.Y + bBox.Y > _top + 2)
-                if (keyboardState.IsKeyDown(Keys.W)) world.position.Y -= 2f;
-            if (world.position.Y + bBox.Y + bBox.Height < _bot - 2)
-                if (keyboardState.IsKeyDown(Keys.S)) world.position.Y += 2f;
-            if (world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) world.position.X -= 2f;
-            if (world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) world.position.X += 2f;
+            if (_world.position.Y + bBox.Y > _top + 2)
+                if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
+            if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
+                if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
+            if (_world.position.X + bBox.X > _left + 2)
+                if (keyboardState.IsKeyDown(Keys.A)) _world.position.X -= 2f;
+            if (_world.position.X + bBox.X + bBox.Width < _right + 2)
+                if (keyboardState.IsKeyDown(Keys.D)) _world.position.X += 2f;
+            
+            // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
+            if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
+            
+            // Wenn Taste 'F' Gedrückt, wird das Item aufgehoben
+            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             
             foreach (var enemy in _enemies)
             {
-                enemy.Update(gameTime, world);
+                enemy.Update(gameTime, _world);
             }
+            
+            // Update Chest            
+            _chest.Update(_world.position);
+
+            return _world;
         }
 
         public void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
-            _door.Draw(spriteBatch, world.position);
+            _door.Draw(spriteBatch, _world.position);
             foreach (var enemy in _enemies)
             {
-                enemy.Draw(spriteBatch, world.position);
+                enemy.Draw(spriteBatch, _world.position);
             }
+            
+            // Draw Chest and all Items it dropped
+            _chest.Draw(spriteBatch, _world.position);
+            
         }
 
         // helper function for DrawFloor
         private void DrawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
         {
             spriteBatch.Draw(piece,
-                        new Vector2(x, y) - world.position,
+                        new Vector2(x, y) - _world.position,
                         null,
                         Color.White,
                         0f,
