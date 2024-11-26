@@ -29,7 +29,8 @@ namespace Schloss
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics) : base(content, graphics)
         {
             _enemies = new List<Enemy>(4); // number of enemies
-            for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics)); }  // arguments for enemy: position, texture, type
+            Rectangle r = new Rectangle(_left + (int) world.position.X, _top + (int) world.position.Y, _right - _left, _bot - _top);
+            for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics, r)); }  // arguments for enemy: position, texture, type
             _chest = new Chest();   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
@@ -53,7 +54,7 @@ namespace Schloss
             
             foreach (var enemy in _enemies)
             {
-                enemy.Update(gameTime);
+                enemy.Update(gameTime, world);
             }
         }
 
