@@ -66,7 +66,7 @@ public class Inventory
             for (int i = 0; i < inventorySlots; i++)
             {
                 emptyInventory.Add(
-                    new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
+                    new Weapon(WeaponType.Axe, content, new(0,0), ItemType.Weapon)
                 );
             }
 

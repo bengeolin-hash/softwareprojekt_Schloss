@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Schloss.logic_layer;
 
 namespace Schloss
 {
@@ -25,8 +27,13 @@ namespace Schloss
         private int _right = 1000;   // will be adjusted in draw
 
         private Texture2D _background;
+        
 
         private World _world;
+        Texture2D circleTexture;
+
+        private bool attacking = false;
+        
 
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
         {
@@ -39,11 +46,13 @@ namespace Schloss
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
-
+            
+            circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
         }
 
         public World Update(GameTime gameTime)
         {
+            MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
 
             Rectangle bBox = _player.getBoundingBox();
@@ -63,6 +72,14 @@ namespace Schloss
             // Wenn Taste 'F' Gedrückt, wird das Item aufgehoben
             HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             
+            
+            // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            if (mouseState.LeftButton == ButtonState.Released)
+            {
+                attacking = false;
+            }
+            
             foreach (var enemy in _enemies)
             {
                 enemy.Update(gameTime, _world);
@@ -70,8 +87,32 @@ namespace Schloss
             
             // Update Chest            
             _chest.Update(_world.position);
-
+            
             return _world;
+        }
+
+        void Attacking()
+        {
+            attacking = true;
+            foreach (var enemy in _enemies.ToList())
+            {
+                // Logic for attacking the enemy
+                var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
+                if (distance <= _inventory.CurrentWeapon._range)
+                {
+                    if (enemy.lifePoints > 0)
+                    {
+                        enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                    }
+                    else
+                    {
+                        _enemies.Remove(enemy);
+                    }
+                    
+                    Console.WriteLine($"Enemy Life Points: {enemy.lifePoints} -- Distance: {distance}, -- Weapon Range: {_inventory.CurrentWeapon._range}");
+
+                }
+            }
         }
 
         public void Draw(SpriteBatch spriteBatch)
@@ -86,6 +127,9 @@ namespace Schloss
             
             // Draw Chest and all Items it dropped
             _chest.Draw(spriteBatch, _world.position);
+            
+            if (attacking == true)
+                spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2, _graphics.PreferredBackBufferHeight / 2), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
             
         }
 
@@ -145,6 +189,39 @@ namespace Schloss
             DrawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y);
             //DrawPiece(spriteBatch, _smallUp, x - 2 * _smallUp.Width * _scale, y01);
             DrawPiece(spriteBatch, _smallUp, x -  _smallUp.Width * _scale, y01);
+        }
+        
+        
+        // Methode zum Erstellen einer Kreistextur
+        private Texture2D CreateCircle(int radius, Color color, GraphicsDevice graphics)
+        {
+            int diameter = radius * 2;
+            Texture2D texture = new Texture2D(graphics, diameter, diameter);
+
+            Color[] data = new Color[diameter * diameter];
+
+            float center = radius;
+            float radiusSquared = radius * radius;
+
+            for (int y = 0; y < diameter; y++)
+            {
+                for (int x = 0; x < diameter; x++)
+                {
+                    // Überprüfen, ob der Punkt innerhalb des Kreises liegt
+                    float distanceSquared = (x - center) * (x - center) + (y - center) * (y - center);
+                    if (distanceSquared <= radiusSquared)
+                    {
+                        data[y * diameter + x] = color;
+                    }
+                    else
+                    {
+                        data[y * diameter + x] = Color.Transparent;
+                    }
+                }
+            }
+
+            texture.SetData(data);
+            return texture;
         }
     }
 }

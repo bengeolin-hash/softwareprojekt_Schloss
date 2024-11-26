@@ -15,6 +15,10 @@ public class Enemy : Entity
     private int framesPerX = 0;
     private int framesPerY = 0;
 
+    public int lifePoints = 100;
+    
+    public bool dead = false;
+
     public Enemy(int frameColumns, int frameRows, ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
         base( frameColumns, frameRows, content,graphics)
     {

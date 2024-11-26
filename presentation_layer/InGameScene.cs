@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Schloss.logic_layer;
 
 
 namespace Schloss
@@ -130,11 +131,6 @@ namespace Schloss
             }
 
             Input(realScene);
-            
-            
-            // Liste mit allen Items auf der Karte und deren Distanz: Beispiel: [Axe, 10]
-            // Wenn Distanz bei 0-1 dann kann 
-            
         }
 
         private void Input(InGameScene realScene)
@@ -161,8 +157,8 @@ namespace Schloss
             if (_allItems != null)
             {
                 foreach (var item in _allItems.ToList())
-                { 
-                    var distance = Math.Sqrt(Math.Pow(_world.position.X  - item.ItemPosition.X, 2) + Math.Pow(_world.position.Y - item.ItemPosition.Y, 2));
+                {
+                    var distance = MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition);
                     Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
                  
                     if (distance <= minimumDistanceToPickUpItem)

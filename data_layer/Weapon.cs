@@ -9,13 +9,13 @@ namespace Schloss;
 public class Weapon : Item
 {
     public WeaponType WeaponType;
-    private int _damage;
-    private int _range;
-    private AttackSpeed _attackSpeed;
+    public int _damage;
+    public int _range;
+    public AttackSpeed _attackSpeed;
 
-    enum AttackSpeed
+    public enum AttackSpeed
     {
-        Fast, Slow, Medium
+        Fast,  Medium, Slow 
     }
 
     public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
@@ -33,16 +33,26 @@ public class Weapon : Item
             case WeaponType.Dagger:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
-                _range = 10;
+                _range = 100;
+                break;
+            case WeaponType.Axe:
+                _damage = 10;
+                _attackSpeed = AttackSpeed.Fast;
+                _range = 100;
+                break;
+            case WeaponType.Sword:
+                _damage = 10;
+                _attackSpeed = AttackSpeed.Fast;
+                _range = 100;
+                break;
+            case WeaponType.Speer:
+                _damage = 100;
+                _attackSpeed = AttackSpeed.Fast;
+                _range = 100;
                 break;
         }
 
         ItemTexture = GetWeaponTexture(content);
-    }
-
-    public void Attack()
-    {
-        
     }
 
     public Texture2D GetWeaponTexture(ContentManager content)
