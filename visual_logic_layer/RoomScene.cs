@@ -26,7 +26,7 @@ namespace Schloss
 
         private Texture2D _background;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics) : base(content, graphics)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene) : base(content, graphics, mainMenuScene)
         {
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) world.position.X, _top + (int) world.position.Y, _right - _left, _bot - _top);

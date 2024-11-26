@@ -43,9 +43,9 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics);
-            _roomScene = new RoomScene(Content, _graphics);
-            _inGameScene = new InGameScene(Content, _graphics);
+            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene);
+            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene);
+            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene);
 
             _activeScene.activeScene = Scenes.MAINMENU;
             base.Initialize();

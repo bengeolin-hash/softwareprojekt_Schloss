@@ -19,10 +19,6 @@ public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
     
-    // Diese Variablen geben nach außen, was gedrückt wurde
-    public MainMenuChoice MainMenuChoice;
-    private ScenesClass _activeScene;
-    
     private Texture2D _AchievementsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
 
@@ -34,8 +30,6 @@ public class AchievementsScene
     public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
-        
-        _activeScene = activeScene;
         
         // Hintergrundbild über gesamtes Fenster strecken
         _AchievementsMenuBackgroundTexture = content.Load<Texture2D>("AchievementsMenu_Background");

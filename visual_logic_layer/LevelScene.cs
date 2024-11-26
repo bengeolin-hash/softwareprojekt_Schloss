@@ -9,7 +9,7 @@ namespace Schloss
 {
     public class LevelScene : InGameScene
     {
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics) : base(content, graphics)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene) : base(content, graphics, mainMenuScene)
         {
             _door = new Door(content, new Vector2(375, -200));
         }

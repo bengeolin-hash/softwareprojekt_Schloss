@@ -31,6 +31,7 @@ namespace Schloss
         protected Floor floor;
         protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
+        protected MainMenuScene _mainMenuScene;
         protected Texture2D _backgroundTexture;
         protected Player _player;
         protected Texture2D _playerSpriteSheet;
@@ -67,10 +68,11 @@ namespace Schloss
         // Eine Liste mit allen Items die in der Spielwelt liegen
         private List<Item> allItems;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene)
         {
             _content = content;
             _graphics = graphics;
+            _mainMenuScene = mainMenuScene;
 
             // Initialisierung von Content und Assets
             _backgroundTexture = _content.Load<Texture2D>("background");
@@ -102,7 +104,16 @@ namespace Schloss
             _inventory = new Inventory(_content);
 
             // Lade gespeicherte Daten
-            _savedData = Load();
+            switch (_mainMenuScene.MainMenuChoice)
+            {
+                case MainMenuChoice.LOADGAME:
+                    _savedData = Load();
+                    break;
+                case MainMenuChoice.NEWGAME:
+                    Reset(); // Setzt die Json-Datei auf die Standardwerte zurück
+                    _savedData = Load();
+                    break;
+            }
 
             /*if (_savedData != null)
             {
@@ -170,7 +181,7 @@ namespace Schloss
 
         void ChangeScene(InGameScene realScene)
         {
-            /* check if payer and door overlap for this we need to do:
+            /* check if player and door overlap for this we need to do:
              * 1: use realScene to access correct door and correct world.position
              * 2: transfer _doors Rectancle in same Coordinatespace as player
              * 3: for this copy of r is needed to be modified without changing the original
@@ -276,13 +287,13 @@ namespace Schloss
                 // Nur im Level Menu die Position speichern
                 if (_activeScene == Scenes.LEVEL)
                 {
-                    _savedData.X_position = _player.position.X;
-                    _savedData.Y_position = _player.position.Y;
+                    _savedData.X_position = world.position.X;
+                    _savedData.Y_position = world.position.Y;
                 }
                 
                 var serializedData = JsonSerializer.Serialize(_savedData);
                 File.WriteAllText(PATH, serializedData);
-                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position}");
+                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {world.position.X} world.position.y = {world.position.Y}");
             }
         }
         
@@ -299,7 +310,7 @@ namespace Schloss
                 
                 var serializedData = JsonSerializer.Serialize(_savedData);
                 File.WriteAllText(PATH, serializedData);
-                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position}");
+                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {world.position.X} world.position.y = {world.position.Y}");
             }
         }
 
