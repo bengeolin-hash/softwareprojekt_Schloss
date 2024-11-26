@@ -72,6 +72,7 @@ public class MainMenuScene
         }
         
         _activeScene = activeScene;
+        MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
         // Positionierung der Buttons
         _buttonSize.X = 300;

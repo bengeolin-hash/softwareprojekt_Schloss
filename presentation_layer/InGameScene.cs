@@ -108,9 +108,19 @@ namespace Schloss
             {
                 case MainMenuChoice.LOADGAME:
                     _savedData = Load();
+                    Console.WriteLine($"Loaded old game! world.position={world.position.ToString()}");
                     break;
                 case MainMenuChoice.NEWGAME:
                     Reset(); // Setzt die Json-Datei auf die Standardwerte zurück
+                    Console.WriteLine($"Reset()");
+                    _savedData = Load();
+                    Console.WriteLine($"Loaded the reset Data! world.position={world.position.ToString()}");
+                    _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                    break;
+                case MainMenuChoice.NOTCHOSEN:
+                    _savedData = Load();
+                    break;
+                default:
                     _savedData = Load();
                     break;
             }
@@ -310,7 +320,7 @@ namespace Schloss
                 
                 var serializedData = JsonSerializer.Serialize(_savedData);
                 File.WriteAllText(PATH, serializedData);
-                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {world.position.X} world.position.y = {world.position.Y}");
+                Console.WriteLine($"Reset: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {world.position.X} world.position.y = {world.position.Y}");
             }
         }
 
