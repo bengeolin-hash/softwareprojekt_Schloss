@@ -11,11 +11,11 @@ public class Weapon : Item
     public WeaponType WeaponType;
     public float angle = 0f;
     public Vector2 position = new Vector2(0, 0);
-    private int _damage;
-    private int _range;
-    private AttackSpeed _attackSpeed;
+    public int _damage;
+    public int _range;
+    public AttackSpeed _attackSpeed;
 
-    enum AttackSpeed
+    public enum AttackSpeed
     {
         Fast, Slow, Medium
     }
@@ -75,9 +75,9 @@ public class Weapon : Item
         }
     }
 
-    public bool Attack(bool attacking, WeaponType weaponType)
+    public bool Attack(bool attacking)
     {
-        switch (weaponType)
+        switch (WeaponType)
         {
             case WeaponType.None:
                 return false;

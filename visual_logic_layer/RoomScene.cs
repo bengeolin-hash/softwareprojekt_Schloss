@@ -78,7 +78,7 @@ namespace Schloss
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released)
             {
-                attacking = false;
+                _player.attacking = false;
             }
             
             foreach (var enemy in _enemies)
@@ -94,7 +94,10 @@ namespace Schloss
 
         void Attacking()
         {
-            attacking = true;
+            _player.attacking = true;
+
+            _inventory.CurrentWeapon.Attack(_player.attacking);
+            
             foreach (var enemy in _enemies.ToList())
             {
                 // Logic for attacking the enemy

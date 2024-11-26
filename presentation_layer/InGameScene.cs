@@ -253,14 +253,9 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-_player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking, _inventory.CurrentWeapon.WeaponType);   // change weapon properties according to attack stage
-                    spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position
-                        , null, Color.White, _inventory.CurrentWeapon.angle,
-                        Vector2.Zero,
-                        new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
-                }
-                
-           
+                _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            }
         }
         
         
