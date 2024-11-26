@@ -137,7 +137,11 @@ namespace Schloss
         private void Input(InGameScene realScene)
         {
             var keyboardState = Keyboard.GetState();
+            
 
+            //attack-mode
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
             HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
@@ -214,7 +218,6 @@ namespace Schloss
             
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, world.position);
-            
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
             DrawItems(spriteBatch);
@@ -226,6 +229,7 @@ namespace Schloss
             if (allItems != null)
                 foreach (var item in allItems)
                 {
+
                     spriteBatch.Draw(item.ItemTexture, item.ItemPosition - world.position, Color.White);
                 }
         }
@@ -235,11 +239,16 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_player.position.X + 48f, _player.position.Y + 32f), null, Color.White, 0f, Vector2.Zero,
-                    new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
-            }
+_player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking, _inventory.CurrentWeapon.WeaponType);   // change weapon properties according to attack stage
+                    spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position
+                        , null, Color.White, _inventory.CurrentWeapon.angle,
+                        Vector2.Zero,
+                        new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                }
+                
+           
         }
+        
         
         private void DrawHud(SpriteBatch spriteBatch)
         {
