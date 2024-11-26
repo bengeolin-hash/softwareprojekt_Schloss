@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -67,7 +68,8 @@ namespace Schloss
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
-        private List<Item> allItems;
+        protected List<Weapon> _allItems;
+        private int minimumDistanceToPickUpItem = 50;
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory)
         {
@@ -128,6 +130,11 @@ namespace Schloss
             }
 
             Input(realScene);
+            
+            
+            // Liste mit allen Items auf der Karte und deren Distanz: Beispiel: [Axe, 10]
+            // Wenn Distanz bei 0-1 dann kann 
+            
         }
 
         private void Input(InGameScene realScene)
@@ -140,10 +147,6 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.D2, () => _inventory.SwitchWeapon(2));
             HandleKeyInput(keyboardState, Keys.D3, () => _inventory.SwitchWeapon(3));
             HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
-
-            // Gegenstände aufnehmen
-            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
-            HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
@@ -153,17 +156,23 @@ namespace Schloss
             
         }
 
-        private void CreateExampleItem()
+        protected void PickUpItem()
         {
-            allItems ??= new List<Item>();
+            if (_allItems != null)
+            {
+                foreach (var item in _allItems.ToList())
+                { 
+                    var distance = Math.Sqrt(Math.Pow(_world.position.X  - item.ItemPosition.X, 2) + Math.Pow(_world.position.Y - item.ItemPosition.Y, 2));
+                    Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
+                 
+                    if (distance <= minimumDistanceToPickUpItem)
+                    {
+                        _inventory.PickUpItem(item);
+                        _allItems.Remove(item);
+                    }
+                }
+            }
 
-            allItems.Add(new Weapon(WeaponType.Axe, _content, new(50, 50), ItemType.Weapon));
-        }
-
-        void PickUpItem()
-        {
-            _inventory.PickUpItem();
-            // allItems.Remove();
         }
 
         void ChangeScene(InGameScene realScene)
@@ -220,8 +229,8 @@ namespace Schloss
         private void DrawItems(SpriteBatch spriteBatch)
         {
             // Zeichne alle Items
-            if (allItems != null)
-                foreach (var item in allItems)
+            if (_allItems != null)
+                foreach (var item in _allItems)
                 {
                     spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
                 }
