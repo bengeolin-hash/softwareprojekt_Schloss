@@ -28,14 +28,15 @@ namespace Schloss
 
         private World _world;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+            : base(content, graphics, mainMenuScene, activeScene, inventory)
         {
             _world = new World(Vector2.Zero);
             
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
             _inventory = inventory;
-            for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics, r)); }  // arguments for enemy: position, texture, type
+            for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
@@ -53,9 +54,9 @@ namespace Schloss
             if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
                 if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
             if (_world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) _world.position.X -= 2f;
+                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; /* _player.goLeft = true; */ }
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) _world.position.X += 2f;
+                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; /* _player.goLeft = false; geht nicht -> falscher player */ }
             
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;

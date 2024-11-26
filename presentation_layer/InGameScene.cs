@@ -64,18 +64,19 @@ namespace Schloss
         private World _world;
         
         // Szenen wechsel
-        public Scenes _activeScene;
+        public ScenesClass _activeScene;
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
         private int minimumDistanceToPickUpItem = 50;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
+            _activeScene = activeScene;
 
             _world = new World(new(Load().X_position, Load().Y_position));
 
@@ -108,8 +109,6 @@ namespace Schloss
             _inventory = inventory;
 
             _savedData = Load();
-
-            _activeScene = Scenes.LEVEL;
         }
 
         public void Update(Scenes scenes, GameTime gameTime, LevelScene levelScene, RoomScene roomScene)
@@ -200,17 +199,17 @@ namespace Schloss
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = realScene._door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int) realScene._world.position.X,
-                r.Y - (int) realScene._world.position.Y, r.Width, r.Height);
-            if (_activeScene == Scenes.LEVEL &&
+            Rectangle re = new Rectangle(r.X - (int) _world.position.X,
+                r.Y - (int) _world.position.Y, r.Width, r.Height);
+            if (_activeScene.activeScene == Scenes.LEVEL &&
                  CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
-                _activeScene = Scenes.ROOM;
+                _activeScene.activeScene = Scenes.ROOM;
             }
-            else if (_activeScene == Scenes.ROOM &&
+            else if (_activeScene.activeScene == Scenes.ROOM &&
                 CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
-                _activeScene = Scenes.LEVEL;
+                _activeScene.activeScene = Scenes.LEVEL;
             }
         }
 
