@@ -78,6 +78,9 @@ namespace Schloss
                         break;
                 }
             }
+            
+            // Laden oder Neues Spiel Funktion
+            _inGameScene.LoadOrResetFunction();
 
             // Szenen updaten
             switch (_activeScene.activeScene)

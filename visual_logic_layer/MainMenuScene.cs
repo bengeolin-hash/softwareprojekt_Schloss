@@ -107,11 +107,13 @@ public class MainMenuScene
             {
                 MainMenuChoice = MainMenuChoice.NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
                 _activeScene.activeScene = Scenes.LEVEL;
+                Console.WriteLine($"Button 'Neues Spiel' pressed: {MainMenuChoice.ToString()}");
             }
             else if (_buttonHitboxButtonSpielLaden.Contains(mousePosition.X, mousePosition.Y))
             {
                 MainMenuChoice = MainMenuChoice.LOADGAME; // // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
                 _activeScene.activeScene = Scenes.LEVEL;
+                Console.WriteLine($"Button 'Spiel Laden' pressed: {MainMenuChoice.ToString()}");
             }
             else if (_buttonHitboxButtonAchievements.Contains(mousePosition.X, mousePosition.Y))
             {

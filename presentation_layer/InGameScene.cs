@@ -103,32 +103,12 @@ namespace Schloss
             floor = new Floor(10, _backgroundTexture);
             _inventory = new Inventory(_content);
 
-            // Lade gespeicherte Daten
-            switch (_mainMenuScene.MainMenuChoice)
-            {
-                case MainMenuChoice.LOADGAME:
-                    _savedData = Load();
-                    Console.WriteLine($"Loaded old game! world.position={world.position.ToString()}");
-                    break;
-                case MainMenuChoice.NEWGAME:
-                    Reset(); // Setzt die Json-Datei auf die Standardwerte zurück
-                    Console.WriteLine($"Reset()");
-                    _savedData = Load();
-                    Console.WriteLine($"Loaded the reset Data! world.position={world.position.ToString()}");
-                    _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                    break;
-                case MainMenuChoice.NOTCHOSEN:
-                    _savedData = Load();
-                    break;
-                default:
-                    _savedData = Load();
-                    break;
-            }
-
-            /*if (_savedData != null)
+            _savedData = Load();
+            
+            if (_savedData != null)
             {
                 world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
-            }*/
+            }
             
 
             _activeScene = Scenes.LEVEL;
@@ -339,6 +319,32 @@ namespace Schloss
                 Console.WriteLine($"Load failed: {ex.Message}");
             }
             return new SavedData();
+        }
+        
+        public void LoadOrResetFunction()
+        {
+            // Lade gespeicherte Daten
+            switch (_mainMenuScene.MainMenuChoice)
+            {
+                case MainMenuChoice.LOADGAME:
+                    _savedData = Load();
+                    Console.WriteLine($"Loaded old game! world.position={world.position.ToString()}");
+                    _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                    break;
+                case MainMenuChoice.NEWGAME:
+                    Reset(); // Setzt die Json-Datei auf die Standardwerte zurück
+                    Console.WriteLine($"Reset()");
+                    _savedData = Load();
+                    Console.WriteLine($"Loaded the reset Data! world.position={world.position.ToString()}");
+                    _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                    break;
+                case MainMenuChoice.NOTCHOSEN:
+                    // _savedData = Load();
+                    break;
+                default:
+                    _savedData = Load();
+                    break;
+            }
         }
 
 
