@@ -31,7 +31,7 @@ namespace Schloss
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) world.position.X, _top + (int) world.position.Y, _right - _left, _bot - _top);
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics, r)); }  // arguments for enemy: position, texture, type
-            _chest = new Chest();   // position and loot of chest as arguments
+            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 0, 0, 0));   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
 
@@ -67,6 +67,10 @@ namespace Schloss
             {
                 enemy.Draw(spriteBatch, world.position);
             }
+            
+            // Draw Chest
+            _chest.Draw(spriteBatch, world.position);
+            
         }
 
         // helper function for DrawFloor

@@ -47,7 +47,8 @@ namespace Schloss
             _roomScene = new RoomScene(Content, _graphics, _mainMenuScene);
             _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene);
 
-            _activeScene.activeScene = Scenes.MAINMENU;
+            // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
+            _activeScene.activeScene = Scenes.ROOM;
             base.Initialize();
         }
 
