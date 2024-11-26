@@ -11,12 +11,16 @@ namespace Schloss;
 public class Enemy : Entity
 {
     public Texture2D _enemySpriteSheet;
-    // int _enemyType;
+    private int _enemyType;
+    private int _damage;
+
+ 
+    // for enemy movement speed
     private int framesPerX = 0;
     private int framesPerY = 0;
 
-    public Enemy(int frameColumns, int frameRows, ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
-        base( frameColumns, frameRows, content,graphics)
+    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
+        base( 4, 1, content,graphics)
     {
         Type = EntityType.Enemy;
         SpriteSheet = content.Load<Texture2D>("enemySprites");
