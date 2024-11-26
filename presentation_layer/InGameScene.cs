@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -67,7 +68,8 @@ namespace Schloss
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
-        private List<Item> allItems;
+        protected List<Weapon> _allItems;
+        private int minimumDistanceToPickUpItem = 50;
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
         {
@@ -127,12 +129,21 @@ namespace Schloss
             }
 
             Input(realScene);
+            
+            
+            // Liste mit allen Items auf der Karte und deren Distanz: Beispiel: [Axe, 10]
+            // Wenn Distanz bei 0-1 dann kann 
+            
         }
 
         private void Input(InGameScene realScene)
         {
             var keyboardState = Keyboard.GetState();
+            
 
+            //attack-mode
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
             HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
@@ -144,6 +155,9 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
+            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
+
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
             
@@ -152,17 +166,29 @@ namespace Schloss
             
         }
 
-        private void CreateExampleItem()
+        protected void CreateExampleItem()
         {
-            allItems ??= new List<Item>();
-
-            allItems.Add(new Weapon(WeaponType.Axe, _content, new(50, 50), ItemType.Weapon));
+            // add sword for demo purpose
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
         }
-
-        void PickUpItem()
+        protected void PickUpItem()
         {
-            _inventory.PickUpItem();
-            // allItems.Remove();
+            if (_allItems != null)
+            {
+                foreach (var item in _allItems.ToList())
+                { 
+                    var distance = Math.Sqrt(Math.Pow(_world.position.X  - item.ItemPosition.X, 2) + Math.Pow(_world.position.Y - item.ItemPosition.Y, 2));
+                    Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
+                 
+                    if (distance <= minimumDistanceToPickUpItem)
+                    {
+                        _inventory.PickUpItem(item);
+                        _allItems.Remove(item);
+                    }
+                }
+            }
+
         }
 
         void ChangeScene(InGameScene realScene)
@@ -219,8 +245,8 @@ namespace Schloss
         private void DrawItems(SpriteBatch spriteBatch)
         {
             // Zeichne alle Items
-            if (allItems != null)
-                foreach (var item in allItems)
+            if (_allItems != null)
+                foreach (var item in _allItems)
                 {
                     spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
                 }
@@ -231,11 +257,16 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_player.position.X + 48f, _player.position.Y + 32f), null, Color.White, 0f, Vector2.Zero,
-                    new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
-            }
+_player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking, _inventory.CurrentWeapon.WeaponType);   // change weapon properties according to attack stage
+                    spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position
+                        , null, Color.White, _inventory.CurrentWeapon.angle,
+                        Vector2.Zero,
+                        new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                }
+                
+           
         }
+        
         
         private void DrawHud(SpriteBatch spriteBatch)
         {

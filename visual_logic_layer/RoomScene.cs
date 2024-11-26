@@ -61,6 +61,9 @@ namespace Schloss
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
             
+            // Wenn Taste 'F' Gedrückt, wird das Item aufgehoben
+            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
+            
             foreach (var enemy in _enemies)
             {
                 enemy.Update(gameTime, _world);
