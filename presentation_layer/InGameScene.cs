@@ -27,7 +27,6 @@ namespace Schloss
     public class InGameScene : InputHandler
     {
         protected Inventory _inventory;
-        protected World world;
         protected Floor floor;
         protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
@@ -60,6 +59,8 @@ namespace Schloss
         private Song swordHit;
         private Song gunShot;
         private Song collision;
+
+        private World _world;
         
         // Szenen wechsel
         public Scenes _activeScene;
@@ -73,6 +74,8 @@ namespace Schloss
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
+
+            _world = new World(new(Load().X_position, Load().Y_position));
 
             // Initialisierung von Content und Assets
             _backgroundTexture = _content.Load<Texture2D>("background");
@@ -99,17 +102,10 @@ namespace Schloss
 
             // Spieler und Welt initialisieren
             _player = new Player(4, 1, content, graphics);
-            world = new World(Vector2.Zero);
             floor = new Floor(10, _backgroundTexture);
             _inventory = new Inventory(_content);
 
             _savedData = Load();
-            
-            if (_savedData != null)
-            {
-                world.position = new Vector2(_savedData.X_position, _savedData.Y_position);
-            }
-            
 
             _activeScene = Scenes.LEVEL;
         }
@@ -122,11 +118,11 @@ namespace Schloss
             switch (scenes)
             {
                 case Scenes.LEVEL:
-                    levelScene.Update(gameTime);
+                    _world = levelScene.Update(gameTime);
                     realScene = levelScene;
                     break;
                 case Scenes.ROOM:
-                    roomScene.Update(gameTime);
+                    _world = roomScene.Update(gameTime);
                     realScene = roomScene;
                     break;
             }
@@ -149,11 +145,11 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
-            // zwischen Level und Room wechseln
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
-
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
+            
+            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
         }
 
         private void CreateExampleItem()
@@ -177,8 +173,8 @@ namespace Schloss
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = realScene._door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int) realScene.world.position.X,
-                r.Y - (int) realScene.world.position.Y, r.Width, r.Height);
+            Rectangle re = new Rectangle(r.X - (int) realScene._world.position.X,
+                r.Y - (int) realScene._world.position.Y, r.Width, r.Height);
             if (_activeScene == Scenes.LEVEL &&
                  CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
@@ -213,7 +209,7 @@ namespace Schloss
             }
             
             // Zeichne gemeinsame Inhalte
-            _player.Draw(spriteBatch, world.position);
+            _player.Draw(spriteBatch, _world.position);
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
@@ -226,7 +222,7 @@ namespace Schloss
             if (allItems != null)
                 foreach (var item in allItems)
                 {
-                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - world.position, Color.White);
+                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
                 }
         }
         
@@ -259,9 +255,6 @@ namespace Schloss
                     null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
             
-            Vector2 textSize1 = font.MeasureString(world.position.ToString());
-            spriteBatch.DrawString(font, world.position.ToString(), new (0, _graphics.GraphicsDevice.Viewport.Height - textSize1.Y - 10), Color.White);
-
             spriteBatch.Draw(_keysTexture,
                 new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
@@ -270,55 +263,45 @@ namespace Schloss
 
         protected void Save()
         {
-            if (world != null)
-            {
-                _savedData ??= new SavedData();
+            _savedData ??= new SavedData();
 
-                // Nur im Level Menu die Position speichern
-                if (_activeScene == Scenes.LEVEL)
-                {
-                    _savedData.X_position = world.position.X;
-                    _savedData.Y_position = world.position.Y;
-                }
-                
-                var serializedData = JsonSerializer.Serialize(_savedData);
-                File.WriteAllText(PATH, serializedData);
-                Console.WriteLine($"Saved: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {world.position.X} world.position.y = {world.position.Y}");
-            }
+            
+            _savedData.X_position = _world.position.X;
+            _savedData.Y_position = _world.position.Y;
+            
+            var serializedData = JsonSerializer.Serialize(_savedData);
+            File.WriteAllText(PATH, serializedData);
+            Console.WriteLine($"Saved : {_savedData.X_position}; {_savedData.Y_position}, world.position.x = {_world.position.X}, world.position.y = {_world.position.Y}");
         }
         
         // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
         // TODO: Diese Funktion noch auf das Zurücksetzen aller Daten erweitern
         protected void Reset()
         {
-            if (world != null)
-            {
-                _savedData ??= new SavedData();
-                
-                _savedData.X_position = _graphics.PreferredBackBufferWidth / 2;
-                _savedData.Y_position = _graphics.PreferredBackBufferHeight / 2;
-                
-                var serializedData = JsonSerializer.Serialize(_savedData);
-                File.WriteAllText(PATH, serializedData);
-                Console.WriteLine($"Reset: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {world.position.X} world.position.y = {world.position.Y}");
-            }
+            _savedData ??= new SavedData();
+
+            _world = new World(Vector2.Zero);
+            _savedData.X_position = _world.position.X;
+            _savedData.Y_position = _world.position.X;
+            
+            var serializedData = JsonSerializer.Serialize(_savedData);
+            File.WriteAllText(PATH, serializedData);
+            Console.WriteLine($"Reset: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {_world.position.X} world.position.y = {_world.position.Y}");
         }
 
         protected SavedData Load()
         {
-            try
+            if (File.Exists(PATH))
             {
-                if (File.Exists(PATH))
-                {
-                    var fileContents = File.ReadAllText(PATH);
-                    return JsonSerializer.Deserialize<SavedData>(fileContents);
-                }
+                var fileContents = File.ReadAllText(PATH);
+                return JsonSerializer.Deserialize<SavedData>(fileContents);
             }
-            catch (Exception ex)
+            else
             {
-                Console.WriteLine($"Load failed: {ex.Message}");
+                Console.WriteLine($"No Save File: {PATH}");
+                Reset();
+                return Load();
             }
-            return new SavedData();
         }
         
         public void LoadOrResetFunction()
@@ -328,14 +311,14 @@ namespace Schloss
             {
                 case MainMenuChoice.LOADGAME:
                     _savedData = Load();
-                    Console.WriteLine($"Loaded old game! world.position={world.position.ToString()}");
+                    Console.WriteLine($"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
                     _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                     break;
                 case MainMenuChoice.NEWGAME:
                     Reset(); // Setzt die Json-Datei auf die Standardwerte zurück
                     Console.WriteLine($"Reset()");
                     _savedData = Load();
-                    Console.WriteLine($"Loaded the reset Data! world.position={world.position.ToString()}");
+                    Console.WriteLine($"Loaded the reset Data! world.position={_world.position.ToString()}");
                     _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                     break;
                 case MainMenuChoice.NOTCHOSEN:
