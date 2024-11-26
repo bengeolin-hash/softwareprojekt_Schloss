@@ -13,14 +13,12 @@ public class Weapon : Item
     private int _range;
     private AttackSpeed _attackSpeed;
 
-    
-
     enum AttackSpeed
     {
         Fast, Slow, Medium
     }
 
-    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition) : base(itemPosition)
+    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
@@ -47,7 +45,7 @@ public class Weapon : Item
         
     }
 
-    private Texture2D GetWeaponTexture(ContentManager content)
+    public Texture2D GetWeaponTexture(ContentManager content)
     {
         switch (WeaponType)
         {

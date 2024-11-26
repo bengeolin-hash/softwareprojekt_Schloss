@@ -28,14 +28,15 @@ namespace Schloss
 
         private World _world;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene) : base(content, graphics, mainMenuScene)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
         {
             _world = new World(Vector2.Zero);
             
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
+            _inventory = inventory;
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics, r)); }  // arguments for enemy: position, texture, type
-            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 0, 0, 0));   // position and loot of chest as arguments
+            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = _content.Load<Texture2D>("backgroundTile");
 
@@ -56,10 +57,16 @@ namespace Schloss
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
                 if (keyboardState.IsKeyDown(Keys.D)) _world.position.X += 2f;
             
+            // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
+            if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
+            
             foreach (var enemy in _enemies)
             {
                 enemy.Update(gameTime, _world);
             }
+            
+            // Update Chest            
+            _chest.Update(_world.position);
 
             return _world;
         }
@@ -74,8 +81,8 @@ namespace Schloss
                 enemy.Draw(spriteBatch, _world.position);
             }
             
-            // Draw Chest
-            _chest.Draw(spriteBatch, world.position);
+            // Draw Chest and all Items it dropped
+            _chest.Draw(spriteBatch, _world.position);
             
         }
 

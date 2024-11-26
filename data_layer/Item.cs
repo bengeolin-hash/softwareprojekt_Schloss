@@ -11,8 +11,14 @@ public class Item
     public Vector2 ItemPosition;
     public bool PickedUp = false;
 
-    public Item(Vector2 itemPosition)
+    public Item(Vector2 itemPosition, ItemType itemType)
     {
         ItemPosition = itemPosition;
+        ItemType = itemType;
+    }
+
+    public void Draw()
+    {
+        
     }
 }

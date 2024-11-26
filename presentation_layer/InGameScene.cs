@@ -69,7 +69,7 @@ namespace Schloss
         // Eine Liste mit allen Items die in der Spielwelt liegen
         private List<Item> allItems;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory)
         {
             _content = content;
             _graphics = graphics;
@@ -103,7 +103,7 @@ namespace Schloss
             // Spieler und Welt initialisieren
             _player = new Player(4, 1, content, graphics);
             floor = new Floor(10, _backgroundTexture);
-            _inventory = new Inventory(_content);
+            _inventory = inventory;
 
             _savedData = Load();
 
@@ -150,13 +150,14 @@ namespace Schloss
             
             // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
+            
         }
 
         private void CreateExampleItem()
         {
             allItems ??= new List<Item>();
 
-            allItems.Add(new Weapon(WeaponType.Axe, _content, new(50, 50)));
+            allItems.Add(new Weapon(WeaponType.Axe, _content, new(50, 50), ItemType.Weapon));
         }
 
         void PickUpItem()

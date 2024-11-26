@@ -44,7 +44,6 @@ public class Inventory
 {
     // Von außen erreichbar:
     public int countOfCurrentKeys;
-    
     public List<Weapon> EquippedWeapons;
 
     private int inventorySlots = 4;
@@ -63,11 +62,11 @@ public class Inventory
         // TODO: Lade die Waffen aus dem Speicher
         if (EquippedWeapons == null)
         {
-            List<Weapon> emptyInventory = [new Weapon(WeaponType.Sword, content, new(0, 0))];
+            List<Weapon> emptyInventory = [new Weapon(WeaponType.Sword, content, new(0, 0), ItemType.Weapon)];
             for (int i = 0; i < inventorySlots; i++)
             {
                 emptyInventory.Add(
-                    new Weapon(WeaponType.None, content, new(0,0))
+                    new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
                 );
             }
 
@@ -113,7 +112,7 @@ public class Inventory
         
         // TODO: Liste mit allen Items auf der Map und deren Distanzen zum Spieler
 
-        var itemToPickUp = new Weapon(WeaponType.Sword, _content,new (0, 0));
+        var itemToPickUp = new Weapon(WeaponType.Sword, _content,new (0, 0), ItemType.Weapon);
         
         switch (itemToPickUp.ItemType)
         {
