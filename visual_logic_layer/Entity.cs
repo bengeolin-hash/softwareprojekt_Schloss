@@ -15,7 +15,8 @@ public class Entity : CollidingObject
     protected double timeCounter;         // Zeit f�r den Frame wechsel
     protected double frameRate = 0.1;     // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
     protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
-    protected const int scale = 5;                  // skalierung
+    public bool goLeft = false;           // flip sprite if true
+    protected const int scale = 5;        // skalierung
 
     protected ContentManager Content;
     
@@ -76,7 +77,7 @@ public class Entity : CollidingObject
                 0f,
                 Vector2.Zero,
                 scale,
-                SpriteEffects.None,
+                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                 0f);
 
         }
@@ -89,10 +90,11 @@ public class Entity : CollidingObject
                 0f,
                 Vector2.Zero,
                 scale,
-                SpriteEffects.None,
+                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                 0f);
 
         }
+        
 
 
     }

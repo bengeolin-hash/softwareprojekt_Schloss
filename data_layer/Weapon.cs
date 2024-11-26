@@ -9,13 +9,15 @@ namespace Schloss;
 public class Weapon : Item
 {
     public WeaponType WeaponType;
-    public int _damage;
-    public int _range;
-    public AttackSpeed _attackSpeed;
+    public float angle = 0f;
+    public Vector2 position = new Vector2(0, 0);
+    private int _damage;
+    private int _range;
+    private AttackSpeed _attackSpeed;
 
-    public enum AttackSpeed
+    enum AttackSpeed
     {
-        Fast,  Medium, Slow 
+        Fast, Slow, Medium
     }
 
     public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
@@ -30,23 +32,24 @@ public class Weapon : Item
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 0;
                 break;
+            case WeaponType.Sword:
+                _damage = 5;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 10;
+                position = new Vector2(48f, 32f);
+                break;
+            case WeaponType.Speer:
+                _damage = 5;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 15;
+                break;
             case WeaponType.Dagger:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
-                _range = 100;
+                _range = 10;
                 break;
             case WeaponType.Axe:
                 _damage = 10;
-                _attackSpeed = AttackSpeed.Fast;
-                _range = 100;
-                break;
-            case WeaponType.Sword:
-                _damage = 10;
-                _attackSpeed = AttackSpeed.Fast;
-                _range = 100;
-                break;
-            case WeaponType.Speer:
-                _damage = 100;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
                 break;
@@ -68,6 +71,53 @@ public class Weapon : Item
             case WeaponType.Sword:
                 return content.Load<Texture2D>("weaponSword");
             default:
-                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");        }
+                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+        }
+    }
+
+    public bool Attack(bool attacking, WeaponType weaponType)
+    {
+        switch (weaponType)
+        {
+            case WeaponType.None:
+                return false;
+            case WeaponType.Sword:
+                return AttackSword(attacking);
+            case WeaponType.Speer:
+                return AttackSpeer(attacking);
+            case WeaponType.Dagger:
+                return AttackDagger(attacking);
+        }
+
+        return false;
+    }
+
+    public bool AttackSword(bool attacking)
+    {
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && angle < 1.0f)
+        {
+            angle += 0.05f;
+            stillAttacking = true;
+        }
+        else if (!attacking && angle > 0f)
+        {
+            angle -= 0.05f;
+
+        }
+
+        position = new Vector2(48f+50*angle, 32f);
+        return stillAttacking;
+    }
+
+    public bool AttackSpeer(bool attacking)
+    {
+        return false;
+    }
+
+    public bool AttackDagger(bool attacking)
+    {
+        return false;
     }
 }

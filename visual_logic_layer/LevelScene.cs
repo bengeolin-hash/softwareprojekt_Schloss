@@ -11,7 +11,8 @@ namespace Schloss
     {
         private World _world;
         
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+            : base(content, graphics, mainMenuScene, activeScene, inventory)
         {
             _inventory = inventory;
             _door = new Door(content, new Vector2(375, -200));
@@ -29,8 +30,8 @@ namespace Schloss
             // Bewegung des Spielers basierend auf Eingabe
             if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
             if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
-            if (keyboardState.IsKeyDown(Keys.A)) _world.position.X -= 2f;
-            if (keyboardState.IsKeyDown(Keys.D)) _world.position.X += 2f;
+            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; /* geht nicht falscher player _player.goLeft = true; */ }
+            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; /* _player.goLeft = false; */ }
             
             return _world;
         }

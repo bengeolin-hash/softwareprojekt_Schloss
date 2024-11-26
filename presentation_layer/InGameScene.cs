@@ -65,18 +65,19 @@ namespace Schloss
         private World _world;
         
         // Szenen wechsel
-        public Scenes _activeScene;
+        public ScenesClass _activeScene;
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
         private int minimumDistanceToPickUpItem = 50;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
+            _activeScene = activeScene;
 
             _world = new World(new(Load().X_position, Load().Y_position));
 
@@ -109,8 +110,6 @@ namespace Schloss
             _inventory = inventory;
 
             _savedData = Load();
-
-            _activeScene = Scenes.LEVEL;
         }
 
         public void Update(Scenes scenes, GameTime gameTime, LevelScene levelScene, RoomScene roomScene)
@@ -136,14 +135,25 @@ namespace Schloss
         private void Input(InGameScene realScene)
         {
             var keyboardState = Keyboard.GetState();
+            
 
+            //attack-mode
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
             HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
             HandleKeyInput(keyboardState, Keys.D2, () => _inventory.SwitchWeapon(2));
             HandleKeyInput(keyboardState, Keys.D3, () => _inventory.SwitchWeapon(3));
             HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
+
+            // Gegenstände aufnehmen
+            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
+            HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
+            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
+
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
             
@@ -152,6 +162,12 @@ namespace Schloss
             
         }
 
+        protected void CreateExampleItem()
+        {
+            // add sword for demo purpose
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        }
         protected void PickUpItem()
         {
             if (_allItems != null)
@@ -179,17 +195,17 @@ namespace Schloss
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = realScene._door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int) realScene._world.position.X,
-                r.Y - (int) realScene._world.position.Y, r.Width, r.Height);
-            if (_activeScene == Scenes.LEVEL &&
+            Rectangle re = new Rectangle(r.X - (int) _world.position.X,
+                r.Y - (int) _world.position.Y, r.Width, r.Height);
+            if (_activeScene.activeScene == Scenes.LEVEL &&
                  CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
-                _activeScene = Scenes.ROOM;
+                _activeScene.activeScene = Scenes.ROOM;
             }
-            else if (_activeScene == Scenes.ROOM &&
+            else if (_activeScene.activeScene == Scenes.ROOM &&
                 CheckCollisionRectangle(re, _player.getBoundingBox()))
             {
-                _activeScene = Scenes.LEVEL;
+                _activeScene.activeScene = Scenes.LEVEL;
             }
         }
 
@@ -237,11 +253,16 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_player.position.X + 48f, _player.position.Y + 32f), null, Color.White, 0f, Vector2.Zero,
-                    new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
-            }
+_player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking, _inventory.CurrentWeapon.WeaponType);   // change weapon properties according to attack stage
+                    spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position
+                        , null, Color.White, _inventory.CurrentWeapon.angle,
+                        Vector2.Zero,
+                        new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                }
+                
+           
         }
+        
         
         private void DrawHud(SpriteBatch spriteBatch)
         {
