@@ -11,6 +11,7 @@ using Microsoft.Xna.Framework.Media;
 using Schloss.logic_layer;
 
 
+
 namespace Schloss
 {
     /*
@@ -71,6 +72,8 @@ namespace Schloss
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
         private int minimumDistanceToPickUpItem = 50;
+        
+        CollisonManager _collisonManager;
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
         {
@@ -225,27 +228,18 @@ namespace Schloss
             Rectangle r = realScene._door.getBoundingBox();
             Rectangle re = new Rectangle(r.X - (int) _world.position.X,
                 r.Y - (int) _world.position.Y, r.Width, r.Height);
-            if (_activeScene.activeScene == Scenes.LEVEL &&
-                 CheckCollisionRectangle(re, _player.getBoundingBox()))
+            bool isColliding = CollisonManager.CheckCollisionRectangle(re, _player.getBoundingBox());
+            
+            if (_activeScene.activeScene == Scenes.LEVEL && isColliding)
             {
                 _activeScene.activeScene = Scenes.ROOM;
             }
-            else if (_activeScene.activeScene == Scenes.ROOM &&
-                CheckCollisionRectangle(re, _player.getBoundingBox()))
+            else if (_activeScene.activeScene == Scenes.ROOM && isColliding)
             {
                 _activeScene.activeScene = Scenes.LEVEL;
             }
         }
-
-        // for switching between room and level (we may want to move it to CollisionManager?)
-        // true if Rectancles overlap, false if not
-        private static bool CheckCollisionRectangle(Rectangle r1, Rectangle r2)
-        {
-            if (r1.Y < r2.Y + r2.Height && r1.Y + r1.Height > r2.Y &&
-                r1.X < r2.X + r2.Width && r1.X + r1.Width > r2.X) return true;
-            return false;
-        }
-
+        
         public void Draw(Scenes scene, SpriteBatch spriteBatch, LevelScene levelScene, RoomScene roomScene)
         {
             switch (scene)
