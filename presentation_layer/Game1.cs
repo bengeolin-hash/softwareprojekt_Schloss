@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
+using Schloss.logic_layer; // benötigt für AchievementManager
 
 
 namespace Schloss
@@ -24,6 +25,7 @@ namespace Schloss
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
         private InGameScene _inGameScene;
+        private AchievementManager _achievementManager;
 
         public Game1()
         {
@@ -52,6 +54,10 @@ namespace Schloss
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
+            
+            // Achievements initialisieren
+            _achievementManager = new AchievementManager();
+            _achievementManager.InitializeAchievements();
             base.Initialize();
         }
 
@@ -63,6 +69,12 @@ namespace Schloss
             _backgroundMusic = Content.Load<Song>("backgroundMusic");
             MediaPlayer.IsRepeating = true;
             MediaPlayer.Play(_backgroundMusic);
+        } 
+        protected override void UnloadContent()
+        {
+            // Stellt sicher, dass Musik gestoppt wird, wenn Spiel beendet wird
+            MediaPlayer.Stop();
+            base.UnloadContent();
         }
 
         protected override void Update(GameTime gameTime)
