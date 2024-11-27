@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 namespace Schloss;
 
 // Klasse für Projektile //
+// auch wenn wir keine Porjectile haben, erstmal behalten vllt weden die zu Zaubern "curses"
 public class Projectile
 {
     public Vector2 Position; // Aktuelle Position Projektils

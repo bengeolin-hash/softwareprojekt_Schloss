@@ -5,7 +5,7 @@
 
 ## Gruppe
 
-Franka; Ben; Mohammed; Ayiza; Emilias; Hagen
+Franka; Ben; Mohammed; Ayiza; Emilia; Hagen
 
 Gruppentreffen:
 * Zeit       Mittwochs, 12:00 - 14:00 Uhr
