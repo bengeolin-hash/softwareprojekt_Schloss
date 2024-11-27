@@ -112,9 +112,6 @@ namespace Schloss
                     {
                         _enemies.Remove(enemy);
                     }
-                    
-                    Console.WriteLine($"Enemy Life Points: {enemy.lifePoints} -- Distance: {distance}, -- Weapon Range: {_inventory.CurrentWeapon._range}");
-
                 }
             }
         }
@@ -131,9 +128,11 @@ namespace Schloss
             
             // Draw Chest and all Items it dropped
             _chest.Draw(spriteBatch, _world.position);
-            
-            if (attacking == true)
+
+            if (_player.attacking == true)
+            {
                 spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2, _graphics.PreferredBackBufferHeight / 2), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
+            }
             
         }
 

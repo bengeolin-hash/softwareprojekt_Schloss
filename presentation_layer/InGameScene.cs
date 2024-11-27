@@ -108,7 +108,8 @@ namespace Schloss
             _player = new Player(4, 1, content, graphics);
             floor = new Floor(10, _backgroundTexture);
             _inventory = inventory;
-
+            _allItems = [];
+            
             _savedData = Load();
         }
 
@@ -165,16 +166,17 @@ namespace Schloss
         protected void CreateExampleItem()
         {
             // add sword for demo purpose
-            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            _allItems.Add(new Weapon(WeaponType.Sword, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon));
         }
+        
         protected void PickUpItem()
         {
             if (_allItems != null)
             {
                 foreach (var item in _allItems.ToList())
                 {
-                    var distance = MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition);
+                    var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - _player.position);
                     Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
                  
                     if (distance <= minimumDistanceToPickUpItem)
