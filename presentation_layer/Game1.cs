@@ -17,7 +17,6 @@ namespace Schloss
 
         private Inventory _inventory;
         private ScenesClass _activeScene;
-        private Scenes scenes;
         private LevelScene _levelScene;
         private RoomScene _roomScene;
         private MainMenuScene _mainMenuScene;
@@ -42,17 +41,17 @@ namespace Schloss
             _inventory = new Inventory(Content);
             
             // Szenen initialisieren
-            _activeScene = new ScenesClass(scenes);
+            _activeScene = new ScenesClass(Scenes.MAINMENU);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene, _inventory, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene, _inventory, _activeScene);
-            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory, _activeScene);
+            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene, _activeScene, _inventory);
+            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene, _activeScene, _inventory);
+            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _activeScene, _inventory);
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
-            _activeScene.activeScene = Scenes.MAINMENU;
+            _activeScene.activeScene = Scenes.LEVEL;
             base.Initialize();
         }
 

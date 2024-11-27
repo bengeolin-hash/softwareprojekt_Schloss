@@ -14,9 +14,11 @@ public class Enemy : Entity
     // int _enemyType;
     private int framesPerX = 0;
     private int framesPerY = 0;
+    
+    public int lifePoints = 100;
 
-    public Enemy(int frameColumns, int frameRows, ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
-        base( frameColumns, frameRows, content,graphics)
+    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
+        base( 4, 1, content,graphics)
     {
         Type = EntityType.Enemy;
         SpriteSheet = content.Load<Texture2D>("enemySprites");

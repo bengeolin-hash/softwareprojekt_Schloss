@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Schloss.logic_layer;
+
 
 
 namespace Schloss
@@ -63,19 +66,21 @@ namespace Schloss
         private World _world;
         
         // Szenen wechsel
-        // public Scenes _activeScene;
-        public ScenesClass activeScene;
+        public ScenesClass _activeScene;
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
-        public List<Item> allItems;
+        protected List<Weapon> _allItems;
+        private int minimumDistanceToPickUpItem = 50;
+        
+        CollisonManager _collisonManager;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, ScenesClass activeScene)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
-            this.activeScene = activeScene;
+            _activeScene = activeScene;
 
             _world = new World(new(Load().X_position, Load().Y_position));
 
@@ -106,10 +111,9 @@ namespace Schloss
             _player = new Player(4, 1, content, graphics);
             floor = new Floor(10, _backgroundTexture);
             _inventory = inventory;
-
+            _allItems = [];
+            
             _savedData = Load();
-
-            activeScene.activeScene = Scenes.LEVEL;
         }
 
         public void Update(Scenes scenes, GameTime gameTime, LevelScene levelScene, RoomScene roomScene)
@@ -135,7 +139,11 @@ namespace Schloss
         private void Input(InGameScene realScene)
         {
             var keyboardState = Keyboard.GetState();
+            
 
+            //attack-mode
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
             HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
@@ -147,26 +155,67 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
+            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
+
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
             
             // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
-            HandleKeyInput(keyboardState, Keys.P, () => activeScene.activeScene = Scenes.ROOM);
-            HandleKeyInput(keyboardState, Keys.L, () => activeScene.activeScene = Scenes.LEVEL);
+            
         }
-
-        private void CreateExampleItem()
+// demo use only. swiching through all weapons with "Z" 
+        protected void CreateExampleItem()
         {
-            allItems ??= new List<Item>();
-
-            allItems.Add(new Weapon(WeaponType.Axe, _content, new(50, 50), ItemType.Weapon));
-        }
-
-        void PickUpItem()
+            
+            if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
+            {
+                Console.Write("Sword switched to Dagger");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }
+            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
+            {
+                Console.Write("Dagger switched to Axe");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }
+            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
+            {
+                Console.Write("Axe switched to Speer");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }
+            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
+            {
+                Console.Write("Speer switched to Sword");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }            
+            else
+            {
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }        }
+        
+        protected void PickUpItem()
         {
-            _inventory.PickUpItem();
-            // allItems.Remove();
+            if (_allItems != null)
+            {
+                foreach (var item in _allItems.ToList())
+                {
+                    var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - _player.position);
+                    Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
+                 
+                    if (distance <= minimumDistanceToPickUpItem)
+                    {
+                        _inventory.PickUpItem(item);
+                        _allItems.Remove(item);
+                    }
+                }
+            }
+
         }
 
         void ChangeScene(InGameScene realScene)
@@ -177,29 +226,20 @@ namespace Schloss
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = realScene._door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int) realScene._world.position.X,
-                r.Y - (int) realScene._world.position.Y, r.Width, r.Height);
-            if (activeScene.activeScene == Scenes.LEVEL &&
-                CheckCollisionRectangle(re, _player.getBoundingBox()))
+            Rectangle re = new Rectangle(r.X - (int) _world.position.X,
+                r.Y - (int) _world.position.Y, r.Width, r.Height);
+            bool isColliding = CollisonManager.CheckCollisionRectangle(re, _player.getBoundingBox());
+            
+            if (_activeScene.activeScene == Scenes.LEVEL && isColliding)
             {
-                activeScene.activeScene = Scenes.ROOM;
+                _activeScene.activeScene = Scenes.ROOM;
             }
-            else if (activeScene.activeScene == Scenes.ROOM &&
-                     CheckCollisionRectangle(re, _player.getBoundingBox()))
+            else if (_activeScene.activeScene == Scenes.ROOM && isColliding)
             {
-                activeScene.activeScene = Scenes.LEVEL;
+                _activeScene.activeScene = Scenes.LEVEL;
             }
         }
-
-        // for switching between room and level (we may want to move it to CollisionManager?)
-        // true if Rectancles overlap, false if not
-        private static bool CheckCollisionRectangle(Rectangle r1, Rectangle r2)
-        {
-            if (r1.Y < r2.Y + r2.Height && r1.Y + r1.Height > r2.Y &&
-                r1.X < r2.X + r2.Width && r1.X + r1.Width > r2.X) return true;
-            return false;
-        }
-
+        
         public void Draw(Scenes scene, SpriteBatch spriteBatch, LevelScene levelScene, RoomScene roomScene)
         {
             switch (scene)
@@ -223,8 +263,8 @@ namespace Schloss
         private void DrawItems(SpriteBatch spriteBatch)
         {
             // Zeichne alle Items
-            if (allItems != null)
-                foreach (var item in allItems)
+            if (_allItems != null)
+                foreach (var item in _allItems)
                 {
                     spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
                 }
@@ -235,11 +275,11 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_player.position.X + 48f, _player.position.Y + 32f), null, Color.White, 0f, Vector2.Zero,
-                    new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
         }
+        
         
         private void DrawHud(SpriteBatch spriteBatch)
         {
