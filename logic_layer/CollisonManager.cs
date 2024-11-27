@@ -2,10 +2,18 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+
 namespace Schloss.logic_layer;
 
 public class CollisonManager
 {
+    // for switching between room and level (we may want to move it to CollisionManager?)
+    // true if Rectancles overlap, false if not
+    public static bool CheckCollisionRectangle(Rectangle r1, Rectangle r2)
+    {
+        if (r1.Intersects(r2)) {return true;}
+        return false;
+    }
 // just checking whether colliding (no concequences implemented here)
     public static bool IsColliding(CollidingObject object1, CollidingObject object2)
     {

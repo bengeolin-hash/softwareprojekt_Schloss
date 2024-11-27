@@ -60,18 +60,15 @@ public class Inventory
     public Inventory(ContentManager content)
     {
         // TODO: Lade die Waffen aus dem Speicher
-        if (EquippedWeapons == null)
+        List<Weapon> emptyInventory = [new (WeaponType.None, content, new(0, 0), ItemType.Weapon), new Weapon(WeaponType.Sword, content, new(0,0), ItemType.Weapon)];
+        for (int i = 1; i < inventorySlots; i++)
         {
-            List<Weapon> emptyInventory = [new Weapon(WeaponType.Sword, content, new(0, 0), ItemType.Weapon)];
-            for (int i = 0; i < inventorySlots; i++)
-            {
-                emptyInventory.Add(
-                    new Weapon(WeaponType.Axe, content, new(0,0), ItemType.Weapon)
-                );
-            }
-
-            EquippedWeapons = emptyInventory;
+            emptyInventory.Add(
+                new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
+            );
         }
+
+        EquippedWeapons = emptyInventory;
 
         _currentSlot = 1;
         CurrentWeapon = EquippedWeapons[_currentSlot];
@@ -115,8 +112,8 @@ public class Inventory
                 if (EquippedWeapons[_currentSlot].WeaponType == WeaponType.None && _currentSlot != 0)
                 {
                     EquippedWeapons[_currentSlot] = weapon;
-            
                     SwitchWeapon(_currentSlot);
+                    Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
                 }
 
                 break;

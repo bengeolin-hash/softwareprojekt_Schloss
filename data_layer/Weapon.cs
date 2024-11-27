@@ -42,16 +42,21 @@ public class Weapon : Item
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 15;
+                position = new Vector2(80f, 30f);
+                angle = 0.9f;
                 break;
             case WeaponType.Dagger:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 10;
+                position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
+                position = new Vector2(35f, 60f);
+                angle = (float)(1.5*Math.PI);
                 break;
         }
 
@@ -86,7 +91,9 @@ public class Weapon : Item
             case WeaponType.Speer:
                 return AttackSpeer(attacking);
             case WeaponType.Dagger:
-                return AttackDagger(attacking);
+                return AttackDagger(attacking);            
+            case WeaponType.Axe:
+                return AttackAxe(attacking);
         }
 
         return false;
@@ -113,11 +120,59 @@ public class Weapon : Item
 
     public bool AttackSpeer(bool attacking)
     {
-        return false;
-    }
 
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && position.X < 120f)
+        {
+            position.X += 2f;
+            stillAttacking = true;
+        }
+        else if (!attacking && position.X > 80f)
+        {
+            position.X -= 1.5f;
+
+        }
+        return stillAttacking;
+    }
+    
     public bool AttackDagger(bool attacking)
     {
-        return false;
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && angle < 1.0f)
+        {
+            angle += 0.1f;
+            stillAttacking = true;
+        }
+        else if (!attacking && angle > 0f)
+        {
+            angle -= 0.1f;
+
+        }
+
+        position = new Vector2(48f + 80 * angle, 32f);
+        return stillAttacking;
     }
+
+    public bool AttackAxe(bool attacking)
+    {
+        float speed = 0f;
+        if (_attackSpeed is AttackSpeed.Fast)
+        {
+            speed = (float)(0.05*Math.PI);
+        }
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && angle > 2*Math.PI)
+        {
+            angle = 0;
+
+        }
+        else if (attacking)
+        {
+            angle += speed;
+            stillAttacking = true;
+        }
+        return stillAttacking;    }
 }
