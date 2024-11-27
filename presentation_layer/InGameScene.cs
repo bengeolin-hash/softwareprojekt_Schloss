@@ -162,13 +162,39 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
             
         }
-
+// demo use only. swiching through all weapons with "Z" 
         protected void CreateExampleItem()
         {
-            // add sword for demo purpose
-            _allItems.Add(new Weapon(WeaponType.Sword, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon));
-        }
+            
+            if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
+            {
+                Console.Write("Sword switched to Dagger");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }
+            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
+            {
+                Console.Write("Dagger switched to Axe");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }
+            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
+            {
+                Console.Write("Axe switched to Speer");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }
+            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
+            {
+                Console.Write("Speer switched to Sword");
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }            
+            else
+            {
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            }        }
         
         protected void PickUpItem()
         {
