@@ -47,12 +47,12 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene, _inventory);
-            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene, _inventory);
-            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory);
+            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene, _inventory, _activeScene);
+            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene, _inventory, _activeScene);
+            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory, _activeScene);
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
-            _activeScene.activeScene = Scenes.ROOM;
+            _activeScene.activeScene = Scenes.MAINMENU;
             base.Initialize();
         }
 

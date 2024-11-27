@@ -22,6 +22,7 @@ public class Chest
 
     private bool _onceOpened;
     private Inventory _inventory;
+    private List<Item> _allItems; // Hier sammeln wir die Items, die aus der Truhe kommen
     private Texture2D _chestTextureClosed;
     private Texture2D _chestTextureOpened;
     private Vector4 _items; // 4D Vector für Items ((float) Anzahl Schlüssel, (float) welche Nahkampfwaffe, (float) welcher Zauber, (float) welcher Trank)
@@ -31,6 +32,7 @@ public class Chest
     {
         _content = content;
         _inventory = inventory;
+        _allItems = new List<Item>(4);
         this.chestposition = chestposition;
         _items = items;
         Console.WriteLine($"Items in Chest: {_items.X}, {_items.Y}, {_items.W}, {_items.Z}");
@@ -77,6 +79,7 @@ public class Chest
                             new System.Numerics.Vector2(chestposition.X + 50, chestposition.Y + 50), ItemType.Weapon);
                         break;
                 }
+                _allItems.Add(weapon); // Waffe der Liste hinzufügen
                 Console.WriteLine($"Weapon created: {weapon.WeaponType}");
             }
             // Schlüssel auswerfen, bzw. anrechnen
@@ -125,5 +128,10 @@ public class Chest
         {
             spriteBatch.Draw(_chestTextureClosed, chestposition - worldposition, null, Color.White, 0f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
         }
+    }
+
+    public List<Item> ReturnListOfItemsDropped()
+    {
+        return _allItems;
     }
 }

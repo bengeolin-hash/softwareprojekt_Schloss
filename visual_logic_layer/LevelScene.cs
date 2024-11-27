@@ -11,7 +11,7 @@ namespace Schloss
     {
         private World _world;
         
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, ScenesClass activeScene) : base(content, graphics, mainMenuScene, inventory, activeScene)
         {
             _inventory = inventory;
             _door = new Door(content, new Vector2(375, -200));

@@ -28,7 +28,7 @@ namespace Schloss
 
         private World _world;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory) : base(content, graphics, mainMenuScene, inventory)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, ScenesClass activeScene) : base(content, graphics, mainMenuScene, inventory, activeScene)
         {
             _world = new World(Vector2.Zero);
             
@@ -38,8 +38,7 @@ namespace Schloss
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(4, 1, content, graphics, r)); }  // arguments for enemy: position, texture, type
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
-            _background  = _content.Load<Texture2D>("backgroundTile");
-
+            _background = _content.Load<Texture2D>("backgroundTile");
         }
 
         public World Update(GameTime gameTime)
@@ -65,9 +64,13 @@ namespace Schloss
                 enemy.Update(gameTime, _world);
             }
             
-            // Update Chest            
+            // Update Chest
             _chest.Update(_world.position);
-
+            if (allItems != null && _chest != null)
+            {
+                allItems.AddRange(_chest.ReturnListOfItemsDropped()); // Items, die Chest bisher gedroppt hat allItems hinzufügen
+                Console.WriteLine($"Items in Room List<Item>: {allItems.Count}");
+            }
             return _world;
         }
 
