@@ -8,36 +8,28 @@ using Microsoft.Xna.Framework.Content;
 namespace Schloss
 {
     public class LevelScene : InGameScene
-    {
-        private World _world;
-        
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
-            : base(content, graphics, mainMenuScene, activeScene, inventory)
+    {        
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+            : base(content, graphics, game, mainMenuScene, activeScene, inventory)
         {
             _inventory = inventory;
             _door = new Door(content, new Vector2(375, -200));
-
-            if (Load() != null)
-            {
-                _world = new World(new(Load().X_position, Load().Y_position));
-            }
         }
 
-        public World Update(GameTime gameTime)
+        public override void Update(GameTime gameTime)
         {
             var keyboardState = Keyboard.GetState();
 
             // Bewegung des Spielers basierend auf Eingabe
             if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
             if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
-            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; /* geht nicht falscher player _player.goLeft = true; */ }
-            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; /* _player.goLeft = false; */ }
-            
-            return _world;
+            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
+            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
+            base.Update(gameTime);
         }
         
         
-        public void Draw(SpriteBatch spriteBatch)
+        public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
@@ -45,6 +37,8 @@ namespace Schloss
             _door.Draw(spriteBatch, _world.position);
             // Zeichne das Overlay (falls nötig)
             spriteBatch.Draw(_tutorialOverlay, new Vector2(0, 0), Color.White);
+            // call draw of inGameSCene, draws player, inventory, etc.
+            base.Draw(spriteBatch);
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)

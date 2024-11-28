@@ -24,7 +24,7 @@ namespace Schloss
         private AchievementsScene _achievementsScene;
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
-        private InGameScene _inGameScene;
+        private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
         private AchievementManager _achievementManager;
 
         public Game1()
@@ -32,9 +32,6 @@ namespace Schloss
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-
-            // Startszene festlegen
-            // _activeScene.activeScene = Scenes.MAINMENU;
         }
 
         protected override void Initialize()
@@ -48,13 +45,13 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics, _mainMenuScene, _activeScene, _inventory);
-            _roomScene = new RoomScene(Content, _graphics, _mainMenuScene, _activeScene, _inventory);
-            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _activeScene, _inventory);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _activeScene, _inventory);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _activeScene, _inventory);
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
-            
+            _inGameScene = _levelScene;
+
             // Achievements initialisieren
             _achievementManager = new AchievementManager();
             _achievementManager.InitializeAchievements();
@@ -114,10 +111,8 @@ namespace Schloss
                     _optionsScene.Update();
                     break;
                 case Scenes.LEVEL:
-                    _inGameScene.Update(_activeScene.activeScene, gameTime, _levelScene, _roomScene);
-                    break;
                 case Scenes.ROOM:
-                    _inGameScene.Update(_activeScene.activeScene, gameTime, _levelScene, _roomScene);
+                    _inGameScene.Update(gameTime);
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
@@ -151,16 +146,28 @@ namespace Schloss
                     _optionsScene.Draw(_spriteBatch);
                     break;
                 case Scenes.LEVEL:
-                    _inGameScene.Draw(_activeScene.activeScene, _spriteBatch, _levelScene, _roomScene);
-                    break;
                 case Scenes.ROOM:
-                    _inGameScene.Draw(_activeScene.activeScene, _spriteBatch, _levelScene, _roomScene);
+                    _inGameScene.Draw(_spriteBatch);
                     break;
             }
 
             _spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+
+        public void ChangeScene()
+        {
+            if (_activeScene.activeScene == Scenes.LEVEL)
+            {
+                _activeScene.activeScene = Scenes.ROOM;
+                _inGameScene = _roomScene;
+            }
+            else if (_activeScene.activeScene == Scenes.ROOM)
+            {
+                _activeScene.activeScene = Scenes.LEVEL;
+                _inGameScene = _levelScene;
+            }
         }
     }
 }

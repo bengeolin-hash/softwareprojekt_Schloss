@@ -27,19 +27,15 @@ namespace Schloss
         private int _right = 1000;   // will be adjusted in draw
 
         private Texture2D _background;
-        
 
-        private World _world;
-        Texture2D circleTexture;
+        private Texture2D circleTexture;
 
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
-            : base(content, graphics, mainMenuScene, activeScene, inventory)
-        {
-            _world = new World(Vector2.Zero);
-            
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+            : base(content, graphics, game, mainMenuScene, activeScene, inventory)
+        {   
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
             _inventory = inventory;
@@ -51,7 +47,7 @@ namespace Schloss
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
         }
 
-        public World Update(GameTime gameTime)
+        public override void  Update(GameTime gameTime)
         {
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
@@ -63,9 +59,9 @@ namespace Schloss
             if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
                 if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
             if (_world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; /* _player.goLeft = true; */ }
+                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; _player.goLeft = true; }
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; /* _player.goLeft = false; geht nicht -> falscher player */ }
+                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
             
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
@@ -88,8 +84,7 @@ namespace Schloss
             
             // Update Chest            
             _chest.Update(_world.position);
-            
-            return _world;
+            base.Update(gameTime);
         }
 
         void Attacking()
@@ -116,7 +111,7 @@ namespace Schloss
             }
         }
 
-        public void Draw(SpriteBatch spriteBatch)
+        public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
@@ -133,7 +128,8 @@ namespace Schloss
             {
                 spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2, _graphics.PreferredBackBufferHeight / 2), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
             }
-            
+            // call draw of inGameSCene, draws player, inventory, etc.
+            base.Draw(spriteBatch);
         }
 
         // helper function for DrawFloor

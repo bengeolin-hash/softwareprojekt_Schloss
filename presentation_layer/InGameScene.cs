@@ -63,10 +63,11 @@ namespace Schloss
         private Song gunShot;
         private Song collision;
 
-        private World _world;
+        protected World _world;
         
         // Szenen wechsel
         public ScenesClass _activeScene;
+        private Game1 _game;
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
@@ -75,15 +76,19 @@ namespace Schloss
         
         CollisonManager _collisonManager;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _activeScene = activeScene;
+            _game = game;
+            _savedData = Load();
 
-            _world = new World(new(Load().X_position, Load().Y_position));
-
+            if (_savedData != null)
+            {
+                _world = new World(new Vector2 (_savedData.X_position, _savedData.Y_position));
+            }
             // Initialisierung von Content und Assets
             _backgroundTexture = _content.Load<Texture2D>("background");
             _keysTexture = _content.Load<Texture2D>("keys");
@@ -111,36 +116,19 @@ namespace Schloss
             _player = new Player(4, 1, content, graphics);
             floor = new Floor(10, _backgroundTexture);
             _inventory = inventory;
-            _allItems = [];
-            
-            _savedData = Load();
+            _allItems = [];            
         }
 
-        public void Update(Scenes scenes, GameTime gameTime, LevelScene levelScene, RoomScene roomScene)
+        public virtual void Update(GameTime gameTime)
         {
             // Aktualisiere den Spieler
             _player.Update(gameTime);
-            InGameScene realScene = this;       // "this" is neither roomScene nor levelScene but we need them to change scene (via door)
-            switch (scenes)
-            {
-                case Scenes.LEVEL:
-                    _world = levelScene.Update(gameTime);
-                    realScene = levelScene;
-                    break;
-                case Scenes.ROOM:
-                    _world = roomScene.Update(gameTime);
-                    realScene = roomScene;
-                    break;
-            }
-
-            Input(realScene);
+            Input();
         }
 
-        private void Input(InGameScene realScene)
+        private void Input()
         {
             var keyboardState = Keyboard.GetState();
-            
-
             //attack-mode
             if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
             
@@ -156,15 +144,12 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
             // zwischen Level und Room wechseln
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
-            
-            // zwischen Level und Room wechseln
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
-            
         }
+
 // demo use only. swiching through all weapons with "Z" 
         protected void CreateExampleItem()
         {
@@ -218,40 +203,23 @@ namespace Schloss
 
         }
 
-        void ChangeScene(InGameScene realScene)
+        private void ChangeScene()
         {
             /* check if player and door overlap for this we need to do:
              * 1: use realScene to access correct door and correct world.position
              * 2: transfer _doors Rectancle in same Coordinatespace as player
              * 3: for this copy of r is needed to be modified without changing the original
              */
-            Rectangle r = realScene._door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int) _world.position.X,
-                r.Y - (int) _world.position.Y, r.Width, r.Height);
-            bool isColliding = CollisonManager.CheckCollisionRectangle(re, _player.getBoundingBox());
-            
-            if (_activeScene.activeScene == Scenes.LEVEL && isColliding)
-            {
-                _activeScene.activeScene = Scenes.ROOM;
-            }
-            else if (_activeScene.activeScene == Scenes.ROOM && isColliding)
-            {
-                _activeScene.activeScene = Scenes.LEVEL;
-            }
+            Rectangle r = _door.getBoundingBox();
+            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
+                r.Y - (int)_world.position.Y, r.Width, r.Height);
+            Rectangle pr = _player.getBoundingBox();
+            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+            if (isColliding) _game.ChangeScene();
         }
-        
-        public void Draw(Scenes scene, SpriteBatch spriteBatch, LevelScene levelScene, RoomScene roomScene)
-        {
-            switch (scene)
-            {
-                case Scenes.LEVEL:
-                    levelScene.Draw(spriteBatch);
-                    break;
-                case Scenes.ROOM:
-                    roomScene.Draw(spriteBatch);
-                    break;
-            }
-            
+
+        public virtual void Draw(SpriteBatch spriteBatch)
+        {   
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             
