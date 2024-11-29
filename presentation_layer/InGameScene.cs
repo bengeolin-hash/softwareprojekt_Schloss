@@ -30,16 +30,13 @@ namespace Schloss
     public class InGameScene : InputHandler
     {
         protected Inventory _inventory;
-        protected Floor floor;
         protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
-        protected Texture2D _backgroundTexture;
         protected Player _player;
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
-        protected Texture2D _doorTexture;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -54,10 +51,9 @@ namespace Schloss
         protected Texture2D _upRight;
 
         private const string PATH = "savedData.json";
-        protected SavedData _savedData;
+        private SavedData _savedData;
 
-        protected ContentManager _content;
-        protected Texture2D _tutorialOverlay;
+        private ContentManager _content;
 
         private Song swordHit;
         private Song gunShot;
@@ -66,7 +62,6 @@ namespace Schloss
         protected World _world;
         
         // Szenen wechsel
-        public ScenesClass _activeScene;
         private Game1 _game;
         
         
@@ -76,12 +71,11 @@ namespace Schloss
         
         CollisonManager _collisonManager;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
-            _activeScene = activeScene;
             _game = game;
             _savedData = Load();
 
@@ -90,11 +84,8 @@ namespace Schloss
                 _world = new World(new Vector2 (_savedData.X_position, _savedData.Y_position));
             }
             // Initialisierung von Content und Assets
-            _backgroundTexture = _content.Load<Texture2D>("background");
             _keysTexture = _content.Load<Texture2D>("keys");
-            _tutorialOverlay = _content.Load<Texture2D>("Tutorial");
             font = _content.Load<SpriteFont>("font");
-            _doorTexture = _content.Load<Texture2D>("door");
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
             _smallDown = content.Load<Texture2D>("WallSprites/smallDown");
@@ -114,7 +105,6 @@ namespace Schloss
 
             // Spieler und Welt initialisieren
             _player = new Player(4, 1, content, graphics);
-            floor = new Floor(10, _backgroundTexture);
             _inventory = inventory;
             _allItems = [];            
         }
@@ -123,11 +113,6 @@ namespace Schloss
         {
             // Aktualisiere den Spieler
             _player.Update(gameTime);
-            Input();
-        }
-
-        private void Input()
-        {
             var keyboardState = Keyboard.GetState();
             //attack-mode
             if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
@@ -153,7 +138,6 @@ namespace Schloss
 // demo use only. swiching through all weapons with "Z" 
         protected void CreateExampleItem()
         {
-            
             if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
             {
                 Console.Write("Sword switched to Dagger");
@@ -182,7 +166,8 @@ namespace Schloss
             {
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }        }
+            }
+        }
         
         protected void PickUpItem()
         {
@@ -341,7 +326,5 @@ namespace Schloss
                     break;
             }
         }
-
-
     }
 }

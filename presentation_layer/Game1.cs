@@ -17,6 +17,7 @@ namespace Schloss
         private Song _backgroundMusic;
 
         private Inventory _inventory;
+
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
         private RoomScene _roomScene;
@@ -25,6 +26,7 @@ namespace Schloss
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
+
         private AchievementManager _achievementManager;
 
         public Game1()
@@ -45,8 +47,8 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _activeScene, _inventory);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _activeScene, _inventory);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory);   // this, damit level und room 
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory);     // ChangeScene callen können
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
@@ -160,6 +162,7 @@ namespace Schloss
         {
             if (_activeScene.activeScene == Scenes.LEVEL)
             {
+                _roomScene.AdjustWorld(_levelScene);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
             }

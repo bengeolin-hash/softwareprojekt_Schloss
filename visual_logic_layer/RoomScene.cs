@@ -33,16 +33,15 @@ namespace Schloss
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
-            : base(content, graphics, game, mainMenuScene, activeScene, inventory)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory)
+            : base(content, graphics, game, mainMenuScene, inventory)
         {   
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
-            _inventory = inventory;
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
-            _background  = _content.Load<Texture2D>("backgroundTile");
+            _background  = content.Load<Texture2D>("backgroundTile");
             
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
         }
@@ -85,6 +84,12 @@ namespace Schloss
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime);
+        }
+
+        public void AdjustWorld(LevelScene levelScene)
+        {
+            Vector2 v = levelScene.GetDoorPosition();
+            _world.position = v + _door.position;
         }
 
         void Attacking()

@@ -8,12 +8,16 @@ using Microsoft.Xna.Framework.Content;
 namespace Schloss
 {
     public class LevelScene : InGameScene
-    {        
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
-            : base(content, graphics, game, mainMenuScene, activeScene, inventory)
+    {
+        private Floor _floor;
+        private Texture2D _backgroundTexture;
+
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory)
+            : base(content, graphics, game, mainMenuScene, inventory)
         {
-            _inventory = inventory;
             _door = new Door(content, new Vector2(375, -200));
+            _backgroundTexture = content.Load<Texture2D>("background");
+            _floor = new Floor(10, _backgroundTexture);
         }
 
         public override void Update(GameTime gameTime)
@@ -28,15 +32,17 @@ namespace Schloss
             base.Update(gameTime);
         }
         
-        
+        public Vector2 GetDoorPosition()
+        {
+            return _world.position - _door.position;
+        }
+
         public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
             // Zeichne die Tür
             _door.Draw(spriteBatch, _world.position);
-            // Zeichne das Overlay (falls nötig)
-            spriteBatch.Draw(_tutorialOverlay, new Vector2(0, 0), Color.White);
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
         }
@@ -44,10 +50,10 @@ namespace Schloss
         private void DrawFloor(SpriteBatch spriteBatch)
         {
             // Berechne sichtbare Tiles
-            int startX = (int)(_world.position.X / floor.tileSize) - floor.viewDistance;
-            int endX = (int)(_world.position.X / floor.tileSize) + floor.viewDistance;
-            int startY = (int)(_world.position.Y / floor.tileSize) - floor.viewDistance;
-            int endY = (int)(_world.position.Y / floor.tileSize) + floor.viewDistance;
+            int startX = (int)(_world.position.X / _floor.tileSize) - _floor.viewDistance;
+            int endX = (int)(_world.position.X / _floor.tileSize) + _floor.viewDistance;
+            int startY = (int)(_world.position.Y / _floor.tileSize) - _floor.viewDistance;
+            int endY = (int)(_world.position.Y / _floor.tileSize) + _floor.viewDistance;
 
             Color tileColor = Color.Green;
 
@@ -56,9 +62,9 @@ namespace Schloss
             {
                 for (int y = startY; y <= endY; y++)
                 {
-                    Vector2 tilePosition = new Vector2(x * floor.tileSize - _world.position.X,
-                        y * floor.tileSize - _world.position.Y);
-                    spriteBatch.Draw(floor.tile, tilePosition, tileColor);
+                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - _world.position.X,
+                        y * _floor.tileSize - _world.position.Y);
+                    spriteBatch.Draw(_floor.tile, tilePosition, tileColor);
                 }
             }
 
