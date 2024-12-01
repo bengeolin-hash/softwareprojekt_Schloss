@@ -45,11 +45,12 @@ public class Inventory
     // Von außen erreichbar:
     public int countOfCurrentKeys;
     public List<Weapon> EquippedWeapons;
-
-    private int inventorySlots = 4;
     
     // Intern:
+    private Player _player;
+    private int inventorySlots = 1;
     public Weapon CurrentWeapon;
+    public Weapon ThrowWeapon; // Diese Waffe wird dann auf den Boden geworfen, wenn eine andere Waffe aufgehoben wird
     public int _currentSlot;
     private ContentManager _content;
 
@@ -57,8 +58,10 @@ public class Inventory
     private Texture2D _emptyWeaponDrink;
     
 
-    public Inventory(ContentManager content)
+    public Inventory(ContentManager content, Player player)
     {
+        _player = player;
+        
         // TODO: Lade die Waffen aus dem Speicher
         List<Weapon> emptyInventory = [new (WeaponType.None, content, new(0, 0), ItemType.Weapon), new Weapon(WeaponType.Sword, content, new(0,0), ItemType.Weapon)];
         for (int i = 1; i < inventorySlots; i++)
@@ -110,11 +113,13 @@ public class Inventory
         {
             case ItemType.Weapon:
             {
-                if (EquippedWeapons[_currentSlot].WeaponType == WeaponType.None && _currentSlot != 0)
+                if (_currentSlot != 0)
                 {
                     EquippedWeapons[_currentSlot] = weapon;
                     SwitchWeapon(_currentSlot);
                     Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
+                    ThrowWeapon = new Weapon(weapon.WeaponType, _content,
+                        new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
                 }
 
                 break;

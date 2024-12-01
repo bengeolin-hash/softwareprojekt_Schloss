@@ -11,10 +11,12 @@ namespace Schloss
     {
         private Floor _floor;
         private Texture2D _backgroundTexture;
+        private Player _player;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory)
-            : base(content, graphics, game, mainMenuScene, inventory)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+            : base(content, graphics, game, mainMenuScene, inventory, player)
         {
+            _player = player;
             _door = new Door(content, new Vector2(375, -200));
             _backgroundTexture = content.Load<Texture2D>("background");
             _floor = new Floor(10, _backgroundTexture);

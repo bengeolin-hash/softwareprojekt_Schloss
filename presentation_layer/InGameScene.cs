@@ -71,7 +71,7 @@ namespace Schloss
         
         CollisonManager _collisonManager;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
         {
             _content = content;
             _graphics = graphics;
@@ -104,7 +104,7 @@ namespace Schloss
             collision = _content.Load<Song>("collision2");
 
             // Spieler und Welt initialisieren
-            _player = new Player(4, 1, content, graphics);
+            _player = player;
             _inventory = inventory;
             _allItems = [];            
         }

@@ -19,6 +19,7 @@ namespace Schloss
         public bool EnemysAreAllDead;
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
+        private Player _player;
 
         private const int _scale = 5;
         // dimensions of floor
@@ -34,9 +35,10 @@ namespace Schloss
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory)
-            : base(content, graphics, game, mainMenuScene, inventory)
-        {   
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+            : base(content, graphics, game, mainMenuScene, inventory, player)
+        {
+            _player = player;
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
@@ -68,7 +70,24 @@ namespace Schloss
             if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
             
             // Wenn Taste 'F' Gedrückt, wird das Item aufgehoben
-            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
+            HandleKeyInput(keyboardState, Keys.F, () =>
+            {
+                if (_chest != null && _chest.weapon != null)
+                {
+                    if (_chest.weapon.WeaponType != WeaponType.None)
+                    {
+                        float distToItem = MathUtils.GetDistance(_chest.weapon.position, _world.position + _player.position);
+                        Console.WriteLine($"Weapon Position {_chest.weapon.position.X}, {_chest.weapon.position.Y} ||| Player Position {_world.position + _player.position}");
+                        Console.WriteLine($"Dist to weapon {distToItem}");
+                        if (distToItem <= 50)
+                        {
+                            _inventory.PickUpItem(_chest.weapon);
+                            Console.WriteLine($"Item aufgehoben: {_chest.weapon.WeaponType}");
+                        }
+                    }
+                    
+                }
+            });
             
             
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
