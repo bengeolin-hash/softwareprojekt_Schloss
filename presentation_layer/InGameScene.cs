@@ -140,25 +140,25 @@ namespace Schloss
         {
             if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
             {
-                Console.Write("Sword switched to Dagger");
+                Console.WriteLine("Sword switched to Dagger");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
             {
-                Console.Write("Dagger switched to Axe");
+                Console.WriteLine("Dagger switched to Axe");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
             {
-                Console.Write("Axe switched to Speer");
+                Console.WriteLine("Axe switched to Speer");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
             {
-                Console.Write("Speer switched to Sword");
+                Console.WriteLine("Speer switched to Sword");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }            
