@@ -69,6 +69,7 @@ public class Inventory
         }
 
         EquippedWeapons = emptyInventory;
+        countOfCurrentKeys = 0;
 
         _currentSlot = 1;
         CurrentWeapon = EquippedWeapons[_currentSlot];

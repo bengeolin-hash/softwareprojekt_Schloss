@@ -237,6 +237,12 @@ namespace Schloss
         private void DrawHud(SpriteBatch spriteBatch)
         {
             // Zeichne HUD-Elemente (Waffen, Schlüssel)
+            
+            // Keys
+            spriteBatch.Draw(_keysTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
                 Vector2 textSize = font.MeasureString(_inventory._currentSlot.ToString());
@@ -250,11 +256,14 @@ namespace Schloss
                 spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
                     new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64),
                     null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                // Anzahl der Schlüssel oben rechts hinmalen.
+                spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
+                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
+                        30 + textSize.Y // 10px margin from the bottom
+                    )
+                    , Color.White);
             }
             
-            spriteBatch.Draw(_keysTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
         }
 
 
