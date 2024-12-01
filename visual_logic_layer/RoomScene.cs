@@ -16,6 +16,7 @@ namespace Schloss
 
     public class RoomScene : InGameScene
     {
+        public bool EnemysAreAllDead;
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
 
@@ -39,6 +40,7 @@ namespace Schloss
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
+            EnemysAreAllDead = false;
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
@@ -111,6 +113,12 @@ namespace Schloss
                     else
                     {
                         _enemies.Remove(enemy);
+                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+                        if (_enemies.Count <= 0)
+                        {
+                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+                            _chest.ChestOpened = true;
+                        }
                     }
                 }
             }
