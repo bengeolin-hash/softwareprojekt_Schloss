@@ -97,6 +97,9 @@ namespace Schloss
                                     // Aktuell getragene Waffe hierher zurückgeben
                                     // und Waffe, die auf dem Boden liegt, ins Inventar geben:
                                     Weapon checkitemtype = _inventory.PickUpWeapon(weapon); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    Vector2 newposition = new Vector2(_player.position.X - _world.position.X,
+                                        _player.position.Y - _world.position.Y);
+                                    weapon.ItemPosition = newposition; // Position des Items noch fixen (wichtig fürs Malen der Items im Raum)
                                     if (checkitemtype.WeaponType != WeaponType.None) _itemsToAddToList.Add(checkitemtype); // <-- Waffe rein
                                     _itemsToRemoveFromList.Add(weapon); // --> Waffe aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
                                     Console.WriteLine($"Item aufgehoben: {weapon}");
@@ -108,6 +111,9 @@ namespace Schloss
                                     // Aktuell getragenen Zauber hierher zurückgeben
                                     // und Zauber, die auf dem Boden liegt, ins Inventar geben:
                                     Cast checkitemtype = _inventory.PickUpCast(cast); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    Vector2 newposition = new Vector2(_player.position.X - _world.position.X,
+                                            _player.position.Y - _world.position.Y);
+                                    cast.ItemPosition = newposition; // Position des Items noch fixen (wichtig fürs Malen der Items im Raum)
                                     if (checkitemtype.CastType != CastType.None) _itemsToAddToList.Add(checkitemtype); // <-- Zauber rein
                                     _itemsToRemoveFromList.Add(cast); // --> Zauber aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
                                     Console.WriteLine($"Item aufgehoben: {cast}");
@@ -119,6 +125,9 @@ namespace Schloss
                                     // Aktuell getragenen Zauber hierher zurückgeben
                                     // und Zauber, die auf dem Boden liegt, ins Inventar geben:
                                     Potion checkitemtype = _inventory.PickUpPotion(potion); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    Vector2 newposition = new Vector2(_player.position.X - _world.position.X,
+                                        _player.position.Y - _world.position.Y);
+                                    potion.ItemPosition = newposition; // Position des Items noch fixen (wichtig fürs Malen der Items im Raum)
                                     if (checkitemtype.PotionType != PotionType.None) _itemsToAddToList.Add(checkitemtype); // <-- Trank rein
                                     _itemsToRemoveFromList.Add(potion); // --> Trank aus Raum entfernenwd (temporär in _itemsToRemoveFromList laden)
                                     Console.WriteLine($"Item aufgehoben: {potion}");
@@ -210,7 +219,17 @@ namespace Schloss
             {
                 foreach (var item in _allItems)
                 {
-                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    if (item is Weapon weapon)
+                    {
+                        spriteBatch.Draw(item.ItemTexture, weapon.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    }
+                    else if (item is Cast cast)
+                    {
+                        spriteBatch.Draw(item.ItemTexture, cast.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    } else if (item is Potion potion)
+                    {
+                        spriteBatch.Draw(item.ItemTexture, potion.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    }
                 }
             }
 

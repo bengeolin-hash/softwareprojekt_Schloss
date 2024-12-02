@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Vector2 = System.Numerics.Vector2;
+// using Vector2 = System.Numerics.Vector2; // DAS HIER BRAUCHEN WIR NICHT! Sollten Microsoft.Xna.Framework nutzen
 
 namespace Schloss;
 
