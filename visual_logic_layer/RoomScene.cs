@@ -20,6 +20,7 @@ namespace Schloss
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
         private Player _player;
+        private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
 
         private const int _scale = 5;
         // dimensions of floor
@@ -44,6 +45,7 @@ namespace Schloss
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
             EnemysAreAllDead = false;
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 1, 1), inventory);   // position and loot of chest as arguments
+            _allItems = [];
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
             
@@ -73,21 +75,56 @@ namespace Schloss
             // Item muss nah genug sein
             HandleKeyInput(keyboardState, Keys.F, () =>
             {
-                if (_chest != null && _chest.weapon != null)
+                // Alle Items aus der Truhe (wenn schon gedroppt) der Liste der Items im Raum hinzufügen.
+                _allItems.AddRange(_chest.ReturnListOfItemsDropped());
+                List<Item> _itemsToAddToList = []; // Hier sammeln wir temporär die Items, die in die Liste hinein sollen
+                List<Item> _itemsToRemoveFromList = []; // Hier sammeln wir temporär die Items, die aus der Itemliste entfernt werden
+                // Durch alle Items iterieren, die im Raum liegen
+                foreach (var item in _allItems)
                 {
-                    if (_chest.weapon.WeaponType != WeaponType.None)
+                    // Jedes Items bearbeiten
+                    // Abstand prüfen
+                    // Wenn Abstand gering genug, dann Item aufnehmen
+                    float distToWeapon = MathUtils.GetDistance(item.ItemPosition, _world.position + _player.position);
+                    if (_chest != null && _chest.weapon != null)
                     {
-                        float distToWeapon = MathUtils.GetDistance(_chest.weapon.position, _world.position + _player.position);
-                        Console.WriteLine($"Weapon Position {_chest.weapon.position} ||| Player Position {_world.position + _player.position}");
-                        Console.WriteLine($"Dist to weapon {distToWeapon}");
-                        if (distToWeapon <= 50)
+                        // Item aufheben, wenn Distanz gering genug
+                        switch (item.ItemType)
                         {
-                            _inventory.PickUpItem(_chest.weapon);
-                            Console.WriteLine($"Item aufgehoben: {_chest.weapon.WeaponType}");
+                            case ItemType.Weapon:
+                                if (distToWeapon <= 80 && item is Weapon weapon)
+                                {
+                                    // Aktuell getragene Waffe hierher zurückgeben
+                                    // und Waffe, die auf dem Boden liegt, ins Inventar geben:
+                                    _itemsToAddToList.Add(_inventory.PickUpWeapon(weapon)); // <-- Waffe rein
+                                    _itemsToRemoveFromList.Add(weapon); // --> Waffe aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
+                                    Console.WriteLine($"Item aufgehoben: {weapon}");
+                                }
+                                break;
+                            /*case ItemType.Cast:
+                                if (distToWeapon <= 80 && item is Cast cast)
+                                {
+                                    // Aktuell getragene Waffe hierher zurückgeben
+                                    // und Waffe, die auf dem Boden liegt, ins Inventar geben:
+                                    _itemsToAddToList.Add(_inventory.PickUpCast(cast)); // <-- Waffe rein
+                                    _itemsToRemoveFromList.Add(cast); // --> Waffe aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
+                                    Console.WriteLine($"Item aufgehoben: {cast}");
+                                }
+                                break;*/
+                            case ItemType.Potion:
+                                break;
                         }
                     }
-                    
                 }
+                // Itemliste noch leeren/aufräumen
+                foreach (var item in _itemsToRemoveFromList)
+                {
+                    _allItems.Remove(item);
+                }
+                _allItems.AddRange(_itemsToAddToList); // Temporäre Items anhängen
+                // Temporäre Listen leeren
+                _itemsToAddToList.Clear();
+                _itemsToRemoveFromList.Clear();
             });
             
             
@@ -156,6 +193,15 @@ namespace Schloss
             
             // Draw Chest and all Items it dropped
             _chest.Draw(spriteBatch, _world.position);
+            
+            // Zeichne alle Items, die im Raum liegen
+            if (_allItems != null)
+            {
+                foreach (var item in _allItems)
+                {
+                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
+                }
+            }
 
             if (_player.attacking == true)
             {

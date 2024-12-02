@@ -23,6 +23,7 @@ public class Chest
     public bool ChestOpened;
 
     private bool _onceOpened;
+    private bool _returnedItemsAlready = false;
     private Inventory _inventory;
     private List<Item> _allItems; // Hier sammeln wir die Items, die aus der Truhe kommen
     private Texture2D _chestTextureClosed;
@@ -132,7 +133,7 @@ public class Chest
 
     public void Draw(SpriteBatch spriteBatch, Vector2 worldposition)
     {
-        if (ChestOpened)
+        if (ChestOpened && _returnedItemsAlready is false) // Truhe geöffnet UND Items noch nicht über 'ReturnListOfItemsDropped()' an Room übergeben
         {
             spriteBatch.Draw(_chestTextureOpened, chestposition - worldposition, null, Color.White, 45f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
             if (weapon != null)
@@ -147,15 +148,26 @@ public class Chest
             {
                 spriteBatch.Draw(potion.ItemTexture, potion.ItemPosition - worldposition, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
             }
-        }
-        else
+        } else if (ChestOpened is false && _returnedItemsAlready is false) // Truhe geschlossen UND Items noch nicht über 'ReturnListOfItemsDropped()' an Room übergeben
         {
             spriteBatch.Draw(_chestTextureClosed, chestposition - worldposition, null, Color.White, 0f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
+        } else if
+            (ChestOpened &&
+             _returnedItemsAlready) // Truhe geöffnet UND Items mit 'ReturnListOfItemsDropped()' an Room übergeben
+        {
+            spriteBatch.Draw(_chestTextureOpened, chestposition - worldposition, null, Color.White, 45f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
         }
     }
-
+    
     public List<Item> ReturnListOfItemsDropped()
     {
-        return _allItems;
+        if (_returnedItemsAlready is false && _allItems.Count > 0)
+        {
+            _returnedItemsAlready = true;
+            return _allItems;
+        } else
+        {
+            return [];
+        }
     }
 }

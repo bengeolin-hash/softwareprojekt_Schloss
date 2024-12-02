@@ -48,7 +48,6 @@ public class Inventory
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
-    public Weapon ThrowWeapon; // Diese Waffe wird dann auf den Boden geworfen, wenn eine andere Waffe aufgehoben wird
     public int _currentSlot;
     
     // Intern:
@@ -97,28 +96,64 @@ public class Inventory
         Console.WriteLine("Current Weapon: " + CurrentWeapon.WeaponType);
     }
 
-    public void PickUpItem(Weapon weapon)
+    public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
     {
-        switch (weapon.ItemType)
-        {
-            case ItemType.Weapon:
+            if (weapon != null)
             {
                 if (_currentSlot != 0)
                 {
+                    Weapon ThrowWeapon = new Weapon(weapon.WeaponType, _content,
+                        new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
                     EquippedWeapons[_currentSlot] = weapon;
                     SwitchWeapon(_currentSlot);
                     Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
-                    ThrowWeapon = new Weapon(weapon.WeaponType, _content,
-                        new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
                 }
-
-                break;
             }
-            
-            case ItemType.Potion:
-                break;
-            case ItemType.Cast:
-                break;
+            if (cast != null)
+            {
+                CurrentCast = cast;
+            }
+            if (potion != null)
+            {
+                CurrentPotion = potion;
+            }
+    }
+
+    public Weapon PickUpWeapon(Weapon weapon)
+    {
+        /*
+         Gibt die Waffe zurück, die bereits ausgerüstet war.
+         */
+        
+        // Aktuell getragene Waffe zwischenspeichern
+        Weapon thrositem = new Weapon(CurrentWeapon.WeaponType, _content,
+            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        
+        if (weapon != null)
+        {
+            if (_currentSlot != 0)
+            {
+                EquippedWeapons[_currentSlot] = weapon;
+                SwitchWeapon(_currentSlot);
+            }
         }
+        return thrositem;
+    }
+    
+    public Cast PickUpCast(Cast cast)
+    {
+        /*
+         Gibt den Cast zurück, der bereits ausgerüsttet war.
+         */
+        
+        // Aktuell ausgerüsteten Zauber zwischenspeichern
+        Cast thrositem = new Cast(CurrentCast.CastType, _content,
+            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Cast);
+        
+        if (cast != null)
+        {
+            CurrentCast = cast;
+        }
+        return thrositem;
     }
 }
