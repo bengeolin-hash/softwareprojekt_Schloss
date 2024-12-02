@@ -70,6 +70,10 @@ namespace Schloss
         private int minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
+        
+        // Für lebensanzeige
+        Texture2D whitePixel;
+
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
         {
@@ -106,7 +110,11 @@ namespace Schloss
             // Spieler und Welt initialisieren
             _player = player;
             _inventory = inventory;
-            _allItems = [];            
+            _allItems = [];       
+            
+            // Weißes Pixel erstellen
+            whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+            whitePixel.SetData(new[] { Color.White });
         }
 
         public virtual void Update(GameTime gameTime)
@@ -242,6 +250,21 @@ namespace Schloss
             spriteBatch.Draw(_keysTexture,
                 new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            
+            Vector2 sliderPosition = new Vector2(20, 30); // Abstand von 20 Pixeln von links und oben
+
+            // Hintergrundbalken (grau)
+            Rectangle backgroundRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, 200, 20);
+            spriteBatch.Draw(whitePixel, backgroundRect, Color.Gray);
+            
+            // Lebensbalken (grün)
+            int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
+            Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
+            spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
+            
+            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
+
+            
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
@@ -309,6 +332,11 @@ namespace Schloss
                 return Load();
             }
         }
+
+        protected void terminateCurrentGame()
+        {
+            this.Reset();
+        }
         
         public void LoadOrResetFunction()
         {
@@ -318,6 +346,7 @@ namespace Schloss
                 case MainMenuChoice.LOADGAME:
                     _savedData = Load();
                     Console.WriteLine($"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
+                    
                     _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                     break;
                 case MainMenuChoice.NEWGAME:
