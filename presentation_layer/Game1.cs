@@ -51,8 +51,8 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);   // this, damit level und room 
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);     // ChangeScene callen können
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
@@ -97,9 +97,12 @@ namespace Schloss
                         break;
                 }
             }
-            
-            // Laden oder Neues Spiel Funktion
-            _inGameScene.LoadOrResetFunction();
+
+            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME || _mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            {
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+                _inGameScene = _levelScene;
+            }
 
             // Szenen updaten
             switch (_activeScene.activeScene)
