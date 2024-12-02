@@ -43,7 +43,7 @@ namespace Schloss
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
             EnemysAreAllDead = false;
-            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
+            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 1, 1), inventory);   // position and loot of chest as arguments
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
             
@@ -70,6 +70,7 @@ namespace Schloss
             if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
             
             // Wenn Taste 'F' Gedrückt, wird das Item aufgehoben
+            // Item muss nah genug sein
             HandleKeyInput(keyboardState, Keys.F, () =>
             {
                 if (_chest != null && _chest.weapon != null)
@@ -77,7 +78,7 @@ namespace Schloss
                     if (_chest.weapon.WeaponType != WeaponType.None)
                     {
                         float distToWeapon = MathUtils.GetDistance(_chest.weapon.position, _world.position + _player.position);
-                        Console.WriteLine($"Weapon Position {_chest.weapon.position.X}, {_chest.weapon.position.Y} ||| Player Position {_world.position + _player.position}");
+                        Console.WriteLine($"Weapon Position {_chest.weapon.position} ||| Player Position {_world.position + _player.position}");
                         Console.WriteLine($"Dist to weapon {distToWeapon}");
                         if (distToWeapon <= 50)
                         {

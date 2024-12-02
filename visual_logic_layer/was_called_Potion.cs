@@ -4,7 +4,7 @@ using Schloss.logic_layer;
 
 namespace Schloss.visual_logic_layer;
 
-public class Potion : CollidingObject
+public class was_called_Potion : CollidingObject
 {
     public EntityType Type { get; }
     public Vector2 Position { get; set; } // Aktuelle Position
@@ -12,7 +12,7 @@ public class Potion : CollidingObject
     public bool InInventar; // whether it can be used or not
     
     // constructor
-    public Potion(Texture2D texture, Vector2 position)
+    public was_called_Potion(Texture2D texture, Vector2 position)
     {
         Type = EntityType.Potion;
         Texture = texture;

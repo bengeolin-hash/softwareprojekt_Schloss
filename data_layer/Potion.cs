@@ -19,9 +19,9 @@ public class Potion : Item
         Fast, Slow, Medium
     }
 
-    public Potion(PotionType PotionType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    public Potion(PotionType potionType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
-        PotionType = PotionType;
+        PotionType = potionType;
         ItemType = ItemType.Potion;
 
         switch (PotionType)

@@ -95,16 +95,22 @@ public class Chest
                 {
                     case 1:
                         // Zauber 1 "Feuerzauber" auswerfen
-                        cast = new Item(new System.Numerics.Vector2(chestposition.X + 50, chestposition.Y + 50),
-                            ItemType.Cast);
+                        cast = new Cast(CastType.Fire, _content,
+                            new System.Numerics.Vector2(chestposition.X + 100, chestposition.Y + 25), ItemType.Cast);
                         break;
                     case 2:
                         // Zauber 2 "Eiszauber" auswerfen 
+                        cast = new Cast(CastType.Ice, _content,
+                            new System.Numerics.Vector2(chestposition.X + 100, chestposition.Y + 25), ItemType.Cast);
                         break;
                     case 3:
                         // Zauber 3 "Fluch der Geister" auswerfen
+                        cast = new Cast(CastType.Ghost, _content,
+                            new System.Numerics.Vector2(chestposition.X + 100, chestposition.Y + 25), ItemType.Cast);
                         break;
                 }
+            _allItems.Add(cast); // Zauver der Liste hinzufügen
+            Console.WriteLine($"Cast created: {cast.ItemType}");
             }
             // Trank auswerfen
             if (_items.Z >= 0 && _items.Z <= 1)
@@ -113,8 +119,12 @@ public class Chest
                 {
                     case 1:
                         // Trank 1 "Heiltrank" auswerfen
+                        potion = new Potion(PotionType.Healing, _content,
+                            new System.Numerics.Vector2(chestposition.X + 10, chestposition.Y + 100), ItemType.Potion);
                         break;
                 }
+            _allItems.Add(potion); // Zaubertrank der Liste hinzufügen
+            Console.WriteLine($"Potion created: {potion.ItemType}");
             }
             _onceOpened = true; // Das alles braucht nur einmal gemacht zu werden.
         }
@@ -128,6 +138,14 @@ public class Chest
             if (weapon != null)
             {
                 spriteBatch.Draw(weapon.ItemTexture, weapon.ItemPosition - worldposition, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+            }
+            if (cast != null)
+            {
+                spriteBatch.Draw(cast.ItemTexture, cast.ItemPosition - worldposition, null, Color.White, 0f, Vector2.Zero, 0.2f, SpriteEffects.None, 0f);
+            }
+            if (potion != null)
+            {
+                spriteBatch.Draw(potion.ItemTexture, potion.ItemPosition - worldposition, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
             }
         }
         else

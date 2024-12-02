@@ -45,21 +45,21 @@ public class Inventory
     // Von außen erreichbar:
     public int countOfCurrentKeys;
     public List<Weapon> EquippedWeapons;
+    public Weapon CurrentWeapon;
+    public Cast CurrentCast;
+    public Potion CurrentPotion;
+    public Weapon ThrowWeapon; // Diese Waffe wird dann auf den Boden geworfen, wenn eine andere Waffe aufgehoben wird
+    public int _currentSlot;
     
     // Intern:
     private Player _player;
     private int inventorySlots = 1;
-    public Weapon CurrentWeapon;
-    public Weapon ThrowWeapon; // Diese Waffe wird dann auf den Boden geworfen, wenn eine andere Waffe aufgehoben wird
-    public int _currentSlot;
     private ContentManager _content;
-
-    private Texture2D _drinkHealthTexture;
-    private Texture2D _emptyWeaponDrink;
     
 
     public Inventory(ContentManager content, Player player)
     {
+        _content = content;
         _player = player;
         
         // TODO: Lade die Waffen aus dem Speicher
@@ -72,30 +72,20 @@ public class Inventory
         }
 
         EquippedWeapons = emptyInventory;
+        
+        // TODO: The Anzahl der Schlüssel aus dem Speicher laden
         countOfCurrentKeys = 0;
 
         _currentSlot = 1;
         CurrentWeapon = EquippedWeapons[_currentSlot];
-
-
-        // _currentDrink = currentDrink;
-        
-        // TODO: The Anzahl der Schlüssel aus dem Speicher laden
-
-        _content = content;
-        
-        _drinkHealthTexture = content.Load<Texture2D>("drinkHealth");
-
-        _emptyWeaponDrink = content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+        CurrentCast = null;
+        CurrentPotion = null;
     }
 
     public void Update()
     {
         // TODO: Switch current Weapon
-        
-        
         // TODO: Pick up Weapon
-        
         // TODO: Remove Weapon from inventory
     }
 
