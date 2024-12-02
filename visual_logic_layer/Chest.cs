@@ -17,7 +17,9 @@ namespace Schloss;
 public class Chest
 {
     public Vector2 chestposition;
-    public Weapon weapon;
+    public Weapon weapon; // Die Waffe, die erstellt wird, wenn sich die Truhe öffnet
+    public Item cast; // Der Zauber, der erstellt wird, wenn sich die Truhe öffnet
+    public Item potion; // Der Zaubertrank, der sich öffnet, wenn sich die Truhe öffnet
     public bool ChestOpened;
 
     private bool _onceOpened;
@@ -41,6 +43,8 @@ public class Chest
         ChestOpened = false;
         _onceOpened = false;
         weapon = null;
+        cast = null;
+        potion = null;
     }
     public void Update(Vector2 worldposition)
     {
@@ -91,6 +95,8 @@ public class Chest
                 {
                     case 1:
                         // Zauber 1 "Feuerzauber" auswerfen
+                        cast = new Item(new System.Numerics.Vector2(chestposition.X + 50, chestposition.Y + 50),
+                            ItemType.Cast);
                         break;
                     case 2:
                         // Zauber 2 "Eiszauber" auswerfen 

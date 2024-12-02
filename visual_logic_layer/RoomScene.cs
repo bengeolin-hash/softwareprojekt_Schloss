@@ -76,10 +76,10 @@ namespace Schloss
                 {
                     if (_chest.weapon.WeaponType != WeaponType.None)
                     {
-                        float distToItem = MathUtils.GetDistance(_chest.weapon.position, _world.position + _player.position);
+                        float distToWeapon = MathUtils.GetDistance(_chest.weapon.position, _world.position + _player.position);
                         Console.WriteLine($"Weapon Position {_chest.weapon.position.X}, {_chest.weapon.position.Y} ||| Player Position {_world.position + _player.position}");
-                        Console.WriteLine($"Dist to weapon {distToItem}");
-                        if (distToItem <= 50)
+                        Console.WriteLine($"Dist to weapon {distToWeapon}");
+                        if (distToWeapon <= 50)
                         {
                             _inventory.PickUpItem(_chest.weapon);
                             Console.WriteLine($"Item aufgehoben: {_chest.weapon.WeaponType}");

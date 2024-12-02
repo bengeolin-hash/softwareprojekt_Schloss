@@ -3,6 +3,6 @@
 public enum ItemType
 {
     Weapon,
-    HealingPotion,
-    MagicPotion,
+    Potion,
+    Cast,
 }

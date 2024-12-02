@@ -125,9 +125,9 @@ public class Inventory
                 break;
             }
             
-            case ItemType.HealingPotion:
+            case ItemType.Potion:
                 break;
-            case ItemType.MagicPotion:
+            case ItemType.Cast:
                 break;
         }
     }
