@@ -244,15 +244,8 @@ namespace Schloss
         }
         
         
-        private void DrawHud(SpriteBatch spriteBatch)
+        private void DrawHud(SpriteBatch spriteBatch) 
         {
-            // Zeichne HUD-Elemente (Waffen, Schlüssel)
-            
-            // Keys
-            spriteBatch.Draw(_keysTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
-            
             Vector2 sliderPosition = new Vector2(20, 30); // Abstand von 20 Pixeln von links und oben
 
             // Hintergrundbalken (grau)
@@ -266,7 +259,20 @@ namespace Schloss
             
             spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
 
+            // Zeichne HUD-Elemente (Waffen, Schlüssel)
             
+            // Keys (oben rechts)
+            spriteBatch.Draw(_keysTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Cast (unten links)
+            spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
+                new Vector2(0, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Cast (unten links)
+            spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 32, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {

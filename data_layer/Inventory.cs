@@ -77,8 +77,9 @@ public class Inventory
 
         _currentSlot = 1;
         CurrentWeapon = EquippedWeapons[_currentSlot];
-        CurrentCast = null;
-        CurrentPotion = null;
+        // Aktuell gehaltenen Zauber mit Platzhaltern füllen
+        CurrentCast = new Cast(CastType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Cast);
+        CurrentPotion = new Potion(PotionType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Potion);
     }
 
     public void Update()
@@ -126,7 +127,7 @@ public class Inventory
          */
         
         // Aktuell getragene Waffe zwischenspeichern
-        Weapon thrositem = new Weapon(CurrentWeapon.WeaponType, _content,
+        Weapon throwitem = new Weapon(CurrentWeapon.WeaponType, _content,
             new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
         
         if (weapon != null)
@@ -137,7 +138,7 @@ public class Inventory
                 SwitchWeapon(_currentSlot);
             }
         }
-        return thrositem;
+        return throwitem;
     }
     
     public Cast PickUpCast(Cast cast)
@@ -147,13 +148,30 @@ public class Inventory
          */
         
         // Aktuell ausgerüsteten Zauber zwischenspeichern
-        Cast thrositem = new Cast(CurrentCast.CastType, _content,
+        Cast throwitem = new Cast(CurrentCast.CastType, _content,
             new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Cast);
         
-        if (cast != null)
+        if (cast != null && CurrentCast != null)
         {
             CurrentCast = cast;
         }
-        return thrositem;
+        return throwitem;
+    }
+    
+    public Potion PickUpPotion(Potion potion)
+    {
+        /*
+         Gibt den Trank zurück, der bereits ausgerüsttet war.
+         */
+        
+        // Aktuell ausgerüsteten Trank zwischenspeichern
+        Potion throwitem = new Potion(CurrentPotion.PotionType, _content,
+            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Potion);
+        
+        if (potion != null && CurrentPotion != null)
+        {
+            CurrentPotion = potion;
+        }
+        return throwitem;
     }
 }

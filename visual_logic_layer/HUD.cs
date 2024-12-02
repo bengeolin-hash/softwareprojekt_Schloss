@@ -40,9 +40,7 @@ public class HUD
 
     public void DrawHUD()
     {
-        _spriteBatch.Draw(_currentWeapon,
-            new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero,
-            new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+        // _spriteBatch.Draw(_currentWeapon, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
     }
     
 }

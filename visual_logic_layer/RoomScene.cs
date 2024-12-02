@@ -96,22 +96,33 @@ namespace Schloss
                                 {
                                     // Aktuell getragene Waffe hierher zurückgeben
                                     // und Waffe, die auf dem Boden liegt, ins Inventar geben:
-                                    _itemsToAddToList.Add(_inventory.PickUpWeapon(weapon)); // <-- Waffe rein
+                                    Weapon checkitemtype = _inventory.PickUpWeapon(weapon); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    if (checkitemtype.WeaponType != WeaponType.None) _itemsToAddToList.Add(checkitemtype); // <-- Waffe rein
                                     _itemsToRemoveFromList.Add(weapon); // --> Waffe aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
                                     Console.WriteLine($"Item aufgehoben: {weapon}");
                                 }
                                 break;
-                            /*case ItemType.Cast:
+                            case ItemType.Cast:
                                 if (distToWeapon <= 80 && item is Cast cast)
                                 {
-                                    // Aktuell getragene Waffe hierher zurückgeben
-                                    // und Waffe, die auf dem Boden liegt, ins Inventar geben:
-                                    _itemsToAddToList.Add(_inventory.PickUpCast(cast)); // <-- Waffe rein
-                                    _itemsToRemoveFromList.Add(cast); // --> Waffe aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
+                                    // Aktuell getragenen Zauber hierher zurückgeben
+                                    // und Zauber, die auf dem Boden liegt, ins Inventar geben:
+                                    Cast checkitemtype = _inventory.PickUpCast(cast); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    if (checkitemtype.CastType != CastType.None) _itemsToAddToList.Add(checkitemtype); // <-- Zauber rein
+                                    _itemsToRemoveFromList.Add(cast); // --> Zauber aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
                                     Console.WriteLine($"Item aufgehoben: {cast}");
                                 }
-                                break;*/
+                                break;
                             case ItemType.Potion:
+                                if (distToWeapon <= 80 && item is Potion potion)
+                                {
+                                    // Aktuell getragenen Zauber hierher zurückgeben
+                                    // und Zauber, die auf dem Boden liegt, ins Inventar geben:
+                                    Potion checkitemtype = _inventory.PickUpPotion(potion); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    if (checkitemtype.PotionType != PotionType.None) _itemsToAddToList.Add(checkitemtype); // <-- Trank rein
+                                    _itemsToRemoveFromList.Add(potion); // --> Trank aus Raum entfernenwd (temporär in _itemsToRemoveFromList laden)
+                                    Console.WriteLine($"Item aufgehoben: {potion}");
+                                }
                                 break;
                         }
                     }
