@@ -125,7 +125,7 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
 
             // Gegenstände aufnehmen
-            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
+            // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
             // zwischen Level und Room wechseln
@@ -217,10 +217,12 @@ namespace Schloss
         {
             // Zeichne alle Items
             if (_allItems != null)
+            {
                 foreach (var item in _allItems)
                 {
                     spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
                 }
+            }
         }
         
         private void DrawInventory(SpriteBatch spriteBatch)
