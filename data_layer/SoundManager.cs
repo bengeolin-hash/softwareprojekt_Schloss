@@ -16,12 +16,12 @@ public class SoundManager
         _content = content;
         _soundEffects = new Dictionary<string, SoundEffect>
         {
-            { "door", _content.Load<SoundEffect>("door.mp3") },
-            { "sword", _content.Load<SoundEffect>("sword.mp3") },
+            { "door", _content.Load<SoundEffect>("Sounds/door.mp3") },
+            { "sword", _content.Load<SoundEffect>("Sounds/sword.mp3") },
         };
     }
 
-    private SoundEffect GetSound(string name)
+    public SoundEffect GetSound(string name)
     {
         if (_soundEffects.TryGetValue(name, out var sound))
         {
