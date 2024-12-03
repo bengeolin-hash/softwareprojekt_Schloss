@@ -3,5 +3,8 @@
 public enum PotionType
 {
     Healing,
+    Flame,
+    Ice,
+    BloodThirst,
     None,
 }
