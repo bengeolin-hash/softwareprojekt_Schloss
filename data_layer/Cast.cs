@@ -67,7 +67,7 @@ public class Cast : Item
             case CastType.Ghost:
                 return content.Load<Texture2D>("Projektil");
             default:
-                return content.Load<Texture2D>("Projektil");
+                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 

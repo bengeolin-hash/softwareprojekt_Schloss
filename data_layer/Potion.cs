@@ -47,7 +47,7 @@ public class Potion : Item
             case PotionType.Healing:
                 return content.Load<Texture2D>("drinkHealth");
             default:
-                return content.Load<Texture2D>("drinkHealth");
+                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 

@@ -142,7 +142,7 @@ public class Chest
             }
             if (cast != null)
             {
-                spriteBatch.Draw(cast.ItemTexture, cast.ItemPosition - worldposition, null, Color.White, 0f, Vector2.Zero, 0.2f, SpriteEffects.None, 0f);
+                spriteBatch.Draw(cast.ItemTexture, cast.ItemPosition - worldposition, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
             }
             if (potion != null)
             {
