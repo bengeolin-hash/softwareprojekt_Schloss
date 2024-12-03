@@ -14,8 +14,6 @@ public class Enemy : Entity
     // int _enemyType;
     private int framesPerX = 0;
     private int framesPerY = 0;
-    
-    public int lifePoints = 100;
 
     public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
         base( 4, 1, content,graphics)

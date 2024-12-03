@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
+using Schloss.data_layer;
 
 namespace Schloss
 {
@@ -12,14 +13,16 @@ namespace Schloss
         private Floor _floor;
         private Texture2D _backgroundTexture;
         private Player _player;
+        private SoundManager _soundManager;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
-            : base(content, graphics, game, mainMenuScene, inventory, player)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, SoundManager soundManager)
+            : base(content, graphics, game, mainMenuScene, inventory, player, soundManager)
         {
             _player = player;
             _door = new Door(content, new Vector2(375, -200));
             _backgroundTexture = content.Load<Texture2D>("background");
             _floor = new Floor(10, _backgroundTexture);
+            _soundManager = soundManager;
         }
 
         public override void Update(GameTime gameTime)

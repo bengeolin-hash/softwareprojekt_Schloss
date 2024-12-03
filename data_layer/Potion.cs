@@ -69,7 +69,7 @@ public class Potion : Item
             case PotionType.BloodThirst:
                 return content.Load<Texture2D>("potionBloodThirst");
             default:
-                return content.Load<Texture2D>("drinkHealth");
+                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 

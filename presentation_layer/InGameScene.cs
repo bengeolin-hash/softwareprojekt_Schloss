@@ -4,10 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Schloss.data_layer;
 using Schloss.logic_layer;
 
 
@@ -37,6 +39,7 @@ namespace Schloss
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
+        private SoundManager _soundManager;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -70,14 +73,19 @@ namespace Schloss
         private int minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
+        
+        // Für lebensanzeige
+        Texture2D whitePixel;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, SoundManager soundManager)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _game = game;
             _savedData = Load();
+            _soundManager = soundManager;
 
             if (_savedData != null)
             {
@@ -98,15 +106,19 @@ namespace Schloss
             _upLeft = content.Load<Texture2D>("WallSprites/upLeft");
             _upRight = content.Load<Texture2D>("WallSprites/upRight");
 
-            // Sound laden
-            swordHit = _content.Load<Song>("sword");
-            gunShot = _content.Load<Song>("shot1");
-            collision = _content.Load<Song>("collision2");
+            // Sound laden (used here: swordHit, gunShot, collision
+            swordHit = _content.Load<Song>("footstep_normal");
+            gunShot = _content.Load<Song>("footstep_normal");
+            collision = _content.Load<Song>("footstep_normal");
 
             // Spieler und Welt initialisieren
             _player = player;
             _inventory = inventory;
-            _allItems = [];            
+            _allItems = [];       
+            
+            // Weißes Pixel erstellen
+            whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+            whitePixel.SetData(new[] { Color.White });
         }
 
         public virtual void Update(GameTime gameTime)
@@ -236,13 +248,34 @@ namespace Schloss
         }
         
         
-        private void DrawHud(SpriteBatch spriteBatch)
+        private void DrawHud(SpriteBatch spriteBatch) 
         {
+            Vector2 sliderPosition = new Vector2(20, 30); // Abstand von 20 Pixeln von links und oben
+
+            // Hintergrundbalken (grau)
+            Rectangle backgroundRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, 200, 20);
+            spriteBatch.Draw(whitePixel, backgroundRect, Color.Gray);
+            
+            // Lebensbalken (grün)
+            int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
+            Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
+            spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
+            
+            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
+
             // Zeichne HUD-Elemente (Waffen, Schlüssel)
             
-            // Keys
+            // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
                 new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Cast (unten links)
+            spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
+                new Vector2(0, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Cast (unten links)
+            spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 32, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
@@ -311,6 +344,11 @@ namespace Schloss
                 return Load();
             }
         }
+
+        protected void terminateCurrentGame()
+        {
+            this.Reset();
+        }
         
         public void LoadOrResetFunction()
         {
@@ -320,6 +358,7 @@ namespace Schloss
                 case MainMenuChoice.LOADGAME:
                     _savedData = Load();
                     Console.WriteLine($"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
+                    
                     _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                     break;
                 case MainMenuChoice.NEWGAME:
