@@ -98,10 +98,10 @@ namespace Schloss
             _upLeft = content.Load<Texture2D>("WallSprites/upLeft");
             _upRight = content.Load<Texture2D>("WallSprites/upRight");
 
-            // Sound laden
+            // Sound laden (used here: swordHit, gunShot, collision
             swordHit = _content.Load<Song>("sword");
-            gunShot = _content.Load<Song>("shot1");
-            collision = _content.Load<Song>("collision2");
+            gunShot = _content.Load<Song>("sword");
+            collision = _content.Load<Song>("sword");
 
             // Spieler und Welt initialisieren
             _player = player;

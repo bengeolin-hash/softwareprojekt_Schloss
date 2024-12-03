@@ -13,6 +13,12 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin ../../assets/sound/footstep_normal.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:../../assets/sound/footstep_normal.mp3;footstep_normal.mp3
+
 #begin AchievementsMenu_Background.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -109,17 +115,11 @@
 /processorParam:TextureFormat=Color
 /build:chestSprites.png
 
-#begin collision1.mp3
+#begin dagger.mp3
 /importer:Mp3Importer
 /processor:SongProcessor
 /processorParam:Quality=Best
-/build:collision1.mp3
-
-#begin collision2.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
-/processorParam:Quality=Best
-/build:collision2.mp3
+/build:dagger.mp3
 
 #begin damageRadius_placeholder.png
 /importer:TextureImporter
@@ -133,17 +133,11 @@
 /processorParam:TextureFormat=Color
 /build:damageRadius_placeholder.png
 
-#begin door.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:door.png
+#begin door.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:door.mp3
 
 #begin drinkHealth.png
 /importer:TextureImporter
@@ -193,6 +187,12 @@
 /processor:SongProcessor
 /processorParam:Quality=Best
 /build:footstep_normal.mp3
+
+#begin ice.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:ice.mp3
 
 #begin keys.png
 /importer:TextureImporter
@@ -290,6 +290,12 @@
 /processorParam:TextureFormat=Color
 /build:MainMenuButton_Statistiken.png
 
+#begin openDoor.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:openDoor.wav
+
 #begin OptionsMenu_Background.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -332,6 +338,18 @@
 /processorParam:Quality=Best
 /build:shot1.mp3
 
+#begin Sounds/Footsteps.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Sounds/Footsteps.wav
+
+#begin speer.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:speer.mp3
+
 #begin Start_Button_Placeholder.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -373,6 +391,12 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Tutorial.png
+
+#begin vidGameShot.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:vidGameShot.mp3
 
 #begin WallSprites/down.png
 /importer:TextureImporter
