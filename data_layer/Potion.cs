@@ -45,15 +45,21 @@ public class Potion : Item
         switch (PotionType)
         {
             case PotionType.Healing:
-                return content.Load<Texture2D>("drinkHealth");
+                return content.Load<Texture2D>("potionHealing");
             default:
                 return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 
-    public void UseHealing()
+    public void UseHealing(Player player)
     {
         // Healing the player
-        // ...
+        player.lifePoints += 20;
+
+        if (player.lifePoints > player.maxLifePoints)
+        {
+            player.lifePoints = player.maxLifePoints;
+        }
+        
     }
 }

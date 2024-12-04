@@ -6,8 +6,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss;
 /*
-     * Door ist eine kleine Klasse für die LevelScene und die RoomScene und representiert eine Tür.
-     * Wenn sich der Player in der Nähe einer Tür befindet, kann mit 'space' von level zu room und zurück gewechselt werden.
+     * Door ist eine kleine Klasse fï¿½r die LevelScene und die RoomScene und representiert eine Tï¿½r.
+     * Wenn sich der Player in der Nï¿½he einer Tï¿½r befindet, kann mit 'space' von level zu room und zurï¿½ck gewechselt werden.
      * Alle Koordinaten sind im World-Koordinatenraum.
      */
 

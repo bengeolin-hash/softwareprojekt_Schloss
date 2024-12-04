@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Schloss.data_layer;
 using Schloss.logic_layer;
 
 namespace Schloss
@@ -16,6 +17,7 @@ namespace Schloss
 
     public class RoomScene : InGameScene
     {
+        private SoundManager _soundManager;
         public bool EnemysAreAllDead;
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
@@ -36,8 +38,8 @@ namespace Schloss
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
-            : base(content, graphics, game, mainMenuScene, inventory, player)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, SoundManager soundManager)
+            : base(content, graphics, game, mainMenuScene, inventory, player, soundManager)
         {
             _player = player;
             _enemies = new List<Enemy>(4); // number of enemies
@@ -48,6 +50,7 @@ namespace Schloss
             _allItems = [];
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
+            _soundManager = soundManager;
             
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
         }
@@ -147,7 +150,6 @@ namespace Schloss
                 _itemsToRemoveFromList.Clear();
             });
             
-            
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released)
@@ -160,11 +162,39 @@ namespace Schloss
                 enemy.Update(gameTime, _world);
             }
             
+            // Rechte Maus Taste drücken um Zauber zu werfen
+            HandleMouseInput(mouseState, MouseButton.Left, HandleSpellCasting);            
+            foreach (var enemy in _enemies)
+            {
+                enemy.Update(gameTime, _world);
+            }
+            
+
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime);
         }
 
+        public Vector2 GetPlayerPosition()
+        {
+            return _player.position; // Getter for player position.
+        }
+        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        {
+            List<Enemy> enemiesInRange = new List<Enemy>();
+            
+            foreach (var enemy in _enemies)
+            {
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition);
+                if (distance <= range)
+                {
+                    enemiesInRange.Add(enemy);
+                }
+            }
+
+            return enemiesInRange;
+        }
+        
         public void AdjustWorld(LevelScene levelScene)
         {
             Vector2 v = levelScene.GetDoorPosition();
@@ -198,6 +228,22 @@ namespace Schloss
                         }
                     }
                 }
+            }
+        }
+        
+        
+        // Spell Casting Logic
+        public void HandleSpellCasting()
+        {
+            var currentSpell = _inventory.CurrentCast;
+            if (currentSpell == null || currentSpell.CastType == CastType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+
+            if (currentSpell.canCast)
+            {
+                currentSpell.Attack(this, true);
             }
         }
 

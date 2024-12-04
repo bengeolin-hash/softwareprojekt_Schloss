@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Schloss.data_layer;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Schloss.logic_layer; // benötigt für AchievementManager
 
@@ -13,6 +14,7 @@ namespace Schloss
     {
         
         private GraphicsDeviceManager _graphics;
+        private SoundManager _soundManager;
         private SpriteBatch _spriteBatch;
         private Song _backgroundMusic;
 
@@ -37,8 +39,10 @@ namespace Schloss
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
+            _soundManager = new SoundManager();
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+            
         }
 
         protected override void Initialize()
@@ -55,8 +59,8 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _soundManager);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _soundManager);
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
@@ -108,7 +112,7 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME || _mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _soundManager);
                 _inGameScene = _levelScene;
             }
 

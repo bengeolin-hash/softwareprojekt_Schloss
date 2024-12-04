@@ -4,10 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Schloss.data_layer;
 using Schloss.logic_layer;
 
 
@@ -37,6 +39,7 @@ namespace Schloss
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
+        private SoundManager _soundManager;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -75,13 +78,14 @@ namespace Schloss
         Texture2D whitePixel;
 
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, SoundManager soundManager)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _game = game;
             _savedData = Load();
+            _soundManager = soundManager;
 
             if (_savedData != null)
             {
@@ -102,10 +106,10 @@ namespace Schloss
             _upLeft = content.Load<Texture2D>("WallSprites/upLeft");
             _upRight = content.Load<Texture2D>("WallSprites/upRight");
 
-            // Sound laden
-            swordHit = _content.Load<Song>("sword");
-            gunShot = _content.Load<Song>("shot1");
-            collision = _content.Load<Song>("collision2");
+            // Sound laden (used here: swordHit, gunShot, collision
+            swordHit = _content.Load<Song>("footstep_normal");
+            gunShot = _content.Load<Song>("footstep_normal");
+            collision = _content.Load<Song>("footstep_normal");
 
             // Spieler und Welt initialisieren
             _player = player;
