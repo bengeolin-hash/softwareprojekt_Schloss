@@ -63,5 +63,21 @@ public class SoundManager
                 break;
         }
     }
-    
+    public void CastAttack(CastType castType)
+    {
+        switch (castType)
+        {
+            case CastType.None:
+                break;
+            case CastType.Fire:
+                PlaySound("fire");
+                break;
+            case CastType.Ice:
+                PlaySound("ice");
+                break;
+            case CastType.Ghost:
+                //PlaySound("ghost");
+                break;
+        }
+    } 
 }
