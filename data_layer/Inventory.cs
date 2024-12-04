@@ -1,4 +1,6 @@
-﻿using System.Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Net.Mime;
 using System.Numerics;
 using Schloss;
@@ -42,105 +44,134 @@ public class Inventory
 {
     // Von außen erreichbar:
     public int countOfCurrentKeys;
+    public List<Weapon> EquippedWeapons;
+    public Weapon CurrentWeapon;
+    public Cast CurrentCast;
+    public Potion CurrentPotion;
+    public int _currentSlot;
     
     // Intern:
-    private int _currentWeapon;
-    private int _currentDrink;
+    private Player _player;
+    private int inventorySlots = 1;
     private ContentManager _content;
-    private Texture2D _weaponSwordTexture;
-    private Texture2D _weaponDaggerTexture;
-    private Texture2D _weaponAxeTexture;
-    private Texture2D _weaponSpeerTexture;
-    private Texture2D _drinkHealthTexture;
-    private Texture2D _emptyWeaponDrink;
+    
 
-    public Inventory(int currentWeapon, int currentDrink, int countOfCurrentKeys, ContentManager content)
+    public Inventory(ContentManager content, Player player)
     {
-        // TODO: Hier müssen die Daten aus dem Json Speicher geladen werden
-        _currentWeapon = currentWeapon;
-        _currentDrink = currentDrink;
-        this.countOfCurrentKeys = countOfCurrentKeys;
-
         _content = content;
-
-        _weaponSwordTexture = content.Load<Texture2D>("weaponSword");
-        _weaponDaggerTexture = content.Load<Texture2D>("weaponDagger");
-        _weaponAxeTexture = content.Load<Texture2D>("weaponAxe");
-        _weaponSpeerTexture = content.Load<Texture2D>("weaponSpeer");
-
-        _drinkHealthTexture = content.Load<Texture2D>("drinkHealth");
-
-        _emptyWeaponDrink = content.Load<Texture2D>("emptyWeaponDrink_placeholder");
-
+        _player = player;
         
+        // TODO: Lade die Waffen aus dem Speicher
+        List<Weapon> emptyInventory = [new (WeaponType.None, content, new(0, 0), ItemType.Weapon), new Weapon(WeaponType.Sword, content, new(0,0), ItemType.Weapon)];
+        for (int i = 1; i < inventorySlots; i++)
+        {
+            emptyInventory.Add(
+                new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
+            );
+        }
+
+        EquippedWeapons = emptyInventory;
+        
+        // TODO: The Anzahl der Schlüssel aus dem Speicher laden
+        countOfCurrentKeys = 0;
+
+        _currentSlot = 1;
+        CurrentWeapon = EquippedWeapons[_currentSlot];
+        // Aktuell gehaltenen Zauber mit Platzhaltern füllen
+        CurrentCast = new Cast(CastType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Cast);
+        CurrentPotion = new Potion(PotionType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Potion);
     }
 
-    public Texture2D TextureOfCurrentWeapon()
+    public void Update()
     {
-        if (_currentWeapon == 1)
-        {
-            return _weaponSwordTexture;
-        } if (_currentWeapon == 2)
-        {
-            return _weaponDaggerTexture;
-        } if (_currentWeapon == 3)
-        {
-            return _weaponAxeTexture;
-        } if (_currentWeapon == 4)
-        {
-            return _weaponSpeerTexture;
-        }
-        {
-            return _emptyWeaponDrink;
-        }
+        // TODO: Switch current Weapon
+        // TODO: Pick up Weapon
+        // TODO: Remove Weapon from inventory
     }
 
-    public Texture2D TextureOfCurrentDrink()
+    public void SwitchWeapon(int slot)
     {
-        if (_currentDrink == 1)
-        {
-            return _drinkHealthTexture;
-        }
-        else
-        {
-            return _emptyWeaponDrink;
-        }
-    }
-    
-    public void EquipWeapon(int weaponNumber)
-    {
-        if (weaponNumber >= 0 && weaponNumber <= 4)
-        {
-            _currentWeapon = weaponNumber;
-        }
-    }
-    
-    public void RemoveWeapon()
-    {
-        _currentWeapon = 0;
-    }
-    
-    public void EquipDrink(int drinkNumber)
-    {
-        if (drinkNumber == 1)
-        {
-            _currentDrink = 1;
-        }
-    }
-    
-    public void RemoveDrink()
-    {
-        _currentDrink = 0;
+        if (slot > inventorySlots) return;
+        _currentSlot = slot;
+        CurrentWeapon = EquippedWeapons[slot];
+        Console.WriteLine("Current Weapon: " + CurrentWeapon.WeaponType);
     }
 
-    public int ValueOfCurrentWeapon()
+    public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
     {
-        return _currentWeapon;
+            if (weapon != null)
+            {
+                if (_currentSlot != 0)
+                {
+                    Weapon ThrowWeapon = new Weapon(weapon.WeaponType, _content,
+                        new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+                    EquippedWeapons[_currentSlot] = weapon;
+                    SwitchWeapon(_currentSlot);
+                    Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
+                }
+            }
+            if (cast != null)
+            {
+                CurrentCast = cast;
+            }
+            if (potion != null)
+            {
+                CurrentPotion = potion;
+            }
     }
 
-    public int ValueOfCurrentDrink()
+    public Weapon PickUpWeapon(Weapon weapon)
     {
-        return _currentDrink;
+        /*
+         Gibt die Waffe zurück, die bereits ausgerüstet war.
+         */
+        
+        // Aktuell getragene Waffe zwischenspeichern
+        Weapon throwitem = new Weapon(CurrentWeapon.WeaponType, _content,
+            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        
+        if (weapon != null)
+        {
+            if (_currentSlot != 0)
+            {
+                EquippedWeapons[_currentSlot] = weapon;
+                SwitchWeapon(_currentSlot);
+            }
+        }
+        return throwitem;
     }
     
+    public Cast PickUpCast(Cast cast)
+    {
+        /*
+         Gibt den Cast zurück, der bereits ausgerüsttet war.
+         */
+        
+        // Aktuell ausgerüsteten Zauber zwischenspeichern
+        Cast throwitem = new Cast(CurrentCast.CastType, _content,
+            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Cast);
+        
+        if (cast != null && CurrentCast != null)
+        {
+            CurrentCast = cast;
+        }
+        return throwitem;
+    }
+    
+    public Potion PickUpPotion(Potion potion)
+    {
+        /*
+         Gibt den Trank zurück, der bereits ausgerüsttet war.
+         */
+        
+        // Aktuell ausgerüsteten Trank zwischenspeichern
+        Potion throwitem = new Potion(CurrentPotion.PotionType, _content,
+            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Potion);
+        
+        if (potion != null && CurrentPotion != null)
+        {
+            CurrentPotion = potion;
+        }
+        return throwitem;
+    }
 }

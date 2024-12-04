@@ -1,0 +1,178 @@
+﻿using System;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace Schloss;
+
+public class Weapon : Item
+{
+    public WeaponType WeaponType;
+    public float angle = 0f;
+    public Vector2 position = new Vector2(0, 0);
+    public int _damage;
+    public int _range;
+    public AttackSpeed _attackSpeed;
+
+    public enum AttackSpeed
+    {
+        Fast, Slow, Medium
+    }
+
+    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    {
+        WeaponType = weaponType;
+        ItemType = ItemType.Weapon;
+
+        switch (weaponType)
+        {
+            case WeaponType.None:
+                _damage = 0;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 0;
+                break;
+            case WeaponType.Sword:
+                _damage = 5;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 10;
+                position = new Vector2(48f, 32f);
+                break;
+            case WeaponType.Speer:
+                _damage = 5;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 15;
+                position = new Vector2(80f, 30f);
+                angle = 0.9f;
+                break;
+            case WeaponType.Dagger:
+                _damage = 10;
+                _attackSpeed = AttackSpeed.Fast;
+                _range = 10;
+                position = new Vector2(25f, 25f); 
+                break;
+            case WeaponType.Axe:
+                _damage = 10;
+                _attackSpeed = AttackSpeed.Fast;
+                _range = 100;
+                position = new Vector2(35f, 60f);
+                angle = (float)(1.5*Math.PI);
+                break;
+        }
+
+        ItemTexture = GetWeaponTexture(content);
+    }
+
+    public Texture2D GetWeaponTexture(ContentManager content)
+    {
+        switch (WeaponType)
+        {
+            case WeaponType.Dagger:
+                return content.Load<Texture2D>("weaponDagger");
+            case WeaponType.Speer:
+                return content.Load<Texture2D>("weaponSpeer");
+            case WeaponType.Axe:
+                return content.Load<Texture2D>("weaponAxe");
+            case WeaponType.Sword:
+                return content.Load<Texture2D>("weaponSword");
+            default:
+                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+        }
+    }
+
+    public bool Attack(bool attacking)
+    {
+        switch (WeaponType)
+        {
+            case WeaponType.None:
+                return false;
+            case WeaponType.Sword:
+                return AttackSword(attacking);
+            case WeaponType.Speer:
+                return AttackSpeer(attacking);
+            case WeaponType.Dagger:
+                return AttackDagger(attacking);            
+            case WeaponType.Axe:
+                return AttackAxe(attacking);
+        }
+
+        return false;
+    }
+
+    public bool AttackSword(bool attacking)
+    {
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && angle < 1.0f)
+        {
+            angle += 0.05f;
+            stillAttacking = true;
+        }
+        else if (!attacking && angle > 0f)
+        {
+            angle -= 0.05f;
+
+        }
+
+        position = new Vector2(48f+50*angle, 32f);
+        return stillAttacking;
+    }
+
+    public bool AttackSpeer(bool attacking)
+    {
+
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && position.X < 120f)
+        {
+            position.X += 2f;
+            stillAttacking = true;
+        }
+        else if (!attacking && position.X > 80f)
+        {
+            position.X -= 1.5f;
+
+        }
+        return stillAttacking;
+    }
+    
+    public bool AttackDagger(bool attacking)
+    {
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && angle < 1.0f)
+        {
+            angle += 0.1f;
+            stillAttacking = true;
+        }
+        else if (!attacking && angle > 0f)
+        {
+            angle -= 0.1f;
+
+        }
+
+        position = new Vector2(48f + 80 * angle, 32f);
+        return stillAttacking;
+    }
+
+    public bool AttackAxe(bool attacking)
+    {
+        float speed = 0f;
+        if (_attackSpeed is AttackSpeed.Fast)
+        {
+            speed = (float)(0.05*Math.PI);
+        }
+        bool stillAttacking = false;
+        // change angle and return if still executing an attack
+        if (attacking && angle > 2*Math.PI)
+        {
+            angle = 0;
+
+        }
+        else if (attacking)
+        {
+            angle += speed;
+            stillAttacking = true;
+        }
+        return stillAttacking;    }
+}

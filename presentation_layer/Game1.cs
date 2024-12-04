@@ -1,112 +1,183 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
+using Schloss.logic_layer; // benötigt für AchievementManager
 
 
-
-namespace Schloss;
-
-public class Game1 : Game
+namespace Schloss
 {
-    private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
-
-
-    // Scene and Screens Management
-    private Scenes activeScene;
-    private LevelScene _levelScene; // Das ist der Bildschirm in dem das Level ist und man das Spiel spielt
-    private MainMenuScene _mainMenuScene; // Das ist der Bildschirm in dem das Hauptmenu ist
-    private OptionsMenu _optionsMenu; // Das ist der Bildschirm in dem man verschiede Menus öffnen kann
-
-    private bool spacePressed = false;
-
-
-    public Game1()
+    public class Game1 : Game
     {
-        _graphics = new GraphicsDeviceManager(this);
-        Content.RootDirectory = "Content";
-        IsMouseVisible = true;
-        activeScene =
-            Scenes.MAINMENU; // Bedeutet, dass das erste Menu, wenn man das Spiel startet, das Haupt Menu sein soll
-    }
-
-    protected override void Initialize()
-    {
-        _levelScene = new LevelScene(Content, _spriteBatch, _graphics);
-        _mainMenuScene = new MainMenuScene(Content);
-        base.Initialize();
-    }
-
-    protected override void LoadContent()
-    {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
-    }
-
-    protected override void Update(GameTime gameTime)
-    {
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
-            Keyboard.GetState().IsKeyDown(Keys.Escape))
-            Exit();
-
-        if (_mainMenuScene.sceneChanged == true)
-        {
-            activeScene = Scenes.LEVEL;
-        }
         
-        /*
-        if (Keyboard.GetState().IsKeyDown(Keys.Space) && spacePressed == false)
+        private GraphicsDeviceManager _graphics;
+        private SpriteBatch _spriteBatch;
+        private Song _backgroundMusic;
+
+        private Player _player;
+        private Inventory _inventory;
+
+        private ScenesClass _activeScene;
+        private LevelScene _levelScene;
+        private RoomScene _roomScene;
+        private MainMenuScene _mainMenuScene;
+        private AchievementsScene _achievementsScene;
+        private StatisticsScene _statisticsScene;
+        private OptionsScene _optionsScene;
+        private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
+
+        private AchievementManager _achievementManager;
+
+        public Game1()
         {
-            spacePressed = true;
-            if (activeScene == Scenes.MAINMENU) activeScene = Scenes.LEVEL;
-            else if (activeScene == Scenes.LEVEL) activeScene = Scenes.MAINMENU;
+            _graphics = new GraphicsDeviceManager(this);
+            Content.RootDirectory = "Content";
+            IsMouseVisible = true;
         }
 
-        if (Keyboard.GetState().IsKeyUp(Keys.Space))
+        protected override void Initialize()
         {
-            spacePressed = false;
-        }*/
+            // Spieler anlegen:
+            _player = new Player(4, 1, Content, _graphics);
+            
+            // Inventory anlegen
+            _inventory = new Inventory(Content, _player);
+            
+            // Szenen initialisieren
+            _activeScene = new ScenesClass(Scenes.MAINMENU);
+            _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
+            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
+            _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
+            _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
 
-        switch (activeScene)
-        {
-            case Scenes.MAINMENU:
-                _mainMenuScene.Update();
-                break;
-            case Scenes.OPTIONS:
-                break;
-            case Scenes.LEVEL:
-                _levelScene.Update(gameTime);
-                break;
+            // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
+            _activeScene.activeScene = Scenes.LEVEL;
+            _inGameScene = _levelScene;
+
+            // Achievements initialisieren
+            _achievementManager = new AchievementManager();
+            _achievementManager.InitializeAchievements();
+            base.Initialize();
         }
 
+        protected override void LoadContent()
+        {
+            _spriteBatch = new SpriteBatch(GraphicsDevice);
 
+            // Hintergrundmusik laden
+            _backgroundMusic = Content.Load<Song>("backgroundMusic");
+            MediaPlayer.IsRepeating = true;
+            MediaPlayer.Play(_backgroundMusic);
+        } 
+        protected override void UnloadContent()
+        {
+            // Stellt sicher, dass Musik gestoppt wird, wenn Spiel beendet wird
+            MediaPlayer.Stop();
+            base.UnloadContent();
+        }
+
+        protected override void Update(GameTime gameTime)
+        {
+            // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
+            // Sonst kehren wir ins Hauptmenü zurück.
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
+                Keyboard.GetState().IsKeyDown(Keys.Escape))
+            {
+                switch (_activeScene.activeScene)
+                {
+                    case Scenes.EXIT:
+                        Exit();
+                        break;
+                    default:
+                        _activeScene.activeScene = Scenes.MAINMENU;
+                        break;
+                }
+            }
+
+            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME || _mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            {
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+                _inGameScene = _levelScene;
+            }
+
+            // Szenen updaten
+            switch (_activeScene.activeScene)
+            {
+                case Scenes.MAINMENU:
+                    _mainMenuScene.Update();
+                    break;
+                case Scenes.ACHIEVEMENTS:
+                    _achievementsScene.Update();
+                    break;
+                case Scenes.STATISTICS:
+                    _statisticsScene.Update();
+                    break;
+                case Scenes.OPTIONS:
+                    _optionsScene.Update();
+                    break;
+                case Scenes.LEVEL:
+                case Scenes.ROOM:
+                    _inGameScene.Update(gameTime);
+                    break;
+                case Scenes.EXIT:
+                    Exit(); // Scene.EXIT beendet das Spiel
+                    break;
+            }
+
+            base.Update(gameTime);
+        }
+
+        protected override void Draw(GameTime gameTime)
+        {
+            GraphicsDevice.Clear(Color.CornflowerBlue);
+
+            _spriteBatch.Begin(SpriteSortMode.Deferred,
+                BlendState.AlphaBlend,
+                SamplerState.PointWrap, null, null);
+
+            // Szenen zeichnen
+            switch (_activeScene.activeScene)
+            {
+                case Scenes.MAINMENU:
+                    _mainMenuScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.ACHIEVEMENTS:
+                    _achievementsScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.STATISTICS:
+                    _statisticsScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.OPTIONS:
+                    _optionsScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.LEVEL:
+                case Scenes.ROOM:
+                    _inGameScene.Draw(_spriteBatch);
+                    break;
+            }
+
+            _spriteBatch.End();
+
+            base.Draw(gameTime);
+        }
+
+        public void ChangeScene()
+        {
+            if (_activeScene.activeScene == Scenes.LEVEL)
+            {
+                _roomScene.AdjustWorld(_levelScene);
+                _activeScene.activeScene = Scenes.ROOM;
+                _inGameScene = _roomScene;
+            }
+            else if (_activeScene.activeScene == Scenes.ROOM)
+            {
+                _activeScene.activeScene = Scenes.LEVEL;
+                _inGameScene = _levelScene;
+            }
+        }
     }
-
-
-    protected override void Draw(GameTime gameTime)
-    {
-        GraphicsDevice.Clear(Color.White);
-  
-        _spriteBatch.Begin(SpriteSortMode.Deferred,
-            BlendState.AlphaBlend,
-            SamplerState.PointWrap, null, null);
-
-
-        switch (activeScene)
-        {
-            case Scenes.MAINMENU:
-                _mainMenuScene.Draw(_spriteBatch);
-                break;
-            case Scenes.OPTIONS:
-                break;
-            case Scenes.LEVEL:
-                _levelScene.Draw(_spriteBatch);
-                break;
-        }
-
-        _spriteBatch.End();
-        base.Draw(gameTime);
-    }
-
 }
