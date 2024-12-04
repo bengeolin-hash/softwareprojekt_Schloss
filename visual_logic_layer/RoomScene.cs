@@ -150,7 +150,6 @@ namespace Schloss.visual_logic_layer
                 _itemsToRemoveFromList.Clear();
             });
             
-            
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released)
@@ -163,11 +162,39 @@ namespace Schloss.visual_logic_layer
                 enemy.Update(gameTime, _world);
             }
             
+            // Rechte Maus Taste drücken um Zauber zu werfen
+            HandleMouseInput(mouseState, MouseButton.Left, HandleSpellCasting);            
+            foreach (var enemy in _enemies)
+            {
+                enemy.Update(gameTime, _world);
+            }
+            
+
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime);
         }
 
+        public Vector2 GetPlayerPosition()
+        {
+            return _player.position; // Getter for player position.
+        }
+        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        {
+            List<Enemy> enemiesInRange = new List<Enemy>();
+            
+            foreach (var enemy in _enemies)
+            {
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition);
+                if (distance <= range)
+                {
+                    enemiesInRange.Add(enemy);
+                }
+            }
+
+            return enemiesInRange;
+        }
+        
         public void AdjustWorld(LevelScene levelScene)
         {
             Vector2 v = levelScene.GetDoorPosition();
@@ -203,6 +230,22 @@ namespace Schloss.visual_logic_layer
                         }
                     }
                 }
+            }
+        }
+        
+        
+        // Spell Casting Logic
+        public void HandleSpellCasting()
+        {
+            var currentSpell = _inventory.CurrentCast;
+            if (currentSpell == null || currentSpell.CastType == CastType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+
+            if (currentSpell.canCast)
+            {
+                currentSpell.Attack(this, true);
             }
         }
 
