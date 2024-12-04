@@ -20,6 +20,9 @@ public class Entity : CollidingObject
 
     protected ContentManager Content;
     
+    public int maxLifePoints = 100;
+    public int lifePoints = 100;
+    
     public Vector2 position;
     
     protected GraphicsDeviceManager _graphics;

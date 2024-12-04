@@ -5,9 +5,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Schloss.data_layer;
 using Schloss.logic_layer;
 
-namespace Schloss
+namespace Schloss.visual_logic_layer
 {
     /* RoomScene is a Class for "Nebenräume" that holds their Information and deals with room-logic
      * floor, walls are drawn and enemies, chests are managed here
@@ -16,8 +17,12 @@ namespace Schloss
 
     public class RoomScene : InGameScene
     {
+        private SoundManager _soundManager;
+        public bool EnemysAreAllDead;
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
+        private Player _player;
+        private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
 
         private const int _scale = 5;
         // dimensions of floor
@@ -27,31 +32,30 @@ namespace Schloss
         private int _right = 1000;   // will be adjusted in draw
 
         private Texture2D _background;
-        
 
-        private World _world;
-        Texture2D circleTexture;
+        private Texture2D circleTexture;
 
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
-            : base(content, graphics, mainMenuScene, activeScene, inventory)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+            : base(content, graphics, game, mainMenuScene, inventory, player)
         {
-            _world = new World(Vector2.Zero);
-            
+            _player = player;
             _enemies = new List<Enemy>(4); // number of enemies
             Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
-            _inventory = inventory;
             for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
-            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 0, 0), inventory);   // position and loot of chest as arguments
+            EnemysAreAllDead = false;
+            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 1, 1), inventory);   // position and loot of chest as arguments
+            _allItems = [];
             _door = new Door(content, new Vector2(375, -19 * _scale));
-            _background  = _content.Load<Texture2D>("backgroundTile");
+            _background  = content.Load<Texture2D>("backgroundTile");
+            _soundManager = new SoundManager(content);
             
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
         }
 
-        public World Update(GameTime gameTime)
+        public override void  Update(GameTime gameTime)
         {
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
@@ -63,16 +67,88 @@ namespace Schloss
             if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
                 if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
             if (_world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; /* _player.goLeft = true; */ }
+                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; _player.goLeft = true; }
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; /* _player.goLeft = false; geht nicht -> falscher player */ }
+                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
             
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             if (keyboardState.IsKeyDown(Keys.O)) _chest.ChestOpened = true;
             
             // Wenn Taste 'F' Gedrückt, wird das Item aufgehoben
-            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
-            
+            // Item muss nah genug sein
+            HandleKeyInput(keyboardState, Keys.F, () =>
+            {
+                // Alle Items aus der Truhe (wenn schon gedroppt) der Liste der Items im Raum hinzufügen.
+                _allItems.AddRange(_chest.ReturnListOfItemsDropped());
+                List<Item> _itemsToAddToList = []; // Hier sammeln wir temporär die Items, die in die Liste hinein sollen
+                List<Item> _itemsToRemoveFromList = []; // Hier sammeln wir temporär die Items, die aus der Itemliste entfernt werden
+                // Durch alle Items iterieren, die im Raum liegen
+                foreach (var item in _allItems)
+                {
+                    // Jedes Items bearbeiten
+                    // Abstand prüfen
+                    // Wenn Abstand gering genug, dann Item aufnehmen
+                    float distToWeapon = MathUtils.GetDistance(item.ItemPosition, _world.position + _player.position);
+                    if (_chest != null && _chest.weapon != null)
+                    {
+                        // Item aufheben, wenn Distanz gering genug
+                        switch (item.ItemType)
+                        {
+                            case ItemType.Weapon:
+                                if (distToWeapon <= 80 && item is Weapon weapon)
+                                {
+                                    // Aktuell getragene Waffe hierher zurückgeben
+                                    // und Waffe, die auf dem Boden liegt, ins Inventar geben:
+                                    Weapon checkitemtype = _inventory.PickUpWeapon(weapon); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    Vector2 newposition = new Vector2(_player.position.X - _world.position.X,
+                                        _player.position.Y - _world.position.Y);
+                                    weapon.ItemPosition = newposition; // Position des Items noch fixen (wichtig fürs Malen der Items im Raum)
+                                    if (checkitemtype.WeaponType != WeaponType.None) _itemsToAddToList.Add(checkitemtype); // <-- Waffe rein
+                                    _itemsToRemoveFromList.Add(weapon); // --> Waffe aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
+                                    Console.WriteLine($"Item aufgehoben: {weapon}");
+                                }
+                                break;
+                            case ItemType.Cast:
+                                if (distToWeapon <= 80 && item is Cast cast)
+                                {
+                                    // Aktuell getragenen Zauber hierher zurückgeben
+                                    // und Zauber, die auf dem Boden liegt, ins Inventar geben:
+                                    Cast checkitemtype = _inventory.PickUpCast(cast); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    Vector2 newposition = new Vector2(_player.position.X - _world.position.X,
+                                            _player.position.Y - _world.position.Y);
+                                    cast.ItemPosition = newposition; // Position des Items noch fixen (wichtig fürs Malen der Items im Raum)
+                                    if (checkitemtype.CastType != CastType.None) _itemsToAddToList.Add(checkitemtype); // <-- Zauber rein
+                                    _itemsToRemoveFromList.Add(cast); // --> Zauber aus Raum entfernen (temporär in _itemsToRemoveFromList laden)
+                                    Console.WriteLine($"Item aufgehoben: {cast}");
+                                }
+                                break;
+                            case ItemType.Potion:
+                                if (distToWeapon <= 80 && item is Potion potion)
+                                {
+                                    // Aktuell getragenen Zauber hierher zurückgeben
+                                    // und Zauber, die auf dem Boden liegt, ins Inventar geben:
+                                    Potion checkitemtype = _inventory.PickUpPotion(potion); // Kurz zwischenspeichern, um zu schauen, ob Type None ist
+                                    Vector2 newposition = new Vector2(_player.position.X - _world.position.X,
+                                        _player.position.Y - _world.position.Y);
+                                    potion.ItemPosition = newposition; // Position des Items noch fixen (wichtig fürs Malen der Items im Raum)
+                                    if (checkitemtype.PotionType != PotionType.None) _itemsToAddToList.Add(checkitemtype); // <-- Trank rein
+                                    _itemsToRemoveFromList.Add(potion); // --> Trank aus Raum entfernenwd (temporär in _itemsToRemoveFromList laden)
+                                    Console.WriteLine($"Item aufgehoben: {potion}");
+                                }
+                                break;
+                        }
+                    }
+                }
+                // Itemliste noch leeren/aufräumen
+                foreach (var item in _itemsToRemoveFromList)
+                {
+                    _allItems.Remove(item);
+                }
+                _allItems.AddRange(_itemsToAddToList); // Temporäre Items anhängen
+                // Temporäre Listen leeren
+                _itemsToAddToList.Clear();
+                _itemsToRemoveFromList.Clear();
+            });
             
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
@@ -86,10 +162,43 @@ namespace Schloss
                 enemy.Update(gameTime, _world);
             }
             
+            // Rechte Maus Taste drücken um Zauber zu werfen
+            HandleMouseInput(mouseState, MouseButton.Left, HandleSpellCasting);            
+            foreach (var enemy in _enemies)
+            {
+                enemy.Update(gameTime, _world);
+            }
+            
+
             // Update Chest            
             _chest.Update(_world.position);
+            base.Update(gameTime);
+        }
+
+        public Vector2 GetPlayerPosition()
+        {
+            return _player.position; // Getter for player position.
+        }
+        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        {
+            List<Enemy> enemiesInRange = new List<Enemy>();
             
-            return _world;
+            foreach (var enemy in _enemies)
+            {
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition);
+                if (distance <= range)
+                {
+                    enemiesInRange.Add(enemy);
+                }
+            }
+
+            return enemiesInRange;
+        }
+        
+        public void AdjustWorld(LevelScene levelScene)
+        {
+            Vector2 v = levelScene.GetDoorPosition();
+            _world.position = v + _door.position;
         }
 
         void Attacking()
@@ -104,6 +213,8 @@ namespace Schloss
                 var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
                 if (distance <= _inventory.CurrentWeapon._range)
                 {
+                    // play correct sound
+                    _soundManager.WeaponAttack(_inventory.CurrentWeapon.WeaponType);
                     if (enemy.lifePoints > 0)
                     {
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;
@@ -111,12 +222,34 @@ namespace Schloss
                     else
                     {
                         _enemies.Remove(enemy);
+                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+                        if (_enemies.Count <= 0)
+                        {
+                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+                            _chest.ChestOpened = true;
+                        }
                     }
                 }
             }
         }
+        
+        
+        // Spell Casting Logic
+        public void HandleSpellCasting()
+        {
+            var currentSpell = _inventory.CurrentCast;
+            if (currentSpell == null || currentSpell.CastType == CastType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
 
-        public void Draw(SpriteBatch spriteBatch)
+            if (currentSpell.canCast)
+            {
+                currentSpell.Attack(this, true);
+            }
+        }
+
+        public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
@@ -128,12 +261,32 @@ namespace Schloss
             
             // Draw Chest and all Items it dropped
             _chest.Draw(spriteBatch, _world.position);
+            
+            // Zeichne alle Items, die im Raum liegen
+            if (_allItems != null)
+            {
+                foreach (var item in _allItems)
+                {
+                    if (item is Weapon weapon)
+                    {
+                        spriteBatch.Draw(item.ItemTexture, weapon.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    }
+                    else if (item is Cast cast)
+                    {
+                        spriteBatch.Draw(item.ItemTexture, cast.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    } else if (item is Potion potion)
+                    {
+                        spriteBatch.Draw(item.ItemTexture, potion.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    }
+                }
+            }
 
             if (_player.attacking == true)
             {
                 spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2, _graphics.PreferredBackBufferHeight / 2), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
             }
-            
+            // call draw of inGameSCene, draws player, inventory, etc.
+            base.Draw(spriteBatch);
         }
 
         // helper function for DrawFloor

@@ -4,10 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Schloss.data_layer;
 using Schloss.logic_layer;
 
 
@@ -30,16 +32,14 @@ namespace Schloss
     public class InGameScene : InputHandler
     {
         protected Inventory _inventory;
-        protected Floor floor;
         protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
-        protected Texture2D _backgroundTexture;
         protected Player _player;
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
-        protected Texture2D _doorTexture;
+        private SoundManager _soundManager;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -54,19 +54,18 @@ namespace Schloss
         protected Texture2D _upRight;
 
         private const string PATH = "savedData.json";
-        protected SavedData _savedData;
+        private SavedData _savedData;
 
-        protected ContentManager _content;
-        protected Texture2D _tutorialOverlay;
+        private ContentManager _content;
 
         private Song swordHit;
         private Song gunShot;
         private Song collision;
 
-        private World _world;
+        protected World _world;
         
         // Szenen wechsel
-        public ScenesClass _activeScene;
+        private Game1 _game;
         
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
@@ -74,22 +73,27 @@ namespace Schloss
         private int minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
+        
+        // Für lebensanzeige
+        Texture2D whitePixel;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, ScenesClass activeScene, Inventory inventory)
+
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
-            _activeScene = activeScene;
+            _game = game;
+            _savedData = Load();
+            _soundManager = new SoundManager(_content);
 
-            _world = new World(new(Load().X_position, Load().Y_position));
-
+            if (_savedData != null)
+            {
+                _world = new World(new Vector2 (_savedData.X_position, _savedData.Y_position));
+            }
             // Initialisierung von Content und Assets
-            _backgroundTexture = _content.Load<Texture2D>("background");
             _keysTexture = _content.Load<Texture2D>("keys");
-            _tutorialOverlay = _content.Load<Texture2D>("Tutorial");
             font = _content.Load<SpriteFont>("font");
-            _doorTexture = _content.Load<Texture2D>("door");
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
             _smallDown = content.Load<Texture2D>("WallSprites/smallDown");
@@ -102,45 +106,26 @@ namespace Schloss
             _upLeft = content.Load<Texture2D>("WallSprites/upLeft");
             _upRight = content.Load<Texture2D>("WallSprites/upRight");
 
-            // Sound laden
-            swordHit = _content.Load<Song>("sword");
-            gunShot = _content.Load<Song>("shot1");
-            collision = _content.Load<Song>("collision2");
+            // Sound laden (used here: swordHit, gunShot, collision
+            swordHit = _content.Load<Song>("footstep_normal");
+            gunShot = _content.Load<Song>("footstep_normal");
+            collision = _content.Load<Song>("footstep_normal");
 
             // Spieler und Welt initialisieren
-            _player = new Player(4, 1, content, graphics);
-            floor = new Floor(10, _backgroundTexture);
+            _player = player;
             _inventory = inventory;
-            _allItems = [];
+            _allItems = [];       
             
-            _savedData = Load();
+            // Weißes Pixel erstellen
+            whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+            whitePixel.SetData(new[] { Color.White });
         }
 
-        public void Update(Scenes scenes, GameTime gameTime, LevelScene levelScene, RoomScene roomScene)
+        public virtual void Update(GameTime gameTime)
         {
             // Aktualisiere den Spieler
             _player.Update(gameTime);
-            InGameScene realScene = this;       // "this" is neither roomScene nor levelScene but we need them to change scene (via door)
-            switch (scenes)
-            {
-                case Scenes.LEVEL:
-                    _world = levelScene.Update(gameTime);
-                    realScene = levelScene;
-                    break;
-                case Scenes.ROOM:
-                    _world = roomScene.Update(gameTime);
-                    realScene = roomScene;
-                    break;
-            }
-
-            Input(realScene);
-        }
-
-        private void Input(InGameScene realScene)
-        {
             var keyboardState = Keyboard.GetState();
-            
-
             //attack-mode
             if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
             
@@ -152,44 +137,40 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
 
             // Gegenstände aufnehmen
-            HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
+            // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
             
             // zwischen Level und Room wechseln
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
-            
-            // zwischen Level und Room wechseln
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene(realScene));
-            
         }
+
 // demo use only. swiching through all weapons with "Z" 
         protected void CreateExampleItem()
         {
-            
             if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
             {
-                Console.Write("Sword switched to Dagger");
+                Console.WriteLine("Sword switched to Dagger");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
             {
-                Console.Write("Dagger switched to Axe");
+                Console.WriteLine("Dagger switched to Axe");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
             {
-                Console.Write("Axe switched to Speer");
+                Console.WriteLine("Axe switched to Speer");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
             {
-                Console.Write("Speer switched to Sword");
+                Console.WriteLine("Speer switched to Sword");
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }            
@@ -197,7 +178,8 @@ namespace Schloss
             {
                 _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }        }
+            }
+        }
         
         protected void PickUpItem()
         {
@@ -218,40 +200,27 @@ namespace Schloss
 
         }
 
-        void ChangeScene(InGameScene realScene)
+        private void ChangeScene()
         {
             /* check if player and door overlap for this we need to do:
              * 1: use realScene to access correct door and correct world.position
              * 2: transfer _doors Rectancle in same Coordinatespace as player
              * 3: for this copy of r is needed to be modified without changing the original
              */
-            Rectangle r = realScene._door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int) _world.position.X,
-                r.Y - (int) _world.position.Y, r.Width, r.Height);
-            bool isColliding = CollisonManager.CheckCollisionRectangle(re, _player.getBoundingBox());
-            
-            if (_activeScene.activeScene == Scenes.LEVEL && isColliding)
+            Rectangle r = _door.getBoundingBox();
+            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
+                r.Y - (int)_world.position.Y, r.Width, r.Height);
+            Rectangle pr = _player.getBoundingBox();
+            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+            if (isColliding)
             {
-                _activeScene.activeScene = Scenes.ROOM;
-            }
-            else if (_activeScene.activeScene == Scenes.ROOM && isColliding)
-            {
-                _activeScene.activeScene = Scenes.LEVEL;
+                _soundManager.PlaySound("door");
+                _game.ChangeScene();
             }
         }
-        
-        public void Draw(Scenes scene, SpriteBatch spriteBatch, LevelScene levelScene, RoomScene roomScene)
-        {
-            switch (scene)
-            {
-                case Scenes.LEVEL:
-                    levelScene.Draw(spriteBatch);
-                    break;
-                case Scenes.ROOM:
-                    roomScene.Draw(spriteBatch);
-                    break;
-            }
-            
+
+        public virtual void Draw(SpriteBatch spriteBatch)
+        {   
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             
@@ -264,10 +233,12 @@ namespace Schloss
         {
             // Zeichne alle Items
             if (_allItems != null)
+            {
                 foreach (var item in _allItems)
                 {
                     spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
                 }
+            }
         }
         
         private void DrawInventory(SpriteBatch spriteBatch)
@@ -281,9 +252,36 @@ namespace Schloss
         }
         
         
-        private void DrawHud(SpriteBatch spriteBatch)
+        private void DrawHud(SpriteBatch spriteBatch) 
         {
+            Vector2 sliderPosition = new Vector2(20, 30); // Abstand von 20 Pixeln von links und oben
+
+            // Hintergrundbalken (grau)
+            Rectangle backgroundRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, 200, 20);
+            spriteBatch.Draw(whitePixel, backgroundRect, Color.Gray);
+            
+            // Lebensbalken (grün)
+            int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
+            Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
+            spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
+            
+            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
+
             // Zeichne HUD-Elemente (Waffen, Schlüssel)
+            
+            // Keys (oben rechts)
+            spriteBatch.Draw(_keysTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Cast (unten links)
+            spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
+                new Vector2(0, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Cast (unten links)
+            spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
+                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 32, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+            // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
                 Vector2 textSize = font.MeasureString(_inventory._currentSlot.ToString());
@@ -297,11 +295,14 @@ namespace Schloss
                 spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
                     new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64),
                     null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                // Anzahl der Schlüssel oben rechts hinmalen.
+                spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
+                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
+                        30 + textSize.Y // 10px margin from the bottom
+                    )
+                    , Color.White);
             }
             
-            spriteBatch.Draw(_keysTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
         }
 
 
@@ -347,6 +348,11 @@ namespace Schloss
                 return Load();
             }
         }
+
+        protected void terminateCurrentGame()
+        {
+            this.Reset();
+        }
         
         public void LoadOrResetFunction()
         {
@@ -356,6 +362,7 @@ namespace Schloss
                 case MainMenuChoice.LOADGAME:
                     _savedData = Load();
                     Console.WriteLine($"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
+                    
                     _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                     break;
                 case MainMenuChoice.NEWGAME:

@@ -14,8 +14,9 @@ public class Enemy : Entity
     // int _enemyType;
     private int framesPerX = 0;
     private int framesPerY = 0;
-    
-    public int lifePoints = 100;
+    public bool IsFrozen = false;
+    public float MaxFrozenFrames = 5f;
+    public float FrozenFrames = 0f;
 
     public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
         base( 4, 1, content,graphics)
