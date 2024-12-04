@@ -321,7 +321,7 @@ namespace Schloss
         
         // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
         // TODO: Diese Funktion noch auf das Zurücksetzen aller Daten erweitern
-        protected void Reset()
+        public void Reset()
         {
             _savedData ??= new SavedData();
 

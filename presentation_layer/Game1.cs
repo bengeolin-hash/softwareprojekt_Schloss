@@ -102,10 +102,15 @@ namespace Schloss
                 }
             }
 
-            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME || _mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
             {
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
                 _inGameScene = _levelScene;
+                if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
+                {
+                    _inGameScene.Reset();
+                }
+                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
 
             // Szenen updaten
