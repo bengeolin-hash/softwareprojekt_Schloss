@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -32,14 +34,27 @@ namespace Schloss
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
 
         private AchievementManager _achievementManager;
+        
+        SavedOptionsData _optionsData;
+        private const string PATH = "savedOptionsData.json";
 
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            //_graphics.IsFullScreen = true;
             
+            // Load Fullscreen option
+            if (File.Exists(PATH))
+            {
+                var fileContents = File.ReadAllText(PATH);
+                _optionsData = JsonSerializer.Deserialize<SavedOptionsData>(fileContents);
+            }
+            else
+            {
+                _optionsData = new SavedOptionsData();
+            }
+            _graphics.IsFullScreen = _optionsData.fullScreen;
         }
 
         protected override void Initialize()
