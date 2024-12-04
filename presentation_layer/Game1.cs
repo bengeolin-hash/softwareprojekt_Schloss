@@ -28,12 +28,8 @@ namespace Schloss
         private AchievementsScene _achievementsScene;
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
-<<<<<<< HEAD
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
 
-=======
-        private InGameScene _inGameScene;
->>>>>>> a437df47689cea25cce179c372afe5b64db5d663
         private AchievementManager _achievementManager;
 
         public Game1()
@@ -64,12 +60,8 @@ namespace Schloss
 
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
-<<<<<<< HEAD
             _inGameScene = _levelScene;
 
-=======
-            
->>>>>>> a437df47689cea25cce179c372afe5b64db5d663
             // Achievements initialisieren
             _achievementManager = new AchievementManager();
             _achievementManager.InitializeAchievements();
