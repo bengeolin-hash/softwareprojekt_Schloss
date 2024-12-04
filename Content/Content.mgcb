@@ -308,29 +308,35 @@
 /processorParam:TextureFormat=Color
 /build:Projektil.png
 
-#begin Sounds/backgroundMusic.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/backgroundMusic.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/backgroundMusic.mp3
+/build:Sounds/backgroundMusic.wav
 
-#begin Sounds/backgroundSound.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/backgroundSound.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/backgroundSound.mp3
+/build:Sounds/backgroundSound.wav
 
-#begin Sounds/dagger.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/dagger.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/dagger.mp3
+/build:Sounds/dagger.wav
 
-#begin Sounds/door.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/door.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/door.mp3
+/build:Sounds/door.wav
+
+#begin Sounds/footstep_normal.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Sounds/footstep_normal.wav
 
 #begin Sounds/Footsteps.wav
 /importer:WavImporter
@@ -338,11 +344,11 @@
 /processorParam:Quality=Best
 /build:Sounds/Footsteps.wav
 
-#begin Sounds/ice.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/ice.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/ice.mp3
+/build:Sounds/ice.wav
 
 #begin Sounds/MagicProjectile.wav
 /importer:WavImporter
@@ -356,29 +362,29 @@
 /processorParam:Quality=Best
 /build:Sounds/openDoor.wav
 
-#begin Sounds/shot1.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/shot1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/shot1.mp3
+/build:Sounds/shot1.wav
 
-#begin Sounds/speer.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/speer.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/speer.mp3
+/build:Sounds/speer.wav
 
-#begin Sounds/sword.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/sword.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/sword.mp3
+/build:Sounds/sword.wav
 
-#begin Sounds/vidGameShot.mp3
-/importer:Mp3Importer
-/processor:SongProcessor
+#begin Sounds/vidGameShot.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:Sounds/vidGameShot.mp3
+/build:Sounds/vidGameShot.wav
 
 #begin Start_Button_Placeholder.jpg
 /importer:TextureImporter

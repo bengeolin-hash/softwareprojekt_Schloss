@@ -11,13 +11,18 @@ public class SoundManager
     private ContentManager _content;
     private Dictionary<string, SoundEffect> _soundEffects;
 
-    public void Initialize(ContentManager content)
+    public SoundManager(ContentManager content)
     {
         _content = content;
         _soundEffects = new Dictionary<string, SoundEffect>
         {
-            { "door", _content.Load<SoundEffect>("Sounds/door.mp3") },
-            { "sword", _content.Load<SoundEffect>("Sounds/sword.mp3") },
+            { "door", _content.Load<SoundEffect>("Sounds/door") },
+            { "sword", _content.Load<SoundEffect>("Sounds/sword") },
+            { "dagger", _content.Load<SoundEffect>("Sounds/dagger") },
+            { "speer", _content.Load<SoundEffect>("Sounds/speer") },
+            { "ice", _content.Load<SoundEffect>("Sounds/ice") },
+            { "steps", _content.Load<SoundEffect>("Sounds/footstep_normal") },
+            { "shot", _content.Load<SoundEffect>("Sounds/shot1") }
         };
     }
 
@@ -35,5 +40,26 @@ public class SoundManager
     {
         var sound = GetSound(name);
         sound.Play();
+    }
+
+    public void WeaponAttack(WeaponType weaponType)
+    {
+        switch (weaponType)
+        {
+            case WeaponType.None:
+                break;
+            case WeaponType.Sword:
+                PlaySound("sword");
+                break;
+            case WeaponType.Speer:
+                PlaySound("speer");
+                break;
+            case WeaponType.Dagger:
+                PlaySound("dagger");
+                break;
+            case WeaponType.Axe:
+                PlaySound("dagger");
+                break;
+        }
     }
 }

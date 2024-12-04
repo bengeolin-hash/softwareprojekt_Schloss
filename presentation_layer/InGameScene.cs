@@ -78,14 +78,14 @@ namespace Schloss
         Texture2D whitePixel;
 
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, SoundManager soundManager)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _game = game;
             _savedData = Load();
-            _soundManager = soundManager;
+            _soundManager = new SoundManager(_content);
 
             if (_savedData != null)
             {
@@ -212,7 +212,11 @@ namespace Schloss
                 r.Y - (int)_world.position.Y, r.Width, r.Height);
             Rectangle pr = _player.getBoundingBox();
             bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
-            if (isColliding) _game.ChangeScene();
+            if (isColliding)
+            {
+                _soundManager.PlaySound("door");
+                _game.ChangeScene();
+            }
         }
 
         public virtual void Draw(SpriteBatch spriteBatch)
