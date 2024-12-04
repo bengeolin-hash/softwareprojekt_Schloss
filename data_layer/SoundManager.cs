@@ -21,6 +21,7 @@ public class SoundManager
             { "dagger", _content.Load<SoundEffect>("Sounds/dagger") },
             { "speer", _content.Load<SoundEffect>("Sounds/speer") },
             { "ice", _content.Load<SoundEffect>("Sounds/ice") },
+            { "fire", _content.Load<SoundEffect>("Sounds/fire") },
             { "steps", _content.Load<SoundEffect>("Sounds/footstep_normal") },
             { "shot", _content.Load<SoundEffect>("Sounds/shot1") }
         };
@@ -62,4 +63,5 @@ public class SoundManager
                 break;
         }
     }
+    
 }

@@ -332,6 +332,12 @@
 /processorParam:Quality=Best
 /build:Sounds/door.wav
 
+#begin Sounds/fire.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Sounds/fire.wav
+
 #begin Sounds/footstep_normal.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor

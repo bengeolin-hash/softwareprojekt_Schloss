@@ -8,6 +8,7 @@ namespace Schloss
     public class Player : Entity
     {
         public bool attacking = false;
+        public bool walking = false;
         public Player(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics) : base(frameColumns,
             frameRows, content, graphics)
         {

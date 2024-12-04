@@ -37,6 +37,7 @@ namespace Schloss
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+            //_graphics.IsFullScreen = true;
             
         }
 

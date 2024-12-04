@@ -12,9 +12,8 @@
       <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data_layer/SoundManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/SoundManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentation_layer/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/visual_logic_layer/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/visual_logic_layer/LevelScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/visual_logic_layer/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/visual_logic_layer/RoomScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visual_logic_layer/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/visual_logic_layer/Player.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
