@@ -13,7 +13,6 @@ public class Potion : Item
     public Vector2 position = new Vector2(0, 0);
     public int _damage;
     public int _range;
-    public int _coolDownTime = 3;
 
     public enum AttackSpeed
     {
@@ -36,21 +35,6 @@ public class Potion : Item
                 _range = 10;
                 position = new Vector2(48f, 32f);
                 break;
-            case PotionType.Flame:
-                _damage = 5;
-                _range = 10;
-                position = new Vector2(48f, 32f);
-                break;
-            case PotionType.Ice:
-                _damage = 5;
-                _range = 10;
-                position = new Vector2(48f, 32f);
-                break;
-            case PotionType.BloodThirst:
-                _damage = 5;
-                _range = 10;
-                position = new Vector2(48f, 32f);
-                break;
         }
 
         ItemTexture = GetPotionTexture(content);
@@ -62,35 +46,20 @@ public class Potion : Item
         {
             case PotionType.Healing:
                 return content.Load<Texture2D>("potionHealing");
-            case PotionType.Flame:
-                return content.Load<Texture2D>("potionFlame");
-            case PotionType.Ice:
-                return content.Load<Texture2D>("potionIce");
-            case PotionType.BloodThirst:
-                return content.Load<Texture2D>("potionBloodThirst");
             default:
                 return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 
-    public void UseHealing()
+    public void UseHealing(Player player)
     {
         // Healing the player
-        // ...
-    }
+        player.lifePoints += 20;
 
-    public void UseFlame()
-    {
-        // Burn all the Enemies in range
-    }
-
-    public void UseIce()
-    {
-        // Freeze all Enemies in range
-    }
-
-    public void UseBloodThirst()
-    {
-        // 
+        if (player.lifePoints > player.maxLifePoints)
+        {
+            player.lifePoints = player.maxLifePoints;
+        }
+        
     }
 }

@@ -14,6 +14,9 @@ public class Cast : Item
     public int _damage;
     public int _range;
     public AttackSpeed _attackSpeed;
+    public int _coolDownTime = 3;
+    public bool canCast = true;     // indicates whether the Spell is ready to be cast after the cool down.
+    
 
     public enum AttackSpeed
     {
@@ -33,7 +36,7 @@ public class Cast : Item
                 _range = 0;
                 break;
             case CastType.Fire:
-                _damage = 5;
+                _damage = 100;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 10;
                 position = new Vector2(48f, 32f);
@@ -63,24 +66,24 @@ public class Cast : Item
             case CastType.Fire:
                 return content.Load<Texture2D>("Projektil");
             case CastType.Ice:
-                return content.Load<Texture2D>("Projektil");
+                return content.Load<Texture2D>("castIce");
             case CastType.Ghost:
                 return content.Load<Texture2D>("Projektil");
             default:
                 return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
-
-    public bool Attack(bool attacking)
+    
+    public bool Attack(RoomScene roomScene, bool attacking)
     {
         switch (CastType)
         {
             case CastType.None:
                 return false;
             case CastType.Fire:
-                return AttackFire(attacking);
+                return AttackFire(roomScene, attacking);
             case CastType.Ice:
-                return AttackIce(attacking);
+                return AttackIce(roomScene, attacking);
             case CastType.Ghost:
                 return AttackGhost(attacking);
         }
@@ -88,80 +91,50 @@ public class Cast : Item
         return false;
     }
 
-    public bool AttackFire(bool attacking)
+    public bool AttackFire(RoomScene roomScene, bool attacking)
     {
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && angle < 1.0f)
-        {
-            angle += 0.05f;
-            stillAttacking = true;
-        }
-        else if (!attacking && angle > 0f)
-        {
-            angle -= 0.05f;
+        if (!attacking) return false;
+        
+        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
 
+        foreach (var enemy in enemiesInRange)
+        {
+            enemy.lifePoints -= _damage;
+            Console.WriteLine($"Enemy at {enemy.position} took {_damage} flame damage!");
         }
 
-        position = new Vector2(48f+50*angle, 32f);
-        return stillAttacking;
+        return true;
     }
 
-    public bool AttackIce(bool attacking)
+    public bool AttackIce(RoomScene roomScene, bool attacking)
     {
+        if (!attacking) return false;
 
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && position.X < 120f)
-        {
-            position.X += 2f;
-            stillAttacking = true;
-        }
-        else if (!attacking && position.X > 80f)
-        {
-            position.X -= 1.5f;
+        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
 
+        if (enemiesInRange.Count == 0)
+        {
+            Console.WriteLine("No enemies in range to freeze.");
+            return false;
         }
-        return stillAttacking;
+
+        /*
+        foreach (var enemy in enemiesInRange)
+        {
+            if (!enemy.IsFrozen) // Check if enemy is already frozen
+            {
+                roomScene.FrozenEnemies[enemy] = 5f; // Freeze for 5 seconds
+                Console.WriteLine($"Enemy at {enemy.position} is now frozen!");
+            }
+        } 
+        */
+
+        return true;
     }
     
     public bool AttackGhost(bool attacking)
     {
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && angle < 1.0f)
-        {
-            angle += 0.1f;
-            stillAttacking = true;
-        }
-        else if (!attacking && angle > 0f)
-        {
-            angle -= 0.1f;
-
-        }
-
-        position = new Vector2(48f + 80 * angle, 32f);
-        return stillAttacking;
+        // erhöht die Krit der Waffe
+        return true;
     }
-
-    public bool AttackAxe(bool attacking)
-    {
-        float speed = 0f;
-        if (_attackSpeed is AttackSpeed.Fast)
-        {
-            speed = (float)(0.05*Math.PI);
-        }
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && angle > 2*Math.PI)
-        {
-            angle = 0;
-
-        }
-        else if (attacking)
-        {
-            angle += speed;
-            stillAttacking = true;
-        }
-        return stillAttacking;    }
 }

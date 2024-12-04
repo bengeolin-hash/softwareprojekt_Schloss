@@ -45,6 +45,7 @@ public class Inventory
     // Von außen erreichbar:
     public int countOfCurrentKeys;
     public List<Weapon> EquippedWeapons;
+    public List <Cast> EquippedCasts;
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
@@ -95,6 +96,14 @@ public class Inventory
         _currentSlot = slot;
         CurrentWeapon = EquippedWeapons[slot];
         Console.WriteLine("Current Weapon: " + CurrentWeapon.WeaponType);
+    }
+
+    public void SwitchCast(int slot)
+    {
+        if (slot > inventorySlots) return;
+        _currentSlot = slot;
+        CurrentCast = EquippedCasts[slot];
+        Console.WriteLine("Current Cast: " + CurrentCast.CastType);
     }
 
     public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
