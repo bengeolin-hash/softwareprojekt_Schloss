@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework.Content;
+using Schloss.visual_logic_layer;
 using Rectangle = System.Drawing.Rectangle;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
@@ -21,11 +22,17 @@ public class OptionsScene
     
     private Texture2D _OptionsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
-
-    public void Update()
-    {
-        // ...
-    }
+    
+    private Button fullscreenButton;
+    
+    private Texture2D buttonTexture;
+    
+    MouseState prevMouseState;
+    
+    SavedOptionsData _optionsData;
+    private const string PATH = "savedOptionsData.json";
+    
+    public bool fullscreen = false;
     
     public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
@@ -45,10 +52,50 @@ public class OptionsScene
             _stretchBackgroundBy = 1;
         }
 
+
+        buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
+        fullscreenButton = new Button("Vollbidschirm", buttonTexture, new Vector2(100, 100),
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.2f, () =>
+            {
+                ChangeFullscreenState();
+            });
+        
+        prevMouseState = Mouse.GetState();
+    }
+
+    public void Update()
+    {
+        var mouseState = Mouse.GetState();
+        
+        fullscreenButton.Update(mouseState, prevMouseState);
+        
+        // Nur aktualisieren, wenn sich der Zustand verändert hat
+        if (mouseState != prevMouseState)
+        {
+            prevMouseState = mouseState;
+        }
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_OptionsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        fullscreenButton.Draw(spriteBatch);
+    }
+    
+    private void ChangeFullscreenState()
+    {
+        _optionsData ??= new SavedOptionsData();
+
+        _optionsData.fullScreen = _graphics.IsFullScreen switch
+        {
+            true => false,
+            false => true
+        };
+        
+        _graphics.IsFullScreen = _optionsData.fullScreen;
+        _graphics.ApplyChanges();
+            
+        var serializedData = JsonSerializer.Serialize(_optionsData);
+        File.WriteAllText(PATH, serializedData); 
     }
 }
