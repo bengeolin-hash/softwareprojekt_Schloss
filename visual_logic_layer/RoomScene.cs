@@ -38,8 +38,8 @@ namespace Schloss.visual_logic_layer
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
-            : base(content, graphics, game, mainMenuScene, inventory, player)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
+            : base(content, graphics, game, mainMenuScene, inventory, player, trude)
         {
             _player = player;
             _enemies = new List<Enemy>(4); // number of enemies

@@ -1,0 +1,120 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Schloss.logic_layer;
+
+namespace Schloss;
+
+public class TrudeElternklasse : CollidingObject
+{
+    public EntityType Type { get; set; }         // e g "player" "enemy" "weapon"
+    public Texture2D SpriteSheet;
+    protected int frameWidth;
+    protected int frameHeight;
+    protected int currentFrame;           // aktueller Frame
+    protected double timeCounter;         // Zeit f�r den Frame wechsel
+    protected double frameRate = 0.5;     // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
+    protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
+    public bool goLeft = false;           // flip sprite if true
+    protected const int scale = 5;        // skalierung
+    protected const int scaleTrude = 10;   // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
+
+    protected ContentManager Content;
+    
+    public int maxLifePoints = 100;
+    public int lifePoints = 100;
+    
+    public Vector2 position;
+    
+    protected GraphicsDeviceManager _graphics;
+    protected const int RectangleSize = 50;
+
+    protected int frameColumns;
+    protected int frameRows;
+    
+    public TrudeElternklasse(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics)
+    {
+        this.frameColumns = frameColumns;
+        this.frameRows = frameRows;
+
+        Content = content;
+        _graphics = graphics;
+    }
+
+    protected void Initialize()
+    {
+        frameWidth = SpriteSheet.Width / frameColumns;
+        frameHeight = SpriteSheet.Height / frameRows;
+        totalFrames = frameColumns * frameRows;
+    }
+    
+    public void Update(GameTime gameTime)
+    {
+        // Zeit f�r das n�chste Frame-Update berechnen
+        timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+        if (timeCounter > frameRate)
+        {
+            currentFrame++;             // n�chster Frame
+            timeCounter -= frameRate;   // Zeit zur�cksetzen
+
+            if (currentFrame >= totalFrames)    // Zur�ck zum Anfang wenn Frames durch sind
+                currentFrame = 0;
+        }
+    }
+    
+    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
+    {
+        int columns = SpriteSheet.Width / frameWidth;
+        int row = currentFrame / columns;
+        int column = currentFrame % columns;
+
+        // bereich f�r aktuellen Frame berechnen
+        Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+
+        if (Type == EntityType.Enemy)
+        {
+            spriteBatch.Draw(SpriteSheet,
+                position - worldPosition,
+                sourceRectangle,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                scale,
+                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                0f);
+
+        } else if (Type == EntityType.Player)
+        {
+            spriteBatch.Draw(SpriteSheet,
+                position,
+                sourceRectangle,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                scale,
+                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                0f);
+
+        } else if (Type == EntityType.Trude)
+        {
+            spriteBatch.Draw(SpriteSheet,
+                position - worldPosition,
+                sourceRectangle,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                scaleTrude,
+                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                0f);
+
+        }
+        
+
+
+    }
+
+    public Rectangle getBoundingBox()
+    {
+        return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
+    }
+}

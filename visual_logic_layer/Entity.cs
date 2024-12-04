@@ -83,8 +83,7 @@ public class Entity : CollidingObject
                 goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                 0f);
 
-        }
-        else if (Type == EntityType.Player)
+        } else if (Type == EntityType.Player)
         {
             spriteBatch.Draw(SpriteSheet,
                 position,
@@ -97,9 +96,6 @@ public class Entity : CollidingObject
                 0f);
 
         }
-        
-
-
     }
 
     public Rectangle getBoundingBox()

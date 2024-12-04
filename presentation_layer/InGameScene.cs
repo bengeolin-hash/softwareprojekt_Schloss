@@ -14,7 +14,7 @@ using Schloss.logic_layer;
 
 
 
-namespace Schloss
+namespace Schloss.visual_logic_layer
 {
     /*
      * InGameScene ist eine Oberklasse für die LevelScene und die RoomScene und beinhaltet Variablen und Methoden die bei
@@ -36,6 +36,7 @@ namespace Schloss
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
         protected Player _player;
+        protected Trude _trude;
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
@@ -78,7 +79,7 @@ namespace Schloss
         Texture2D whitePixel;
 
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
             _content = content;
             _graphics = graphics;
@@ -113,6 +114,7 @@ namespace Schloss
 
             // Spieler und Welt initialisieren
             _player = player;
+            _trude = trude;
             _inventory = inventory;
             _allItems = [];       
             
@@ -128,6 +130,9 @@ namespace Schloss
             var keyboardState = Keyboard.GetState();
             //attack-mode
             if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            
+            // Aktualisiere Trude
+            _trude.Update(gameTime);
             
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
@@ -223,6 +228,7 @@ namespace Schloss
         {   
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
+            _trude.Draw(spriteBatch, _world.position);
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
@@ -264,8 +270,20 @@ namespace Schloss
             int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
             Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
-            
+
+            // Lebensbalken Text Player
             spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
+            
+            // Tude: Hintergrundbalken (grau)
+            Rectangle backgroundRectTrude = new Rectangle((int)_trude.position.X - (int)_world.position.X, (int)_trude.position.Y - (int)_world.position.Y, 200, 20);
+            spriteBatch.Draw(whitePixel, backgroundRectTrude, Color.Gray);
+            // Tude: Lebensbalken (rot)
+            int lifeBarWidthTrude = (int)(200 * ((float)_trude.lifePoints / _trude.maxLifePoints)); // Breite basierend auf Lebenspunkten
+            Rectangle lifeBarRectTrude = new Rectangle((int)_trude.position.X - (int)_world.position.X, (int)_trude.position.Y - (int)_world.position.Y, lifeBarWidthTrude, 20);
+            spriteBatch.Draw(whitePixel, lifeBarRectTrude, Color.Red);
+            // Trude: Lebensbalken Text
+            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
+
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel)
             
