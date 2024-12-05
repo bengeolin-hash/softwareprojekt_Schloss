@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -78,9 +79,41 @@ public class Trude : CollidingObject
         frameHeight = SpriteSheetStanding.Height / frameRows;
         totalFrames = frameColumns * frameRows;
     }
+
+    public void SetLifepoints(int points)
+    {
+        /*
+         Verrechnet Trudes Lebenspunkte mit dem eingegebenen Wert.
+         -50 zieht 50 Punkte ab
+         80 addiert 80 Punkte hinzu
+         */
+        
+        // Falls ein Überlauf stattfinden sollte, wird stattdessen nur das Maximum erreicht.
+        if ((lifePoints + points) >= maxLifePoints)
+        {
+            lifePoints = maxLifePoints;
+        } else if ((lifePoints + points) <= maxLifePoints)
+        {
+            lifePoints = 0;
+        } else
+        {
+            lifePoints += points;
+        }
+    }
     
     public void Update(GameTime gameTime)
     {
+
+        // Wenn Leben aufgebraucht, dann in den K.O Stand setzen:
+        if (lifePoints <= 0)
+        {
+            _trudeState = TrudeState.KO;
+        }
+        else
+        {
+            _trudeState = TrudeState.STANDING;
+        }
+        
         switch (_trudeState)
         {
             case TrudeState.STANDING:
@@ -95,7 +128,6 @@ public class Trude : CollidingObject
                     if (currentFrame >= totalFrames)
                     {
                         currentFrame = 0;
-                        _trudeState = TrudeState.WALKING;
                     }
                 }
                 break;
@@ -111,7 +143,6 @@ public class Trude : CollidingObject
                     if (currentFrame >= totalFrames)
                     {
                         currentFrame = 0;
-                        _trudeState = TrudeState.KO;
                     }
                 }
                 break;
@@ -127,7 +158,6 @@ public class Trude : CollidingObject
                     if (currentFrame >= totalFrames)
                     {
                         currentFrame = 0;
-                        _trudeState = TrudeState.ATTACKING;
                     }
                 }
                 break;
@@ -143,7 +173,6 @@ public class Trude : CollidingObject
                     if (currentFrame >= totalFrames)
                     {
                         currentFrame = 0;
-                        _trudeState = TrudeState.STANDING;
                     }
                 }
                 break;
