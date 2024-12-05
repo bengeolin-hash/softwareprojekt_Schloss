@@ -1,120 +1,163 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Schloss.logic_layer;
+using Schloss.visual_logic_layer;
 
 namespace Schloss;
 
-public class TrudeElternklasse : CollidingObject
+public class Trude : CollidingObject
 {
-    public EntityType Type { get; set; }         // e g "player" "enemy" "weapon"
-    public Texture2D SpriteSheet;
+    
+    public EntityType Type { get; set; }
+    protected ContentManager Content;
+    public Texture2D SpriteSheetStanding;
+    public Texture2D SpriteSheetWalking;
+    public Texture2D SpriteSheetKO;
+    protected GraphicsDeviceManager _graphics;
+    
     protected int frameWidth;
     protected int frameHeight;
-    protected int currentFrame;           // aktueller Frame
-    protected double timeCounter;         // Zeit f�r den Frame wechsel
-    protected double frameRate = 0.5;     // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
-    protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
-    public bool goLeft = false;           // flip sprite if true
-    protected const int scale = 5;        // skalierung
-    protected const int scaleTrude = 10;   // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
-
-    protected ContentManager Content;
+    protected int currentFrame; // aktueller Frame
+    protected double timeCounter; // Zeit für den Frame wechseln
+    protected double frameRate = 0.5; // Sekunden pro Frame
+    protected int totalFrames; // Gesamtzahl der Frames im Sprite Sheet
+    public bool goLeft = false; // Flip sprite if true
+    protected const int scaleTrude = 10; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     
-    public int maxLifePoints = 100;
-    public int lifePoints = 100;
+    // Leben von Trude
+    public int maxLifePoints = 500;
+    public int lifePoints = 500;
+
+    // Die States in denen sich Trude befinden kann:
+    private enum TrudeState
+    {
+        STANDING,
+        WALKING,
+        KO
+    };
+    private TrudeState _trudeState;
     
     public Vector2 position;
     
-    protected GraphicsDeviceManager _graphics;
     protected const int RectangleSize = 50;
 
+    // Für das Auslesen der einzelnen Bilder aus dem Sprite
     protected int frameColumns;
     protected int frameRows;
     
-    public TrudeElternklasse(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics)
+    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics)
     {
-        this.frameColumns = frameColumns;
-        this.frameRows = frameRows;
-
         Content = content;
         _graphics = graphics;
+        
+        this.frameColumns = frameColumns;
+        this.frameRows = frameRows;
+        
+        _trudeState = TrudeState.STANDING;
+        
+        Type = EntityType.Trude;
+        // Trudes Bilder:
+        SpriteSheetStanding = Content.Load<Texture2D>("trudeSprites_standing");
+        SpriteSheetWalking = Content.Load<Texture2D>("trudeSprites_walking");
+        SpriteSheetKO = Content.Load<Texture2D>("trudeSprites_KO");
+
+            
+        position = new Vector2(_graphics.PreferredBackBufferWidth / (float)2 - RectangleSize / (float)2,
+            _graphics.PreferredBackBufferHeight / (float)2 - RectangleSize / (float)2);
+            
+        Initialize();
     }
 
     protected void Initialize()
     {
-        frameWidth = SpriteSheet.Width / frameColumns;
-        frameHeight = SpriteSheet.Height / frameRows;
+        frameWidth = SpriteSheetStanding.Width / frameColumns;
+        frameHeight = SpriteSheetStanding.Height / frameRows;
         totalFrames = frameColumns * frameRows;
     }
     
     public void Update(GameTime gameTime)
     {
-        // Zeit f�r das n�chste Frame-Update berechnen
-        timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
-        if (timeCounter > frameRate)
+        switch (_trudeState)
         {
-            currentFrame++;             // n�chster Frame
-            timeCounter -= frameRate;   // Zeit zur�cksetzen
+            case TrudeState.STANDING:
+                // Zeit für das nächste Frame-Update berechnen:
+                timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                if (timeCounter > frameRate)
+                {
+                    currentFrame++; // Nächster Frame.
+                    timeCounter -= frameRate;   // Zeit zurücksetzen
 
-            if (currentFrame >= totalFrames)    // Zur�ck zum Anfang wenn Frames durch sind
-                currentFrame = 0;
+                    if (currentFrame >= totalFrames)    // Zurück zum Anfang wenn Frames durch sind
+                        currentFrame = 0;
+                }
+                break;
+            case TrudeState.WALKING:
+                // Zeit für das nächste Frame-Update berechnen:
+                timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                if (timeCounter > frameRate)
+                {
+                    currentFrame++; // Nächster Frame.
+                    timeCounter -= frameRate;   // Zeit zurücksetzen
+
+                    if (currentFrame >= totalFrames)    // Zurück zum Anfang wenn Frames durch sind
+                        currentFrame = 0;
+                }
+                break;
+            
         }
     }
     
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
-        int columns = SpriteSheet.Width / frameWidth;
+        int columns = SpriteSheetStanding.Width / frameWidth;
         int row = currentFrame / columns;
         int column = currentFrame % columns;
 
-        // bereich f�r aktuellen Frame berechnen
+        // Bereich für aktuellen Frame berechnen:
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
 
-        if (Type == EntityType.Enemy)
+        switch (_trudeState)
         {
-            spriteBatch.Draw(SpriteSheet,
-                position - worldPosition,
-                sourceRectangle,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                scale,
-                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
-                0f);
-
-        } else if (Type == EntityType.Player)
-        {
-            spriteBatch.Draw(SpriteSheet,
-                position,
-                sourceRectangle,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                scale,
-                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
-                0f);
-
-        } else if (Type == EntityType.Trude)
-        {
-            spriteBatch.Draw(SpriteSheet,
-                position - worldPosition,
-                sourceRectangle,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                scaleTrude,
-                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
-                0f);
-
+            case TrudeState.STANDING:
+                spriteBatch.Draw(SpriteSheetStanding,
+                    position - worldPosition,
+                    sourceRectangle,
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    scaleTrude,
+                    goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                    0f);
+                break;
+            case TrudeState.WALKING:
+                spriteBatch.Draw(SpriteSheetWalking,
+                    position - worldPosition,
+                    sourceRectangle,
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    scaleTrude,
+                    goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                    0f);
+                break;
+            case TrudeState.KO:
+                spriteBatch.Draw(SpriteSheetKO,
+                    position - worldPosition,
+                    sourceRectangle,
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    scaleTrude,
+                    goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                    0f);
+                break;
         }
-        
-
-
     }
 
     public Rectangle getBoundingBox()
     {
-        return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
+        return new Rectangle((int) position.X, (int) position.Y, frameWidth * scaleTrude, frameHeight * scaleTrude);
     }
 }
