@@ -89,8 +89,12 @@ public class Trude : CollidingObject
                     currentFrame++; // Nächster Frame.
                     timeCounter -= frameRate;   // Zeit zurücksetzen
 
-                    if (currentFrame >= totalFrames)    // Zurück zum Anfang wenn Frames durch sind
+                     // Zurück zum Anfang wenn Frames durch sind:
+                    if (currentFrame >= totalFrames)
+                    {
                         currentFrame = 0;
+                        _trudeState = TrudeState.WALKING;
+                    }
                 }
                 break;
             case TrudeState.WALKING:
@@ -101,11 +105,30 @@ public class Trude : CollidingObject
                     currentFrame++; // Nächster Frame.
                     timeCounter -= frameRate;   // Zeit zurücksetzen
 
-                    if (currentFrame >= totalFrames)    // Zurück zum Anfang wenn Frames durch sind
+                    // Zurück zum Anfang wenn Frames durch sind:
+                    if (currentFrame >= totalFrames)
+                    {
                         currentFrame = 0;
+                        _trudeState = TrudeState.KO;
+                    }
                 }
                 break;
-            
+            case TrudeState.KO:
+                // Zeit für das nächste Frame-Update berechnen:
+                timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                if (timeCounter > frameRate)
+                {
+                    currentFrame++; // Nächster Frame.
+                    timeCounter -= frameRate;   // Zeit zurücksetzen
+
+                    // Zurück zum Anfang wenn Frames durch sind:
+                    if (currentFrame >= totalFrames)
+                    {
+                        currentFrame = 0;
+                        _trudeState = TrudeState.WALKING;
+                    }
+                }
+                break;
         }
     }
     
