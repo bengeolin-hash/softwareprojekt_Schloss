@@ -15,6 +15,7 @@ public class Trude : CollidingObject
     public Texture2D SpriteSheetStanding;
     public Texture2D SpriteSheetWalking;
     public Texture2D SpriteSheetKO;
+    public Texture2D SpriteSheetAttacking;
     protected GraphicsDeviceManager _graphics;
     
     protected int frameWidth;
@@ -35,7 +36,8 @@ public class Trude : CollidingObject
     {
         STANDING,
         WALKING,
-        KO
+        KO,
+        ATTACKING
     };
     private TrudeState _trudeState;
     
@@ -62,7 +64,7 @@ public class Trude : CollidingObject
         SpriteSheetStanding = Content.Load<Texture2D>("trudeSprites_standing");
         SpriteSheetWalking = Content.Load<Texture2D>("trudeSprites_walking");
         SpriteSheetKO = Content.Load<Texture2D>("trudeSprites_KO");
-
+        SpriteSheetAttacking = Content.Load<Texture2D>("trudeSprites_attacking");
             
         position = new Vector2(_graphics.PreferredBackBufferWidth / (float)2 - RectangleSize / (float)2,
             _graphics.PreferredBackBufferHeight / (float)2 - RectangleSize / (float)2);
@@ -125,7 +127,23 @@ public class Trude : CollidingObject
                     if (currentFrame >= totalFrames)
                     {
                         currentFrame = 0;
-                        _trudeState = TrudeState.WALKING;
+                        _trudeState = TrudeState.ATTACKING;
+                    }
+                }
+                break;
+            case TrudeState.ATTACKING:
+                // Zeit für das nächste Frame-Update berechnen:
+                timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                if (timeCounter > frameRate)
+                {
+                    currentFrame++; // Nächster Frame.
+                    timeCounter -= frameRate;   // Zeit zurücksetzen
+
+                    // Zurück zum Anfang wenn Frames durch sind:
+                    if (currentFrame >= totalFrames)
+                    {
+                        currentFrame = 0;
+                        _trudeState = TrudeState.STANDING;
                     }
                 }
                 break;
@@ -167,6 +185,17 @@ public class Trude : CollidingObject
                 break;
             case TrudeState.KO:
                 spriteBatch.Draw(SpriteSheetKO,
+                    position - worldPosition,
+                    sourceRectangle,
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    scaleTrude,
+                    goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                    0f);
+                break;
+            case TrudeState.ATTACKING:
+                spriteBatch.Draw(SpriteSheetAttacking,
                     position - worldPosition,
                     sourceRectangle,
                     Color.White,
