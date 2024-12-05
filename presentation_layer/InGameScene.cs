@@ -40,7 +40,7 @@ namespace Schloss.visual_logic_layer
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
-        private SoundManager _soundManager;
+        public SoundManager _soundManager;
 
         // Wall-Textures
         protected Texture2D _down;

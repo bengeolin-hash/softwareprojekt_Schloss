@@ -9,8 +9,12 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Schloss.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Schloss.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data_layer/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/OptionsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data_layer/SavedOptionsData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/SavedOptionsData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data_layer/SoundManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/SoundManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentation_layer/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,10 +26,17 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/moham/Documents/sopra01/visual_logic_layer/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/moham/Documents/sopra01/visual_logic_layer/Entity.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/data_layer/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/presentation_layer/Game1.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/presentation_layer/Game1.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/presentation_layer/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -50,7 +61,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.C#&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;CodeLensConfigurable&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -97,6 +108,8 @@
       <workItem from="1733137139582" duration="196000" />
       <workItem from="1733150171567" duration="2664000" />
       <workItem from="1733239738371" duration="2785000" />
+      <workItem from="1733341709437" duration="794000" />
+      <workItem from="1733342541530" duration="1354000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />
@@ -106,7 +119,23 @@
       <option name="project" value="LOCAL" />
       <updated>1732472071316</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Der Bug mit dem Speichern und Laden wurde verbessert.&#10;&#10;Das problem war, dass der Status von &quot;MainMenuChoice&quot; nachdem man auf New Game klickt, danach immer &quot;MainMenuChoice.NewGame&quot; war.&#10;&#10;Jetzt wurde es gefixt und es wird nachdem klicken wieder auf &quot;MainMenuChoice.NotChose&quot; zurüchgesetzt.&#10;&#10;close #167">
+      <option name="closed" value="true" />
+      <created>1733323963995</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1733323963995</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Vollbildschrim jetzt an und ausschaltbar&#10;&#10;Wird auch lokal gespeichert, sodass, wenn man das Spiel neustartet, dass Spiel mit der gewollten Option gestartet wird&#10;&#10;#143">
+      <option name="closed" value="true" />
+      <created>1733327235447</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1733327235447</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -128,6 +157,8 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98" />
-    <option name="LAST_COMMIT_MESSAGE" value="" />
+    <MESSAGE value="Der Bug mit dem Speichern und Laden wurde verbessert.&#10;&#10;Das problem war, dass der Status von &quot;MainMenuChoice&quot; nachdem man auf New Game klickt, danach immer &quot;MainMenuChoice.NewGame&quot; war.&#10;&#10;Jetzt wurde es gefixt und es wird nachdem klicken wieder auf &quot;MainMenuChoice.NotChose&quot; zurüchgesetzt.&#10;&#10;close #167" />
+    <MESSAGE value="Vollbildschrim jetzt an und ausschaltbar&#10;&#10;Wird auch lokal gespeichert, sodass, wenn man das Spiel neustartet, dass Spiel mit der gewollten Option gestartet wird&#10;&#10;#143" />
+    <option name="LAST_COMMIT_MESSAGE" value="Vollbildschrim jetzt an und ausschaltbar&#10;&#10;Wird auch lokal gespeichert, sodass, wenn man das Spiel neustartet, dass Spiel mit der gewollten Option gestartet wird&#10;&#10;#143" />
   </component>
 </project>

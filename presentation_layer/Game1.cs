@@ -38,6 +38,8 @@ namespace Schloss
         SavedOptionsData _optionsData;
         private const string PATH = "savedOptionsData.json";
 
+        private bool muted;
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -54,7 +56,8 @@ namespace Schloss
             {
                 _optionsData = new SavedOptionsData();
             }
-            _graphics.IsFullScreen = _optionsData.fullScreen;
+            muted = _optionsData.muted;
+            
         }
 
         protected override void Initialize()
@@ -84,6 +87,9 @@ namespace Schloss
             // Achievements initialisieren
             _achievementManager = new AchievementManager();
             _achievementManager.InitializeAchievements();
+            
+            _graphics.IsFullScreen = _optionsData.fullScreen;
+            _inGameScene._soundManager.muted = _optionsData.muted;
             base.Initialize();
         }
 
@@ -132,6 +138,9 @@ namespace Schloss
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
 
+            
+            // _inGameScene._soundManager.muted = muted;
+            
             // Szenen updaten
             switch (_activeScene.activeScene)
             {
@@ -146,6 +155,7 @@ namespace Schloss
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
+                    muted = _optionsData.muted;
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:

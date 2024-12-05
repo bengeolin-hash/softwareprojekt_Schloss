@@ -24,6 +24,7 @@ public class OptionsScene
     private float _stretchBackgroundBy;
     
     private Button fullscreenButton;
+    private Button muteSoundButton;
     
     private Texture2D buttonTexture;
     
@@ -31,8 +32,6 @@ public class OptionsScene
     
     SavedOptionsData _optionsData;
     private const string PATH = "savedOptionsData.json";
-    
-    public bool fullscreen = false;
     
     public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
@@ -59,6 +58,11 @@ public class OptionsScene
             {
                 ChangeFullscreenState();
             });
+        muteSoundButton = new Button("Sound stumm schalten", buttonTexture, new Vector2(100, 200),
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.2f, () =>
+            {
+                MuteSound();
+            });
         
         prevMouseState = Mouse.GetState();
     }
@@ -68,6 +72,7 @@ public class OptionsScene
         var mouseState = Mouse.GetState();
         
         fullscreenButton.Update(mouseState, prevMouseState);
+        muteSoundButton.Update(mouseState, prevMouseState);
         
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != prevMouseState)
@@ -80,6 +85,7 @@ public class OptionsScene
     {
         spriteBatch.Draw(_OptionsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         fullscreenButton.Draw(spriteBatch);
+        muteSoundButton.Draw(spriteBatch);
     }
     
     private void ChangeFullscreenState()
@@ -95,6 +101,22 @@ public class OptionsScene
         _graphics.IsFullScreen = _optionsData.fullScreen;
         _graphics.ApplyChanges();
             
+        var serializedData = JsonSerializer.Serialize(_optionsData);
+        File.WriteAllText(PATH, serializedData); 
+    }
+
+    private void MuteSound()
+    {
+        _optionsData ??= new SavedOptionsData();
+        
+        _optionsData.muted = _optionsData.muted switch
+        {
+            true => false,
+            false => true
+        };
+        
+        Console.WriteLine(_optionsData.muted);
+        
         var serializedData = JsonSerializer.Serialize(_optionsData);
         File.WriteAllText(PATH, serializedData); 
     }

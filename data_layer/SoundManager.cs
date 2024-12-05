@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 
@@ -10,6 +11,7 @@ public class SoundManager
 {
     private ContentManager _content;
     private Dictionary<string, SoundEffect> _soundEffects;
+    public bool muted;
 
     public SoundManager(ContentManager content)
     {
@@ -40,7 +42,17 @@ public class SoundManager
     public void PlaySound(string name)
     {
         var sound = GetSound(name);
-        sound.Play();
+        
+        if (muted == false)
+        {
+            Console.WriteLine($"NOT MUTED!' {name}'");
+            sound.Play();
+        }
+        else
+        {
+            Console.WriteLine($"MUTED!' {name}'");
+        }
+            
     }
 
     public void WeaponAttack(WeaponType weaponType)
