@@ -66,6 +66,7 @@ public class SoundManager
         if (muted == false)
         {
             sound.Play();
+            Console.WriteLine(muted);
         }
     }
     

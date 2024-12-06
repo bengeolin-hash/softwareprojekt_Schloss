@@ -71,8 +71,8 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
 
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
@@ -120,12 +120,12 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
                 _inGameScene = _levelScene;
                 if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
                 {
                     _inGameScene.Reset();
-                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
+                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
@@ -153,7 +153,7 @@ namespace Schloss
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
-                    _inGameScene.Update(gameTime);
+                    _inGameScene.Update(gameTime, _soundManager);
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel

@@ -79,14 +79,13 @@ namespace Schloss.visual_logic_layer
         Texture2D whitePixel;
 
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, SoundManager soundManager)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _game = game;
             _savedData = Load();
-            _soundManager = soundManager;
 
             if (_savedData != null)
             {
@@ -123,8 +122,10 @@ namespace Schloss.visual_logic_layer
             whitePixel.SetData(new[] { Color.White });
         }
 
-        public virtual void Update(GameTime gameTime)
+        public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
+            _soundManager = soundManager;
+            
             // Aktualisiere den Spieler
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();

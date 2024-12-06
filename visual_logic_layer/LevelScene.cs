@@ -14,8 +14,8 @@ namespace Schloss.visual_logic_layer
         private Texture2D _backgroundTexture;
         private Player _player;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, SoundManager soundManager)
-            : base(content, graphics, game, mainMenuScene, inventory, player, trude, soundManager)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
+            : base(content, graphics, game, mainMenuScene, inventory, player, trude)
         {
             _player = player;
             _door = new Door(content, new Vector2(375, -200));
@@ -23,7 +23,7 @@ namespace Schloss.visual_logic_layer
             _floor = new Floor(10, _backgroundTexture);
         }
 
-        public override void Update(GameTime gameTime)
+        public override void Update(GameTime gameTime, SoundManager soundManager)
         {
             var keyboardState = Keyboard.GetState();
 
@@ -32,7 +32,7 @@ namespace Schloss.visual_logic_layer
             if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
             if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
             if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
-            base.Update(gameTime);
+            base.Update(gameTime, soundManager);
         }
         
         public Vector2 GetDoorPosition()
