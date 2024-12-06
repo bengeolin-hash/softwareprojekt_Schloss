@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Media;
 
 namespace Schloss.data_layer;
 
@@ -12,10 +13,14 @@ public class SoundManager
     private ContentManager _content;
     private Dictionary<string, SoundEffect> _soundEffects;
     public bool muted;
+    public Dictionary<WeaponType,SoundEffect> _weaponSoundEffects;
+    public Dictionary<string,SoundEffect> _environmentSoundEffects;
+    private Song _backgroundMusic; 
 
     public SoundManager(ContentManager content)
     {
         _content = content;
+        
         _soundEffects = new Dictionary<string, SoundEffect>
         {
             { "door", _content.Load<SoundEffect>("Sounds/door") },
@@ -24,37 +29,47 @@ public class SoundManager
             { "speer", _content.Load<SoundEffect>("Sounds/speer") },
             { "ice", _content.Load<SoundEffect>("Sounds/ice") },
             { "fire", _content.Load<SoundEffect>("Sounds/fire") },
-            { "steps", _content.Load<SoundEffect>("Sounds/footstep_normal") },
             { "shot", _content.Load<SoundEffect>("Sounds/shot1") }
+        };
+        
+        _backgroundMusic = _content.Load<Song>("backgroundMusic");
+        _environmentSoundEffects = new Dictionary<string, SoundEffect>
+        {
+            { "door", _content.Load<SoundEffect>("Sounds/door") },
+            { "steps", _content.Load<SoundEffect>("Sounds/footstep_normal") },
+        };
+        
+        _weaponSoundEffects = new Dictionary<WeaponType, SoundEffect>
+        {
+            { WeaponType.Sword, _content.Load<SoundEffect>("Sounds/sword") },
+            { WeaponType.Dagger, _content.Load<SoundEffect>("Sounds/dagger") },
+            { WeaponType.Speer, _content.Load<SoundEffect>("Sounds/speer") },
         };
     }
 
-    public SoundEffect GetSound(string name)
+    public void PlayBackgroundMusic()
     {
-        if (_soundEffects.TryGetValue(name, out var sound))
-        {
-            return sound;
-        }
-
-        throw new KeyNotFoundException($"Sound '{name}' not found!");
+        MediaPlayer.IsRepeating = true;
+        if (!muted)
+            MediaPlayer.Play(_backgroundMusic);
     }
 
-    public void PlaySound(string name)
+    public void checkIfBackgroundMusicIsMuted()
     {
-        var sound = GetSound(name);
-        
+        if (muted) MediaPlayer.Volume = 0;
+        else MediaPlayer.Volume = 1;
+    }
+    
+    public void PlaySound(SoundEffect sound)
+    {
+        // var sound = GetSound(name);
         if (muted == false)
         {
-            Console.WriteLine($"NOT MUTED!' {name}'");
             sound.Play();
         }
-        else
-        {
-            Console.WriteLine($"MUTED!' {name}'");
-        }
-            
     }
-
+    
+/*
     public void WeaponAttack(WeaponType weaponType)
     {
         switch (weaponType)
@@ -91,5 +106,5 @@ public class SoundManager
                 //PlaySound("ghost");
                 break;
         }
-    } 
+    } */
 }

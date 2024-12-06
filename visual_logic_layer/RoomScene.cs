@@ -17,7 +17,6 @@ namespace Schloss.visual_logic_layer
 
     public class RoomScene : InGameScene
     {
-        private SoundManager _soundManager;
         public bool EnemysAreAllDead;
         private  List<Enemy> _enemies; // list of all enemy objects
         private Chest _chest;
@@ -38,8 +37,8 @@ namespace Schloss.visual_logic_layer
         private bool attacking = false;
         
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
-            : base(content, graphics, game, mainMenuScene, inventory, player, trude)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, SoundManager soundManager)
+            : base(content, graphics, game, mainMenuScene, inventory, player, trude, soundManager)
         {
             _player = player;
             _enemies = new List<Enemy>(4); // number of enemies
@@ -214,7 +213,7 @@ namespace Schloss.visual_logic_layer
                 if (distance <= _inventory.CurrentWeapon._range)
                 {
                     // play correct sound
-                    _soundManager.WeaponAttack(_inventory.CurrentWeapon.WeaponType);
+                    _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
                     if (enemy.lifePoints > 0)
                     {
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;

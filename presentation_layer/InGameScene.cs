@@ -79,14 +79,14 @@ namespace Schloss.visual_logic_layer
         Texture2D whitePixel;
 
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, SoundManager soundManager)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _game = game;
             _savedData = Load();
-            _soundManager = new SoundManager(_content);
+            _soundManager = soundManager;
 
             if (_savedData != null)
             {
@@ -219,7 +219,7 @@ namespace Schloss.visual_logic_layer
             bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
             if (isColliding)
             {
-                _soundManager.PlaySound("door");
+                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
                 _game.ChangeScene();
             }
         }

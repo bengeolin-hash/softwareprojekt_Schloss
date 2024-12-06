@@ -27,15 +27,21 @@ public class OptionsScene
     private Button muteSoundButton;
     
     private Texture2D buttonTexture;
+    private SpriteFont font;
     
     MouseState prevMouseState;
     
     SavedOptionsData _optionsData;
     private const string PATH = "savedOptionsData.json";
     
+    public bool isMuted;
+    private bool isFullscreen;
+    
     public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        
+        font = content.Load<SpriteFont>("font");
         
         // Hintergrundbild über gesamtes Fenster strecken
         _OptionsMenuBackgroundTexture = content.Load<Texture2D>("OptionsMenu_Background");
@@ -54,16 +60,16 @@ public class OptionsScene
 
         buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
         fullscreenButton = new Button("Vollbidschirm", buttonTexture, new Vector2(100, 100),
-            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.2f, () =>
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.23f, () =>
             {
                 ChangeFullscreenState();
             });
         muteSoundButton = new Button("Sound stumm schalten", buttonTexture, new Vector2(100, 200),
-            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.2f, () =>
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.23f, () =>
             {
                 MuteSound();
             });
-        
+
         prevMouseState = Mouse.GetState();
     }
 
@@ -84,8 +90,13 @@ public class OptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_OptionsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        
         fullscreenButton.Draw(spriteBatch);
+        spriteBatch.DrawString(font, $"Vollbildschirm: {_graphics.IsFullScreen}", new Vector2(110, 120), Color.White);
+        
         muteSoundButton.Draw(spriteBatch);
+        spriteBatch.DrawString(font, $"Sounds Stummschalten: {isMuted}", new Vector2(110, 220), Color.White);
+
     }
     
     private void ChangeFullscreenState()
@@ -109,14 +120,17 @@ public class OptionsScene
     {
         _optionsData ??= new SavedOptionsData();
         
-        _optionsData.muted = _optionsData.muted switch
+        _optionsData.muted = isMuted switch
         {
             true => false,
             false => true
         };
         
-        Console.WriteLine(_optionsData.muted);
+        isMuted = _optionsData.muted;
         
+        
+        Console.WriteLine("Optionsmenu, is muted: " + _optionsData.muted);
+
         var serializedData = JsonSerializer.Serialize(_optionsData);
         File.WriteAllText(PATH, serializedData); 
     }

@@ -32,6 +32,7 @@ namespace Schloss
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
+        private SoundManager _soundManager;
 
         private AchievementManager _achievementManager;
         
@@ -46,18 +47,11 @@ namespace Schloss
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
             
-            // Load Fullscreen option
-            if (File.Exists(PATH))
-            {
-                var fileContents = File.ReadAllText(PATH);
-                _optionsData = JsonSerializer.Deserialize<SavedOptionsData>(fileContents);
-            }
-            else
-            {
-                _optionsData = new SavedOptionsData();
-            }
+            LoadOptions();
+            _soundManager = new SoundManager(Content);
             muted = _optionsData.muted;
-            
+            _soundManager.checkIfBackgroundMusicIsMuted();
+            _soundManager.PlayBackgroundMusic();
         }
 
         protected override void Initialize()
@@ -77,9 +71,10 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
 
+            
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
             _inGameScene = _levelScene;
@@ -89,18 +84,14 @@ namespace Schloss
             _achievementManager.InitializeAchievements();
             
             _graphics.IsFullScreen = _optionsData.fullScreen;
-            _inGameScene._soundManager.muted = _optionsData.muted;
+            _soundManager.muted = _optionsData.muted;
+            _optionsScene.isMuted = _optionsData.muted;
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-            // Hintergrundmusik laden
-            _backgroundMusic = Content.Load<Song>("backgroundMusic");
-            MediaPlayer.IsRepeating = true;
-            MediaPlayer.Play(_backgroundMusic);
         } 
         protected override void UnloadContent()
         {
@@ -129,17 +120,19 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
                 _inGameScene = _levelScene;
                 if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
                 {
                     _inGameScene.Reset();
+                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _soundManager);
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
 
             
-            // _inGameScene._soundManager.muted = muted;
+            _soundManager.muted = muted;
+            _soundManager.checkIfBackgroundMusicIsMuted();
             
             // Szenen updaten
             switch (_activeScene.activeScene)
@@ -155,6 +148,7 @@ namespace Schloss
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
+                    LoadOptions();
                     muted = _optionsData.muted;
                     break;
                 case Scenes.LEVEL:
@@ -167,6 +161,20 @@ namespace Schloss
             }
 
             base.Update(gameTime);
+        }
+
+        private void LoadOptions()
+        {
+            // Load Fullscreen option
+            if (File.Exists(PATH))
+            {
+                var fileContents = File.ReadAllText(PATH);
+                _optionsData = JsonSerializer.Deserialize<SavedOptionsData>(fileContents);
+            }
+            else
+            {
+                _optionsData = new SavedOptionsData();
+            }
         }
 
         protected override void Draw(GameTime gameTime)

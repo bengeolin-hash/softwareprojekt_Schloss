@@ -14,8 +14,8 @@ namespace Schloss.visual_logic_layer
         private Texture2D _backgroundTexture;
         private Player _player;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
-            : base(content, graphics, game, mainMenuScene, inventory, player, trude)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, SoundManager soundManager)
+            : base(content, graphics, game, mainMenuScene, inventory, player, trude, soundManager)
         {
             _player = player;
             _door = new Door(content, new Vector2(375, -200));
