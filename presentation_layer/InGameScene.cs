@@ -150,6 +150,10 @@ namespace Schloss.visual_logic_layer
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
+            
+            // Trudes Leben auf 0 setzen = K.O.
+            HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
+            HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
         }
 
 // demo use only. swiching through all weapons with "Z" 

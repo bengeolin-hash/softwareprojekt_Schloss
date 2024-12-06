@@ -25,6 +25,18 @@
 /processorParam:TextureFormat=Color
 /build:AchievementsMenu_Background.png
 
+#begin allSprites.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:allSprites.png
+
 #begin background.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -78,6 +90,30 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:castGhost.png
+
+#begin castIce.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:castIce.png
+
+#begin chest_placeholder.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:chest_placeholder.png
 
 #begin chestClosed.png
 /importer:TextureImporter
@@ -368,6 +404,12 @@
 /processorParam:TextureFormat=Color
 /build:Projektil.png
 
+#begin Sounds/backgroundMusic.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:Sounds/backgroundMusic.ogg
+
 #begin Sounds/backgroundMusic.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
@@ -397,6 +439,12 @@
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:Sounds/fire.wav
+
+#begin Sounds/footstep_normal.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:Sounds/footstep_normal.ogg
 
 #begin Sounds/footstep_normal.wav
 /importer:WavImporter
@@ -476,7 +524,7 @@
 /processorParam:TextureFormat=Color
 /build:StatisticsMenu_Background.png
 
-#begin trudeSprites.png
+#begin temp_ButtonTexture.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -486,7 +534,55 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:trudeSprites.png
+/build:temp_ButtonTexture.png
+
+#begin trudeSprites_attacking.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_attacking.png
+
+#begin trudeSprites_KO.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_KO.png
+
+#begin trudeSprites_standing.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_standing.png
+
+#begin trudeSprites_walking.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_walking.png
 
 #begin Tutorial.png
 /importer:TextureImporter
@@ -668,282 +764,3 @@
 /processorParam:TextureFormat=Color
 /build:weaponSword.png
 
-#begin castIce.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/build:castIce.png
-
-#begin allSprites.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/build:allSprites.png
-
-#begin temp_ButtonTexture.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/build:temp_ButtonTexture.png
-
-#begin chest_placeholder.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/build:chest_placeholder.png
-
-#begin bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/footstep_normal.ogg
-
-#begin bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/build:bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/bin/DesktopGL/Content/backgroundMusic.ogg
