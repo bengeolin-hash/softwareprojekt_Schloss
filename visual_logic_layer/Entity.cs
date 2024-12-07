@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Schloss.logic_layer;
@@ -13,7 +13,7 @@ public class Entity : CollidingObject
     protected int frameHeight;
     protected int currentFrame;           // aktueller Frame
     protected double timeCounter;         // Zeit f�r den Frame wechsel
-    protected double frameRate = 0.1;     // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
+    protected double frameRate;           // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
     protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
     public bool goLeft = false;           // flip sprite if true
     protected const int scale = 5;        // skalierung
@@ -32,10 +32,11 @@ public class Entity : CollidingObject
     protected int frameRows;
     
     
-    public Entity(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics)
+    public Entity(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, float frameRate)
     {
         this.frameColumns = frameColumns;
         this.frameRows = frameRows;
+        this.frameRate = frameRate;
 
         Content = content;
         _graphics = graphics;

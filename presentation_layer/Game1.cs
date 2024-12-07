@@ -8,7 +8,8 @@ using Microsoft.Xna.Framework.Media;
 using Schloss.data_layer;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Schloss.logic_layer; // benötigt für AchievementManager
-using Schloss.visual_logic_layer; // benötigt für RoomScene
+using Schloss.visual_logic_layer;
+using System.Collections.Generic; // benötigt für RoomScene
 
 
 namespace Schloss
@@ -64,7 +65,7 @@ namespace Schloss
             
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
-            
+
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
@@ -18,7 +18,7 @@ namespace Schloss.visual_logic_layer
     public class RoomScene : InGameScene
     {
         public bool EnemysAreAllDead;
-        private  List<Enemy> _enemies; // list of all enemy objects
+        private  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         private Chest _chest;
         private Player _player;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
@@ -30,6 +30,9 @@ namespace Schloss.visual_logic_layer
         private int _left = 0;
         private int _right = 1000;   // will be adjusted in draw
 
+        ContentManager _content;
+        GraphicsDeviceManager _graphics;
+
         private Texture2D _background;
 
         private Texture2D circleTexture;
@@ -40,18 +43,30 @@ namespace Schloss.visual_logic_layer
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
             : base(content, graphics, game, mainMenuScene, inventory, player, trude)
         {
+            _content = content;
+            _graphics = graphics;
             _player = player;
-            _enemies = new List<Enemy>(4); // number of enemies
-            Rectangle r = new Rectangle(_left + (int) _world.position.X, _top + (int) _world.position.Y, _right - _left, _bot - _top);
-            for (int i = 0; i < 4; i++) { _enemies.Add(new Enemy(content, graphics, r)); }  // arguments for enemy: position, texture, type
             EnemysAreAllDead = false;
             _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 1, 1), inventory);   // position and loot of chest as arguments
             _allItems = [];
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
+            ChangeArmy(new List<int>(4) { 1, 1, 1, 1 });
             
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
+        }
+
+        public void ChangeArmy(List<int> army) {
+            int type = 0;
+            Rectangle r = new Rectangle(_left + (int)_world.position.X, _top + (int)_world.position.Y, _right - _left, _bot - _top);
+            _enemies = new List<List<Enemy>>(army.Count); // number of enemies
+            foreach (int x in army)
+            {
+                _enemies.Add(new List<Enemy>());
+                for (int i = 0; i < x; i++) { _enemies[type].Add(new Enemy(_content, _graphics, r, type)); }  // arguments for enemy: position, texture, type
+                type++;
+            }
         }
 
         public override void  Update(GameTime gameTime, SoundManager soundManager)
@@ -156,19 +171,14 @@ namespace Schloss.visual_logic_layer
                 _player.attacking = false;
             }
             
-            foreach (var enemy in _enemies)
-            {
-                enemy.Update(gameTime, _world);
-            }
-            
             // Rechte Maus Taste drücken um Zauber zu werfen
-            HandleMouseInput(mouseState, MouseButton.Left, HandleSpellCasting);            
-            foreach (var enemy in _enemies)
-            {
+            HandleMouseInput(mouseState, MouseButton.Left, HandleSpellCasting);
+            
+            // update Enemies
+            foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world);
             }
             
-
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime, soundManager);
@@ -182,15 +192,13 @@ namespace Schloss.visual_logic_layer
         {
             List<Enemy> enemiesInRange = new List<Enemy>();
             
-            foreach (var enemy in _enemies)
-            {
+            foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 float distance = MathUtils.GetDistance(enemy.position, playerPosition);
                 if (distance <= range)
                 {
                     enemiesInRange.Add(enemy);
                 }
             }
-
             return enemiesInRange;
         }
         
@@ -205,8 +213,8 @@ namespace Schloss.visual_logic_layer
             _player.attacking = true;
 
             _inventory.CurrentWeapon.Attack(_player.attacking);
-            
-            foreach (var enemy in _enemies.ToList())
+
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
             {
                 // Logic for attacking the enemy
                 var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
@@ -220,7 +228,7 @@ namespace Schloss.visual_logic_layer
                     }
                     else
                     {
-                        _enemies.Remove(enemy);
+                        enemyList.Remove(enemy);
                         // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
                         if (_enemies.Count <= 0)
                         {
@@ -253,8 +261,8 @@ namespace Schloss.visual_logic_layer
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
             _door.Draw(spriteBatch, _world.position);
-            foreach (var enemy in _enemies)
-            {
+            // draw Enemies
+            foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Draw(spriteBatch, _world.position);
             }
             
