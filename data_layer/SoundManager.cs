@@ -44,6 +44,7 @@ public class SoundManager
             { WeaponType.Sword, _content.Load<SoundEffect>("Sounds/sword") },
             { WeaponType.Dagger, _content.Load<SoundEffect>("Sounds/dagger") },
             { WeaponType.Speer, _content.Load<SoundEffect>("Sounds/speer") },
+            { WeaponType.Axe, _content.Load<SoundEffect>("Sounds/speer") }
         };
     }
 
@@ -54,10 +55,9 @@ public class SoundManager
             MediaPlayer.Play(_backgroundMusic);
     }
 
-    public void checkIfBackgroundMusicIsMuted()
+    public bool checkIfBackgroundMusicIsMuted()
     {
-        if (muted) MediaPlayer.Volume = 0;
-        else MediaPlayer.Volume = 1;
+        return muted;
     }
     
     public void PlaySound(SoundEffect sound)

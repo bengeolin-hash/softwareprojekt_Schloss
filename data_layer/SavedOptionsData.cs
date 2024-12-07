@@ -8,8 +8,9 @@ namespace Schloss;
 
 public class SavedOptionsData
 {
-    [JsonPropertyName("Full Screen")] public bool fullScreen { get; set; } = false;
-    [JsonPropertyName("Muted")] public bool muted { get; set; } = false;
+    [JsonPropertyName("Full Screen")] public bool FullScreen { get; set; } = false;
+    [JsonPropertyName("Muted")] public bool Muted { get; set; } = false;
 
+    [JsonPropertyName("Music Muted")] public bool MusicMuted { get; set; } = false;
 
 }

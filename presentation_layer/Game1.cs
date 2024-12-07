@@ -50,8 +50,8 @@ namespace Schloss
             
             LoadOptions();
             _soundManager = new SoundManager(Content);
-            muted = _optionsData.muted;
-            _soundManager.checkIfBackgroundMusicIsMuted();
+            muted = _optionsData.Muted;
+
             _soundManager.PlayBackgroundMusic();
         }
 
@@ -84,9 +84,9 @@ namespace Schloss
             _achievementManager = new AchievementManager();
             _achievementManager.InitializeAchievements();
             
-            _graphics.IsFullScreen = _optionsData.fullScreen;
-            _soundManager.muted = _optionsData.muted;
-            _optionsScene.isMuted = _optionsData.muted;
+            _graphics.IsFullScreen = _optionsData.FullScreen;
+            _soundManager.muted = _optionsData.Muted;
+            _optionsScene.IsAllSoundMuted = _optionsData.Muted;
             base.Initialize();
         }
 
@@ -133,7 +133,26 @@ namespace Schloss
 
             
             _soundManager.muted = muted;
+            
+            
             _soundManager.checkIfBackgroundMusicIsMuted();
+
+            if (_soundManager.muted && _optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 0;
+            }
+            else if (!_soundManager.muted && _optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 0;
+            }
+            else if (_soundManager.muted && !_optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 0;
+            }
+            else if (!_soundManager.muted && !_optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 1;
+            }
             
             // Szenen updaten
             switch (_activeScene.activeScene)
@@ -150,7 +169,7 @@ namespace Schloss
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
                     LoadOptions();
-                    muted = _optionsData.muted;
+                    muted = _optionsData.Muted;
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
