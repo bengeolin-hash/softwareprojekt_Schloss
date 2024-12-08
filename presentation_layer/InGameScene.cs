@@ -32,7 +32,6 @@ namespace Schloss.visual_logic_layer
     public class InGameScene : InputHandler
     {
         protected Inventory _inventory;
-        protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
         protected Player _player;
@@ -65,10 +64,6 @@ namespace Schloss.visual_logic_layer
 
         protected World _world;
         
-        // Szenen wechsel
-        private Game1 _game;
-        
-        
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
         private int minimumDistanceToPickUpItem = 50;
@@ -79,12 +74,11 @@ namespace Schloss.visual_logic_layer
         Texture2D whitePixel;
 
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
-            _game = game;
             _savedData = Load();
 
             if (_savedData != null)
@@ -210,24 +204,7 @@ namespace Schloss.visual_logic_layer
 
         }
 
-        private void ChangeScene()
-        {
-            /* check if player and door overlap for this we need to do:
-             * 1: use realScene to access correct door and correct world.position
-             * 2: transfer _doors Rectancle in same Coordinatespace as player
-             * 3: for this copy of r is needed to be modified without changing the original
-             */
-            Rectangle r = _door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                r.Y - (int)_world.position.Y, r.Width, r.Height);
-            Rectangle pr = _player.getBoundingBox();
-            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
-            if (isColliding)
-            {
-                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
-                _game.ChangeScene();
-            }
-        }
+        protected virtual void ChangeScene() {}
 
         public virtual void Draw(SpriteBatch spriteBatch)
         {   

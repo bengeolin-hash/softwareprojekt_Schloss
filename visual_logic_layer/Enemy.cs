@@ -58,7 +58,6 @@ public class Enemy : Entity
         if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
         int y = rnd.Next(roomArea.Y, roomArea.Height);
         position = new Vector2(x, y);
-        
         Initialize();
     }
 

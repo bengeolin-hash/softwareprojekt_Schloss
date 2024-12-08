@@ -21,6 +21,8 @@ namespace Schloss.visual_logic_layer
         private  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         private Chest _chest;
         private Player _player;
+        private Door _door;
+        private Game1 _game;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
 
         private const int _scale = 5;
@@ -41,27 +43,27 @@ namespace Schloss.visual_logic_layer
         
 
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
-            : base(content, graphics, game, mainMenuScene, inventory, player, trude)
+            : base(content, graphics, mainMenuScene, inventory, player, trude)
         {
+            _game = game;
             _content = content;
+            _inventory = inventory;
             _graphics = graphics;
             _player = player;
             EnemysAreAllDead = false;
-            _chest = new Chest(content, new Vector2(50, 80), new Vector4(1, 3, 1, 1), inventory);   // position and loot of chest as arguments
             _allItems = [];
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-            ChangeArmy(new List<int>(4) { 1, 1, 1, 1 });
-            
+
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
         }
 
-        public void ChangeArmy(List<int> army) {
+        private void Inizialize(Door door) {
             int type = 0;
-            Rectangle r = new Rectangle(_left + (int)_world.position.X, _top + (int)_world.position.Y, _right - _left, _bot - _top);
-            _enemies = new List<List<Enemy>>(army.Count); // number of enemies
-            foreach (int x in army)
+            Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
+            _enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
+            foreach (int x in door.army)
             {
                 _enemies.Add(new List<Enemy>());
                 for (int i = 0; i < x; i++) { _enemies[type].Add(new Enemy(_content, _graphics, r, type)); }  // arguments for enemy: position, texture, type
@@ -202,10 +204,13 @@ namespace Schloss.visual_logic_layer
             return enemiesInRange;
         }
         
-        public void AdjustWorld(LevelScene levelScene)
+        public void AdjustRoom(LevelScene levelScene, Door door)
         {
-            Vector2 v = levelScene.GetDoorPosition();
+            Vector2 v = levelScene.GetDoorPosition(door);
             _world.position = v + _door.position;
+            Inizialize(door);
+            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory);   // position and loot of chest as arguments
+            // add more if rooms differ in more
         }
 
         void Attacking()
@@ -253,6 +258,25 @@ namespace Schloss.visual_logic_layer
             if (currentSpell.canCast)
             {
                 currentSpell.Attack(this, true);
+            }
+        }
+
+        protected override void ChangeScene()
+        {
+            /* check if player and door overlap for this we need to do:
+             * 1: use realScene to access correct door and correct world.position
+             * 2: transfer _doors Rectancle in same Coordinatespace as player
+             * 3: for this copy of r is needed to be modified without changing the original
+             */
+            Rectangle r = _door.getBoundingBox();
+            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
+                r.Y - (int)_world.position.Y, r.Width, r.Height);
+            Rectangle pr = _player.getBoundingBox();
+            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+            if (isColliding)
+            {
+                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                _game.ChangeScene(_door);
             }
         }
 
