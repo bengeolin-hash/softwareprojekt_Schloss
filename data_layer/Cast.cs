@@ -39,7 +39,7 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 100;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 10;
+                _range = 15;
                 position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
@@ -75,42 +75,38 @@ public class Cast : Item
         }
     }
     
-    public bool Attack(RoomScene roomScene, bool attacking)
+    public bool Attack(RoomScene roomScene)
     {
         switch (CastType)
         {
             case CastType.None:
                 return false;
             case CastType.Fire:
-                return AttackFire(roomScene, attacking);
+                return AttackFire(roomScene);
             case CastType.Ice:
-                return AttackIce(roomScene, attacking);
+                return AttackIce(roomScene);
             case CastType.Ghost:
-                return AttackGhost(attacking);
+                return AttackGhost();
         }
 
         return false;
     }
 
-    public bool AttackFire(RoomScene roomScene, bool attacking)
+    public bool AttackFire(RoomScene roomScene)
     {
-        if (!attacking) return false;
-        
         var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
+        //Console.WriteLine($"List: {enemiesInRange}");
 
         foreach (var enemy in enemiesInRange)
         {
             enemy.lifePoints -= _damage;
             Console.WriteLine($"Enemy at {enemy.position} took {_damage} flame damage!");
         }
-
         return true;
     }
 
-    public bool AttackIce(RoomScene roomScene, bool attacking)
+    public bool AttackIce(RoomScene roomScene)
     {
-        if (!attacking) return false;
-
         var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
 
         if (enemiesInRange.Count == 0)
@@ -133,7 +129,7 @@ public class Cast : Item
         return true;
     }
     
-    public bool AttackGhost(bool attacking)
+    public bool AttackGhost()
     {
         // erhöht die Krit der Waffe
         return true;

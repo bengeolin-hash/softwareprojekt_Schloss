@@ -5,25 +5,64 @@ using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
 using Schloss.data_layer;
+using Schloss.logic_layer;
 
-namespace Schloss
+namespace Schloss.visual_logic_layer
 {
     public class LevelScene : InGameScene
     {
         private Floor _floor;
         private Texture2D _backgroundTexture;
         private Player _player;
+        private List<Door> _doorList;
+        private Game1 _game;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
-            : base(content, graphics, game, mainMenuScene, inventory, player)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors)
+            : base(content, graphics, mainMenuScene, inventory, player, trude)
         {
             _player = player;
-            _door = new Door(content, new Vector2(375, -200));
+            _game = game;
+            _doorList = new List<Door>();
+            int x_offset = 750 / doors / 2;
+            // for now, later randomized
+            List<int>[] armies = new List<int>[5];
+            //                            + maske
+            //                            |  + dieb
+            //                            |  |  + dämon
+            //                            |  |  |  + troll
+            //                            |  |  |  |
+            armies[0] = new List<int>() { 1, 2, 0, 0 };
+            armies[1] = new List<int>() { 0, 0, 1, 1 };
+            armies[2] = new List<int>() { 0, 0, 2, 0 };
+            armies[3] = new List<int>() { 1, 1, 1, 1 };
+            armies[4] = new List<int>() { 1, 0, 0, 1 };
+
+            // probleme mit der loots > 0
+            Vector4[] loots = new Vector4[5];
+            loots[0] = new Vector4( 1, 3, 1, 1 );
+            loots[1] = new Vector4( 1, 3, 1, 0 );
+            loots[2] = new Vector4( 1, 0, 1, 0 );
+            loots[3] = new Vector4( 1, 0, 1, 1 );
+
+            Vector2[] chestPos = new Vector2[4];
+            chestPos[0] = new Vector2( 50, 80);
+            chestPos[1] = new Vector2(850, 500);
+            chestPos[2] = new Vector2(850, 80);
+            chestPos[3] = new Vector2(50, 500);
+
+            for (int i = 0; i < doors; i++)
+            {
+                Door door = new Door(content, new Vector2(750 / doors * i + x_offset, -200));
+                door.army = armies[i % 4];
+                door.chestLoot = loots[0];
+                door.chestPosition = chestPos[i % 4];
+                _doorList.Add(door);
+            }
             _backgroundTexture = content.Load<Texture2D>("background");
             _floor = new Floor(10, _backgroundTexture);
         }
 
-        public override void Update(GameTime gameTime)
+        public override void Update(GameTime gameTime, SoundManager soundManager)
         {
             var keyboardState = Keyboard.GetState();
 
@@ -32,20 +71,46 @@ namespace Schloss
             if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
             if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
             if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
-            base.Update(gameTime);
+            base.Update(gameTime, soundManager);
         }
         
-        public Vector2 GetDoorPosition()
+        public Vector2 GetDoorPosition(Door door)
         {
-            return _world.position - _door.position;
+            return _world.position - door.position;
+        }
+
+        protected override void ChangeScene()
+        {
+            foreach (Door door in _doorList)
+            {
+                /* check if player and door overlap for this we need to do:
+                * 1: use realScene to access correct door and correct world.position
+                * 2: transfer _doors Rectancle in same Coordinatespace as player
+                * 3: for this copy of r is needed to be modified without changing the original
+                */
+                Rectangle r = door.getBoundingBox();
+                Rectangle re = new Rectangle(r.X - (int)_world.position.X,
+                    r.Y - (int)_world.position.Y, r.Width, r.Height);
+                Rectangle pr = _player.getBoundingBox();
+                bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+                if (isColliding)
+                {
+                    _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                    _game.ChangeScene(door);
+                    break;
+                }
+            }
         }
 
         public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
-            // Zeichne die Tür
-            _door.Draw(spriteBatch, _world.position);
+            // Zeichne die Türen
+            foreach (var door in _doorList)
+            {
+                door.Draw(spriteBatch, _world.position);
+            }
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
         }
