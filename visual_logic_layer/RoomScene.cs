@@ -73,6 +73,14 @@ namespace Schloss.visual_logic_layer
 
         public override void  Update(GameTime gameTime, SoundManager soundManager)
         {
+            // check if player is dead
+            if (!_player.isAlive())
+            {
+                Console.WriteLine("Player is dead\n    GAME OVER");
+                // open the GameOverScene
+                _game.GameOver();
+                
+            }
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
 
@@ -184,6 +192,8 @@ namespace Schloss.visual_logic_layer
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime, soundManager);
+            
+
         }
 
         public Vector2 GetPlayerPosition()

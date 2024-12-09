@@ -32,6 +32,7 @@ namespace Schloss
         private AchievementsScene _achievementsScene;
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
+        private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
         private SoundManager _soundManager;
 
@@ -74,7 +75,7 @@ namespace Schloss
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4);
-
+            _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
@@ -175,6 +176,9 @@ namespace Schloss
                 case Scenes.ROOM:
                     _inGameScene.Update(gameTime, _soundManager);
                     break;
+                case Scenes.GAMEOVER:
+                    _gameOverScene.Update();
+                    break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
@@ -224,6 +228,9 @@ namespace Schloss
                 case Scenes.ROOM:
                     _inGameScene.Draw(_spriteBatch);
                     break;
+                case Scenes.GAMEOVER:
+                    _gameOverScene.Draw(_spriteBatch);
+                    break;
             }
 
             _spriteBatch.End();
@@ -233,6 +240,7 @@ namespace Schloss
 
         public void ChangeScene(Door door)
         {
+
             if (_activeScene.activeScene == Scenes.LEVEL)
             {
                 _roomScene.AdjustRoom(_levelScene, door);
@@ -245,5 +253,13 @@ namespace Schloss
                 _inGameScene = _levelScene;
             }
         }
+
+        public void GameOver()
+        {
+            _activeScene.activeScene = Scenes.GAMEOVER;
+
+        }
+        
+
     }
 }

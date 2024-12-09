@@ -18,6 +18,7 @@ public enum Scenes
     OPTIONS,
     LEVEL,
     ROOM,
+    GAMEOVER,
     EXIT
 };
 

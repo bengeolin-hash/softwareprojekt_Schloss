@@ -154,11 +154,7 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
             
-            // check if player is dead
-            if (!_player.isAlive())
-            {
-                Console.WriteLine("Player is dead\n    GAME OVER");
-            }
+
         }
 
 // demo use only. swiching through all weapons with "Z" 
