@@ -200,6 +200,7 @@ namespace Schloss.visual_logic_layer
         {
             return _player.position; // Getter for player position.
         }
+        
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
         {
             List<Enemy> enemiesInRange = new List<Enemy>();
@@ -260,15 +261,31 @@ namespace Schloss.visual_logic_layer
         // Spell Casting Logic
         public void HandleSpellCasting()
         {
-            var currentSpell = _inventory.CurrentCast;
-            if (currentSpell == null || currentSpell.CastType == CastType.None)
+            var currentCast = _inventory.CurrentCast;
+            var enemiesInRange = this.GetEnemiesInRange(_player.position, currentCast._range);
+            
+            if (currentCast == null || currentCast.CastType == CastType.None)
             {
                 return; // No spell equipped or invalid spell
             }
 
-            if (currentSpell.canCast)
-            {
-                currentSpell.Attack(this);
+            if (currentCast.canCast)    // Checks if the cooldown time is up and the Cast is ready for use. 
+            {   
+                // Logic Fire Cast
+                if (currentCast.CastType == CastType.Fire)
+                {
+                    foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        Console.WriteLine($"Enemy life points before attack {enemy.lifePoints}"); 
+                        currentCast.AttackFire(enemy);
+                        Console.WriteLine($"Enemy life points after attack {enemy.lifePoints}"); 
+                        if (currentCast.AttackFire(enemy) <= 0)
+                        {
+                            Console.WriteLine($"Enemy at {enemy.position} is dead");
+                            enemyList.Remove(enemy);
+                        }
+                    }
+                }
             }
         }
 
