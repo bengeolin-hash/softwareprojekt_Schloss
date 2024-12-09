@@ -18,6 +18,7 @@ public class Trude : CollidingObject
     public Texture2D SpriteSheetKO;
     public Texture2D SpriteSheetAttacking;
     protected GraphicsDeviceManager _graphics;
+    protected Player _player;
     
     protected int frameWidth;
     protected int frameHeight;
@@ -50,10 +51,11 @@ public class Trude : CollidingObject
     protected int frameColumns;
     protected int frameRows;
     
-    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics)
+    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, Player player)
     {
         Content = content;
         _graphics = graphics;
+        _player = player;
         
         this.frameColumns = frameColumns;
         this.frameRows = frameRows;
@@ -101,9 +103,8 @@ public class Trude : CollidingObject
         }
     }
     
-    public void Update(GameTime gameTime)
+    public void Update(GameTime gameTime, World world)
     {
-
         // Wenn Leben aufgebraucht, dann in den K.O Stand setzen:
         if (lifePoints <= 0)
         {
@@ -144,6 +145,14 @@ public class Trude : CollidingObject
                     {
                         currentFrame = 0;
                     }
+                }
+                if ((_player.position.X - world.position.X) < position.X)
+                {
+                    position.X += 1;
+                }
+                if ((_player.position.X - world.position.X) > position.X)
+                {
+                    position.X -= 1;
                 }
                 break;
             case TrudeState.KO:

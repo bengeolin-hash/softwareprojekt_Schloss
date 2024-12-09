@@ -132,7 +132,7 @@ namespace Schloss.visual_logic_layer
             if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
             
             // Aktualisiere Trude
-            _trude.Update(gameTime);
+            _trude.Update(gameTime, _world);
             
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
@@ -151,7 +151,8 @@ namespace Schloss.visual_logic_layer
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
             
-            // Trudes Leben auf 0 setzen = K.O.
+            // Taste O = Trudes Leben auf 0 setzen = K.O.
+            // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
         }
