@@ -173,8 +173,8 @@ namespace Schloss.visual_logic_layer
                 _player.attacking = false;
             }
             
-            // Rechte Maus Taste drücken um Zauber zu werfen
-            HandleMouseInput(mouseState, MouseButton.Left, HandleSpellCasting);
+            // Rechte Maustaste drücken, um Zauber zu werfen
+            HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
             
             // update Enemies
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
@@ -195,10 +195,11 @@ namespace Schloss.visual_logic_layer
             List<Enemy> enemiesInRange = new List<Enemy>();
             
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
-                float distance = MathUtils.GetDistance(enemy.position, playerPosition);
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition + _world.position);
                 if (distance <= range)
                 {
                     enemiesInRange.Add(enemy);
+                    // Console.WriteLine($"distance: {distance}, range: {range}");
                 }
             }
             return enemiesInRange;
@@ -257,7 +258,7 @@ namespace Schloss.visual_logic_layer
 
             if (currentSpell.canCast)
             {
-                currentSpell.Attack(this, true);
+                currentSpell.Attack(this);
             }
         }
 
