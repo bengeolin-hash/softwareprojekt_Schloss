@@ -33,22 +33,22 @@ public class Weapon : Item
                 _range = 0;
                 break;
             case WeaponType.Sword:
-                _damage = 5;
+                _damage = 50;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 10;
+                _range = 100;
                 position = new Vector2(48f, 32f);
                 break;
             case WeaponType.Speer:
-                _damage = 5;
+                _damage = 10;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 15;
+                _range = 100;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
             case WeaponType.Dagger:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
-                _range = 10;
+                _range = 100;
                 position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
