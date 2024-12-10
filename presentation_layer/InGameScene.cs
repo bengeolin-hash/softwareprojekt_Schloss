@@ -70,9 +70,8 @@ namespace Schloss.visual_logic_layer
         
         CollisonManager _collisonManager;
         
-        // Für lebensanzeige
+        // Für Lebensanzeige
         Texture2D whitePixel;
-
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
@@ -146,8 +145,10 @@ namespace Schloss.visual_logic_layer
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
             
+            // Taste U = Toggle Trude on, off
             // Taste O = Trudes Leben auf 0 setzen = K.O.
             // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
+            HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
         }
@@ -256,20 +257,8 @@ namespace Schloss.visual_logic_layer
 
             // Lebensbalken Text Player
             spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
-            
-            // Tude: Hintergrundbalken (grau)
-            Rectangle backgroundRectTrude = new Rectangle((int)_trude.position.X - (int)_world.position.X, (int)_trude.position.Y - (int)_world.position.Y, 200, 20);
-            spriteBatch.Draw(whitePixel, backgroundRectTrude, Color.Gray);
-            // Tude: Lebensbalken (rot)
-            int lifeBarWidthTrude = (int)(200 * ((float)_trude.lifePoints / _trude.maxLifePoints)); // Breite basierend auf Lebenspunkten
-            Rectangle lifeBarRectTrude = new Rectangle((int)_trude.position.X - (int)_world.position.X, (int)_trude.position.Y - (int)_world.position.Y, lifeBarWidthTrude, 20);
-            spriteBatch.Draw(whitePixel, lifeBarRectTrude, Color.Red);
-            // Trude: Lebensbalken Text
-            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
 
-
-            // Zeichne HUD-Elemente (Waffen, Schlüssel)
-            
+            // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
                 new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
