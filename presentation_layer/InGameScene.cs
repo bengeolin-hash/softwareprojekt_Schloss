@@ -14,7 +14,7 @@ using Schloss.logic_layer;
 
 
 
-namespace Schloss
+namespace Schloss.visual_logic_layer
 {
     /*
      * InGameScene ist eine Oberklasse für die LevelScene und die RoomScene und beinhaltet Variablen und Methoden die bei
@@ -32,14 +32,14 @@ namespace Schloss
     public class InGameScene : InputHandler
     {
         protected Inventory _inventory;
-        protected Door _door;    // created in room or level
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
         protected Player _player;
+        protected Trude _trude;
         protected Texture2D _playerSpriteSheet;
         protected Texture2D _keysTexture;
         private SpriteFont font;
-        private SoundManager _soundManager;
+        public SoundManager _soundManager;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -64,28 +64,21 @@ namespace Schloss
 
         protected World _world;
         
-        // Szenen wechsel
-        private Game1 _game;
-        
-        
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
         private int minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
         
-        // Für lebensanzeige
+        // Für Lebensanzeige
         Texture2D whitePixel;
 
-
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
-            _game = game;
             _savedData = Load();
-            _soundManager = new SoundManager(_content);
 
             if (_savedData != null)
             {
@@ -113,6 +106,7 @@ namespace Schloss
 
             // Spieler und Welt initialisieren
             _player = player;
+            _trude = trude;
             _inventory = inventory;
             _allItems = [];       
             
@@ -121,13 +115,18 @@ namespace Schloss
             whitePixel.SetData(new[] { Color.White });
         }
 
-        public virtual void Update(GameTime gameTime)
+        public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
+            _soundManager = soundManager;
+            
             // Aktualisiere den Spieler
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
             //attack-mode
             if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            
+            // Aktualisiere Trude
+            _trude.Update(gameTime, _world);
             
             // Waffen wechseln (Testzwecke)
             HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
@@ -135,6 +134,10 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.D2, () => _inventory.SwitchWeapon(2));
             HandleKeyInput(keyboardState, Keys.D3, () => _inventory.SwitchWeapon(3));
             HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
+            
+            // minimize lifepoints - TEST
+            HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
+
 
             // Gegenstände aufnehmen
             // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
@@ -145,6 +148,15 @@ namespace Schloss
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
+            
+            // Taste U = Toggle Trude on, off
+            // Taste O = Trudes Leben auf 0 setzen = K.O.
+            // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
+            HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
+            HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
+            HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
+            
+
         }
 
 // demo use only. swiching through all weapons with "Z" 
@@ -200,29 +212,13 @@ namespace Schloss
 
         }
 
-        private void ChangeScene()
-        {
-            /* check if player and door overlap for this we need to do:
-             * 1: use realScene to access correct door and correct world.position
-             * 2: transfer _doors Rectancle in same Coordinatespace as player
-             * 3: for this copy of r is needed to be modified without changing the original
-             */
-            Rectangle r = _door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                r.Y - (int)_world.position.Y, r.Width, r.Height);
-            Rectangle pr = _player.getBoundingBox();
-            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
-            if (isColliding)
-            {
-                _soundManager.PlaySound("door");
-                _game.ChangeScene();
-            }
-        }
+        protected virtual void ChangeScene() {}
 
         public virtual void Draw(SpriteBatch spriteBatch)
         {   
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
+            _trude.Draw(spriteBatch, _world.position);
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
@@ -264,11 +260,11 @@ namespace Schloss
             int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
             Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
-            
+
+            // Lebensbalken Text Player
             spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
 
-            // Zeichne HUD-Elemente (Waffen, Schlüssel)
-            
+            // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
                 new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
@@ -321,7 +317,7 @@ namespace Schloss
         
         // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
         // TODO: Diese Funktion noch auf das Zurücksetzen aller Daten erweitern
-        protected void Reset()
+        public void Reset()
         {
             _savedData ??= new SavedData();
 

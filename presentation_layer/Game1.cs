@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -6,7 +8,8 @@ using Microsoft.Xna.Framework.Media;
 using Schloss.data_layer;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Schloss.logic_layer; // benötigt für AchievementManager
-using Schloss.visual_logic_layer; // benötigt für RoomScene
+using Schloss.visual_logic_layer;
+using System.Collections.Generic; // benötigt für RoomScene
 
 
 namespace Schloss
@@ -19,6 +22,7 @@ namespace Schloss
         private Song _backgroundMusic;
 
         private Player _player;
+        private Trude _trude;
         private Inventory _inventory;
 
         private ScenesClass _activeScene;
@@ -28,17 +32,28 @@ namespace Schloss
         private AchievementsScene _achievementsScene;
         private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
+        private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
+        private SoundManager _soundManager;
 
         private AchievementManager _achievementManager;
+        
+        SavedOptionsData _optionsData;
+        private const string PATH = "savedOptionsData.json";
+
+        private bool muted;
 
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            //_graphics.IsFullScreen = true;
             
+            LoadOptions();
+            _soundManager = new SoundManager(Content);
+            muted = _optionsData.Muted;
+
+            _soundManager.PlayBackgroundMusic();
         }
 
         protected override void Initialize()
@@ -46,18 +61,22 @@ namespace Schloss
             // Spieler anlegen:
             _player = new Player(4, 1, Content, _graphics);
             
+            // Trude anlegen:
+            _trude = new Trude(4, 1, Content, _graphics, _player);
+            
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
-            
+
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
-
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4);
+            _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
+            
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.LEVEL;
             _inGameScene = _levelScene;
@@ -65,17 +84,16 @@ namespace Schloss
             // Achievements initialisieren
             _achievementManager = new AchievementManager();
             _achievementManager.InitializeAchievements();
+            
+            _graphics.IsFullScreen = _optionsData.FullScreen;
+            _soundManager.muted = _optionsData.Muted;
+            _optionsScene.IsAllSoundMuted = _optionsData.Muted;
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-            // Hintergrundmusik laden
-            _backgroundMusic = Content.Load<Song>("backgroundMusic");
-            MediaPlayer.IsRepeating = true;
-            MediaPlayer.Play(_backgroundMusic);
         } 
         protected override void UnloadContent()
         {
@@ -102,12 +120,41 @@ namespace Schloss
                 }
             }
 
-            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME || _mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3);
                 _inGameScene = _levelScene;
+                if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
+                {
+                    _inGameScene.Reset();
+                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+                }
+                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
 
+            
+            _soundManager.muted = muted;
+            
+            
+            _soundManager.checkIfBackgroundMusicIsMuted();
+
+            if (_soundManager.muted && _optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 0;
+            }
+            else if (!_soundManager.muted && _optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 0;
+            }
+            else if (_soundManager.muted && !_optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 0;
+            }
+            else if (!_soundManager.muted && !_optionsScene.IsMusicMuted)
+            {
+                MediaPlayer.Volume = 1;
+            }
+            
             // Szenen updaten
             switch (_activeScene.activeScene)
             {
@@ -122,10 +169,15 @@ namespace Schloss
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
+                    LoadOptions();
+                    muted = _optionsData.Muted;
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
-                    _inGameScene.Update(gameTime);
+                    _inGameScene.Update(gameTime, _soundManager);
+                    break;
+                case Scenes.GAMEOVER:
+                    _gameOverScene.Update();
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
@@ -133,6 +185,20 @@ namespace Schloss
             }
 
             base.Update(gameTime);
+        }
+
+        private void LoadOptions()
+        {
+            // Load Fullscreen option
+            if (File.Exists(PATH))
+            {
+                var fileContents = File.ReadAllText(PATH);
+                _optionsData = JsonSerializer.Deserialize<SavedOptionsData>(fileContents);
+            }
+            else
+            {
+                _optionsData = new SavedOptionsData();
+            }
         }
 
         protected override void Draw(GameTime gameTime)
@@ -162,6 +228,9 @@ namespace Schloss
                 case Scenes.ROOM:
                     _inGameScene.Draw(_spriteBatch);
                     break;
+                case Scenes.GAMEOVER:
+                    _gameOverScene.Draw(_spriteBatch);
+                    break;
             }
 
             _spriteBatch.End();
@@ -169,11 +238,12 @@ namespace Schloss
             base.Draw(gameTime);
         }
 
-        public void ChangeScene()
+        public void ChangeScene(Door door)
         {
+
             if (_activeScene.activeScene == Scenes.LEVEL)
             {
-                _roomScene.AdjustWorld(_levelScene);
+                _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
             }
@@ -183,5 +253,13 @@ namespace Schloss
                 _inGameScene = _levelScene;
             }
         }
+
+        public void GameOver()
+        {
+            _activeScene.activeScene = Scenes.GAMEOVER;
+
+        }
+        
+
     }
 }
