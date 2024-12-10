@@ -24,6 +24,7 @@ namespace Schloss.visual_logic_layer
         private Door _door;
         private Game1 _game;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
+        private List<Explosion> _activeExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
 
         private const int _scale = 5;
         // dimensions of floor
@@ -38,6 +39,8 @@ namespace Schloss.visual_logic_layer
         private Texture2D _background;
 
         private Texture2D circleTexture;
+
+        private Texture2D fireExplosionTexture;
 
         private bool attacking = false;
         
@@ -55,8 +58,10 @@ namespace Schloss.visual_logic_layer
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
+            _activeExplosions = [];
 
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
+            fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
         }
 
         private void Inizialize(Door door) {
@@ -73,6 +78,14 @@ namespace Schloss.visual_logic_layer
 
         public override void  Update(GameTime gameTime, SoundManager soundManager)
         {
+            // check if player is dead
+            if (!_player.isAlive())
+            {
+                Console.WriteLine("Player is dead\n    GAME OVER");
+                // open the GameOverScene
+                _game.GameOver();
+                
+            }
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
 
@@ -184,12 +197,25 @@ namespace Schloss.visual_logic_layer
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime, soundManager);
+            
+            
+            // Update all Explosions in Room 
+            for (int i = _activeExplosions.Count - 1; i >= 0; i--)
+            {
+                _activeExplosions[i].Update(gameTime);
+                if (_activeExplosions[i].IsFinished)
+                {
+                    _activeExplosions.RemoveAt(i);
+                }
+            }
+
         }
 
         public Vector2 GetPlayerPosition()
         {
             return _player.position; // Getter for player position.
         }
+        
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
         {
             List<Enemy> enemiesInRange = new List<Enemy>();
@@ -199,7 +225,11 @@ namespace Schloss.visual_logic_layer
                 if (distance <= range)
                 {
                     enemiesInRange.Add(enemy);
-                    // Console.WriteLine($"distance: {distance}, range: {range}");
+                    //Console.WriteLine($"distance: {distance}, range: {range}");
+                }
+                else
+                {
+                    Console.WriteLine("No enemies in Range");
                 }
             }
             return enemiesInRange;
@@ -250,16 +280,38 @@ namespace Schloss.visual_logic_layer
         // Spell Casting Logic
         public void HandleSpellCasting()
         {
-            var currentSpell = _inventory.CurrentCast;
-            if (currentSpell == null || currentSpell.CastType == CastType.None)
+            var currentCast = _inventory.CurrentCast;
+            var enemiesInRange = this.GetEnemiesInRange(_player.position, currentCast._range);
+            
+            if (currentCast == null || currentCast.CastType == CastType.None)
             {
                 return; // No spell equipped or invalid spell
             }
 
-            if (currentSpell.canCast)
-            {
-                currentSpell.Attack(this);
+            if (currentCast.canCast)    // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
+            {   
+                // --------- Logic Fire Cast --------------
+                if (currentCast.CastType == CastType.Fire)
+                {
+                    _activeExplosions.Add(new Explosion(fireExplosionTexture, _player.position, 96, 96, 32, 150f, 1.5f));
+                    foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        if (enemiesInRange.Contains(enemy))
+                        { 
+                            currentCast.AttackFire(enemy);
+                            if (currentCast.AttackFire(enemy) <= 0)
+                            {
+                                Console.WriteLine($"Enemy at {enemy.position} is dead");
+                                enemyList.Remove(enemy);
+                            }    
+                        }
+                    }
+                    
+                }
+                
+                // ------- Logic Ice Cast -------------------
             }
+            
         }
 
         protected override void ChangeScene()
@@ -319,6 +371,13 @@ namespace Schloss.visual_logic_layer
             }
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
+            
+            // Draw Explosions
+            foreach (var explosion in _activeExplosions)
+            {
+                explosion.Draw(spriteBatch);
+            }
+            
         }
 
         // helper function for DrawFloor

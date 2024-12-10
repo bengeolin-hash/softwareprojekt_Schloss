@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework.Content;
@@ -39,13 +40,13 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 100;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 15;
+                _range = 300;
                 position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 15;
+                _range = 200;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
@@ -75,7 +76,7 @@ public class Cast : Item
         }
     }
     
-    public bool Attack(RoomScene roomScene)
+    /*public bool Attack(RoomScene roomScene)
     {
         switch (CastType)
         {
@@ -90,19 +91,15 @@ public class Cast : Item
         }
 
         return false;
-    }
+    }*/
+    
+    // Reduces the life points and returns the list of enemies that are dead.
+    public int AttackFire(Enemy affectedEnemy)
+    {   
+        Console.WriteLine($"Enemy at {affectedEnemy.position} took {_damage} Fire Damage");
+        affectedEnemy.lifePoints -= _damage;
+        return affectedEnemy.lifePoints;
 
-    public bool AttackFire(RoomScene roomScene)
-    {
-        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
-        //Console.WriteLine($"List: {enemiesInRange}");
-
-        foreach (var enemy in enemiesInRange)
-        {
-            enemy.lifePoints -= _damage;
-            Console.WriteLine($"Enemy at {enemy.position} took {_damage} flame damage!");
-        }
-        return true;
     }
 
     public bool AttackIce(RoomScene roomScene)

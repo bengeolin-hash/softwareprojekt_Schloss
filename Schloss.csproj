@@ -32,6 +32,9 @@
     <ItemGroup>
       <Compile Remove="data_layer\MagicPotion.cs" />
       <Compile Remove="data_layer\MagicPotionType.cs" />
+      <Compile Remove="visual_logic_layer\Potion.cs" />
+      <Compile Remove="visual_logic_layer\was_called_Potion.cs" />
+      <Compile Remove="visual_logic_layer\OptionsMenu.cs" />
     </ItemGroup>
     <Target Name="RestoreDotnetTools" BeforeTargets="Restore">
         <Message Text="Restoring dotnet tools" Importance="High" />

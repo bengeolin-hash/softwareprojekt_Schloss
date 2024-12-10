@@ -64,6 +64,14 @@ namespace Schloss.visual_logic_layer
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
         {
+            // check if player is dead
+            if (!_player.isAlive())
+            {
+                Console.WriteLine("Player is dead\n    GAME OVER");
+                // open the GameOverScene
+                _game.GameOver();
+                
+            }
             var keyboardState = Keyboard.GetState();
 
             // Bewegung des Spielers basierend auf Eingabe

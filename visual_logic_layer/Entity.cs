@@ -103,4 +103,10 @@ public class Entity : CollidingObject
     {
         return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
     }
+    
+    // check
+    public bool isAlive()
+    {
+        return lifePoints > 0f;
+    }
 }
