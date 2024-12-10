@@ -63,7 +63,6 @@ namespace Schloss.visual_logic_layer
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
             fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
         }
-
         private void Inizialize(Door door) {
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
@@ -197,6 +196,9 @@ namespace Schloss.visual_logic_layer
                 enemy.Update(gameTime, _world);
             }
             
+            // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
+            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
+            
             // Update Chest            
             _chest.Update(_world.position);
             base.Update(gameTime, soundManager);
@@ -212,11 +214,6 @@ namespace Schloss.visual_logic_layer
                 }
             }
 
-        }
-
-        public Vector2 GetPlayerPosition()
-        {
-            return _player.position; // Getter for player position.
         }
         
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
@@ -300,9 +297,12 @@ namespace Schloss.visual_logic_layer
                     _activeExplosions.Add(new Explosion(fireExplosionTexture, _player.position, 96, 96, 32, 150f, 1.5f));
                     foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
                     {
+                        // if the enemies are in range, 
                         if (enemiesInRange.Contains(enemy))
                         { 
                             currentCast.AttackFire(enemy);
+                            
+                            // Enemies dying
                             if (currentCast.AttackFire(enemy) <= 0)
                             {
                                 Console.WriteLine($"Enemy at {enemy.position} is dead");
@@ -338,6 +338,21 @@ namespace Schloss.visual_logic_layer
                 { 
                     enemy.Freeze(5);
                 }
+            }
+        }
+
+        public void HandlePotionCasting()
+        {
+            var currentPotion = _inventory.CurrentPotion;
+            
+            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+            
+            if (currentPotion.PotionType == PotionType.Healing)
+            {
+                currentPotion.UseHealing(_player);
             }
         }
 

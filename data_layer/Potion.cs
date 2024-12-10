@@ -31,7 +31,7 @@ public class Potion : Item
                 _range = 0;
                 break;
             case PotionType.Healing:
-                _damage = 5;
+                _damage = 0;    // not necessary 
                 _range = 10;
                 position = new Vector2(48f, 32f);
                 break;
