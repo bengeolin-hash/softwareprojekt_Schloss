@@ -1,0 +1,68 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+
+namespace Schloss;
+
+public class Explosion
+{
+    private Texture2D spriteSheet;
+    private Vector2 position;
+    private int frameWidth, frameHeight;
+    private int totalFrames;
+    private int currentFrame;
+    private float frameDuration;
+    private float elapsedTime;
+    private float maxRadius;
+    private float currentRadius;
+    private bool isFinished;
+
+    public bool IsFinished => isFinished;
+
+    public Explosion(Texture2D spriteSheet, Vector2 position, int frameWidth, int frameHeight, int totalFrames, float maxRadius, float animationDuration)
+    {
+        this.spriteSheet = spriteSheet;
+        this.position = position;
+        this.frameWidth = frameWidth;
+        this.frameHeight = frameHeight;
+        this.totalFrames = totalFrames;
+        this.maxRadius = maxRadius;
+        this.frameDuration = animationDuration / totalFrames;
+        this.elapsedTime = 0f;
+        this.currentFrame = 0;
+        this.isFinished = false;
+    }
+
+    public void Update(GameTime gameTime)
+    {
+        if (isFinished) return;
+
+        elapsedTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        // Update the current frame
+        if (elapsedTime >= frameDuration)
+        {
+            elapsedTime -= frameDuration;
+            currentFrame++;
+
+            if (currentFrame >= totalFrames)
+            {
+                isFinished = true; // Animation is complete
+            }
+        }
+
+        // Scale the radius based on animation progress
+        currentRadius = (currentFrame / (float)totalFrames) * maxRadius;
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        if (isFinished) return;
+
+        Rectangle sourceRect = new Rectangle(currentFrame * frameWidth, 0, frameWidth, frameHeight);
+        float scale = currentRadius / (frameWidth / 2.0f);
+
+        spriteBatch.Draw(spriteSheet, position, sourceRect, Color.White, 0f,
+            new Vector2(frameWidth / 2f, frameHeight / 2f), scale, SpriteEffects.None, 0f);
+    }
+}

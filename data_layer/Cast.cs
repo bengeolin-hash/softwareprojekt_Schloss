@@ -40,13 +40,13 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 100;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 5;
+                _range = 300;
                 position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 15;
+                _range = 200;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
