@@ -12,7 +12,7 @@ public class Trude : CollidingObject
 {
     
     /*
-     Öffentliche Funktionen:
+     Öffentliche Funktionen/Methoden:
      (1) (void) 'ToggleIfTrudeIsWherePlayerIs()' schaltet Trude in dem Raum, in dem die Spielfirur sich befindet an oder aus.
      (2) (void) 'SetLifepoints(int points)' der eingegebene int-Wert wird mit Trudes Leben verrechnet: 50 = +50 Leben; -440 = -440 Leben.
      (3) (Vector2) 'GetPosition()' gibt trudes Position zurück als 'Vector2'
