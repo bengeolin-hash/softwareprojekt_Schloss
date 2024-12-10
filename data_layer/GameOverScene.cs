@@ -51,7 +51,7 @@ public class GameOverScene
         _font = content.Load<SpriteFont>("font");
         
         // Hintergrundbild über gesamtes Fenster strecken
-        _GameOverBackgroundTexture = content.Load<Texture2D>("OptionsMenu_Background");
+        _GameOverBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
         if (_GameOverBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
         {
             _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
@@ -107,6 +107,7 @@ public class GameOverScene
     private void NewGame()
     {
         MainMenuChoice = MainMenuChoice.NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
+        
         _activeScene.activeScene = Scenes.LEVEL;
         Console.WriteLine($"Button 'Neues Spiel' pressed: {MainMenuChoice.ToString()}");;
     }
