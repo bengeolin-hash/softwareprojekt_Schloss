@@ -186,8 +186,11 @@ namespace Schloss.visual_logic_layer
                 _player.attacking = false;
             }
             
-            // Rechte Maustaste drücken, um Zauber zu werfen
+            // Taste C drücken, um Zauber zu werfen
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
+            
+            //Taste I drücken, für Ice Zauber Demo
+            HandleKeyInput(keyboardState, Keys.I, DemoIceCast);
             
             // update Enemies
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
@@ -288,6 +291,7 @@ namespace Schloss.visual_logic_layer
                 return; // No spell equipped or invalid spell
             }
 
+            // TODO: Implement CoolDown
             if (currentCast.canCast)    // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
             {   
                 // --------- Logic Fire Cast --------------
@@ -310,8 +314,31 @@ namespace Schloss.visual_logic_layer
                 }
                 
                 // ------- Logic Ice Cast -------------------
+                if (currentCast.CastType == CastType.Ice)
+                {
+                    foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        if (enemiesInRange.Contains(enemy))
+                        { 
+                            currentCast.AttackIce(enemy, 5);
+                        }
+                    }
+                }
             }
             
+        }
+        
+        // For Demo purpose only, remove after the switching between the Casts has been implemented.
+        protected void DemoIceCast()
+        {
+            var enemiesInRange = this.GetEnemiesInRange(_player.position, 200); // range is the CastType.Ice --> _range
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemiesInRange.Contains(enemy))
+                { 
+                    enemy.Freeze(5);
+                }
+            }
         }
 
         protected override void ChangeScene()
