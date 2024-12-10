@@ -54,7 +54,7 @@ public class Trude : CollidingObject
     // Variablen für Trudes Attacks:
     private float _attackRadiusCurrent = 1;
     private float _attackRadiusMax = 50;
-    private double _attackLoadTime = 2.0;
+    private double _attackLoadTime = 1.5;
     private int _attackDamage = 25;
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
@@ -286,7 +286,7 @@ public class Trude : CollidingObject
                     if (_runtimeAction < _attackLoadTime)
                     {
                         // Schlag aufladen:
-                        _attackRadiusCurrent += 2f;
+                        _attackRadiusCurrent += 1.25f;
                     } else
                     {
                         // Schlag ausführen
@@ -333,14 +333,14 @@ public class Trude : CollidingObject
             Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
 
             // Trude: Hintergrundbalken (grau)
-            Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, 200, 20);
+            Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, 200, 20);
             spriteBatch.Draw(_whitePixel, backgroundRectTrude, Color.Gray);
             // Trude: Lebensbalken (rot)
             int lifeBarWidthTrude = (int)(200 * ((float)lifePoints / maxLifePoints)); // Breite basierend auf Lebenspunkten
-            Rectangle lifeBarRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, lifeBarWidthTrude, 20);
+            Rectangle lifeBarRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, lifeBarWidthTrude, 20);
             spriteBatch.Draw(_whitePixel, lifeBarRectTrude, Color.Red);
             // Trude: Lebensbalken Text
-            spriteBatch.DrawString(_font, $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(_position.X, -_position.Y - 20), Color.White);
+            spriteBatch.DrawString(_font, $"{lifePoints}/{maxLifePoints}", new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 20), Color.White);
 
             
             switch (_trudeState)
