@@ -7,11 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Fixed: Waffensounds wurden nicht gemuted">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data_layer/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/Cast.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/visual_logic_layer/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/visual_logic_layer/RoomScene.cs" afterDir="false" />
-    </list>
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Fixed: Waffensounds wurden nicht gemuted" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

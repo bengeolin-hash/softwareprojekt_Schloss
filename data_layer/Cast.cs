@@ -40,13 +40,13 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 100;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 5;
+                _range = 300;
                 position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 15;
+                _range = 200;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
@@ -102,28 +102,9 @@ public class Cast : Item
 
     }
 
-    public bool AttackIce(RoomScene roomScene)
+    public void AttackIce(Enemy affectedEnemy, float duration)
     {
-        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
-
-        if (enemiesInRange.Count == 0)
-        {
-            Console.WriteLine("No enemies in range to freeze.");
-            return false;
-        }
-
-        /*
-        foreach (var enemy in enemiesInRange)
-        {
-            if (!enemy.IsFrozen) // Check if enemy is already frozen
-            {
-                roomScene.FrozenEnemies[enemy] = 5f; // Freeze for 5 seconds
-                Console.WriteLine($"Enemy at {enemy.position} is now frozen!");
-            }
-        } 
-        */
-
-        return true;
+        affectedEnemy.Freeze(duration);
     }
     
     public bool AttackGhost()

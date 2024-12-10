@@ -17,8 +17,7 @@ public class Enemy : Entity
     private int framesPerX = 0;
     private int framesPerY = 0;
     public bool IsFrozen = false;
-    public float MaxFrozenFrames = 5f;
-    public float FrozenFrames = 0f;
+    private float _freezeTimer = 0f;
 
     public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType):
         base( 4, 1, content, graphics, 0.2f)
@@ -61,8 +60,24 @@ public class Enemy : Entity
         Initialize();
     }
 
+    public void Freeze(float duration)
+    {
+        IsFrozen = true;
+        _freezeTimer = duration;
+    }
+
     public void Update(GameTime gameTime, World world)
     {
+        if (IsFrozen)
+        {
+            _freezeTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (_freezeTimer <= 0)
+            {
+                IsFrozen = false; // Unfreeze after timer ends
+            }
+            return; // Skip normal updates if frozen
+        }
+        
         base.Update(gameTime);
         if (framesPerX-- < 0) {
             if (position.X < 375 + world.position.X) position.X += _speed; else position.X -= _speed;

@@ -68,7 +68,7 @@ namespace Schloss
             _player = new Player(4, 1, Content, _graphics);
             
             // Trude anlegen:
-            _trude = new Trude(4, 1, Content, _graphics);
+            _trude = new Trude(4, 1, Content, _graphics, _player);
             
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
