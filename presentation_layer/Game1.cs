@@ -55,6 +55,7 @@ namespace Schloss
 
         private bool muted;
 
+        // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -254,6 +255,7 @@ namespace Schloss
             isTimerRunning = true; // Timer aktivieren
         }
 
+        // Draws the current Scene
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
@@ -261,8 +263,7 @@ namespace Schloss
             _spriteBatch.Begin(SpriteSortMode.Deferred,
                 BlendState.AlphaBlend,
                 SamplerState.PointWrap, null, null);
-
-            // Szenen zeichnen
+            
             switch (_activeScene.activeScene)
             {
                 case Scenes.MAINMENU:
@@ -311,6 +312,7 @@ namespace Schloss
             base.Draw(gameTime);
         }
 
+        //Switch betweeen the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 
         public void ChangeScene(Door door)
         {
             /*if (_chest.Count > 0 && _chest[0].ChestOpened) // Greift auf die erste Truhe in der Liste zu

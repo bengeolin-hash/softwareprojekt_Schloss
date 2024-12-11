@@ -1,0 +1,41 @@
+Tastenbelegung - Stand 11.12.24
+
+
+// Movement
+
+W - up 
+A - left
+S - down
+D - right
+
+Space - Zwischen Room und Level wechseln
+
+
+//Items
+
+O - Truhe öffnen
+F - Item aufheben
+Z - Zwischen Waffen wechseln (nur als Demo)
+C - Zauber werfen
+I - Ice Zauber (nur als Demo)
+H - Potions einsetzen
+
+// Switching between Weapons
+D1
+D2
+D3
+D4
+D5
+
+//Trude
+U - Toggle Trude on, off
+O - Trudes Leben auf 0 setzen = K.O. --->(Konflikt mit der Truhe)
+P - Trudes Leben auf 500 setzen = nicht mehr K.O.
+
+
+//Save and Load
+M - Save
+
+
+// Player
+L-Player Life points - 30
