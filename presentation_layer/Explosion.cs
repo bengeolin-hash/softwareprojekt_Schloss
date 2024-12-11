@@ -8,12 +8,12 @@ public class Explosion
 {
     private Texture2D spriteSheet;
     private Vector2 position;
-    private int frameWidth, frameHeight;
+    private int frameWidth, frameHeight;    // Dimension of each frame in the Sprite Sheet
     private int totalFrames;
     private int currentFrame;
     private float frameDuration;
     private float elapsedTime;
-    private float maxRadius;
+    private float maxRadius;        //Current Radius of the explosion (used for scaling)
     private float currentRadius;
     private bool isFinished;
 
@@ -27,6 +27,8 @@ public class Explosion
         this.frameHeight = frameHeight;
         this.totalFrames = totalFrames;
         this.maxRadius = maxRadius;
+        
+        // Calculate the duration of each frame based on the total animation duration
         this.frameDuration = animationDuration / totalFrames;
         this.elapsedTime = 0f;
         this.currentFrame = 0;
@@ -42,7 +44,7 @@ public class Explosion
         // Update the current frame
         if (elapsedTime >= frameDuration)
         {
-            elapsedTime -= frameDuration;
+            elapsedTime -= frameDuration; // Reset elapsed time for the next frame
             currentFrame++;
 
             if (currentFrame >= totalFrames)
@@ -59,10 +61,23 @@ public class Explosion
     {
         if (isFinished) return;
 
+        // Calculate the source rectangle for the current frame
         Rectangle sourceRect = new Rectangle(currentFrame * frameWidth, 0, frameWidth, frameHeight);
+        
+        // Determine the scaling factor based on the current radius
         float scale = currentRadius / (frameWidth / 2.0f);
 
-        spriteBatch.Draw(spriteSheet, position, sourceRect, Color.White, 0f,
-            new Vector2(frameWidth / 2f, frameHeight / 2f), scale, SpriteEffects.None, 0f);
+        // Draw the current frame of the explosion with scaling
+        spriteBatch.Draw(
+            spriteSheet,              // Texture to draw
+            position,                 // Position on the screen
+            sourceRect,               // Source rectangle from the sprite sheet
+            Color.White,              // Color tint (none applied)
+            0f,                       // Rotation (none)
+            new Vector2(frameWidth / 2f, frameHeight / 2f), // Origin (center of the frame)
+            scale,                    // Scaling factor
+            SpriteEffects.None,       // No sprite effects
+            0f                        // Draw layer depth
+        );
     }
 }

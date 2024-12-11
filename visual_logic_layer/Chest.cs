@@ -20,17 +20,25 @@ public class Chest
     public Weapon weapon; // Die Waffe, die erstellt wird, wenn sich die Truhe öffnet
     public Item cast; // Der Zauber, der erstellt wird, wenn sich die Truhe öffnet
     public Item potion; // Der Zaubertrank, der sich öffnet, wenn sich die Truhe öffnet
-    public bool ChestOpened;
-
+    
     private bool _onceOpened;
     private bool _returnedItemsAlready = false;
     private Inventory _inventory;
     private List<Item> _allItems; // Hier sammeln wir die Items, die aus der Truhe kommen
     private Texture2D _chestTextureClosed;
     private Texture2D _chestTextureOpened;
-    private Vector4 _items; // 4D Vector für Items ((float) Anzahl Schlüssel, (float) welche Nahkampfwaffe, (float) welcher Zauber, (float) welcher Trank)
+    private bool _chestOpened;
+    public bool ChestOpened
+    {
+        get { return _chestOpened; }
+        set { _chestOpened = value; }
+    }
+
+    private Vector4
+        _items; // 4D Vector für Items ((float) Anzahl Schlüssel, (float) welche Nahkampfwaffe, (float) welcher Zauber, (float) welcher Trank)
+
     private ContentManager _content;
-    
+
     public Chest(ContentManager content, Vector2 chestposition, Vector4 items, Inventory inventory)
     {
         _content = content;
@@ -46,6 +54,11 @@ public class Chest
         weapon = null;
         cast = null;
         potion = null;
+    }
+
+    public void ResetChest()
+    {
+        ChestOpened = false;
     }
     public void Update(Vector2 worldposition)
     {

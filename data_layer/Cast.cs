@@ -76,6 +76,7 @@ public class Cast : Item
         }
     }
     
+    // We might need this later.
     /*public bool Attack(RoomScene roomScene)
     {
         switch (CastType)
@@ -102,28 +103,9 @@ public class Cast : Item
 
     }
 
-    public bool AttackIce(RoomScene roomScene)
+    public void AttackIce(Enemy affectedEnemy, float duration)
     {
-        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
-
-        if (enemiesInRange.Count == 0)
-        {
-            Console.WriteLine("No enemies in range to freeze.");
-            return false;
-        }
-
-        /*
-        foreach (var enemy in enemiesInRange)
-        {
-            if (!enemy.IsFrozen) // Check if enemy is already frozen
-            {
-                roomScene.FrozenEnemies[enemy] = 5f; // Freeze for 5 seconds
-                Console.WriteLine($"Enemy at {enemy.position} is now frozen!");
-            }
-        } 
-        */
-
-        return true;
+        affectedEnemy.Freeze(duration);
     }
     
     public bool AttackGhost()
