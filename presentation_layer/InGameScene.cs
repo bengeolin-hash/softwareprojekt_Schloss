@@ -262,7 +262,7 @@ namespace Schloss.visual_logic_layer
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
 
             // Lebensbalken Text Player
-            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.White);
+            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)
@@ -287,7 +287,7 @@ namespace Schloss.visual_logic_layer
                         _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
                         _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 10 // 10px margin from the bottom
                     )
-                    , Color.White);
+                    , Color.Black);
                 spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
                     new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64),
                     null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
@@ -296,7 +296,7 @@ namespace Schloss.visual_logic_layer
                         _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
                         30 + textSize.Y // 10px margin from the bottom
                     )
-                    , Color.White);
+                    , Color.Black);
             }
             
         }

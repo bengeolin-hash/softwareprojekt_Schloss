@@ -40,6 +40,7 @@ namespace Schloss
         private bool isTimerRunning = true;
         private SpriteFont font;
         private Timer timer;
+        private Texture2D _bannerTexture;
 
 
         private AchievementManager _achievementManager;
@@ -105,6 +106,7 @@ namespace Schloss
             font = Content.Load<SpriteFont>("font");
             timer = new Timer(60f); // 60 Sekunden Timer
             timer.Start();
+            _bannerTexture = Content.Load<Texture2D>("TimerBackground");
         } 
         protected override void UnloadContent()
         {
@@ -280,13 +282,17 @@ namespace Schloss
             {
                 if (countdownTime > 0)
                 {
+                    Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+                    _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 15), Color.White);
+                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 35), Color.Black);
                 }
                 else
                 {
+                    Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+                    _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 15), Color.White);
+                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 35), Color.Black);
                 }
             }
 
