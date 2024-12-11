@@ -38,6 +38,8 @@ namespace Schloss.visual_logic_layer
         GraphicsDeviceManager _graphics;
 
         private Texture2D _background;
+        private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
+        private static double countdownTime = 60;
 
         private Texture2D circleTexture;
 
@@ -378,6 +380,7 @@ namespace Schloss.visual_logic_layer
             {
                 _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
                 _game.ChangeScene(_door);
+                savedCountdownTime = countdownTime; // Speichert den aktuellen Timer-Stand
             }
         }
 

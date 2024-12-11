@@ -10,7 +10,10 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Schloss.logic_layer; // benötigt für AchievementManager
 using Schloss.visual_logic_layer;
 using System.Collections.Generic;
-using System.Timers; // benötigt für RoomScene
+using System.Collections.Immutable;
+using System.Timers;
+using Schloss.visual_logic_layer;
+using Microsoft.Xna.Framework.Content; // benötigt für RoomScene
 
 
 namespace Schloss
@@ -24,6 +27,7 @@ namespace Schloss
         private Player _player;
         private Trude _trude;
         private Inventory _inventory;
+        private List<Chest> _chest;
 
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
@@ -37,6 +41,7 @@ namespace Schloss
         private SoundManager _soundManager;
         private static System.Timers.Timer aTimer;
         private static double countdownTime = 60;
+        private double bonusTime = 0;
         private bool isTimerRunning = true;
         private SpriteFont font;
         private Timer timer;
@@ -73,6 +78,9 @@ namespace Schloss
             
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
+            
+            // Truhe anlegen
+            //_chest = new Chest();
 
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
@@ -242,7 +250,7 @@ namespace Schloss
         }
         public void ResetTimer()
         {
-            countdownTime = 60; // Startwert
+            countdownTime = 60;
             isTimerRunning = true; // Timer aktivieren
         }
 
@@ -285,14 +293,16 @@ namespace Schloss
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 35), Color.Black);
+                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
+                    string bonusText = ($"Bonuszeit: {Math.Ceiling(countdownTime)} Sekunden");
+                    _spriteBatch.DrawString(font, bonusText, new Vector2(345, 43), Color.Black);
                 }
                 else
                 {
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 35), Color.Black);
+                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
                 }
             }
 
@@ -303,7 +313,25 @@ namespace Schloss
 
         public void ChangeScene(Door door)
         {
-
+            /*if (_chest.Count > 0 && _chest[0].ChestOpened) // Greift auf die erste Truhe in der Liste zu
+            {
+                bonusTime += countdownTime; // Bonuszeit hinzufügen
+                countdownTime = 0; // Timer stoppen
+                Console.WriteLine($"Bonuszeit hinzugefügt: {bonusTime}");
+            }*/
+            if (_chest != null)
+            {
+                foreach (var chest in _chest)
+                {
+                    if (chest.ChestOpened)
+                    {
+                        bonusTime += countdownTime; // Bonuszeit hinzufügen
+                        countdownTime = 0; // Timer stoppen
+                        Console.WriteLine($"Bonuszeit hinzugefügt: {bonusTime}");
+                        break; // Nur die erste gefundene geöffnete Truhe verarbeiten
+                    }
+                }
+            }
             if (_activeScene.activeScene == Scenes.LEVEL)
             {
                 _roomScene.AdjustRoom(_levelScene, door);
