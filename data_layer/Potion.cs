@@ -31,7 +31,7 @@ public class Potion : Item
                 _range = 0;
                 break;
             case PotionType.Healing:
-                _damage = 5;
+                _damage = 0;    // not necessary 
                 _range = 10;
                 position = new Vector2(48f, 32f);
                 break;
@@ -51,9 +51,9 @@ public class Potion : Item
         }
     }
 
+    // Adds a set number of life.Points 
     public void UseHealing(Player player)
     {
-        // Healing the player
         player.lifePoints += 20;
 
         if (player.lifePoints > player.maxLifePoints)

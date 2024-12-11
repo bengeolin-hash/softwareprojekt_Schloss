@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Timers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -37,6 +38,8 @@ namespace Schloss.visual_logic_layer
         GraphicsDeviceManager _graphics;
 
         private Texture2D _background;
+        private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
+        private static double countdownTime = 60;
 
         private Texture2D circleTexture;
 
@@ -63,7 +66,6 @@ namespace Schloss.visual_logic_layer
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
             fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
         }
-
         private void Inizialize(Door door) {
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
@@ -186,13 +188,19 @@ namespace Schloss.visual_logic_layer
                 _player.attacking = false;
             }
             
-            // Rechte Maustaste drücken, um Zauber zu werfen
+            // Taste C drücken, um Zauber zu werfen
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
+            
+            //Taste I drücken, für Ice Zauber Demo
+            HandleKeyInput(keyboardState, Keys.I, DemoIceCast);
             
             // update Enemies
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world);
             }
+            
+            // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
+            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
             
             // Update Chest            
             _chest.Update(_world.position);
@@ -209,11 +217,6 @@ namespace Schloss.visual_logic_layer
                 }
             }
 
-        }
-
-        public Vector2 GetPlayerPosition()
-        {
-            return _player.position; // Getter for player position.
         }
         
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
@@ -242,6 +245,11 @@ namespace Schloss.visual_logic_layer
             Inizialize(door);
             _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory);   // position and loot of chest as arguments
             // add more if rooms differ in more
+        }
+
+        private static void OnTimedEvent(object source, ElapsedEventArgs e)
+        {
+            Console.WriteLine("Zeit ist abgelaufen");
         }
 
         void Attacking()
@@ -288,6 +296,7 @@ namespace Schloss.visual_logic_layer
                 return; // No spell equipped or invalid spell
             }
 
+            // TODO: Implement CoolDown
             if (currentCast.canCast)    // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
             {   
                 // --------- Logic Fire Cast --------------
@@ -296,9 +305,12 @@ namespace Schloss.visual_logic_layer
                     _activeExplosions.Add(new Explosion(fireExplosionTexture, _player.position, 96, 96, 32, 150f, 1.5f));
                     foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
                     {
+                        // if the enemies are in range, 
                         if (enemiesInRange.Contains(enemy))
                         { 
                             currentCast.AttackFire(enemy);
+                            
+                            // Enemies dying
                             if (currentCast.AttackFire(enemy) <= 0)
                             {
                                 Console.WriteLine($"Enemy at {enemy.position} is dead");
@@ -310,8 +322,46 @@ namespace Schloss.visual_logic_layer
                 }
                 
                 // ------- Logic Ice Cast -------------------
+                if (currentCast.CastType == CastType.Ice)
+                {
+                    foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        if (enemiesInRange.Contains(enemy))
+                        { 
+                            currentCast.AttackIce(enemy, 5);
+                        }
+                    }
+                }
             }
             
+        }
+        
+        // For Demo purpose only, remove after the switching between the Casts has been implemented.
+        protected void DemoIceCast()
+        {
+            var enemiesInRange = this.GetEnemiesInRange(_player.position, 200); // range is the CastType.Ice --> _range
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemiesInRange.Contains(enemy))
+                { 
+                    enemy.Freeze(5);
+                }
+            }
+        }
+
+        public void HandlePotionCasting()
+        {
+            var currentPotion = _inventory.CurrentPotion;
+            
+            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+            
+            if (currentPotion.PotionType == PotionType.Healing)
+            {
+                currentPotion.UseHealing(_player);
+            }
         }
 
         protected override void ChangeScene()
@@ -330,6 +380,7 @@ namespace Schloss.visual_logic_layer
             {
                 _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
                 _game.ChangeScene(_door);
+                savedCountdownTime = countdownTime; // Speichert den aktuellen Timer-Stand
             }
         }
 

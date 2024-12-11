@@ -15,6 +15,7 @@ namespace Schloss
             Type = EntityType.Player;
             SpriteSheet = Content.Load<Texture2D>("playerSprites");
             
+            // Set the player's initial position to the center of the screen
             position = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
                 _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2);
             
