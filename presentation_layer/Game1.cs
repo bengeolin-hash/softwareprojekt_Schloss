@@ -9,14 +9,14 @@ using Schloss.data_layer;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Schloss.logic_layer; // benötigt für AchievementManager
 using Schloss.visual_logic_layer;
-using System.Collections.Generic; // benötigt für RoomScene
+using System.Collections.Generic;
+using System.Timers; // benötigt für RoomScene
 
 
 namespace Schloss
 {
     public class Game1 : Game
     {
-        
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Song _backgroundMusic;
@@ -35,6 +35,13 @@ namespace Schloss
         private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
         private SoundManager _soundManager;
+        private static System.Timers.Timer aTimer;
+        private static double countdownTime = 60;
+        private bool isTimerRunning = true;
+        private SpriteFont font;
+        private Timer timer;
+        private Texture2D _bannerTexture;
+
 
         private AchievementManager _achievementManager;
         
@@ -91,10 +98,16 @@ namespace Schloss
             _optionsScene.IsAllSoundMuted = _optionsData.Muted;
             base.Initialize();
         }
+        
+        
 
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            font = Content.Load<SpriteFont>("font");
+            timer = new Timer(60f); // 60 Sekunden Timer
+            timer.Start();
+            _bannerTexture = Content.Load<Texture2D>("TimerBackground");
         } 
         protected override void UnloadContent()
         {
@@ -118,6 +131,16 @@ namespace Schloss
                     default:
                         _activeScene.activeScene = Scenes.MAINMENU;
                         break;
+                }
+            }
+            if (isTimerRunning)
+            {
+                countdownTime -= gameTime.ElapsedGameTime.TotalSeconds; // Zeit abziehen
+                if (countdownTime <= 0)
+                {
+                    countdownTime = 0; // Sicherstellen, dass der Countdown nicht negativ wird
+                    isTimerRunning = false; // Timer stoppen
+                    Console.WriteLine("Zeit ist abgelaufen"); // Optional: Debug-Ausgabe
                 }
             }
 
@@ -201,6 +224,28 @@ namespace Schloss
                 _optionsData = new SavedOptionsData();
             }
         }
+        private static void OnTimedEvent(object source, ElapsedEventArgs e)
+        {
+            if (countdownTime > 0)
+            {
+                while (countdownTime > 0)
+                {
+                    countdownTime -= 1;
+                }
+                Console.Clear();
+                Console.WriteLine($"{countdownTime} Sekunden verbleiben.");
+            }
+            else
+            {
+                aTimer.Stop();
+                Console.WriteLine("Zeit ist abgelaufen");
+            }
+        }
+        public void ResetTimer()
+        {
+            countdownTime = 60; // Startwert
+            isTimerRunning = true; // Timer aktivieren
+        }
 
         // Draws the current Scene
         protected override void Draw(GameTime gameTime)
@@ -234,6 +279,24 @@ namespace Schloss
                     break;
             }
 
+            if (_activeScene.activeScene == Scenes.ROOM)
+            {
+                if (countdownTime > 0)
+                {
+                    Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+                    _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
+                    string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
+                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 35), Color.Black);
+                }
+                else
+                {
+                    Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+                    _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
+                    string timerText = ($"Zeit ist abgelaufen!");
+                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 35), Color.Black);
+                }
+            }
+
             _spriteBatch.End();
 
             base.Draw(gameTime);
@@ -248,11 +311,13 @@ namespace Schloss
                 _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
+                ResetTimer();
             }
             else if (_activeScene.activeScene == Scenes.ROOM)
             {
                 _activeScene.activeScene = Scenes.LEVEL;
                 _inGameScene = _levelScene;
+                ResetTimer();
             }
         }
 
