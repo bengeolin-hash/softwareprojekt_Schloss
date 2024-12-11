@@ -76,6 +76,7 @@ public class Cast : Item
         }
     }
     
+    // We might need this later.
     /*public bool Attack(RoomScene roomScene)
     {
         switch (CastType)
