@@ -41,7 +41,8 @@ namespace Schloss
         SavedOptionsData _optionsData;
         private const string PATH = "savedOptionsData.json";
 
-        private bool muted;
+        private bool _allSoundMuted;
+        private bool _musicMuted;
 
         public Game1()
         {
@@ -51,7 +52,10 @@ namespace Schloss
             
             LoadOptions();
             _soundManager = new SoundManager(Content);
-            muted = _optionsData.Muted;
+            _allSoundMuted = _optionsData.Muted;
+            _musicMuted = _optionsData.MusicMuted;
+            _graphics.IsFullScreen = _optionsData.FullScreen;
+            _soundManager.InGameMuted = _musicMuted;
 
             _soundManager.PlayBackgroundMusic();
         }
@@ -85,9 +89,6 @@ namespace Schloss
             _achievementManager = new AchievementManager();
             _achievementManager.InitializeAchievements();
             
-            _graphics.IsFullScreen = _optionsData.FullScreen;
-            _soundManager.muted = _optionsData.Muted;
-            _optionsScene.IsAllSoundMuted = _optionsData.Muted;
             base.Initialize();
         }
 
@@ -133,24 +134,26 @@ namespace Schloss
             }
 
             
-            _soundManager.muted = muted;
+            _soundManager.InGameMuted = _musicMuted;
             
             
             _soundManager.checkIfBackgroundMusicIsMuted();
+            
+            
 
-            if (_soundManager.muted && _optionsScene.IsMusicMuted)
+            if (_allSoundMuted  && _musicMuted)
             {
                 MediaPlayer.Volume = 0;
             }
-            else if (!_soundManager.muted && _optionsScene.IsMusicMuted)
+            else if (_allSoundMuted && _musicMuted)
             {
                 MediaPlayer.Volume = 0;
             }
-            else if (_soundManager.muted && !_optionsScene.IsMusicMuted)
+            else if (_allSoundMuted && !_musicMuted)
             {
                 MediaPlayer.Volume = 0;
             }
-            else if (!_soundManager.muted && !_optionsScene.IsMusicMuted)
+            else if (!_allSoundMuted && !_musicMuted)
             {
                 MediaPlayer.Volume = 1;
             }
@@ -170,7 +173,10 @@ namespace Schloss
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
                     LoadOptions();
-                    muted = _optionsData.Muted;
+                    _allSoundMuted = _optionsData.Muted;
+                    _musicMuted = _optionsData.MusicMuted;
+                    Console.WriteLine($"ALl sounds Muted: {_allSoundMuted}");
+                    Console.WriteLine($"Music Muted: {_musicMuted}");
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
