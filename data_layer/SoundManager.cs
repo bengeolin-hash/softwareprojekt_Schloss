@@ -12,10 +12,10 @@ public class SoundManager
 {
     private ContentManager _content;
     private Dictionary<string, SoundEffect> _soundEffects;
-    public bool muted;
+    public bool InGameMuted;
     public Dictionary<WeaponType,SoundEffect> _weaponSoundEffects;
     public Dictionary<string,SoundEffect> _environmentSoundEffects;
-    private Song _backgroundMusic; 
+    private static Song _backgroundMusic; 
 
     public SoundManager(ContentManager content)
     {
@@ -51,22 +51,26 @@ public class SoundManager
     public void PlayBackgroundMusic()
     {
         MediaPlayer.IsRepeating = true;
-        if (!muted)
+        if (!InGameMuted)
             MediaPlayer.Play(_backgroundMusic);
+        else
+        {
+            MediaPlayer.Stop();
+        }
     }
 
     public bool checkIfBackgroundMusicIsMuted()
     {
-        return muted;
+        return InGameMuted;
     }
     
     public void PlaySound(SoundEffect sound)
     {
         // var sound = GetSound(name);
-        if (muted == false)
+        if (InGameMuted == false)
         {
             sound.Play();
-            Console.WriteLine(muted);
+            Console.WriteLine(InGameMuted);
         }
     }
     
