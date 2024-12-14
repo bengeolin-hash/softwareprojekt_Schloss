@@ -1,6 +1,8 @@
 Readme zum Spiel "Schloss".
-Gruppe 01
-Ben, Franka, Mohammed, Hagen, Ayiza, Emilia
+
+Gruppennummer: 01
+Gruppenmitglieder: Ben, Franka, Mohammed, Hagen, Ayiza, Emilia
+Tutor: Felix Falk
 
 
 ----------- Tastaturbelegung (Beta/Debug) -----------
