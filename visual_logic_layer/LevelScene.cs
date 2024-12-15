@@ -15,6 +15,7 @@ namespace Schloss.visual_logic_layer
         private Texture2D _backgroundTexture;
         private Player _player;
         private List<Door> _doorList;
+        private Gate _gate;
         private Game1 _game;
 
         public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors)
@@ -60,6 +61,7 @@ namespace Schloss.visual_logic_layer
             }
             _backgroundTexture = content.Load<Texture2D>("background");
             _floor = new Floor(10, _backgroundTexture);
+            _gate = new Gate(content, new Vector2(350, 500));
         }
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
@@ -119,6 +121,7 @@ namespace Schloss.visual_logic_layer
             {
                 door.Draw(spriteBatch, _world.position);
             }
+            _gate.Draw(spriteBatch, _world.position);
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
         }
