@@ -16,15 +16,59 @@ namespace Schloss.visual_logic_layer
         private Player _player;
         private List<Door> _doorList;
         private Gate _gate;
+        private int _level;
+        private ContentManager _content;
+        private Inventory _inventory;
         private Game1 _game;
+
+        // just for demonstration purposes
+        private Color[] _floorColors;
 
         public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors)
             : base(content, graphics, mainMenuScene, inventory, player, trude)
         {
             _player = player;
+            _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics
+            _content = content;
+            _inventory = inventory;
             _game = game;
+
+            _backgroundTexture = content.Load<Texture2D>("background");
+            _floor = new Floor(10, _backgroundTexture);
+            _gate = new Gate(content, new Vector2(350, 500));
+            _floorColors = new Color[4];
+            _floorColors[0] = Color.Aqua;
+            _floorColors[1] = Color.White;
+            _floorColors[2] = Color.BlanchedAlmond;
+            _floorColors[3] = Color.Firebrick;
+            CreateDoors();
+        }
+
+        public override void Update(GameTime gameTime, SoundManager soundManager)
+        {
+            // check if player is dead
+            if (!_player.isAlive())
+            {
+                Console.WriteLine("Player is dead\n    GAME OVER");
+                // open the GameOverScene
+                _game.GameOver();
+                
+            }
+            var keyboardState = Keyboard.GetState();
+            HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
+
+            // Bewegung des Spielers basierend auf Eingabe
+            if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
+            if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
+            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
+            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
+            base.Update(gameTime, soundManager);
+        }
+
+        private void CreateDoors()
+        {
             _doorList = new List<Door>();
-            int x_offset = 750 / doors / 2;
+            int x_offset = 750 / _level / 2;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -40,51 +84,28 @@ namespace Schloss.visual_logic_layer
 
             // probleme mit der loots > 0
             Vector4[] loots = new Vector4[5];
-            loots[0] = new Vector4( 1, 3, 1, 1 );
-            loots[1] = new Vector4( 1, 3, 1, 0 );
-            loots[2] = new Vector4( 1, 0, 1, 0 );
-            loots[3] = new Vector4( 1, 0, 1, 1 );
+            loots[0] = new Vector4(1, 3, 1, 1);
+            loots[1] = new Vector4(1, 3, 1, 0);
+            loots[2] = new Vector4(1, 0, 1, 0);
+            loots[3] = new Vector4(1, 0, 1, 1);
 
             Vector2[] chestPos = new Vector2[4];
-            chestPos[0] = new Vector2( 50, 80);
+            chestPos[0] = new Vector2(50, 80);
             chestPos[1] = new Vector2(850, 500);
             chestPos[2] = new Vector2(850, 80);
             chestPos[3] = new Vector2(50, 500);
 
-            for (int i = 0; i < doors; i++)
+            for (int i = 0; i < _level; i++)
             {
-                Door door = new Door(content, new Vector2(750 / doors * i + x_offset, -200));
+                Door door = new Door(_content, new Vector2(750 / _level * i + x_offset, -200));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
                 _doorList.Add(door);
             }
-            _backgroundTexture = content.Load<Texture2D>("background");
-            _floor = new Floor(10, _backgroundTexture);
-            _gate = new Gate(content, new Vector2(350, 500));
         }
 
-        public override void Update(GameTime gameTime, SoundManager soundManager)
-        {
-            // check if player is dead
-            if (!_player.isAlive())
-            {
-                Console.WriteLine("Player is dead\n    GAME OVER");
-                // open the GameOverScene
-                _game.GameOver();
-                
-            }
-            var keyboardState = Keyboard.GetState();
-
-            // Bewegung des Spielers basierend auf Eingabe
-            if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
-            if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
-            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
-            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
-            base.Update(gameTime, soundManager);
-        }
-        
-        public Vector2 GetDoorPosition(Door door)
+    public Vector2 GetDoorPosition(Door door)
         {
             return _world.position - door.position;
         }
@@ -109,6 +130,22 @@ namespace Schloss.visual_logic_layer
                     _game.ChangeScene(door);
                     break;
                 }
+            }
+        }
+
+        private void LevelUp()
+        {
+            Rectangle r = _gate.getBoundingBox();
+            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
+                           r.Y - (int)_world.position.Y, r.Width, r.Height);
+            Rectangle pr = _player.getBoundingBox();
+            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+            if (isColliding && _doorList.Count <= _inventory.countOfCurrentKeys)
+            {
+                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                _level++;
+                _inventory.countOfCurrentKeys = 0;
+                CreateDoors();
             }
         }
 
@@ -153,7 +190,7 @@ namespace Schloss.visual_logic_layer
                 for (int y = 0; y < _graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
                 {
                     spriteBatch.Draw(_backgroundTexture, new Vector2(x - _world.position.X, y - _world.position.Y),
-                        Color.White);
+                        _floorColors[_level % 4]);
                 }
             }
         }
