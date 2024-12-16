@@ -9,11 +9,12 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Fixed: Waffensounds wurden nicht gemuted">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data_layer/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/OptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data_layer/SavedOptionsData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/SavedOptionsData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data_layer/SoundManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data_layer/SoundManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentation_layer/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/visual_logic_layer/OptionsMenu.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BannerBackground.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/TimerBackground.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/keys.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Schloss.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Schloss.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/presentation_layer/InGameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,6 +112,9 @@
       <workItem from="1733495037791" duration="1863000" />
       <workItem from="1733690089449" duration="6333000" />
       <workItem from="1733913460966" duration="1194000" />
+      <workItem from="1734043289464" duration="2229000" />
+      <workItem from="1734085204836" duration="1465000" />
+      <workItem from="1734202971614" duration="8148000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />

@@ -40,6 +40,11 @@ namespace Schloss.visual_logic_layer
         protected Texture2D _keysTexture;
         private SpriteFont font;
         public SoundManager _soundManager;
+        private Texture2D _bannerTexture;
+        private Texture2D _lifelineTexture;
+        private Texture2D _potionTexture;
+        private Texture2D _castTexture;
+        private Texture2D _weaponTexture;
 
         // Wall-Textures
         protected Texture2D _down;
@@ -56,7 +61,7 @@ namespace Schloss.visual_logic_layer
         private const string PATH = "savedData.json";
         private SavedData _savedData;
 
-        private ContentManager _content;
+        public ContentManager Content;
 
         private Song swordHit;
         private Song gunShot;
@@ -75,7 +80,7 @@ namespace Schloss.visual_logic_layer
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
-            _content = content;
+            Content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _savedData = Load();
@@ -85,8 +90,8 @@ namespace Schloss.visual_logic_layer
                 _world = new World(new Vector2 (_savedData.X_position, _savedData.Y_position));
             }
             // Initialisierung von Content und Assets
-            _keysTexture = _content.Load<Texture2D>("keys");
-            font = _content.Load<SpriteFont>("font");
+            _keysTexture = Content.Load<Texture2D>("keys");
+            font = Content.Load<SpriteFont>("font");
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
             _smallDown = content.Load<Texture2D>("WallSprites/smallDown");
@@ -100,9 +105,9 @@ namespace Schloss.visual_logic_layer
             _upRight = content.Load<Texture2D>("WallSprites/upRight");
 
             // Sound laden (used here: swordHit, gunShot, collision
-            swordHit = _content.Load<Song>("footstep_normal");
-            gunShot = _content.Load<Song>("footstep_normal");
-            collision = _content.Load<Song>("footstep_normal");
+            swordHit = Content.Load<Song>("footstep_normal");
+            gunShot = Content.Load<Song>("footstep_normal");
+            collision = Content.Load<Song>("footstep_normal");
 
             // Spieler und Welt initialisieren
             _player = player;
@@ -113,6 +118,11 @@ namespace Schloss.visual_logic_layer
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
+            _bannerTexture = Content.Load<Texture2D>("TimerBackground");
+            _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
+            _potionTexture = Content.Load<Texture2D>("PotionBackground");
+            _castTexture = Content.Load<Texture2D>("castBackground");
+            _weaponTexture = Content.Load<Texture2D>("weaponBackground");
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
@@ -165,30 +175,30 @@ namespace Schloss.visual_logic_layer
             if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
             {
                 Console.WriteLine("Sword switched to Dagger");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, Content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
             {
                 Console.WriteLine("Dagger switched to Axe");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, Content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
             {
                 Console.WriteLine("Axe switched to Speer");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, Content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
             else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
             {
                 Console.WriteLine("Speer switched to Sword");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, Content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }            
             else
             {
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, Content,
                     new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
             }
         }
@@ -250,7 +260,27 @@ namespace Schloss.visual_logic_layer
         
         private void DrawHud(SpriteBatch spriteBatch) 
         {
-            Vector2 sliderPosition = new Vector2(20, 30); // Abstand von 20 Pixeln von links und oben
+            Vector2 sliderPosition = new Vector2(35, 50); // Abstand von 20 Pixeln von links und oben
+            
+            // Hintergrund Schlüssel
+            //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
+            //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
+            
+            // Hintergrund Waffe
+            Vector2 weaponPosition = new Vector2(_graphics.PreferredBackBufferWidth - 140, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            spriteBatch.Draw(_weaponTexture, weaponPosition, Color.White);
+            
+            // Hintergrund Potion
+            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - 30, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            spriteBatch.Draw(_potionTexture, potionPosition, Color.White);
+            
+            // Hintergrund Cast
+            Vector2 CastPosition = new Vector2(20 , _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            spriteBatch.Draw(_castTexture, CastPosition, Color.White);
+            
+            // Hintergrund Leben
+            Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
+            spriteBatch.Draw(_lifelineTexture, lifelinePosition, Color.White);
 
             // Hintergrundbalken (grau)
             Rectangle backgroundRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, 200, 20);
@@ -262,21 +292,21 @@ namespace Schloss.visual_logic_layer
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
 
             // Lebensbalken Text Player
-            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth - 64, 0), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                new Vector2(_graphics.PreferredBackBufferWidth - 140, 10), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             // Cast (unten links)
             spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
-                new Vector2(0, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(10 , _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
-            // Cast (unten links)
+            // Potion (unten links)
             spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 32, _graphics.PreferredBackBufferHeight - 64), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 40, _graphics.PreferredBackBufferHeight + 50), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(5.0f, 5.0f), SpriteEffects.None, 0f);
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
@@ -284,16 +314,16 @@ namespace Schloss.visual_logic_layer
 
                 // Das hier ist ein Text der anzeigt welchen Waffenslot man gerade ausgerüstet hat
                 spriteBatch.DrawString(font, _inventory._currentSlot.ToString(), new Vector2(
-                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
-                        _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 10 // 10px margin from the bottom
+                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 30, // 10px margin from the right
+                        _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 25 // 10px margin from the bottom
                     )
                     , Color.Black);
                 spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_graphics.PreferredBackBufferWidth - 64, _graphics.PreferredBackBufferHeight - 64),
+                    new Vector2(_graphics.PreferredBackBufferWidth - 110, _graphics.PreferredBackBufferHeight + 40),
                     null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
                 // Anzahl der Schlüssel oben rechts hinmalen.
                 spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
-                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 10, // 10px margin from the right
+                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
                         30 + textSize.Y // 10px margin from the bottom
                     )
                     , Color.Black);
