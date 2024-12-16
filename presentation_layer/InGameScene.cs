@@ -275,8 +275,8 @@ namespace Schloss.visual_logic_layer
             spriteBatch.Draw(_potionTexture, potionPosition, Color.White);
             
             // Hintergrund Cast
-            Vector2 CastPosition = new Vector2(20 , _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_castTexture, CastPosition, Color.White);
+            Vector2 castPosition = new Vector2(20 , _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            spriteBatch.Draw(_castTexture, castPosition, Color.White);
             
             // Hintergrund Leben
             Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
@@ -301,12 +301,12 @@ namespace Schloss.visual_logic_layer
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             // Cast (unten links)
             spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
-                new Vector2(10 , _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                new Vector2(45 , _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
             // Potion (unten links)
             spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 40, _graphics.PreferredBackBufferHeight + 50), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(5.0f, 5.0f), SpriteEffects.None, 0f);
+                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 3, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(4.5f, 4.5f), SpriteEffects.None, 0f);
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {

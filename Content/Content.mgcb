@@ -296,9 +296,6 @@
 /processorParam:TextureFormat=Color
 /build:GameOverMenu_Background.png
 
-<<<<<<< HEAD
-#begin keys.PNG
-=======
 #begin gate.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -312,7 +309,6 @@
 /build:gate.png
 
 #begin keys.png
->>>>>>> 09412bec7e6c937c19b9269773bd733499bd11c4
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -322,7 +318,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:keys.PNG
+/build:keys.png
 
 #begin LifelineBackground.png
 /importer:TextureImporter
