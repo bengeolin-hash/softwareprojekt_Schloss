@@ -10,28 +10,28 @@ namespace Schloss.visual_logic_layer;
 
 public class SliderView
 {
-    private Texture2D sliderBarTexture;
-    private Texture2D sliderHandleTexture;
+    private Texture2D _sliderBarTexture;
+    private Texture2D _sliderHandleTexture;
 
-    private Rectangle sliderBarRect;
-    private Rectangle sliderHandleRect;
+    private Rectangle _sliderBarRect;
+    private Rectangle _sliderHandleRect;
 
-    public bool isDragging = false;
-    private int minSliderX, maxSliderX;
-    public float sliderValue; // Initialer Wert, 50% Lautstärke
+    public bool IsDragging = false;
+    private int _minSliderX, _maxSliderX;
+    public float SliderValue; // Initialer Wert, 50% Lautstärke
 
     private ContentManager _content;
     private GraphicsDeviceManager _graphics;
     
-    public Vector2 Position;
+    public Vector2 SliderPosition;
 
-    public SliderView(ContentManager content, GraphicsDeviceManager graphic, Vector2 position, int initialSliderValue)
+    public SliderView(ContentManager content, GraphicsDeviceManager graphic, Vector2 sliderPosition, int initialSliderValue)
     {
         _content = content;
         _graphics = graphic;
 
-        Position = position;
-        sliderValue = initialSliderValue;
+        SliderPosition = sliderPosition;
+        SliderValue = initialSliderValue;
         
         
         LoadContent();
@@ -40,18 +40,18 @@ public class SliderView
     private void LoadContent()
     {
         // Erstelle Slider-Leiste (300x20, Grau)
-        sliderBarTexture = CreateTexture(200, 20, Color.Gray);
+        _sliderBarTexture = CreateTexture(200, 20, Color.Gray);
 
         // Erstelle Slider-Griff (20x40, Rot)
-        sliderHandleTexture = CreateTexture(20, 20, Color.Red);
+        _sliderHandleTexture = CreateTexture(20, 20, Color.Red);
 
         // Setze die Position der Slider-Komponenten
-        sliderBarRect = new Rectangle((int)Position.X, (int)Position.Y, 200, 20); // x, y, Breite, Höhe
-        sliderHandleRect = new Rectangle((int)(Position.X + 150), (int)Position.Y, 20, 20); // x, y, Breite, Höhe
+        _sliderBarRect = new Rectangle((int)SliderPosition.X, (int)SliderPosition.Y, 200, 20); // x, y, Breite, Höhe
+        _sliderHandleRect = new Rectangle((int)(SliderPosition.X + 150), (int)SliderPosition.Y, 20, 20); // x, y, Breite, Höhe
 
         // Setze Grenzen des Handles
-        minSliderX = sliderBarRect.X;
-        maxSliderX = sliderBarRect.X + sliderBarRect.Width - sliderHandleRect.Width;
+        _minSliderX = (int)SliderPosition.X;
+        _maxSliderX = (int)SliderPosition.X + _sliderBarRect.Width - _sliderHandleRect.Width;
     }
     
     private Texture2D CreateTexture(int width, int height, Color color)
@@ -70,29 +70,29 @@ public class SliderView
         if (mouseState.LeftButton == ButtonState.Pressed)
         {
             // Start Dragging, wenn die Maus den Griff berührt
-            if (!isDragging && sliderHandleRect.Contains(mousePosition))
+            if (!IsDragging && _sliderHandleRect.Contains(mousePosition))
             {
-                isDragging = true;
+                IsDragging = true;
             }
 
             // Bewege den Slider, wenn er gezogen wird
-            if (isDragging)
+            if (IsDragging)
             {
-                sliderHandleRect.X = Math.Clamp(mouseState.X - sliderHandleRect.Width / 2, minSliderX, maxSliderX);
+                _sliderHandleRect.X = Math.Clamp(mouseState.X - _sliderHandleRect.Width / 2, _minSliderX, _maxSliderX);
                 
                 // Berechne den Slider-Wert (z.B. Lautstärke von 0 bis 100)
-                sliderValue = (int)(((sliderHandleRect.X - minSliderX) / (float)(maxSliderX - minSliderX)) * 100);
+                SliderValue = (int)(((_sliderHandleRect.X - _minSliderX) / (float)(_maxSliderX - _minSliderX)) * 100);
             }
         }
         else
         {
-            isDragging = false;
+            IsDragging = false;
         }
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(sliderBarTexture, new Vector2(sliderBarRect.X, sliderBarRect.Y), Color.White);
-        spriteBatch.Draw(sliderHandleTexture, new Vector2(sliderHandleRect.X, sliderHandleRect.Y), Color.White);
+        spriteBatch.Draw(_sliderBarTexture, new Vector2(_sliderBarRect.X, _sliderBarRect.Y), Color.White);
+        spriteBatch.Draw(_sliderHandleTexture, new Vector2(_sliderHandleRect.X, _sliderHandleRect.Y), Color.White);
     }
 }

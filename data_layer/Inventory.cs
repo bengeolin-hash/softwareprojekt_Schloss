@@ -108,16 +108,21 @@ public class Inventory
 
     public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
     {
+/*
+        if (item?.ItemType == ItemType.Weapon)
+        {
+            if (_currentSlot != 0)
+            {
+                Weapon ThrowWeapon = new Weapon(weapon.WeaponType, _content,
+                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+                EquippedWeapons[_currentSlot] = weapon;
+                SwitchWeapon(_currentSlot);
+                Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
+            }
+        }
+        /*
             if (weapon != null)
             {
-                if (_currentSlot != 0)
-                {
-                    Weapon ThrowWeapon = new Weapon(weapon.WeaponType, _content,
-                        new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-                    EquippedWeapons[_currentSlot] = weapon;
-                    SwitchWeapon(_currentSlot);
-                    Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
-                }
             }
             if (cast != null)
             {
@@ -127,6 +132,7 @@ public class Inventory
             {
                 CurrentPotion = potion;
             }
+            */
     }
 
     public Weapon PickUpWeapon(Weapon weapon)

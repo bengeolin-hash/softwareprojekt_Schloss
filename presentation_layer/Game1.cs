@@ -127,6 +127,12 @@ namespace Schloss
 
         protected override void Update(GameTime gameTime)
         {
+            if (!IsActive)
+            {
+                Console.WriteLine("Game is the Background");
+                return;
+            }
+            
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
