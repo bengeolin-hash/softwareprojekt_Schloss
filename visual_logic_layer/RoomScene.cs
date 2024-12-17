@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Schloss.data_layer;
 using Schloss.logic_layer;
-
+using System.Diagnostics; // für die zeitmessungen beim cool down
 namespace Schloss.visual_logic_layer
 {
     /* RoomScene is a Class for "Nebenräume" that holds their Information and deals with room-logic
@@ -18,6 +18,7 @@ namespace Schloss.visual_logic_layer
 
     public class RoomScene : InGameScene
     {
+        private Stopwatch _stopwatch; // für cooldown zeit
         public bool EnemysAreAllDead;
         private  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         private Chest _chest;
@@ -47,6 +48,7 @@ namespace Schloss.visual_logic_layer
 
         private bool attacking = false;
         
+        
 
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
             : base(content, graphics, mainMenuScene, inventory, player, trude)
@@ -65,6 +67,8 @@ namespace Schloss.visual_logic_layer
 
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
             fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
+            
+            _stopwatch = Stopwatch.StartNew(); // für zeit messungen vom cool down
         }
         private void Inizialize(Door door) {
             int type = 0;
@@ -254,40 +258,45 @@ namespace Schloss.visual_logic_layer
 
         void Attacking()
         {
-            _player.attacking = true;
 
-            _inventory.CurrentWeapon.Attack(_player.attacking);
+                _player.attacking = true;
+                _inventory.CurrentWeapon.Attack(_player.attacking);
 
-            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
-            {
-                // Logic for attacking the enemy
-                var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
-                if (distance <= _inventory.CurrentWeapon._range)
+
+                foreach (var enemyList in _enemies)
+                foreach (var enemy in new List<Enemy>(enemyList))
                 {
-                    // play correct sound
-                    _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
-                    if (enemy.lifePoints > 0)
+                    // Logic for attacking the enemy
+                    var distance = MathUtils.GetDistance(enemy.position, _world.position + _player.position);
+                    if (distance <= _inventory.CurrentWeapon._range)
                     {
-                        enemy.lifePoints -= _inventory.CurrentWeapon._damage;
-                    }
-                    else
-                    {
-                        enemyList.Remove(enemy);
-                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-                        if (_enemies.Count <= 0)
+                        // play correct sound
+                        _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
+                        if (enemy.lifePoints > 0)
                         {
-                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
-                            _chest.ChestOpened = true;
+                            enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                        }
+                        else
+                        {
+                            enemyList.Remove(enemy);
+                            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+                            if (_enemies.Count <= 0)
+                            {
+                                EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+                                _chest.ChestOpened = true;
+                            }
                         }
                     }
                 }
-            }
+
+            
         }
         
         
         // Spell Casting Logic
         public void HandleSpellCasting()
         {
+           
             var currentCast = _inventory.CurrentCast;
             var enemiesInRange = this.GetEnemiesInRange(_player.position, currentCast._range);
             
@@ -296,9 +305,7 @@ namespace Schloss.visual_logic_layer
                 return; // No spell equipped or invalid spell
             }
 
-            // TODO: Implement CoolDown
-            if (currentCast.canCast)    // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
-            {   
+  
                 // --------- Logic Fire Cast --------------
                 if (currentCast.CastType == CastType.Fire)
                 {
@@ -332,7 +339,7 @@ namespace Schloss.visual_logic_layer
                         }
                     }
                 }
-            }
+            
             
         }
         
@@ -523,3 +530,4 @@ namespace Schloss.visual_logic_layer
         }
     }
 }
+

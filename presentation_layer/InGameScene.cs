@@ -11,6 +11,8 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Schloss.data_layer;
 using Schloss.logic_layer;
+using System.Diagnostics; // für die zeitmessungen beim cool down
+
 
 
 
@@ -31,6 +33,8 @@ namespace Schloss.visual_logic_layer
     
     public class InGameScene : InputHandler
     {
+        public Stopwatch stopwatch; // für cooldown zeit
+
         protected Inventory _inventory;
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
@@ -75,6 +79,7 @@ namespace Schloss.visual_logic_layer
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
+            stopwatch = Stopwatch.StartNew(); // für zeit messungen
             _content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
@@ -123,7 +128,7 @@ namespace Schloss.visual_logic_layer
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
             //attack-mode
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { if (stopwatch.ElapsedMilliseconds - _player.lastAttack > 1000f){_player.attacking = true;} }
             
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
