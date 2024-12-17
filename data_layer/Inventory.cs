@@ -144,7 +144,6 @@ public class Inventory
                 if (WeaponsInTheInventory[i].WeaponType == WeaponType.None)
                 {
                     WeaponsInTheInventory[i] = weapon;
-                    Console.WriteLine("Picked Up Weapon to empty slot");
                     pickedUp = true;
                     break;
                 }
@@ -153,7 +152,7 @@ public class Inventory
             if (!pickedUp)
             {
                 WeaponsInTheInventory[_currentWeaponSlot] = weapon;
-                Console.WriteLine("Picked Up Weapon to current slot");
+                SwitchWeapon(_currentWeaponSlot);
             }
         }
 

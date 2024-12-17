@@ -106,6 +106,7 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.O, () => {
                 _chest.OpenChest();
                 _allItems.AddRange(_chest._itemsToDrop);
+                _chest._itemsToDrop.Clear();
             });
             
             
@@ -119,7 +120,7 @@ namespace Schloss.visual_logic_layer
 
                         if (item is Weapon weapon)
                         {
-                            if (_inventory.CurrentWeapon.WeaponType == WeaponType.None)
+                            if (_inventory.CurrentWeapon.WeaponType != WeaponType.None)
                             {
                                 _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
                                 _allItems.Add(_inventory.CurrentWeapon);
@@ -129,7 +130,7 @@ namespace Schloss.visual_logic_layer
 
                         if (item is Cast cast)
                         {
-                            if (_inventory.CurrentCast.CastType == CastType.None)
+                            if (_inventory.CurrentCast.CastType != CastType.None)
                             {
                                 _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
                                 _allItems.Add(_inventory.CurrentCast);
@@ -139,7 +140,7 @@ namespace Schloss.visual_logic_layer
 
                         if (item is Potion potion)
                         {
-                            if (_inventory.CurrentPotion.PotionType == PotionType.None)
+                            if (_inventory.CurrentPotion.PotionType != PotionType.None)
                             {
                                 _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
                                 _allItems.Add(_inventory.CurrentPotion);
