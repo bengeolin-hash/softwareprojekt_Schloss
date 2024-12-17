@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
 using Schloss.data_layer;
 using Schloss.logic_layer;
+using System.Transactions;
 
 namespace Schloss.visual_logic_layer
 {
@@ -19,6 +20,7 @@ namespace Schloss.visual_logic_layer
         private int _level;
         private ContentManager _content;
         private Inventory _inventory;
+        private int _enterLevel;
         private Game1 _game;
 
         // just for demonstration purposes
@@ -35,7 +37,7 @@ namespace Schloss.visual_logic_layer
 
             _backgroundTexture = content.Load<Texture2D>("background");
             _floor = new Floor(10, _backgroundTexture);
-            _gate = new Gate(content, new Vector2(350, 500));
+            _gate = new Gate(content, new Vector2(350, 500), 4, 1);
             _floorColors = new Color[4];
             _floorColors[0] = Color.Aqua;
             _floorColors[1] = Color.White;
@@ -54,6 +56,8 @@ namespace Schloss.visual_logic_layer
                 _game.GameOver();
                 
             }
+            _gate.Update(gameTime, _enterLevel);
+            if (_enterLevel > 0) _enterLevel--;
             var keyboardState = Keyboard.GetState();
             HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
 
@@ -140,12 +144,13 @@ namespace Schloss.visual_logic_layer
             Rectangle re = new Rectangle(r.X - (int)_world.position.X,
                            r.Y - (int)_world.position.Y, r.Width, r.Height);
             Rectangle pr = _player.getBoundingBox();
-            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+            bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= _inventory.countOfCurrentKeys)
             {
                 _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
                 _level++;
-                _inventory.countOfCurrentKeys = 0; 
+                _inventory.countOfCurrentKeys = 0;
+                _enterLevel = 120;
                 CreateDoors();
             }
         }
@@ -159,9 +164,11 @@ namespace Schloss.visual_logic_layer
             {
                 door.Draw(spriteBatch, _world.position);
             }
-            _gate.Draw(spriteBatch, _world.position);
+            if (_enterLevel < 60) _gate.Draw(spriteBatch, _world.position);
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
+            if (_enterLevel >= 60) _gate.Draw(spriteBatch, _world.position);
+
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)
