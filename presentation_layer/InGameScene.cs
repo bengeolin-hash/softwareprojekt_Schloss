@@ -264,7 +264,7 @@ namespace Schloss.visual_logic_layer
             spriteBatch.Draw(_weaponTexture, weaponPosition, Color.White);
             
             // Hintergrund Potion
-            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2 - 30, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2f - 30, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
             spriteBatch.Draw(_potionTexture, potionPosition, Color.White);
             
             // Hintergrund Cast
@@ -290,16 +290,16 @@ namespace Schloss.visual_logic_layer
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth - 140, 10), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(_graphics.PreferredBackBufferWidth, -48), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             // Cast (unten links)
             spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
-                new Vector2(45 , _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(0, _graphics.PreferredBackBufferHeight - 48), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
-            // Potion (unten links)
+            // Potion (unten Mitte)
             spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth / 2 - 3, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(4.5f, 4.5f), SpriteEffects.None, 0f);
+                new Vector2(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight - 48), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
@@ -312,8 +312,8 @@ namespace Schloss.visual_logic_layer
                     )
                     , Color.Black);
                 spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_graphics.PreferredBackBufferWidth - 110, _graphics.PreferredBackBufferHeight + 40),
-                    null, Color.White, 0f, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                    new Vector2(_graphics.PreferredBackBufferWidth - 110, _graphics.PreferredBackBufferHeight - 48),
+                    null, Color.White, 0f, Vector2.Zero, new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
                 // Anzahl der Schlüssel oben rechts hinmalen.
                 spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
                         _graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
