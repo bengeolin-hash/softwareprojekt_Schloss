@@ -63,6 +63,10 @@ public class Trude : CollidingObject
     private Texture2D _attackCircleTexturePreview;
     private float distanceToPlayer;
     
+    // Trude K.O.
+    private float _trudeKOTime = 15f;
+    private float _trudeKOTimeCountingDown = 15f;
+    
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
     {
@@ -82,7 +86,7 @@ public class Trude : CollidingObject
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
     protected const int RectangleSize = 50;
-
+    
     // Für das Auslesen der einzelnen Bilder aus dem Sprite
     protected int frameColumns;
     protected int frameRows;
@@ -108,7 +112,7 @@ public class Trude : CollidingObject
         // Attacking Bildmaterial:
         _attackCircleTextureLoading = MathUtils.CreateCircle(1, Color.Red, graphics.GraphicsDevice);
         _attackCircleTexturePreview = MathUtils.CreateCircle(1, Color.Snow, graphics.GraphicsDevice);
-        // Weißes Pixel erstellen für Lebensbalken:
+        // Weißes Pixel erstellen für Lebensbalken und Balken hinter Trudes K.O.-Timer:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
         // Schrift für Text laden:
@@ -268,6 +272,14 @@ public class Trude : CollidingObject
                     _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
                     break;
                 case TrudeState.KO:
+                    // Nach gewissen Sekunden wird Trude wiederbelebt:
+                    _trudeKOTimeCountingDown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                    // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
+                    if (_trudeKOTimeCountingDown <= 0)
+                    {
+                        lifePoints = maxLifePoints;
+                        _trudeKOTimeCountingDown = _trudeKOTime;
+                    }
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
                     if (_timeCounter > _frameRate)
@@ -324,11 +336,13 @@ public class Trude : CollidingObject
 
     public void Revive()
     {
-        lifePoints = maxLifePoints;
+        lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
+        _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
+        _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _trudeState = TrudeState.WALKING;
     }
     
-    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         if (_isWherePlayerIs)
         {
@@ -401,6 +415,11 @@ public class Trude : CollidingObject
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
+                    // Hintergrundbalken für die K.O.-Zeit malen:
+                    Rectangle koBarRectangle = new Rectangle((int)(_position.X - worldPosition.X), (int)(_position.Y - worldPosition.Y - 48), 150, 20);
+                    spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
+                    // Countdown für die K.O.-Zeit schreiben:
+                    spriteBatch.DrawString(_font, ($"K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)} Sekunden"), new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 48), Color.Black);
                     break;
                 case TrudeState.ATTACKING:
                     spriteBatch.Draw(_spriteSheetAttacking,

@@ -149,7 +149,7 @@ namespace Schloss.visual_logic_layer
             }
         }
 
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
@@ -160,7 +160,7 @@ namespace Schloss.visual_logic_layer
             }
             _gate.Draw(spriteBatch, _world.position);
             // call draw of inGameSCene, draws player, inventory, etc.
-            base.Draw(spriteBatch);
+            base.Draw(gameTime, spriteBatch);
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)
