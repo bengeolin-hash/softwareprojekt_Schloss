@@ -228,6 +228,23 @@ namespace Schloss.visual_logic_layer
 
             _inventory.CurrentWeapon.Attack(_player.attacking);
 
+            // Logic for attacking Trude specifically:
+            var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
+            if (distanceToTrude <= _inventory.CurrentWeapon._range)
+            {
+                Console.WriteLine("Trude in Range of Weapon.");
+                // play correct sound
+                _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
+                if (_trude.lifePoints > 0)
+                {
+                    _trude.lifePoints -= _inventory.CurrentWeapon._damage;
+                }
+                else
+                {
+                    _trude.lifePoints = 0;  // Trude auf K.O. setzen
+                }
+            }
+            
             foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
             {
                 // Logic for attacking the enemy
@@ -376,7 +393,7 @@ namespace Schloss.visual_logic_layer
 
             if (_player.attacking == true)
             {
-                spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2, _graphics.PreferredBackBufferHeight / 2), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
+                spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight / 2f), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
             }
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);

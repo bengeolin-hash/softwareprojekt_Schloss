@@ -321,6 +321,12 @@ public class Trude : CollidingObject
             _trudeState = TrudeState.STANDING;
         }
     }
+
+    public void Revive()
+    {
+        lifePoints = maxLifePoints;
+        _trudeState = TrudeState.WALKING;
+    }
     
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
