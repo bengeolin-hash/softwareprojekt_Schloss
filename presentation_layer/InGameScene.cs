@@ -157,7 +157,7 @@ namespace Schloss.visual_logic_layer
             // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
-            HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
+            HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
             
 
         }
