@@ -180,12 +180,10 @@ public class Trude : CollidingObject
                 if (distanceToPlayer < 10)
                 {
                     _trudeState = TrudeState.ATTACKING;
-                    Console.WriteLine($"ATTACKING!");
                 } else if (distanceToPlayer >= 10 && distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
                 {
                     _trudeState = TrudeState.CHASINGPLAYER;
                     _attackRadiusCurrent = 1;
-                    Console.WriteLine($"Now CHASING! Distance to player {distanceToPlayer}");
                 } else if (_trudeState != TrudeState.ATTACKING)
                 {
                     _trudeState = TrudeState.WALKING;
