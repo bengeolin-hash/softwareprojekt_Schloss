@@ -101,6 +101,7 @@ namespace Schloss.visual_logic_layer
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
+                door.level = _level;
                 _doorList.Add(door);
             }
         }
@@ -144,7 +145,7 @@ namespace Schloss.visual_logic_layer
             {
                 _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
                 _level++;
-                _inventory.countOfCurrentKeys = 0;
+                _inventory.countOfCurrentKeys = 0; 
                 CreateDoors();
             }
         }
