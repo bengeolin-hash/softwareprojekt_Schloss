@@ -106,24 +106,50 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.O, () => {
                 _chest.OpenChest();
                 _allItems.AddRange(_chest._itemsToDrop);
-                Console.WriteLine(_allItems.Count);
+            });
+            
+            
+            HandleKeyInput(keyboardState, Keys.F, () =>
+            {
+                foreach (var item in _allItems.ToList())
+                {
+                    if (MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition) < 50)
+                    {
+                        _allItems.Remove(item);
+
+                        if (item is Weapon weapon)
+                        {
+                            if (_inventory.CurrentWeapon.WeaponType == WeaponType.None)
+                            {
+                                _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
+                                _allItems.Add(_inventory.CurrentWeapon);
+                            }
+                            _inventory.PickUpItem(weapon: weapon);
+                        }
+
+                        if (item is Cast cast)
+                        {
+                            if (_inventory.CurrentCast.CastType == CastType.None)
+                            {
+                                _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
+                                _allItems.Add(_inventory.CurrentCast);
+                            }
+                            _inventory.PickUpItem(cast: cast);
+                        }
+
+                        if (item is Potion potion)
+                        {
+                            if (_inventory.CurrentPotion.PotionType == PotionType.None)
+                            {
+                                _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
+                                _allItems.Add(_inventory.CurrentPotion);
+                            }
+                            _inventory.PickUpItem(potion: potion);
+                        }
+                    }
+                }
             });
 
-
-
-            foreach (var item in _allItems)
-            {
-                if (MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition) < 50 && keyboardState.IsKeyDown(Keys.F))
-                {
-                    _allItems.Add(new Item(new(0, 0), ItemType.Weapon));
-                    // _allItems.Remove();
-                    // _inventory.PickUpItem(item); // Add the Item to the inventory
-                    Console.WriteLine(_allItems.Count);
-                }
-            }
-            
-
-            
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released)
@@ -234,7 +260,7 @@ namespace Schloss.visual_logic_layer
             var currentCast = _inventory.CurrentCast;
             var enemiesInRange = this.GetEnemiesInRange(_player.position, currentCast._range);
             
-            if (currentCast == null || currentCast.CastType == CastType.None)
+            if (currentCast.CastType == CastType.None)
             {
                 return; // No spell equipped or invalid spell
             }

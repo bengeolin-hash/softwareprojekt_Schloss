@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Net.Mime;
 using System.Numerics;
 using Schloss;
@@ -44,16 +45,22 @@ public class Inventory
 {
     // Von außen erreichbar:
     public int countOfCurrentKeys;
-    public List<Weapon> EquippedWeapons;
-    public List <Cast> EquippedCasts;
+    public List<Weapon> WeaponsInTheInventory;
+    public List <Cast> CastsInTheInventory;
+    public List <Potion> PotionsInTheInventory;
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
-    public int _currentSlot;
+    public int _currentWeaponSlot;
+    public int _currentCastSlot;
+    public int _currentPotionSlot;
+
     
     // Intern:
     private Player _player;
-    private int inventorySlots = 1;
+    private int weaponSlots = 1; // Man kann ingesamt 1 Waffen haben
+    private int castSlots = 1; // Man kann ingesamt 1 Casts haben
+    private int potionSlots = 2; // Man kann ingesamt 2 Potions haben
     private ContentManager _content;
     
 
@@ -63,21 +70,44 @@ public class Inventory
         _player = player;
         
         // TODO: Lade die Waffen aus dem Speicher
-        List<Weapon> emptyInventory = [new (WeaponType.None, content, new(0, 0), ItemType.Weapon), new Weapon(WeaponType.Sword, content, new(0,0), ItemType.Weapon)];
-        for (int i = 1; i < inventorySlots; i++)
+        List<Weapon> emptyWeaponInventory = [new (WeaponType.Sword, content, new(0, 0), ItemType.Weapon)];
+        for (int i = 1; i < weaponSlots; i++)
         {
-            emptyInventory.Add(
+            emptyWeaponInventory.Add(
                 new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
             );
         }
 
-        EquippedWeapons = emptyInventory;
+        WeaponsInTheInventory = emptyWeaponInventory;
+        
+        _currentWeaponSlot = 0;
+        CurrentWeapon = WeaponsInTheInventory[_currentWeaponSlot];
+        
+        // Casts
+        List<Cast> emptyCastInventory = [];
+        for (int i = 0; i < castSlots; i++)
+        {
+            emptyCastInventory.Add(new Cast(CastType.None, content, new(0, 0), ItemType.Cast));
+        }
+        
+        CastsInTheInventory = emptyCastInventory;
+        _currentCastSlot = 0;
+        CurrentCast = CastsInTheInventory[_currentCastSlot];
+        
+        // Potion
+        List<Potion> emptyPotionInventory = [];
+        for (int i = 0; i < potionSlots; i++)
+        {
+            emptyPotionInventory.Add(new Potion(PotionType.None, content, new(0, 0), ItemType.Potion));
+        }
+        
+        PotionsInTheInventory = emptyPotionInventory;
+        _currentPotionSlot = 0;
+        CurrentPotion = PotionsInTheInventory[_currentPotionSlot];
         
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
         countOfCurrentKeys = 0;
 
-        _currentSlot = 1;
-        CurrentWeapon = EquippedWeapons[_currentSlot];
         // Aktuell gehaltenen Zauber mit Platzhaltern füllen
         CurrentCast = new Cast(CastType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Cast);
         CurrentPotion = new Potion(PotionType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Potion);
@@ -92,101 +122,49 @@ public class Inventory
 
     public void SwitchWeapon(int slot)
     {
-        if (slot > inventorySlots) return;
-        _currentSlot = slot;
-        CurrentWeapon = EquippedWeapons[slot];
-        Console.WriteLine("Current Weapon: " + CurrentWeapon.WeaponType);
+        if (slot > weaponSlots) return;
+        _currentWeaponSlot = slot;
+        CurrentWeapon = WeaponsInTheInventory[slot];
     }
 
     public void SwitchCast(int slot)
     {
-        if (slot > inventorySlots) return;
-        _currentSlot = slot;
-        CurrentCast = EquippedCasts[slot];
-        Console.WriteLine("Current Cast: " + CurrentCast.CastType);
+        if (slot > castSlots) return;
+        _currentWeaponSlot = slot;
+        CurrentCast = CastsInTheInventory[slot];
     }
 
     public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
     {
-/*
-        if (item?.ItemType == ItemType.Weapon)
-        {
-            if (_currentSlot != 0)
-            {
-                Weapon ThrowWeapon = new Weapon(weapon.WeaponType, _content,
-                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-                EquippedWeapons[_currentSlot] = weapon;
-                SwitchWeapon(_currentSlot);
-                Console.WriteLine($"All Items in the inventory: {EquippedWeapons}");
-            }
-        }
-        /*
-            if (weapon != null)
-            {
-            }
-            if (cast != null)
-            {
-                CurrentCast = cast;
-            }
-            if (potion != null)
-            {
-                CurrentPotion = potion;
-            }
-            */
-    }
-
-    public Weapon PickUpWeapon(Weapon weapon)
-    {
-        /*
-         Gibt die Waffe zurück, die bereits ausgerüstet war.
-         */
-        
-        // Aktuell getragene Waffe zwischenspeichern
-        Weapon throwitem = new Weapon(CurrentWeapon.WeaponType, _content,
-            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-        
         if (weapon != null)
         {
-            if (_currentSlot != 0)
+            bool pickedUp = false;    
+            for (int i = 0; i < weaponSlots; i++)
             {
-                EquippedWeapons[_currentSlot] = weapon;
-                SwitchWeapon(_currentSlot);
+                if (WeaponsInTheInventory[i].WeaponType == WeaponType.None)
+                {
+                    WeaponsInTheInventory[i] = weapon;
+                    Console.WriteLine("Picked Up Weapon to empty slot");
+                    pickedUp = true;
+                    break;
+                }
+            }
+
+            if (!pickedUp)
+            {
+                WeaponsInTheInventory[_currentWeaponSlot] = weapon;
+                Console.WriteLine("Picked Up Weapon to current slot");
             }
         }
-        return throwitem;
-    }
-    
-    public Cast PickUpCast(Cast cast)
-    {
-        /*
-         Gibt den Cast zurück, der bereits ausgerüsttet war.
-         */
-        
-        // Aktuell ausgerüsteten Zauber zwischenspeichern
-        Cast throwitem = new Cast(CurrentCast.CastType, _content,
-            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Cast);
-        
-        if (cast != null && CurrentCast != null)
+
+ 
+        if (cast != null)
         {
             CurrentCast = cast;
         }
-        return throwitem;
-    }
-    
-    public Potion PickUpPotion(Potion potion)
-    {
-        /*
-         Gibt den Trank zurück, der bereits ausgerüsttet war.
-         */
-        
-        // Aktuell ausgerüsteten Trank zwischenspeichern
-        Potion throwitem = new Potion(CurrentPotion.PotionType, _content,
-            new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Potion);
-        
-        if (potion != null && CurrentPotion != null)
+        if (potion != null)
         {
             CurrentPotion = potion;
         }
-        return throwitem;
     }
 }

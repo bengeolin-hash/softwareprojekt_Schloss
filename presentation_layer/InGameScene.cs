@@ -138,13 +138,6 @@ namespace Schloss.visual_logic_layer
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
             
-            // Waffen wechseln (Testzwecke)
-            HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
-            HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
-            HandleKeyInput(keyboardState, Keys.D2, () => _inventory.SwitchWeapon(2));
-            HandleKeyInput(keyboardState, Keys.D3, () => _inventory.SwitchWeapon(3));
-            HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
-            
             // minimize lifepoints - TEST
             HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
 
@@ -310,10 +303,10 @@ namespace Schloss.visual_logic_layer
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
-                Vector2 textSize = font.MeasureString(_inventory._currentSlot.ToString());
+                Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
 
                 // Das hier ist ein Text der anzeigt welchen Waffenslot man gerade ausgerüstet hat
-                spriteBatch.DrawString(font, _inventory._currentSlot.ToString(), new Vector2(
+                spriteBatch.DrawString(font, _inventory._currentWeaponSlot.ToString(), new Vector2(
                         _graphics.GraphicsDevice.Viewport.Width - textSize.X - 30, // 10px margin from the right
                         _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 25 // 10px margin from the bottom
                     )
