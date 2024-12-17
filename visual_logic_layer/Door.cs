@@ -22,6 +22,7 @@ public class Door
     public List<int> army;
     public Vector2 chestPosition;
     public Vector4 chestLoot;
+    public int level;
 
     public Door(ContentManager content, Vector2 pos)
     {

@@ -73,7 +73,7 @@ namespace Schloss.visual_logic_layer
             foreach (int x in door.army)
             {
                 _enemies.Add(new List<Enemy>());
-                for (int i = 0; i < x; i++) { _enemies[type].Add(new Enemy(_content, _graphics, r, type)); }  // arguments for enemy: position, texture, type
+                for (int i = 0; i < x; i++) { _enemies[type].Add(new Enemy(_content, _graphics, r, type, door.level)); }  // arguments for enemy: position, texture, type
                 type++;
             }
         }
