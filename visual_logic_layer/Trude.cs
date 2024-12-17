@@ -16,6 +16,8 @@ public class Trude : CollidingObject
      (1) (void) 'ToggleIfTrudeIsWherePlayerIs()' schaltet Trude in dem Raum, in dem die Spielfirur sich befindet an oder aus.
      (2) (void) 'SetLifepoints(int points)' der eingegebene int-Wert wird mit Trudes Leben verrechnet: 50 = +50 Leben; -440 = -440 Leben.
      (3) (Vector2) 'GetPosition()' gibt trudes Position zurück als 'Vector2'
+     (4) (void) 'Revive()' belebt Trude wieder aus dem K.O. Zustand
+     (5) (bool) 'CheckTrudeKO()' gibt TRUE zurück, wenn Trude KO ist
      Öffentliche Variablen:
      (4) maxLifePoints (int) 
      (5) lifePoints (int)
@@ -331,6 +333,19 @@ public class Trude : CollidingObject
         else
         {
             _trudeState = TrudeState.STANDING;
+            // Trudes K.O. Timer soll auch laufen, wenn Trude nicht im Raum ist:
+            {
+                // Nach gewissen Sekunden wird Trude wiederbelebt:
+                _trudeKOTimeCountingDown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
+                if (_trudeKOTimeCountingDown <= 0)
+                {
+                    lifePoints = maxLifePoints;
+                    _trudeKOTimeCountingDown = _trudeKOTime;
+                    _trudeState = TrudeState.WALKING; // Trude läuft wieder
+                    _isWherePlayerIs = true; // Trude in den Raum holen
+                }
+            }
         }
     }
 
@@ -340,6 +355,18 @@ public class Trude : CollidingObject
         _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _trudeState = TrudeState.WALKING;
+    }
+
+    public bool CheckTrudeKO()
+    {
+        if (_trudeState == TrudeState.KO)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
     
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
@@ -441,6 +468,12 @@ public class Trude : CollidingObject
         else
         {
             // Trude is not here...
+            // But we draw her K.O.-Time:
+            // Hintergrundbalken für die K.O.-Zeit malen:
+            Rectangle koBarRectangle = new Rectangle(0, 0, 150, 20);
+            spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
+            // Countdown für die K.O.-Zeit schreiben:
+            spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)}s"), new Vector2(0, 0), Color.Black);
         }
     }
 
