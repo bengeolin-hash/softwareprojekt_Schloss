@@ -81,7 +81,6 @@ public class Chest
         randomNumber = random.Next(1, 1);
 
         var potionTypeToDrop = PotionType.None;
-
         
         switch (randomNumber)
         {
