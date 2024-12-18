@@ -71,7 +71,7 @@ namespace Schloss.visual_logic_layer
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
-        private int minimumDistanceToPickUpItem = 50;
+        private int _minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
         
@@ -202,7 +202,7 @@ namespace Schloss.visual_logic_layer
                     var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - _player.position);
                     Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
                  
-                    if (distance <= minimumDistanceToPickUpItem)
+                    if (distance <= _minimumDistanceToPickUpItem)
                     {
                         _inventory.PickUpItem(item);
                         _allItems.Remove(item);
