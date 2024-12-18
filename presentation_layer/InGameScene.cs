@@ -118,7 +118,7 @@ namespace Schloss.visual_logic_layer
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
-            _bannerTexture = Content.Load<Texture2D>("TimerBackground");
+            _bannerTexture = Content.Load<Texture2D>("timerBackground");
             _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
