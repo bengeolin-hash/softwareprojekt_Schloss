@@ -183,10 +183,6 @@ namespace Schloss
             {
                 MediaPlayer.Volume = 0;
             }
-            else if (_allSoundMuted && _musicMuted)
-            {
-                MediaPlayer.Volume = 0;
-            }
             else if (_allSoundMuted && !_musicMuted)
             {
                 MediaPlayer.Volume = 0;
