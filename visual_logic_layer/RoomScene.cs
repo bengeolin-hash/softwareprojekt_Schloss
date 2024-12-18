@@ -96,13 +96,13 @@ namespace Schloss.visual_logic_layer
             Rectangle bBox = _player.getBoundingBox();
             // Bewegung des Spielers basierend auf Eingabe
             if (_world.position.Y + bBox.Y > _top + 2)
-                if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
+                if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
             if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
-                if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
+                if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
             if (_world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; _player.goLeft = true; }
+                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 3f; _player.goLeft = true; }
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
+                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
             
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             HandleKeyInput(keyboardState, Keys.O, () => {
