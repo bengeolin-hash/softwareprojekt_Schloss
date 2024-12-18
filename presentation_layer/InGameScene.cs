@@ -128,8 +128,11 @@ namespace Schloss.visual_logic_layer
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
             //attack-mode
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { if (stopwatch.ElapsedMilliseconds - _player.lastAttack > 1000f){_player.attacking = true;} }
-            
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            {
+                _player.attacking = true;
+            }
+            //if (stopwatch.ElapsedMilliseconds - _player.lastAttack > 1000f)
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
             

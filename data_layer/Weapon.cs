@@ -111,7 +111,6 @@ public class Weapon : Item
         else if (!attacking && angle > 0f)
         {
             angle -= 0.05f;
-
         }
 
         position = new Vector2(48f+50*angle, 32f);
