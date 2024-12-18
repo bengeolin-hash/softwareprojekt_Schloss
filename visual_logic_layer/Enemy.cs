@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,18 +11,45 @@ namespace Schloss;
 public class Enemy : Entity
 {
     public Texture2D _enemySpriteSheet;
-    // int _enemyType;
+    int _enemyType;
+    int _speed;
+    int _damage;
     private int framesPerX = 0;
     private int framesPerY = 0;
     public bool IsFrozen = false;
-    public float MaxFrozenFrames = 5f;
-    public float FrozenFrames = 0f;
+    private float _freezeTimer = 0f;
 
-    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea):
-        base( 4, 1, content,graphics)
+    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType):
+        base( 4, 1, content, graphics, 0.2f)
     {
         Type = EntityType.Enemy;
-        SpriteSheet = content.Load<Texture2D>("enemySprites");
+        _enemyType = enemyType;
+        switch (_enemyType)
+        {
+            case 0:
+                SpriteSheet = content.Load<Texture2D>("enemySprites");
+                _speed = 2;
+                _damage = 0;
+                break;
+            case 1:
+                SpriteSheet = content.Load<Texture2D>("enemyDoctor");
+                lifePoints = 50;
+                _speed = 3;
+                _damage = 0;
+                break;
+            case 2:
+                SpriteSheet = content.Load<Texture2D>("enemyDemon");
+                lifePoints = 150;
+                _speed = 2;
+                _damage = 0;
+                break;
+            case 3:
+                SpriteSheet = content.Load<Texture2D>("enemyTroll");
+                lifePoints = 250;
+                _speed = 1;
+                _damage = 0;
+                break;
+        }
 
         // random x, y for enemy spawn
         Random rnd = new Random();
@@ -30,19 +57,34 @@ public class Enemy : Entity
         if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
         int y = rnd.Next(roomArea.Y, roomArea.Height);
         position = new Vector2(x, y);
-        
         Initialize();
+    }
+
+    public void Freeze(float duration)
+    {
+        IsFrozen = true;
+        _freezeTimer = duration;
     }
 
     public void Update(GameTime gameTime, World world)
     {
+        if (IsFrozen)
+        {
+            _freezeTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (_freezeTimer <= 0)
+            {
+                IsFrozen = false; // Unfreeze after timer ends
+            }
+            return; // Skip normal updates if frozen
+        }
+        
         base.Update(gameTime);
         if (framesPerX-- < 0) {
-            if (position.X < 375 + world.position.X) position.X += 1; else position.X -= 1;
+            if (position.X < 375 + world.position.X) position.X += _speed; else position.X -= _speed;
             framesPerX = 2;
         }
         if (framesPerY-- < 0) {
-            if (position.Y < 215 + world.position.Y) position.Y += 1; else position.Y -= 1;
+            if (position.Y < 215 + world.position.Y) position.Y += _speed; else position.Y -= _speed;
             framesPerY = 2;
         }
     }

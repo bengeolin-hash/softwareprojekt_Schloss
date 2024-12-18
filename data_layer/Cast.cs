@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework.Content;
@@ -39,13 +40,13 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 100;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 10;
+                _range = 300;
                 position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 15;
+                _range = 200;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
@@ -75,65 +76,39 @@ public class Cast : Item
         }
     }
     
-    public bool Attack(RoomScene roomScene, bool attacking)
+    // We might need this later.
+    /*public bool Attack(RoomScene roomScene)
     {
         switch (CastType)
         {
             case CastType.None:
                 return false;
             case CastType.Fire:
-                return AttackFire(roomScene, attacking);
+                return AttackFire(roomScene);
             case CastType.Ice:
-                return AttackIce(roomScene, attacking);
+                return AttackIce(roomScene);
             case CastType.Ghost:
-                return AttackGhost(attacking);
+                return AttackGhost();
         }
 
         return false;
+    }*/
+    
+    // Reduces the life points and returns the list of enemies that are dead.
+    public int AttackFire(Enemy affectedEnemy)
+    {   
+        Console.WriteLine($"Enemy at {affectedEnemy.position} took {_damage} Fire Damage");
+        affectedEnemy.lifePoints -= _damage;
+        return affectedEnemy.lifePoints;
+
     }
 
-    public bool AttackFire(RoomScene roomScene, bool attacking)
+    public void AttackIce(Enemy affectedEnemy, float duration)
     {
-        if (!attacking) return false;
-        
-        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
-
-        foreach (var enemy in enemiesInRange)
-        {
-            enemy.lifePoints -= _damage;
-            Console.WriteLine($"Enemy at {enemy.position} took {_damage} flame damage!");
-        }
-
-        return true;
-    }
-
-    public bool AttackIce(RoomScene roomScene, bool attacking)
-    {
-        if (!attacking) return false;
-
-        var enemiesInRange = roomScene.GetEnemiesInRange(roomScene.GetPlayerPosition(), _range);
-
-        if (enemiesInRange.Count == 0)
-        {
-            Console.WriteLine("No enemies in range to freeze.");
-            return false;
-        }
-
-        /*
-        foreach (var enemy in enemiesInRange)
-        {
-            if (!enemy.IsFrozen) // Check if enemy is already frozen
-            {
-                roomScene.FrozenEnemies[enemy] = 5f; // Freeze for 5 seconds
-                Console.WriteLine($"Enemy at {enemy.position} is now frozen!");
-            }
-        } 
-        */
-
-        return true;
+        affectedEnemy.Freeze(duration);
     }
     
-    public bool AttackGhost(bool attacking)
+    public bool AttackGhost()
     {
         // erhöht die Krit der Waffe
         return true;
