@@ -170,15 +170,10 @@ namespace Schloss
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
-
             
             _soundManager.InGameMuted = _musicMuted;
-            
-            
             _soundManager.checkIfBackgroundMusicIsMuted();
             
-            
-
             if (_allSoundMuted  && _musicMuted)
             {
                 MediaPlayer.Volume = 0;
