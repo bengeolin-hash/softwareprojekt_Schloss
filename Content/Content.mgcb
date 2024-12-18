@@ -644,7 +644,7 @@
 /processorParam:TextureFormat=Color
 /build:temp_ButtonTexture.png
 
-#begin TimerBackground.PNG
+#begin TimerBackground.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -654,7 +654,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TimerBackground.PNG;TimerBackground.png
+/build:TimerBackground.png
 
 #begin trudeSprites_attacking.png
 /importer:TextureImporter
