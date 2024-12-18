@@ -88,6 +88,8 @@ namespace Schloss.visual_logic_layer
                 _game.GameOver();
                 
             }
+            
+            // Hier sind die Tastaturbelegungen:
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
 
@@ -164,13 +166,14 @@ namespace Schloss.visual_logic_layer
             //Taste I drücken, für Ice Zauber Demo
             HandleKeyInput(keyboardState, Keys.I, DemoIceCast);
             
+            // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
+            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
+
             // update Enemies
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world);
             }
             
-            // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
-            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
             
             // Update Chest            
             // _chest.Update(_world.position);
@@ -353,7 +356,7 @@ namespace Schloss.visual_logic_layer
 
         protected override void ChangeScene()
         {
-            // Trude wird erstmal im anderen ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
+            // Trude wird erstmal im anderenRaum ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
             if (_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
             {
                 _trude.ToggleIfTrudeIsWherePlayerIs();

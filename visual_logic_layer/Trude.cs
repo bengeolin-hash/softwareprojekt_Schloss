@@ -18,6 +18,9 @@ public class Trude : CollidingObject
      (3) (Vector2) 'GetPosition()' gibt trudes Position zurück als 'Vector2'
      (4) (void) 'Revive()' belebt Trude wieder aus dem K.O. Zustand
      (5) (bool) 'CheckTrudeKO()' gibt TRUE zurück, wenn Trude KO ist
+     (6) (void) 'GetTrudeInRoom()' Trude in den Raum lassen
+     (7) (void) 'KickTrudeOutOfRoom()' Trude aus dem Raum entfernen
+     (8) (bool) 'CheckIfTrudeIsInSameRoom()' Gibt TRUE zurück, wenn Trude im gleichen Raum ist
      Öffentliche Variablen:
      (4) maxLifePoints (int) 
      (5) lifePoints (int)
@@ -381,6 +384,16 @@ public class Trude : CollidingObject
         return _isWherePlayerIs;
     }
 
+    public void GetTrudeInRoom()
+    {
+        _isWherePlayerIs = true;
+    }
+
+    public void KickTrudeOutOfRoom()
+    {
+        _isWherePlayerIs = false;
+    }
+    
     public bool CheckTrudeKO()
     {
         if (_trudeState == TrudeState.KO)

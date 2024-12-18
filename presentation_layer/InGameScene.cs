@@ -140,8 +140,7 @@ namespace Schloss.visual_logic_layer
             
             // minimize lifepoints - TEST
             HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
-
-
+            
             // Gegenstände aufnehmen
             // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
@@ -158,8 +157,6 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
-            
-
         }
 
 // demo use only. swiching through all weapons with "Z" 

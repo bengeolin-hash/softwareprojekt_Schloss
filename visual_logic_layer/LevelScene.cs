@@ -120,8 +120,15 @@ namespace Schloss.visual_logic_layer
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
             if (_trude.CheckTrudeKO())
             {
-                // Trude erstmal ausblenden:
-                _trude.ToggleIfTrudeIsWherePlayerIs();
+                if (_trude.CheckIfTrudeIsInSameRoom())
+                {
+                    // Trude erstmal ausblenden, wenn sie im anderen Raum bereits K.O. war:
+                    _trude.KickTrudeOutOfRoom();
+                }
+                else
+                {
+                    _trude.GetTrudeInRoom();
+                }
                 
                 foreach (Door door in _doorList)
                 {
