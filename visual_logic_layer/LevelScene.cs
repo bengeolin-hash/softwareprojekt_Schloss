@@ -62,10 +62,10 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
 
             // Bewegung des Spielers basierend auf Eingabe
-            if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
-            if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
-            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
-            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
+            if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
+            if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
+            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 3f; _player.goLeft = true; }
+            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
             base.Update(gameTime, soundManager);
         }
 
