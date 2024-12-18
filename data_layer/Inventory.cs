@@ -58,9 +58,9 @@ public class Inventory
     
     // Intern:
     private Player _player;
-    private int weaponSlots = 1; // Man kann ingesamt 1 Waffen haben
-    private int castSlots = 1; // Man kann ingesamt 1 Casts haben
-    private int potionSlots = 2; // Man kann ingesamt 2 Potions haben
+    private int _weaponSlots = 1; // Man kann ingesamt 1 Waffen haben
+    private int _castSlots = 1; // Man kann ingesamt 1 Casts haben
+    private int _potionSlots = 2; // Man kann ingesamt 2 Potions haben
     private ContentManager _content;
     
 
@@ -71,7 +71,7 @@ public class Inventory
         
         // TODO: Lade die Waffen aus dem Speicher
         List<Weapon> emptyWeaponInventory = [new (WeaponType.Sword, content, new(0, 0), ItemType.Weapon)];
-        for (int i = 1; i < weaponSlots; i++)
+        for (int i = 1; i < _weaponSlots; i++)
         {
             emptyWeaponInventory.Add(
                 new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
@@ -85,7 +85,7 @@ public class Inventory
         
         // Casts
         List<Cast> emptyCastInventory = [];
-        for (int i = 0; i < castSlots; i++)
+        for (int i = 0; i < _castSlots; i++)
         {
             emptyCastInventory.Add(new Cast(CastType.None, content, new(0, 0), ItemType.Cast));
         }
@@ -96,7 +96,7 @@ public class Inventory
         
         // Potion
         List<Potion> emptyPotionInventory = [];
-        for (int i = 0; i < potionSlots; i++)
+        for (int i = 0; i < _potionSlots; i++)
         {
             emptyPotionInventory.Add(new Potion(PotionType.None, content, new(0, 0), ItemType.Potion));
         }
@@ -122,14 +122,14 @@ public class Inventory
 
     public void SwitchWeapon(int slot)
     {
-        if (slot > weaponSlots) return;
+        if (slot > _weaponSlots) return;
         _currentWeaponSlot = slot;
         CurrentWeapon = WeaponsInTheInventory[slot];
     }
 
     public void SwitchCast(int slot)
     {
-        if (slot > castSlots) return;
+        if (slot > _castSlots) return;
         _currentWeaponSlot = slot;
         CurrentCast = CastsInTheInventory[slot];
     }
@@ -139,7 +139,7 @@ public class Inventory
         if (weapon != null)
         {
             bool pickedUp = false;    
-            for (int i = 0; i < weaponSlots; i++)
+            for (int i = 0; i < _weaponSlots; i++)
             {
                 if (WeaponsInTheInventory[i].WeaponType == WeaponType.None)
                 {

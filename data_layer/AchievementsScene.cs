@@ -15,7 +15,7 @@ public class AchievementsScene
     private Texture2D _AchievementsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
 
-    public static void Update()
+    public void Update()
     {
         // ...
     }
