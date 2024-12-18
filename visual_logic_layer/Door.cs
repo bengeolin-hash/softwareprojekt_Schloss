@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,6 +17,12 @@ public class Door
     public Vector2 position;
     private Texture2D _doorTexture;
     private const int _scale = 5;
+
+    // rooms differ in these
+    public List<int> army;
+    public Vector2 chestPosition;
+    public Vector4 chestLoot;
+    public int level;
 
     public Door(ContentManager content, Vector2 pos)
     {
