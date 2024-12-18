@@ -1,15 +1,10 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
 
 // importiert um 'List'-Klasse nutzen zu können
 using System.Collections.Generic;
-using System.IO;
-using System.Text.Json;
 using Microsoft.Xna.Framework.Content;
-using Rectangle = System.Drawing.Rectangle;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace Schloss;
