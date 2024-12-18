@@ -143,6 +143,10 @@ namespace Schloss.visual_logic_layer
                     }
                 }
             }
+            else
+            {
+                _trude.SetToAttackMode();
+            }
         }
 
         private void LevelUp()

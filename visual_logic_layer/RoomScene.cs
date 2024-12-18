@@ -353,6 +353,11 @@ namespace Schloss.visual_logic_layer
 
         protected override void ChangeScene()
         {
+            // Trude wird erstmal im anderen ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
+            if (_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
+            {
+                _trude.ToggleIfTrudeIsWherePlayerIs();
+            }
             /* check if player and door overlap for this we need to do:
              * 1: use realScene to access correct door and correct world.position
              * 2: transfer _doors Rectancle in same Coordinatespace as player

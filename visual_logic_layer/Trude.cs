@@ -33,6 +33,7 @@ public class Trude : CollidingObject
     private bool _isWherePlayerIs = false;
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
+    private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
     
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500;
@@ -63,7 +64,7 @@ public class Trude : CollidingObject
     private int _attackDamage = 25;
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
-    private float distanceToPlayer;
+    private float _distanceToPlayer;
     
     // Trude K.O.
     private float _trudeKOTime = 15f;
@@ -180,19 +181,34 @@ public class Trude : CollidingObject
                         (4) Möglichkeit 1: Trude lädt einen Schlag auf und schlägt dann zu.
                         (...) Möglichkeit 2: ... (weitere Möglichkeiten folgen)
                  */
-                Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
-                    _player.position.X, _player.position.Y);
-                distanceToPlayer = dire.Length();
-                if (distanceToPlayer < 10)
+                
+                // Wenn Trude gerade im Modus ist, dass sie die Entfernung ignoriert und einfach angreift, dann geht sie nicht in WALKING über, sollte man sich enfernen:
+                if (_attackingAndIgnoringDistance)
                 {
-                    _trudeState = TrudeState.ATTACKING;
-                } else if (distanceToPlayer >= 10 && distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
-                {
-                    _trudeState = TrudeState.CHASINGPLAYER;
-                    _attackRadiusCurrent = 1;
-                } else if (_trudeState != TrudeState.ATTACKING)
-                {
-                    _trudeState = TrudeState.WALKING;
+                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = dire.Length();
+                    if (_distanceToPlayer < 10)
+                    {
+                        _trudeState = TrudeState.ATTACKING;
+                    } else {
+                        _trudeState = TrudeState.CHASINGPLAYER;
+                    }
+                } else {
+                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = dire.Length();
+                    if (_distanceToPlayer < 10)
+                    {
+                        _trudeState = TrudeState.ATTACKING;
+                    } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
+                    {
+                        _trudeState = TrudeState.CHASINGPLAYER;
+                        _attackRadiusCurrent = 1;
+                    } else if (_trudeState != TrudeState.ATTACKING)
+                    {
+                        _trudeState = TrudeState.WALKING;
+                    }
                 }
             }
             
@@ -224,8 +240,8 @@ public class Trude : CollidingObject
                     }
                     _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
-                    distanceToPlayer = _direction.Length();
-                    if (distanceToPlayer > 0) _direction.Normalize();
+                    _distanceToPlayer = _direction.Length();
+                    if (_distanceToPlayer > 0) _direction.Normalize();
 
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
@@ -281,6 +297,7 @@ public class Trude : CollidingObject
                     {
                         lifePoints = maxLifePoints;
                         _trudeKOTimeCountingDown = _trudeKOTime;
+                        _attackingAndIgnoringDistance = false;
                     }
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
@@ -307,9 +324,9 @@ public class Trude : CollidingObject
                         // Schlag ausführen
                         Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                             _player.position.X, _player.position.Y);
-                        distanceToPlayer = dire.Length();
+                        _distanceToPlayer = dire.Length();
                         // Schaden an Player anrichten, wenn Player zu nah
-                        if (distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
+                        if (_distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
                         _attackRadiusCurrent = 1;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;
@@ -342,6 +359,7 @@ public class Trude : CollidingObject
                 {
                     lifePoints = maxLifePoints;
                     _trudeKOTimeCountingDown = _trudeKOTime;
+                    _attackingAndIgnoringDistance = false;
                     _trudeState = TrudeState.WALKING; // Trude läuft wieder
                     _isWherePlayerIs = true; // Trude in den Raum holen
                 }
@@ -354,7 +372,13 @@ public class Trude : CollidingObject
         lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
         _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
+        _attackingAndIgnoringDistance = false;
         _trudeState = TrudeState.WALKING;
+    }
+
+    public bool CheckIfTrudeIsInSameRoom()
+    {
+        return _isWherePlayerIs;
     }
 
     public bool CheckTrudeKO()
@@ -485,6 +509,13 @@ public class Trude : CollidingObject
     public Vector2 GetPosition()
     {
         return _position;
+    }
+
+    public void SetToAttackMode()
+    {
+        _attackingAndIgnoringDistance = true;
+        _trudeState = TrudeState.CHASINGPLAYER;
+        _isWherePlayerIs = true;
     }
     
     private void DrawLine(SpriteBatch spriteBatch, Vector2 start, Vector2 end, Color color, float thickness)
