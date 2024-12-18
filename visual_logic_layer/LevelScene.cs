@@ -117,23 +117,30 @@ namespace Schloss.visual_logic_layer
 
         protected override void ChangeScene()
         {
-            foreach (Door door in _doorList)
+            // Nur den Raum wecheln, wenn Trude auch K.O. ist:
+            if (_trude.CheckTrudeKO())
             {
-                /* check if player and door overlap for this we need to do:
-                * 1: use realScene to access correct door and correct world.position
-                * 2: transfer _doors Rectancle in same Coordinatespace as player
-                * 3: for this copy of r is needed to be modified without changing the original
-                */
-                Rectangle r = door.getBoundingBox();
-                Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                    r.Y - (int)_world.position.Y, r.Width, r.Height);
-                Rectangle pr = _player.getBoundingBox();
-                bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
-                if (isColliding)
+                // Trude erstmal ausblenden:
+                _trude.ToggleIfTrudeIsWherePlayerIs();
+                
+                foreach (Door door in _doorList)
                 {
-                    _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
-                    _game.ChangeScene(door);
-                    break;
+                    /* check if player and door overlap for this we need to do:
+                    * 1: use realScene to access correct door and correct world.position
+                    * 2: transfer _doors Rectancle in same Coordinatespace as player
+                    * 3: for this copy of r is needed to be modified without changing the original
+                    */
+                    Rectangle r = door.getBoundingBox();
+                    Rectangle re = new Rectangle(r.X - (int)_world.position.X,
+                        r.Y - (int)_world.position.Y, r.Width, r.Height);
+                    Rectangle pr = _player.getBoundingBox();
+                    bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+                    if (isColliding)
+                    {
+                        _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                        _game.ChangeScene(door);
+                        break;
+                    }
                 }
             }
         }
@@ -155,7 +162,7 @@ namespace Schloss.visual_logic_layer
             }
         }
 
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
@@ -166,9 +173,8 @@ namespace Schloss.visual_logic_layer
             }
             if (_enterLevel < 60) _gate.Draw(spriteBatch, _world.position);
             // call draw of inGameSCene, draws player, inventory, etc.
-            base.Draw(spriteBatch);
+            base.Draw(gameTime, spriteBatch);
             if (_enterLevel >= 60) _gate.Draw(spriteBatch, _world.position);
-
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)

@@ -371,7 +371,7 @@ namespace Schloss.visual_logic_layer
             }
         }
 
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
@@ -396,7 +396,7 @@ namespace Schloss.visual_logic_layer
                 spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight / 2f), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
             }
             // call draw of inGameSCene, draws player, inventory, etc.
-            base.Draw(spriteBatch);
+            base.Draw(gameTime, spriteBatch);
             
             // Draw Explosions
             foreach (var explosion in _activeExplosions)

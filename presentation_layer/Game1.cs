@@ -292,7 +292,7 @@ namespace Schloss
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
-                    _inGameScene.Draw(_spriteBatch);
+                    _inGameScene.Draw(gameTime, _spriteBatch);
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);

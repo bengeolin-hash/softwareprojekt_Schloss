@@ -217,11 +217,11 @@ namespace Schloss.visual_logic_layer
 
         protected virtual void ChangeScene() {}
 
-        public virtual void Draw(SpriteBatch spriteBatch)
+        public virtual void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {   
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
-            _trude.Draw(spriteBatch, _world.position);
+            _trude.Draw(gameTime, spriteBatch, _world.position);
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
