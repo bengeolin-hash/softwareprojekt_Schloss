@@ -11,14 +11,9 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Schloss.data_layer;
 using Schloss.logic_layer;
-using System.Diagnostics; // für die zeitmessungen beim cool down
 
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
 namespace Schloss.visual_logic_layer
 {
     /*
@@ -36,8 +31,6 @@ namespace Schloss.visual_logic_layer
     
     public class InGameScene : InputHandler
     {
-        public Stopwatch stopwatch; // für cooldown zeit
-
         protected Inventory _inventory;
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
@@ -47,14 +40,11 @@ namespace Schloss.visual_logic_layer
         protected Texture2D _keysTexture;
         private SpriteFont font;
         public SoundManager _soundManager;
-<<<<<<< HEAD
         private Texture2D _bannerTexture;
         private Texture2D _lifelineTexture;
         private Texture2D _potionTexture;
         private Texture2D _castTexture;
         private Texture2D _weaponTexture;
-=======
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
 
         // Wall-Textures
         protected Texture2D _down;
@@ -90,12 +80,7 @@ namespace Schloss.visual_logic_layer
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
         {
-<<<<<<< HEAD
             Content = content;
-=======
-            stopwatch = Stopwatch.StartNew(); // für zeit messungen
-            _content = content;
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _savedData = Load();
@@ -148,34 +133,14 @@ namespace Schloss.visual_logic_layer
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
             //attack-mode
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
-            {
-                _player.attacking = true;
-            }
-            //if (stopwatch.ElapsedMilliseconds - _player.lastAttack > 1000f)
-            // Aktualisiere Trude
-            _trude.Update(gameTime, _world);
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
             
-<<<<<<< HEAD
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
             
             // minimize lifepoints - TEST
             HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
             
-=======
-            // Waffen wechseln (Testzwecke)
-            HandleKeyInput(keyboardState, Keys.D0, () => _inventory.SwitchWeapon(0));
-            HandleKeyInput(keyboardState, Keys.D1, () => _inventory.SwitchWeapon(1));
-            HandleKeyInput(keyboardState, Keys.D2, () => _inventory.SwitchWeapon(2));
-            HandleKeyInput(keyboardState, Keys.D3, () => _inventory.SwitchWeapon(3));
-            HandleKeyInput(keyboardState, Keys.D4, () => _inventory.SwitchWeapon(4));
-            
-            // minimize lifepoints - TEST
-            HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
-
-
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
             // Gegenstände aufnehmen
             // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
@@ -191,13 +156,7 @@ namespace Schloss.visual_logic_layer
             // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
-<<<<<<< HEAD
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
-=======
-            HandleKeyInput(keyboardState, Keys.P, () => _trude.lifePoints = 500);
-            
-
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
         }
 
 // demo use only. swiching through all weapons with "Z" 
@@ -259,11 +218,7 @@ namespace Schloss.visual_logic_layer
         {   
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
-<<<<<<< HEAD
             _trude.Draw(gameTime, spriteBatch, _world.position);
-=======
-            _trude.Draw(spriteBatch, _world.position);
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
@@ -327,11 +282,7 @@ namespace Schloss.visual_logic_layer
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
 
             // Lebensbalken Text Player
-<<<<<<< HEAD
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
-=======
-            spriteBatch.DrawString(_content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
->>>>>>> 433520dddacb244bb232fb14d8daef9e23c2b73d
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)

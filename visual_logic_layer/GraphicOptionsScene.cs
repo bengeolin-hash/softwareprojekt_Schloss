@@ -13,14 +13,13 @@ public class GraphicOptionsScene
     private readonly Button _fullscreenButton;
     private readonly Vector2 _fullscreenButtonPosition;
 
-    private readonly Texture2D _buttonTexture;
     private readonly SpriteFont _font;
-    
-    
-    SavedOptionsData _optionsData;
+
+
+    private SavedOptionsData _optionsData;
     private const string Path = "savedOptionsData.json";
 
-    GraphicsDeviceManager _graphics;
+    private readonly GraphicsDeviceManager _graphics;
 
     public GraphicOptionsScene(GraphicsDeviceManager graphics, ContentManager content)
     {
@@ -28,18 +27,18 @@ public class GraphicOptionsScene
         
         _font = content.Load<SpriteFont>("font");
 
-        _buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
+        var buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
 
-        
+
         // Vollbildschirm aktivieren
         _fullscreenButtonPosition = new Vector2(100, 100);
-        _fullscreenButton = new Button("Vollbidschirm", _buttonTexture, _fullscreenButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.1f, () => { ChangeFullscreenState(); });
+        _fullscreenButton = new Button("Vollbidschirm", buttonTexture, _fullscreenButtonPosition,
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.1f, () => { ChangeFullscreenState(); });
     }
 
-    public void Update(MouseState mouseState, MouseState _prevMouseState)
+    public void Update(MouseState mouseState, MouseState prevMouseState)
     {
-        _fullscreenButton.Update(mouseState, _prevMouseState);
+        _fullscreenButton.Update(mouseState, prevMouseState);
     }
 
     public void Draw(SpriteBatch spriteBatch)

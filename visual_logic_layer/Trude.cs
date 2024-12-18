@@ -16,6 +16,11 @@ public class Trude : CollidingObject
      (1) (void) 'ToggleIfTrudeIsWherePlayerIs()' schaltet Trude in dem Raum, in dem die Spielfirur sich befindet an oder aus.
      (2) (void) 'SetLifepoints(int points)' der eingegebene int-Wert wird mit Trudes Leben verrechnet: 50 = +50 Leben; -440 = -440 Leben.
      (3) (Vector2) 'GetPosition()' gibt trudes Position zurück als 'Vector2'
+     (4) (void) 'Revive()' belebt Trude wieder aus dem K.O. Zustand
+     (5) (bool) 'CheckTrudeKO()' gibt TRUE zurück, wenn Trude KO ist
+     (6) (void) 'GetTrudeInRoom()' Trude in den Raum lassen
+     (7) (void) 'KickTrudeOutOfRoom()' Trude aus dem Raum entfernen
+     (8) (bool) 'CheckIfTrudeIsInSameRoom()' Gibt TRUE zurück, wenn Trude im gleichen Raum ist
      Öffentliche Variablen:
      (4) maxLifePoints (int) 
      (5) lifePoints (int)
@@ -31,6 +36,7 @@ public class Trude : CollidingObject
     private bool _isWherePlayerIs = false;
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
+    private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
     
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500;
@@ -61,7 +67,11 @@ public class Trude : CollidingObject
     private int _attackDamage = 25;
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
-    private float distanceToPlayer;
+    private float _distanceToPlayer;
+    
+    // Trude K.O.
+    private float _trudeKOTime = 15f;
+    private float _trudeKOTimeCountingDown = 15f;
     
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
@@ -82,7 +92,7 @@ public class Trude : CollidingObject
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
     protected const int RectangleSize = 50;
-
+    
     // Für das Auslesen der einzelnen Bilder aus dem Sprite
     protected int frameColumns;
     protected int frameRows;
@@ -108,7 +118,7 @@ public class Trude : CollidingObject
         // Attacking Bildmaterial:
         _attackCircleTextureLoading = MathUtils.CreateCircle(1, Color.Red, graphics.GraphicsDevice);
         _attackCircleTexturePreview = MathUtils.CreateCircle(1, Color.Snow, graphics.GraphicsDevice);
-        // Weißes Pixel erstellen für Lebensbalken:
+        // Weißes Pixel erstellen für Lebensbalken und Balken hinter Trudes K.O.-Timer:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
         // Schrift für Text laden:
@@ -174,21 +184,34 @@ public class Trude : CollidingObject
                         (4) Möglichkeit 1: Trude lädt einen Schlag auf und schlägt dann zu.
                         (...) Möglichkeit 2: ... (weitere Möglichkeiten folgen)
                  */
-                Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
-                    _player.position.X, _player.position.Y);
-                distanceToPlayer = dire.Length();
-                if (distanceToPlayer < 10)
+                
+                // Wenn Trude gerade im Modus ist, dass sie die Entfernung ignoriert und einfach angreift, dann geht sie nicht in WALKING über, sollte man sich enfernen:
+                if (_attackingAndIgnoringDistance)
                 {
-                    _trudeState = TrudeState.ATTACKING;
-                    Console.WriteLine($"ATTACKING!");
-                } else if (distanceToPlayer >= 10 && distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
-                {
-                    _trudeState = TrudeState.CHASINGPLAYER;
-                    _attackRadiusCurrent = 1;
-                    Console.WriteLine($"Now CHASING! Distance to player {distanceToPlayer}");
-                } else if (_trudeState != TrudeState.ATTACKING)
-                {
-                    _trudeState = TrudeState.WALKING;
+                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = dire.Length();
+                    if (_distanceToPlayer < 10)
+                    {
+                        _trudeState = TrudeState.ATTACKING;
+                    } else {
+                        _trudeState = TrudeState.CHASINGPLAYER;
+                    }
+                } else {
+                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = dire.Length();
+                    if (_distanceToPlayer < 10)
+                    {
+                        _trudeState = TrudeState.ATTACKING;
+                    } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
+                    {
+                        _trudeState = TrudeState.CHASINGPLAYER;
+                        _attackRadiusCurrent = 1;
+                    } else if (_trudeState != TrudeState.ATTACKING)
+                    {
+                        _trudeState = TrudeState.WALKING;
+                    }
                 }
             }
             
@@ -220,8 +243,8 @@ public class Trude : CollidingObject
                     }
                     _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
-                    distanceToPlayer = _direction.Length();
-                    if (distanceToPlayer > 0) _direction.Normalize();
+                    _distanceToPlayer = _direction.Length();
+                    if (_distanceToPlayer > 0) _direction.Normalize();
 
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
@@ -270,6 +293,15 @@ public class Trude : CollidingObject
                     _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
                     break;
                 case TrudeState.KO:
+                    // Nach gewissen Sekunden wird Trude wiederbelebt:
+                    _trudeKOTimeCountingDown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                    // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
+                    if (_trudeKOTimeCountingDown <= 0)
+                    {
+                        lifePoints = maxLifePoints;
+                        _trudeKOTimeCountingDown = _trudeKOTime;
+                        _attackingAndIgnoringDistance = false;
+                    }
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
                     if (_timeCounter > _frameRate)
@@ -295,9 +327,9 @@ public class Trude : CollidingObject
                         // Schlag ausführen
                         Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                             _player.position.X, _player.position.Y);
-                        distanceToPlayer = dire.Length();
+                        _distanceToPlayer = dire.Length();
                         // Schaden an Player anrichten, wenn Player zu nah
-                        if (distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
+                        if (_distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
                         _attackRadiusCurrent = 1;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;
@@ -321,10 +353,60 @@ public class Trude : CollidingObject
         else
         {
             _trudeState = TrudeState.STANDING;
+            // Trudes K.O. Timer soll auch laufen, wenn Trude nicht im Raum ist:
+            {
+                // Nach gewissen Sekunden wird Trude wiederbelebt:
+                _trudeKOTimeCountingDown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
+                if (_trudeKOTimeCountingDown <= 0)
+                {
+                    lifePoints = maxLifePoints;
+                    _trudeKOTimeCountingDown = _trudeKOTime;
+                    _attackingAndIgnoringDistance = false;
+                    _trudeState = TrudeState.WALKING; // Trude läuft wieder
+                    _isWherePlayerIs = true; // Trude in den Raum holen
+                }
+            }
+        }
+    }
+
+    public void Revive()
+    {
+        lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
+        _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
+        _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
+        _attackingAndIgnoringDistance = false;
+        _trudeState = TrudeState.WALKING;
+    }
+
+    public bool CheckIfTrudeIsInSameRoom()
+    {
+        return _isWherePlayerIs;
+    }
+
+    public void GetTrudeInRoom()
+    {
+        _isWherePlayerIs = true;
+    }
+
+    public void KickTrudeOutOfRoom()
+    {
+        _isWherePlayerIs = false;
+    }
+    
+    public bool CheckTrudeKO()
+    {
+        if (_trudeState == TrudeState.KO)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
     
-    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         if (_isWherePlayerIs)
         {
@@ -397,6 +479,11 @@ public class Trude : CollidingObject
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
+                    // Hintergrundbalken für die K.O.-Zeit malen:
+                    Rectangle koBarRectangle = new Rectangle((int)(_position.X - worldPosition.X), (int)(_position.Y - worldPosition.Y - 48), 150, 20);
+                    spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
+                    // Countdown für die K.O.-Zeit schreiben:
+                    spriteBatch.DrawString(_font, ($"K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)} Sekunden"), new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 48), Color.Black);
                     break;
                 case TrudeState.ATTACKING:
                     spriteBatch.Draw(_spriteSheetAttacking,
@@ -418,6 +505,12 @@ public class Trude : CollidingObject
         else
         {
             // Trude is not here...
+            // But we draw her K.O.-Time:
+            // Hintergrundbalken für die K.O.-Zeit malen:
+            Rectangle koBarRectangle = new Rectangle(0, 0, 150, 20);
+            spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
+            // Countdown für die K.O.-Zeit schreiben:
+            spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)}s"), new Vector2(0, 0), Color.Black);
         }
     }
 
@@ -429,6 +522,13 @@ public class Trude : CollidingObject
     public Vector2 GetPosition()
     {
         return _position;
+    }
+
+    public void SetToAttackMode()
+    {
+        _attackingAndIgnoringDistance = true;
+        _trudeState = TrudeState.CHASINGPLAYER;
+        _isWherePlayerIs = true;
     }
     
     private void DrawLine(SpriteBatch spriteBatch, Vector2 start, Vector2 end, Color color, float thickness)

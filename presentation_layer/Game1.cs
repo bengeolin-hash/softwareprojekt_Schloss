@@ -127,6 +127,12 @@ namespace Schloss
 
         protected override void Update(GameTime gameTime)
         {
+            if (!IsActive)
+            {
+                Console.WriteLine("Game is the Background");
+                return;
+            }
+            
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
@@ -164,20 +170,11 @@ namespace Schloss
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
-
             
             _soundManager.InGameMuted = _musicMuted;
-            
-            
             _soundManager.checkIfBackgroundMusicIsMuted();
             
-            
-
             if (_allSoundMuted  && _musicMuted)
-            {
-                MediaPlayer.Volume = 0;
-            }
-            else if (_allSoundMuted && _musicMuted)
             {
                 MediaPlayer.Volume = 0;
             }
@@ -286,7 +283,7 @@ namespace Schloss
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
-                    _inGameScene.Draw(_spriteBatch);
+                    _inGameScene.Draw(gameTime, _spriteBatch);
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);

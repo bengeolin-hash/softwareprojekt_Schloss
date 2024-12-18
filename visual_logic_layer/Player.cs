@@ -8,8 +8,6 @@ namespace Schloss
     public class Player : Entity
     {
         public bool attacking = false;
-        public float lastAttack = 0f;
-        public float lastSpell = 0f;
         public bool walking = false;
         public Player(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics) : base(frameColumns,
             frameRows, content, graphics, 0.1f)

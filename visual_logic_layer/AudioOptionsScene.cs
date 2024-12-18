@@ -85,21 +85,21 @@ public class AudioOptionsScene
         _volumeSlider.Update(mouseState);
         _musicSlider.Update(mouseState);
 
-        if (_volumeSlider.isDragging)
+        if (_volumeSlider.IsDragging)
         {
-            _optionsData.InGamevolume = (int)_volumeSlider.sliderValue;
+            _optionsData.InGamevolume = (int)_volumeSlider.SliderValue;
             var serializedData = JsonSerializer.Serialize(_optionsData);
             File.WriteAllText(Path, serializedData); 
         }
-        if (_musicSlider.isDragging)
+        if (_musicSlider.IsDragging)
         {
-            _optionsData.MusicVolume = (int)_musicSlider.sliderValue;
+            _optionsData.MusicVolume = (int)_musicSlider.SliderValue;
             var serializedData = JsonSerializer.Serialize(_optionsData);
             File.WriteAllText(Path, serializedData); 
         }
         
-        SoundEffect.MasterVolume = _volumeSlider.sliderValue / 100;
-        MediaPlayer.Volume = _musicSlider.sliderValue / 100;
+        SoundEffect.MasterVolume = _volumeSlider.SliderValue / 100;
+        MediaPlayer.Volume = _musicSlider.SliderValue / 100;
     }
 
     public void Draw(SpriteBatch spriteBatch)
@@ -112,11 +112,11 @@ public class AudioOptionsScene
         
         
         _volumeSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"In Game Audio Lautstarke: {_volumeSlider.sliderValue}", new Vector2(350, 180), Color.White);
+        spriteBatch.DrawString(_font, $"In Game Audio Lautstarke: {_volumeSlider.SliderValue}", new Vector2(350, 180), Color.White);
 
         
         _musicSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Musik Audio Lautstarke: {_musicSlider.sliderValue}", new Vector2(350, 280), Color.White);
+        spriteBatch.DrawString(_font, $"Musik Audio Lautstarke: {_musicSlider.SliderValue}", new Vector2(350, 280), Color.White);
 
     }
 
@@ -142,7 +142,7 @@ public class AudioOptionsScene
         IsMusicMuted = !IsMusicMuted;
         
         if (!IsMusicMuted)
-        MediaPlayer.Play(_content.Load<Song>("backgroundMusic"));
+            MediaPlayer.Play(_content.Load<Song>("backgroundMusic"));
         else
         {
             MediaPlayer.Pause();

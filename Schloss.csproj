@@ -13,6 +13,7 @@
     <ItemGroup>
         <None Remove="Icon.ico" />
         <None Remove="Icon.bmp" />
+        <None Remove="Content\TimerBackground.PNG" />
     </ItemGroup>
     <ItemGroup>
         <MonoGameContentReference Include="Content\Content.mgcb" />
@@ -35,7 +36,6 @@
       <Compile Remove="visual_logic_layer\Potion.cs" />
       <Compile Remove="visual_logic_layer\was_called_Potion.cs" />
       <Compile Remove="visual_logic_layer\OptionsMenu.cs" />
-      <Compile Remove="visual_logic_layer\Column.cs" />
     </ItemGroup>
     <Target Name="RestoreDotnetTools" BeforeTargets="Restore">
         <Message Text="Restoring dotnet tools" Importance="High" />

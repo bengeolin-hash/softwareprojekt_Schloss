@@ -19,7 +19,7 @@ public class Enemy : Entity
     public bool IsFrozen = false;
     private float _freezeTimer = 0f;
 
-    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType):
+    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level):
         base( 4, 1, content, graphics, 0.2f)
     {
         Type = EntityType.Enemy;
@@ -28,24 +28,25 @@ public class Enemy : Entity
         {
             case 0:
                 SpriteSheet = content.Load<Texture2D>("enemySprites");
+                lifePoints = 100 * level;
                 _speed = 2;
                 _damage = 0;
                 break;
             case 1:
                 SpriteSheet = content.Load<Texture2D>("enemyDoctor");
-                lifePoints = 50;
+                lifePoints = 50 * level;
                 _speed = 3;
                 _damage = 0;
                 break;
             case 2:
                 SpriteSheet = content.Load<Texture2D>("enemyDemon");
-                lifePoints = 150;
+                lifePoints = 150 * level;
                 _speed = 2;
                 _damage = 0;
                 break;
             case 3:
                 SpriteSheet = content.Load<Texture2D>("enemyTroll");
-                lifePoints = 250;
+                lifePoints = 250 * level;
                 _speed = 1;
                 _damage = 0;
                 break;
