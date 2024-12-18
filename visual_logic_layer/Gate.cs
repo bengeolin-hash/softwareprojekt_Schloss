@@ -14,27 +14,30 @@ namespace Schloss;
 
 public class Gate
 {
+    // Public
     public Vector2 position;
+    public Vector2 gatePosition;
+    
+    // Private
     private Texture2D _gateTexture;
     private const int _scale = 2;
-    public Vector2 gatePosition;
-    private int frameWidth;
-    private int frameHeight;
-    private int currentFrame;           // aktueller Frame
-    private double timeCounter;         // Zeit f�r den Frame wechsel
-    private double frameRate;           // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
-    private int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
-    private int frameColumns;
-    private int frameRows;
+    private int _frameWidth;
+    private int _frameHeight;
+    private int _currentFrame;           // aktueller Frame
+    private double _timeCounter;         // Zeit f�r den Frame wechsel
+    private double _frameRate;           // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
+    private int _totalFrames;            // gesamtzahl der Frames im Sprite Sheet
+    private int _frameColumns;
+    private int _frameRows;
 
     public Gate(ContentManager content, Vector2 pos, int frameColumns, int frameRows)
     {
         _gateTexture = content.Load<Texture2D>("gate");
         position = pos;
 
-        this.frameColumns = frameColumns;
-        this.frameRows = frameRows;
-        this.frameRate = frameRate;
+        _frameColumns = frameColumns;
+        _frameRows = frameRows;
+        // KANN WEG? FrameRate wird nicht reingegeben.       _frameRate = frameRate;
 
         Initialize();
     }
@@ -47,31 +50,31 @@ public class Gate
 
     private void Initialize()
     {
-        frameWidth = _gateTexture.Width / frameColumns;
-        frameHeight = _gateTexture.Height / frameRows;
-        totalFrames = frameColumns * frameRows;
+        _frameWidth = _gateTexture.Width / _frameColumns;
+        _frameHeight = _gateTexture.Height / _frameRows;
+        _totalFrames = _frameColumns * _frameRows;
     }
 
     public void Update(GameTime gameTime, int entering)
     {
-        if (entering == 0) currentFrame = 0;
-        else if (entering >= 105) currentFrame = 0;
-        else if (entering >= 90) currentFrame = 1;
-        else if (entering >= 75) currentFrame = 2;
-        else if (entering >= 45) currentFrame = 3;
-        else if (entering >= 30) currentFrame = 2;
-        else if (entering >= 15) currentFrame = 1;
-        else currentFrame = 0;
+        if (entering == 0) _currentFrame = 0;
+        else if (entering >= 105) _currentFrame = 0;
+        else if (entering >= 90) _currentFrame = 1;
+        else if (entering >= 75) _currentFrame = 2;
+        else if (entering >= 45) _currentFrame = 3;
+        else if (entering >= 30) _currentFrame = 2;
+        else if (entering >= 15) _currentFrame = 1;
+        else _currentFrame = 0;
     }
 
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
-        int columns = _gateTexture.Width / frameWidth;
-        int row = currentFrame / columns;
-        int column = currentFrame % columns;
+        int columns = _gateTexture.Width / _frameWidth;
+        int row = _currentFrame / columns;
+        int column = _currentFrame % columns;
 
         // bereich f�r aktuellen Frame berechnen
-        Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+        Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
 
         spriteBatch.Draw(_gateTexture,
                 position - worldPosition,
