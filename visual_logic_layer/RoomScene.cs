@@ -46,14 +46,16 @@ namespace Schloss.visual_logic_layer
         private Texture2D fireExplosionTexture;
 
         private bool attacking = false;
-        
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
-            : base(content, graphics, mainMenuScene, inventory, player, trude)
+        private StatisticsScene _statistics;
+
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
+            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _game = game;
             _content = content;
             _inventory = inventory;
+            _statistics = statisticsScene;
             _graphics = graphics;
             _player = player;
             EnemysAreAllDead = false;
@@ -216,7 +218,7 @@ namespace Schloss.visual_logic_layer
             Vector2 v = levelScene.GetDoorPosition(door);
             _world.position = v + _door.position;
             Inizialize(door);
-            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory);   // position and loot of chest as arguments
+            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory, _statistics);   // position and loot of chest as arguments
             // add more if rooms differ in more
         }
 

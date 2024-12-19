@@ -78,7 +78,7 @@ namespace Schloss.visual_logic_layer
         // Für Lebensanzeige
         Texture2D whitePixel;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
         {
             Content = content;
             _graphics = graphics;

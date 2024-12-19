@@ -69,7 +69,7 @@ public class StatisticsScene
         { 3, "Gegner getoetet: " }
     };
     // Mit diesem ENUM kann an entscheidenden Stellen entschieden werden, welche Statistik wir bearbeiten:
-    private enum StatisticType
+    public enum StatisticType
     {
         DmgDone,
         DmgTaken,
@@ -128,7 +128,7 @@ public class StatisticsScene
         
     }
 
-    private void RaiseStatistic(float value, StatisticType statisticType)
+    public void RaiseStatistic(float value, StatisticType statisticType)
     {
         // _floatStatistics = [_dmgDone, _dmgTaken, _avarageLevelTime, _fastestLevelTime]
         
@@ -153,7 +153,7 @@ public class StatisticsScene
         }
     }
     
-    private void RaiseStatistic(int value, StatisticType statisticType)
+    public void RaiseStatistic(int value, StatisticType statisticType)
     {
         // _integerStatistics = [_raetselDone, _levelFinished, _keysCollected, _enemysKilled]
         

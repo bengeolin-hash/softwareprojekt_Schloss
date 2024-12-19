@@ -93,8 +93,8 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
@@ -161,12 +161,12 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
                 if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
                 {
                     _inGameScene.Reset();
-                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
