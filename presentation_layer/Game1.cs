@@ -43,7 +43,7 @@ namespace Schloss
         private static double countdownTime = 60;
         private double bonusTime = 0;
         private bool isTimerRunning = true;
-        private SpriteFont font;
+        private SpriteFont _font;
         private Timer timer;
         private Texture2D _bannerTexture;
 
@@ -113,7 +113,7 @@ namespace Schloss
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            font = Content.Load<SpriteFont>("font");
+            _font = Content.Load<SpriteFont>("font");
             timer = new Timer(60f); // 60 Sekunden Timer
             timer.Start();
             _bannerTexture = Content.Load<Texture2D>("timerBackground");
@@ -297,16 +297,16 @@ namespace Schloss
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
+                    _spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
                     string bonusText = ($"Bonuszeit: {Math.Ceiling(bonusTime)} Sekunden");
-                    _spriteBatch.DrawString(font, bonusText, new Vector2(345, 43), Color.Black);
+                    _spriteBatch.DrawString(_font, bonusText, new Vector2(345, 43), Color.Black);
                 }
                 else
                 {
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
+                    _spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
                 }
             }
 
