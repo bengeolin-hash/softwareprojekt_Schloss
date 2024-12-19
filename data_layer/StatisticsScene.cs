@@ -86,8 +86,10 @@ public class StatisticsScene
     private SpriteFont _font;
     private int _spaceBetweenTextLines;
 
-    // Für Lebensanzeige:
+    // Für Hintergrund hinter dem Tet:
     private Texture2D _whitePixel;
+    private Vector2 _positionOfStatisticsDrawBox = new Vector2(100, 140); // Position der oberen linken Ecke der Box in der der Text steht.
+    private int _paddingInside = 15; // Versatz des Textes in die Mitte der Box.
     
     public void Update()
     {
@@ -180,7 +182,7 @@ public class StatisticsScene
         spriteBatch.Draw(_StatisticsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:
-        Rectangle textBackground = new Rectangle(50, 50, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines));
+        Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
         // Werte aus der Float-Liste alle malen:
@@ -189,7 +191,7 @@ public class StatisticsScene
         int linesPrintedCounter = 0;
         foreach (var value in _floatStatistics)
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextFloatValues[index]}{Math.Ceiling(_floatStatistics[index])}"), new Vector2(55, 55 + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextFloatValues[index]}{Math.Ceiling(_floatStatistics[index])}"), new Vector2((int)_positionOfStatisticsDrawBox.X + _paddingInside, (int)_positionOfStatisticsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
             index += 1;
             linesPrintedCounter += 1;
         }
@@ -197,7 +199,7 @@ public class StatisticsScene
         // Werte aus der Integer-Liste malen:
         foreach (var value in _integerStatistics)
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextIntValues[index]}{_integerStatistics[index]}"), new Vector2(55, 55 + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextIntValues[index]}{_integerStatistics[index]}"), new Vector2((int)_positionOfStatisticsDrawBox.X + _paddingInside, (int)_positionOfStatisticsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
             index += 1;
             linesPrintedCounter += 1;
         }
