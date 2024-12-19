@@ -298,7 +298,7 @@ namespace Schloss
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
                     _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
-                    string bonusText = ($"Bonuszeit: {Math.Ceiling(countdownTime)} Sekunden");
+                    string bonusText = ($"Bonuszeit: {Math.Ceiling(bonusTime)} Sekunden");
                     _spriteBatch.DrawString(font, bonusText, new Vector2(345, 43), Color.Black);
                 }
                 else
@@ -342,12 +342,14 @@ namespace Schloss
                 _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
+                countdownTime += bonusTime;
                 ResetTimer();
             }
             else if (_activeScene.activeScene == Scenes.ROOM)
             {
                 _activeScene.activeScene = Scenes.LEVEL;
                 _inGameScene = _levelScene;
+                bonusTime += countdownTime;
                 ResetTimer();
             }
         }
