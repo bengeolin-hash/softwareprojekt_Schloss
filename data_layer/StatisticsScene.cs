@@ -2,10 +2,12 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics; // Für Dictionary
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Input; // Für due Mausabfrage
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
 namespace Schloss.data_layer;
+using Schloss.visual_logic_layer;
 using System.IO; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
@@ -61,7 +63,13 @@ public class StatisticsScene
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
-
+    
+    // Reset-Button erstellen:
+    private Button _resetButton;
+    private Vector2 _resetButtonPosition;
+    private Texture2D _resetButtonTexture;
+    private MouseState _prevMouseState;
+    
     // Statistike-Variablen (float und int getrennt in Listen):
     private List<float> _floatStatistics; // [_dmgDone, _dmgTaken, _avarageLevelTime, _fastestLevelTime]
     private Dictionary<int, string> _dictionaryPrefixTextFloatValues = new Dictionary<int, string>
@@ -106,11 +114,6 @@ public class StatisticsScene
     private SavedStatisticsData _statisticsData;
     private const string PATH = "savedStatisticsData.json";
     
-    public void Update()
-    {
-        // ...
-    }
-    
     public StatisticsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
@@ -143,8 +146,33 @@ public class StatisticsScene
         
         // Daten aus der Json-Datei laden, die die Statistiken gespeichert hat:
         _statisticsData = StatisticsToJsonLoad();
+        
+        // Reset Button anlegen:
+        _resetButtonTexture = content.Load<Texture2D>("ResetStatistics");
+        _resetButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, _graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
+        _resetButton = new Button("ResetStatistics", _resetButtonTexture, _resetButtonPosition,
+            new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
+            {
+                ResetAllStatistics();
+                Console.WriteLine("Statistics Reset Button pressed!");
+            });
+        _prevMouseState = Mouse.GetState();
+        
     }
+    public void Update()
+    {
+        // Abfragen, ob der Reset-Button gedrückt wurde:
+        var mouseState = Mouse.GetState();
+        _resetButton.Update(mouseState, _prevMouseState);
+        
+        // Nur aktualisieren, wenn sich der Zustand verändert hat
+        if (mouseState != _prevMouseState)
+        {
+            _prevMouseState = mouseState;
+        }
 
+    }
+    
     public void RaiseStatistic(float value, StatisticType statisticType)
     {
         // _floatStatistics = [_dmgDone, _dmgTaken, _avarageLevelTime, _fastestLevelTime]
@@ -229,6 +257,14 @@ public class StatisticsScene
         
         return save;
     }
+
+    public void ResetAllStatistics()
+    {
+        // Setze die Statistiken alle auf 0 zurück:
+        _statisticsData = new SavedStatisticsData();
+        StatisticsToJsonSave();
+        StatisticsToJsonLoad();
+    }
     
     public void Draw(SpriteBatch spriteBatch)
     {
@@ -260,5 +296,8 @@ public class StatisticsScene
         // Zurücksetzen
         index = 0;
         linesPrintedCounter = 0;
+        
+        // Draw Reset Button:
+        _resetButton.Draw(spriteBatch);
     }
 }
