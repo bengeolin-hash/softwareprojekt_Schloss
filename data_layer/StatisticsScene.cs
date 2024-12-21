@@ -202,7 +202,6 @@ public class StatisticsScene
         if (!File.Exists(PATH))
         {
             _statisticsData = new SavedStatisticsData();
-            _statisticsData.CountKeys = 0;
             StatisticsToJsonSave();
         }
         // Lese die JSON-Datei und deserialisiere sie in eine Instanz der Klasse:
@@ -210,14 +209,14 @@ public class StatisticsScene
         SavedStatisticsData save = JsonSerializer.Deserialize<SavedStatisticsData>(jsonString);
         
         // Werte aus der gespeicherten Datei laden:
-        _floatStatistics[0] = 0f; // DmgDone / Schaden gemacht
-        _floatStatistics[1] = 0f; // DmgTaken / Schaden erhalten
-        _floatStatistics[2] = 0f; // AvarageLevelTime / Durchschnittliche Zeit in einer Ebene
-        _floatStatistics[3] = 0f; // FastestLevelTime / Schnellste Zeit in einer Ebene
-        _integerStatistics[0] = 0; // RaetselDone / Anzahl Rätsel gelöst
-        _integerStatistics[1] = 0; // LevelFinished / Antahl beendeter Ebenen
+        _floatStatistics[0] = save.DmgDone; // DmgDone / Schaden gemacht
+        _floatStatistics[1] = save.DmgTaken; // DmgTaken / Schaden erhalten
+        _floatStatistics[2] = save.AverageLevelTime; // AvarageLevelTime / Durchschnittliche Zeit in einer Ebene
+        _floatStatistics[3] = save.FastestLevelTime; // FastestLevelTime / Schnellste Zeit in einer Ebene
+        _integerStatistics[0] = save.RaetselDone; // RaetselDone / Anzahl Rätsel gelöst
+        _integerStatistics[1] = save.LevelFinished; // LevelFinished / Antahl beendeter Ebenen
         _integerStatistics[2] = save.CountKeys; // KeysCollected / Anzahl bisher gesammelter Schlüssel
-        _integerStatistics[3] = 0; // EnemysKilled / Anzahl erledigter Gegner bisher
+        _integerStatistics[3] = save.EnemiesKilled; // EnemysKilled / Anzahl erledigter Gegner bisher
         
         return save;
     }
