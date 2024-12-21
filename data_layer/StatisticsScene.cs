@@ -6,6 +6,8 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
 namespace Schloss.data_layer;
+using System.IO; // Fürs Speichern und Json
+using System.Text.Json; // Fürs Speichern und Json
 
 
 /*
@@ -91,6 +93,10 @@ public class StatisticsScene
     private Vector2 _positionOfStatisticsDrawBox = new Vector2(100, 140); // Position der oberen linken Ecke der Box in der der Text steht.
     private int _paddingInside = 15; // Versatz des Textes in die Mitte der Box.
     
+    // Variablen für das Speichern und Laden:
+    private SavedStatisticsData _statisticsData;
+    private const string PATH = "savedStatisticsData.json";
+    
     public void Update()
     {
         // ...
@@ -126,6 +132,8 @@ public class StatisticsScene
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
         
+        // Daten aus der Json-Datei laden, die die Statistiken gespeichert hat:
+        _statisticsData = StatisticsToJsonLoad();
     }
 
     public void RaiseStatistic(float value, StatisticType statisticType)
@@ -149,8 +157,9 @@ public class StatisticsScene
             case StatisticType.FastestLevelTime:
                 _floatStatistics[3] += value;
                 break;
-
         }
+        // Aktuelle Statistik speichern:
+        StatisticsToJsonSave();
     }
     
     public void RaiseStatistic(int value, StatisticType statisticType)
@@ -169,11 +178,48 @@ public class StatisticsScene
                 break;
             case StatisticType.KeysCollected:
                 _integerStatistics[2] += value;
+                _statisticsData.CountKeys = _integerStatistics[2];
                 break;
             case StatisticType.EnemysKilled:
                 _integerStatistics[3] += value;
                 break;
         }
+        // Aktuelle Statistik speichern:
+        StatisticsToJsonSave();
+    }
+    
+    private void StatisticsToJsonSave()
+    {
+        // Serialisiere die Instanz in JSON und speichere sie in der Datei:
+        // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
+        string jsonString = JsonSerializer.Serialize(_statisticsData);
+        File.WriteAllText(PATH, jsonString);
+    }
+
+    private SavedStatisticsData StatisticsToJsonLoad()
+    {
+        // Wenn die Datei nicht existiert wird mit der Methode 'StatisticsToJsonSave()' eine neue Datei erstellt:
+        if (!File.Exists(PATH))
+        {
+            _statisticsData = new SavedStatisticsData();
+            _statisticsData.CountKeys = 0;
+            StatisticsToJsonSave();
+        }
+        // Lese die JSON-Datei und deserialisiere sie in eine Instanz der Klasse:
+        string jsonString = File.ReadAllText(PATH);
+        SavedStatisticsData save = JsonSerializer.Deserialize<SavedStatisticsData>(jsonString);
+        
+        // Werte aus der gespeicherten Datei laden:
+        _floatStatistics[0] = 0f; // DmgDone / Schaden gemacht
+        _floatStatistics[1] = 0f; // DmgTaken / Schaden erhalten
+        _floatStatistics[2] = 0f; // AvarageLevelTime / Durchschnittliche Zeit in einer Ebene
+        _floatStatistics[3] = 0f; // FastestLevelTime / Schnellste Zeit in einer Ebene
+        _integerStatistics[0] = 0; // RaetselDone / Anzahl Rätsel gelöst
+        _integerStatistics[1] = 0; // LevelFinished / Antahl beendeter Ebenen
+        _integerStatistics[2] = save.CountKeys; // KeysCollected / Anzahl bisher gesammelter Schlüssel
+        _integerStatistics[3] = 0; // EnemysKilled / Anzahl erledigter Gegner bisher
+        
+        return save;
     }
     
     public void Draw(SpriteBatch spriteBatch)
