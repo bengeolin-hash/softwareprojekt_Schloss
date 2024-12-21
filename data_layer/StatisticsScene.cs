@@ -13,6 +13,15 @@ using System.Text.Json; // Fürs Speichern und Json
 /*
 Statistiken (Text aus GDD Beta):
 
+Öffentliche Mthoden:
+
+(1) 'void RaiseStatistic(float value, StatisticType statisticType)'
+(2) 'void RaiseStatistic(int value, StatisticType statisticType)'
+    Beide obigen Methoden können einen der Statistikwerte erhöhen.
+    Zwei Versionen der Methode (Overloaded): int + float
+    Parameter 1 (int|float) = Wert, der angerechnet werden soll.
+    Parameter 2 (Enum Type) = Welcher der Werte soll angerechnet werden.
+
 FLOATS ---------------------------
 (1) (float) Schaden angerichtet
     Dieser Wert erhöht sich, wenn der/die Spieler:in Gegner besiegt oder sie angreift.
