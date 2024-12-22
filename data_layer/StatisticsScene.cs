@@ -12,6 +12,9 @@ using System.IO; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
 
+// NOCH EINBAUEN:
+// [ ] Durschnittliche Levelzeit + Schnellste Levelzeit noch passend anrechnen!
+
 /*
 Statistiken (Text aus GDD Beta):
 
@@ -157,7 +160,6 @@ public class StatisticsScene
                 Console.WriteLine("Statistics Reset Button pressed!");
             });
         _prevMouseState = Mouse.GetState();
-        
     }
     public void Update()
     {
@@ -183,16 +185,20 @@ public class StatisticsScene
         {
             case StatisticType.DmgDone:
                 _floatStatistics[0] += value;
+                _statisticsData.DmgDone = _floatStatistics[0];
                 break;
             case StatisticType.DmgTaken:
                 _floatStatistics[1] += value;
+                _statisticsData.DmgTaken = _floatStatistics[1];
                 break;
             case StatisticType.AvarageLevelTime:
                 _floatStatistics[2] += value;
+                _statisticsData.AverageLevelTime = _floatStatistics[2];
                 break;
 
             case StatisticType.FastestLevelTime:
                 _floatStatistics[3] += value;
+                _statisticsData.FastestLevelTime = _floatStatistics[3];
                 break;
         }
         // Aktuelle Statistik speichern:
@@ -209,9 +215,11 @@ public class StatisticsScene
         {
             case StatisticType.RaetselDone:
                 _integerStatistics[0] += value;
+                _statisticsData.RaetselDone = _integerStatistics[0];
                 break;
             case StatisticType.LevelFinished:
                 _integerStatistics[1] += value;
+                _statisticsData.LevelFinished = _integerStatistics[1];
                 break;
             case StatisticType.KeysCollected:
                 _integerStatistics[2] += value;
@@ -219,6 +227,7 @@ public class StatisticsScene
                 break;
             case StatisticType.EnemysKilled:
                 _integerStatistics[3] += value;
+                _statisticsData.EnemiesKilled = _integerStatistics[3];
                 break;
         }
         // Aktuelle Statistik speichern:
