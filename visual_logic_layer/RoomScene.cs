@@ -243,6 +243,8 @@ namespace Schloss.visual_logic_layer
                 if (_trude.lifePoints > 0)
                 {
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
+                    // Statistik Schaden gemacht erhöhen:
+                    _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                 }
                 else
                 {
@@ -261,10 +263,14 @@ namespace Schloss.visual_logic_layer
                     if (enemy.lifePoints > 0)
                     {
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                        // Statistik Schaden gemacht erhöhen:
+                        _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                     }
                     else
                     {
                         enemyList.Remove(enemy);
+                        // Statistik Gegner getötet erhöhen:
+                        _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
                         if (_enemies.Count <= 0)
                         {

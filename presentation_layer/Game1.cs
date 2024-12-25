@@ -78,9 +78,6 @@ namespace Schloss
             // Spieler anlegen:
             _player = new Player(4, 1, Content, _graphics);
             
-            // Trude anlegen:
-            _trude = new Trude(4, 1, Content, _graphics, _player);
-            
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
             
@@ -92,6 +89,8 @@ namespace Schloss
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
+            // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
+            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
@@ -127,6 +126,9 @@ namespace Schloss
 
         protected override void Update(GameTime gameTime)
         {
+            // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
+            _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
+            
             if (!IsActive)
             {
                 Console.WriteLine("Game is the Background");

@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Schloss.data_layer;
 using Schloss.logic_layer;
 using Schloss.visual_logic_layer;
 
@@ -30,6 +31,7 @@ public class Trude : CollidingObject
     public EntityType Type { get; set; }
     private GraphicsDeviceManager _graphics;
     private Player _player;
+    private StatisticsScene _statisticsScene;
     private ContentManager _content;
 
     // Variablen für Trudes generelles Handling:
@@ -97,11 +99,12 @@ public class Trude : CollidingObject
     protected int frameColumns;
     protected int frameRows;
     
-    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, Player player)
+    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, Player player, StatisticsScene statisticsScene)
     {
         _content = content;
         _graphics = graphics;
         _player = player;
+        _statisticsScene = statisticsScene;
         
         this.frameColumns = frameColumns;
         this.frameRows = frameRows;
@@ -330,6 +333,8 @@ public class Trude : CollidingObject
                         _distanceToPlayer = dire.Length();
                         // Schaden an Player anrichten, wenn Player zu nah
                         if (_distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
+                        // Statistics Schaden erlitten erhöhen:
+                        _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
                         _attackRadiusCurrent = 1;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;

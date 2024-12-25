@@ -31,6 +31,8 @@ namespace Schloss.visual_logic_layer
     
     public class InGameScene : InputHandler
     {
+        public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
+        
         protected Inventory _inventory;
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
@@ -280,6 +282,11 @@ namespace Schloss.visual_logic_layer
             int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
             Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
+            
+            // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
+            Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.PreferredBackBufferWidth - 150, 0, 150, 20);
+            spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"Level Zeit: {secondsPerLevel}", new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);

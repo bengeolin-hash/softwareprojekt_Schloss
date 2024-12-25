@@ -6,14 +6,12 @@ using Microsoft.Xna.Framework.Input; // Für due Mausabfrage
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
+using System.Linq; // Für .Avarage() und .Min() bei Listen
 namespace Schloss.data_layer;
 using Schloss.visual_logic_layer;
 using System.IO; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
-
-// NOCH EINBAUEN:
-// [ ] Durschnittliche Levelzeit + Schnellste Levelzeit noch passend anrechnen!
 
 /*
 Statistiken (Text aus GDD Beta):
@@ -56,6 +54,15 @@ INTEGER --------------------------
 (4) (int) Besiegte Gegner
     Ein hoher Wert zeigt Kampferfahrung und Erfolg im Umgang mit Gegnern.
 
+    Welche Statistiken werden bereits gesammelt? (Stand 25.12.2024):
+    DmgDone = wird gesammelt
+    DmgTaken = wird gesammelt
+    AvarageLevelTime = wird gesammelt
+    FastestLevelTime = wird gesammelt
+    RaetselDone = Kann erst gesammelt werden, wenn Raetsel fertig
+    LevelFinished = wird gesammelt
+    KeysCollected = wird gesammelt
+    EnemysKilled = wird gesammelt
 
  */
 
@@ -90,6 +97,8 @@ public class StatisticsScene
         { 2, "Schluessel gesammelt: " },
         { 3, "Gegner getoetet: " }
     };
+    // Liste für alle bisherigen Levelzeiten - aus der dann die schnellste Levelzeit und die Durchschnittszeit berechnet wird:
+    private List<float> _allLevelTimesSoFar;
     // Mit diesem ENUM kann an entscheidenden Stellen entschieden werden, welche Statistik wir bearbeiten:
     public enum StatisticType
     {
@@ -128,6 +137,7 @@ public class StatisticsScene
         // Statistik-Variablen initialisieren:
         _floatStatistics = new List<float> {0f, 0f, 0f, 0f};
         _integerStatistics = new List<int> {0, 0, 0, 0};
+        _allLevelTimesSoFar = new List<float> { 0f };
         
         // Hintergrundbild über gesamtes Fenster strecken
         _StatisticsMenuBackgroundTexture = content.Load<Texture2D>("StatisticsMenu_Background");
@@ -178,7 +188,7 @@ public class StatisticsScene
     public void RaiseStatistic(float value, StatisticType statisticType)
     {
         // _floatStatistics = [_dmgDone, _dmgTaken, _avarageLevelTime, _fastestLevelTime]
-        
+
         // Hier für float.
         // Den entsprechenden Wert erhöhen:
         switch (statisticType)
@@ -192,44 +202,56 @@ public class StatisticsScene
                 _statisticsData.DmgTaken = _floatStatistics[1];
                 break;
             case StatisticType.AvarageLevelTime:
-                _floatStatistics[2] += value;
-                _statisticsData.AverageLevelTime = _floatStatistics[2];
-                break;
-
             case StatisticType.FastestLevelTime:
-                _floatStatistics[3] += value;
+                // Wenn der erste Eintrag noch 0f ist, dann ist die Liste noch frisch initialisiert.
+                // In dem Fall wird der erste Eintrag überschrieben. Sonst wird an die List angehängt.
+                if (_allLevelTimesSoFar[0] == 0f)
+                {
+                    _allLevelTimesSoFar[0] = value;
+                }
+                else
+                {
+                    _allLevelTimesSoFar.Add(value); // Levelzeit in die Liste einfügen
+                }
+                // AvarageLevelTime ausrechnen und in Statistiken schreiben:
+                if (_allLevelTimesSoFar.Count >= 0)
+                {
+                    _floatStatistics[2] = _allLevelTimesSoFar.Average();
+                }
+                else
+                {
+                    _floatStatistics[2] = value;
+                }
+                _statisticsData.AverageLevelTime = _floatStatistics[2];
+                // FastestLevelTime berechnen und in Statistiken schreiben:
+                if (_allLevelTimesSoFar.Count >= 0)
+                {
+                    _floatStatistics[3] = _allLevelTimesSoFar.Min();
+                }
+                else
+                {
+                    _floatStatistics[3] = value;
+                }
                 _statisticsData.FastestLevelTime = _floatStatistics[3];
                 break;
-        }
-        // Aktuelle Statistik speichern:
-        StatisticsToJsonSave();
-    }
-    
-    public void RaiseStatistic(int value, StatisticType statisticType)
-    {
-        // _integerStatistics = [_raetselDone, _levelFinished, _keysCollected, _enemysKilled]
-        
-        // Hier für integer.
-        // Den entsprechenden Wert erhöhen:
-        switch (statisticType)
-        {
             case StatisticType.RaetselDone:
-                _integerStatistics[0] += value;
+                _integerStatistics[0] += (int)value;
                 _statisticsData.RaetselDone = _integerStatistics[0];
                 break;
             case StatisticType.LevelFinished:
-                _integerStatistics[1] += value;
+                _integerStatistics[1] += (int)value;
                 _statisticsData.LevelFinished = _integerStatistics[1];
                 break;
             case StatisticType.KeysCollected:
-                _integerStatistics[2] += value;
+                _integerStatistics[2] += (int)value;
                 _statisticsData.CountKeys = _integerStatistics[2];
                 break;
             case StatisticType.EnemysKilled:
-                _integerStatistics[3] += value;
+                _integerStatistics[3] += (int)value;
                 _statisticsData.EnemiesKilled = _integerStatistics[3];
                 break;
         }
+        
         // Aktuelle Statistik speichern:
         StatisticsToJsonSave();
     }

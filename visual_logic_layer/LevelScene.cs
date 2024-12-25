@@ -15,6 +15,7 @@ namespace Schloss.visual_logic_layer
         private Floor _floor;
         private Texture2D _backgroundTexture;
         private Player _player;
+        private StatisticsScene _statisticsScene;
         private List<Door> _doorList;
         private Gate _gate;
         private int _level;
@@ -30,6 +31,7 @@ namespace Schloss.visual_logic_layer
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _player = player;
+            _statisticsScene = statisticsScene;
             _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics
             _content = content;
             _inventory = inventory;
@@ -170,7 +172,14 @@ namespace Schloss.visual_logic_layer
                 _inventory.countOfCurrentKeys = 0;
                 _enterLevel = 120;
                 CreateDoors();
+                
+                // Statistik erhöhen Level durchgespielt:
+                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
+                // Statistik erhöhen Level durchgespielt:
+                _statisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
+                base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
             }
+            
         }
 
         public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
