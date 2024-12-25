@@ -38,6 +38,7 @@ namespace Schloss
         private OptionsScene _optionsScene;
         private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
+        private PuzzleScene _puzzleScene;
         private SoundManager _soundManager;
         private static System.Timers.Timer aTimer;
         private static double countdownTime = 60;
@@ -89,6 +90,8 @@ namespace Schloss
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
+            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene);
+            
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
@@ -216,9 +219,19 @@ namespace Schloss
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
                     break;
+                case Scenes.PUZZLE:
+                    _puzzleScene.Update();
+                    break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
+            }
+            
+            // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
+
+            if (Keyboard.GetState().IsKeyDown(Keys.R))
+            {
+                _activeScene.activeScene = Scenes.PUZZLE;
             }
 
             base.Update(gameTime);
@@ -289,6 +302,9 @@ namespace Schloss
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.PUZZLE:
+                    _puzzleScene.Draw(_spriteBatch);
                     break;
             }
 

@@ -11,7 +11,7 @@ public class PuzzleScene
     private GraphicsDeviceManager _graphics;
     
     private Texture2D _PuzzleBackgroundTexture;
-    private float _stretchBackgroundBy;
+    private float _stretchBackgroundBy = 1;
 
     public void Update()
     {
@@ -20,7 +20,14 @@ public class PuzzleScene
 
     public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
-        //..
+        _graphics = graphics;
+        
+        _PuzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        spriteBatch.Draw(_PuzzleBackgroundTexture, new Vector2(0, 0), Color.White);
     }
 }
 
