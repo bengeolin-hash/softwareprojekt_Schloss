@@ -39,7 +39,7 @@ public class Trude : CollidingObject
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
-    
+
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500;
     public int lifePoints = 500;
@@ -334,7 +334,7 @@ public class Trude : CollidingObject
                     }
                     break;
                 case TrudeState.ATTACKING:
-                    // Hier heilt sich Trude, wenn sie wenig Leben hat:
+                    // Trude greift an:
                     _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
                     if (_runtimeAction < _attackLoadTime)
                     {
@@ -352,6 +352,7 @@ public class Trude : CollidingObject
                         // Statistics Schaden erlitten erhöhen:
                         _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
                         _attackRadiusCurrent = 1;
+                        _attackRadiusCurrent = 0;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;
                     }
@@ -379,13 +380,13 @@ public class Trude : CollidingObject
                             _walkingtowards = new Vector2(0 - world.position.X, 0 - world.position.Y);
                         } else if (cornerToHealIn == 2)
                         {
-                            _walkingtowards = new Vector2(600 - world.position.X, 0 - world.position.Y);
+                            _walkingtowards = new Vector2(800 - world.position.X, 0 - world.position.Y);
                         } else if (cornerToHealIn == 3)
                         {
-                            _walkingtowards = new Vector2(0 - world.position.X, 800 - world.position.Y);
+                            _walkingtowards = new Vector2(0 - world.position.X, 600 - world.position.Y);
                         } else
                         {
-                            _walkingtowards = new Vector2(600 - world.position.X, 800 - world.position.Y);
+                            _walkingtowards = new Vector2(800 - world.position.X, 600 - world.position.Y);
                         }
 
                         _healingInProgress = true; // Das Heilen findet bereits statt - das Suchen der Ecke wird derweil nicht mehr gestartet.
@@ -415,7 +416,7 @@ public class Trude : CollidingObject
                             _currentHealingBalkenWidth = 0;
                             _healingInProgress = false;
                             _runtimeAction = 0.0;
-                            _trudeState = TrudeState.STANDING;
+                            _trudeState = TrudeState.CHASINGPLAYER;
                         }
                     }
                     
@@ -461,6 +462,7 @@ public class Trude : CollidingObject
         _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _attackingAndIgnoringDistance = false;
+        _currentHealingBalkenWidth = 0.0f;
         _trudeState = TrudeState.WALKING;
     }
 
