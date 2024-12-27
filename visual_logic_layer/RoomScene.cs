@@ -182,6 +182,8 @@ namespace Schloss.visual_logic_layer
                     if (distToGhost <= 30)
                     {
                         enemy.lifePoints -= ghost.GetDamageValue();
+                        // Statistik Schaden gemacht erhöhen:
+                        _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                         if (enemy.lifePoints <= 0)
                         {
                             enemy.WillBeKilledNextUpdate = true;
