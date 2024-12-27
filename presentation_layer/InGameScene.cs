@@ -149,7 +149,6 @@ namespace Schloss.visual_logic_layer
                 foreach (var ghost in _ghostsInList)
                 {
                     ghost.CheckMouseAndHighlight(_world);
-                    // ghost.SetWalkingTarget();
                 }
             }
             // Update Ghosts:
@@ -183,6 +182,7 @@ namespace Schloss.visual_logic_layer
             
             // Gheist testweise erzeugen:
             HandleKeyInput(keyboardState, Keys.G, () => CreateGhost());
+            HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
         }
 
         private void CreateGhost()
@@ -194,6 +194,14 @@ namespace Schloss.visual_logic_layer
                 _ghostsInList.Add(new Ghost(Content, _graphics, _player));
             }
             */
+        }
+
+        private void MarkAllGhosts()
+        {
+            foreach (var ghost in _ghostsInList)
+            {
+                ghost.Mark();
+            }
         }
         
 // demo use only. swiching through all weapons with "Z" 

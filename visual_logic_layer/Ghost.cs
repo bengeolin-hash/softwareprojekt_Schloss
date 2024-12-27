@@ -215,17 +215,11 @@ public class Ghost : CollidingObject
             _highlighted = false;
         }
     }
-    
-    public void SetWalkingTarget()
-    {
-        if (_highlighted && _ghostState != GhostState.WALKING)
-        {
-            Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
-            _walkingtowards = mp;
-            _ghostState = GhostState.WALKING;
-        }
-    }
 
+    public void Mark()
+    {
+        _highlighted = true;
+    }
     public bool Highlighted()
     {
         // Gibt zurück, ob der Geist angewählt ist:
