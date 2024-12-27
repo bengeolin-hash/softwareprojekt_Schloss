@@ -225,5 +225,11 @@ public class Ghost : CollidingObject
         // Gibt zurück, ob der Geist angewählt ist:
         return _highlighted;
     }
+
+    public int GetDamageValue()
+    {
+        // Gibt den Schaden zurück, den der Geist anrichtet:
+        return _damageAmount;
+    }
     
 }

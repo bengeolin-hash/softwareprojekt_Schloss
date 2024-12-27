@@ -181,8 +181,7 @@ namespace Schloss.visual_logic_layer
                     float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
                     if (distToGhost <= 30)
                     {
-                        enemy.lifePoints -= 50;
-                        Console.WriteLine("Enemy bekommt Schaden!");
+                        enemy.lifePoints -= ghost.GetDamageValue();
                         if (enemy.lifePoints <= 0)
                         {
                             enemy.WillBeKilledNextUpdate = true;
