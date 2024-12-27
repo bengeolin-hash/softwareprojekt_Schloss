@@ -171,12 +171,38 @@ namespace Schloss.visual_logic_layer
             // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
             HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
 
-            // update Enemies
+            // Update Enemies:
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world);
+                
+                // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+                foreach (var ghost in ghostsInList)
+                {
+                    float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
+                    if (distToGhost <= 30)
+                    {
+                        enemy.lifePoints -= 50;
+                        Console.WriteLine("Enemy bekommt Schaden!");
+                        if (enemy.lifePoints <= 0)
+                        {
+                            enemy.WillBeKilledNextUpdate = true;
+                        }
+                    }
+                }
             }
             
-            
+            // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
+            foreach (var enemyList in _enemies)
+            foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemy.WillBeKilledNextUpdate)
+                {
+                    enemyList.Remove(enemy);
+                    // Statistik Gegner getötet erhöhen:
+                    _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                }
+            }
+
             // Update Chest            
             // _chest.Update(_world.position);
             base.Update(gameTime, soundManager);
@@ -313,6 +339,8 @@ namespace Schloss.visual_logic_layer
                             {
                                 Console.WriteLine($"Enemy at {enemy.position} is dead");
                                 enemyList.Remove(enemy);
+                                // Statistik Gegner getötet erhöhen:
+                                _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                             }    
                         }
                     }

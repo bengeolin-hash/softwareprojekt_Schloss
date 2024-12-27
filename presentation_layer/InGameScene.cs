@@ -83,7 +83,7 @@ namespace Schloss.visual_logic_layer
         private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
         
         // Variablen für den Geist:
-        private List<Ghost> _ghostsInList;
+        public List<Ghost> ghostsInList;
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
         {
@@ -135,7 +135,7 @@ namespace Schloss.visual_logic_layer
             _random = new Random();
             
             // Geisterliste initialisieren:
-            _ghostsInList = new List<Ghost>(1);
+            ghostsInList = new List<Ghost>(1);
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
@@ -151,13 +151,13 @@ namespace Schloss.visual_logic_layer
                 _player.attacking = true;
                 
                 // Prüfe alle Geister, ob sie angeklickt wurden...
-                foreach (var ghost in _ghostsInList)
+                foreach (var ghost in ghostsInList)
                 {
                     ghost.CheckMouseAndHighlight(_world);
                 }
             }
             // Update Ghosts:
-            foreach (var ghost in _ghostsInList)
+            foreach (var ghost in ghostsInList)
             {
                 ghost.Update(gameTime, _world);
             }
@@ -195,13 +195,13 @@ namespace Schloss.visual_logic_layer
         {
             if (_inventory.CurrentCast.CastType == CastType.Ghost)
             {
-                _ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
+                ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
             }
         }
 
         private void MarkAllGhosts()
         {
-            foreach (var ghost in _ghostsInList)
+            foreach (var ghost in ghostsInList)
             {
                 ghost.Mark();
             }
@@ -213,7 +213,7 @@ namespace Schloss.visual_logic_layer
             // Erstelle 1000 zufällige positionierte Geister:
             for (int i = 0; i < numberOfGhosts; i++)
             {
-                _ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
+                ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
             }
         }
         
@@ -277,9 +277,9 @@ namespace Schloss.visual_logic_layer
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             _trude.Draw(gameTime, spriteBatch, _world.position);
-            if (_ghostsInList != null)
+            if (ghostsInList != null)
             {
-                foreach (var ghost in _ghostsInList)
+                foreach (var ghost in ghostsInList)
                 {
                     ghost.Draw(gameTime, spriteBatch, _world.position);
                 }
