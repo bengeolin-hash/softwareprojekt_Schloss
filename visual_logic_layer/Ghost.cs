@@ -60,12 +60,13 @@ public class Ghost : CollidingObject
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
-    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player)
+    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player, Vector2 startposition)
     {
         
         _content = content;
         _graphics = graphics;
         _player = player;
+        _position = startposition;
         
         _ghostState = GhostState.STANDING;
         
@@ -87,7 +88,6 @@ public class Ghost : CollidingObject
         _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
         
-        _position = new Vector2(_random.Next(0, 600), _random.Next(0, 600));
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
     }
     

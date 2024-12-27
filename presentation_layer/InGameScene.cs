@@ -187,7 +187,7 @@ namespace Schloss.visual_logic_layer
 
         private void CreateGhost()
         {
-            _ghostsInList.Add(new Ghost(Content, _graphics, _player));
+            _ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(Mouse.GetState().X, Mouse.GetState().Y)));
             /*
             if (_inventory.CurrentCast.CastType == CastType.Ghost)
             {
