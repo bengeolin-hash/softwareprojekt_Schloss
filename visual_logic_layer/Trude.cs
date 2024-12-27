@@ -73,7 +73,7 @@ public class Trude : CollidingObject
     
     // Variablen für Trudes HEALING:
     private int _healingAmount = 300;
-    private double _healingLoadTime = 2.3;
+    private double _healingLoadTime = 4.3;
     private bool _healingInProgress = false;
     private float _currentHealingBalkenWidth = 0;
     
@@ -396,7 +396,9 @@ public class Trude : CollidingObject
                     // Trude läuft zum Healing Spot, wenn sie noch weit weg ist ODER sie startet das Heilen:
                     if (distanceToHealspot > 30)
                     {
+                        _trudeWalkingSpeed = 5f;
                         _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                        _trudeWalkingSpeed = 1f;
                     }
                     else
                     {
@@ -404,11 +406,12 @@ public class Trude : CollidingObject
                         if (_runtimeAction < _healingLoadTime)
                         {
                             // Heilung aufladen:
-                            _currentHealingBalkenWidth += 0.5f;
+                            _currentHealingBalkenWidth += 0.85f;
                         } else {
                             // Heilen:
                             lifePoints += _healingAmount;
                             _currentHealingBalkenWidth = 0;
+                            _healingInProgress = false;
                             _runtimeAction = 0.0;
                             _trudeState = TrudeState.STANDING;
                         }
@@ -581,6 +584,15 @@ public class Trude : CollidingObject
                         (1f * _attackRadiusCurrent), SpriteEffects.None, 0f);
                     break;
                 case TrudeState.HEALING:
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.LightGreen,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
                     // Trude: Hintergrundbalken (grau)
                     Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, (int)_currentHealingBalkenWidth, 40);
                     spriteBatch.Draw(_whitePixel, HealingRectangke, Color.Green);
