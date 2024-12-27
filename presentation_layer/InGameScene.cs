@@ -80,6 +80,9 @@ namespace Schloss.visual_logic_layer
         // Für Lebensanzeige
         Texture2D whitePixel;
 
+        // Geist Test:
+        private Ghost ghost;
+
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
         {
             Content = content;
@@ -125,7 +128,7 @@ namespace Schloss.visual_logic_layer
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
             _weaponTexture = Content.Load<Texture2D>("weaponBackground");
-        }
+    }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
@@ -159,8 +162,16 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
+            
+            // Gheist testweise erzeugen:
+            HandleKeyInput(keyboardState, Keys.G, () => CreateGhost());
         }
 
+        private void CreateGhost()
+        {
+            ghost = new Ghost(Content, _graphics, _player);
+        }
+        
 // demo use only. swiching through all weapons with "Z" 
         protected void CreateExampleItem()
         {
@@ -221,6 +232,10 @@ namespace Schloss.visual_logic_layer
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             _trude.Draw(gameTime, spriteBatch, _world.position);
+            if (ghost != null)
+            {
+                ghost.Draw(gameTime, spriteBatch, _world.position);
+            }
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);

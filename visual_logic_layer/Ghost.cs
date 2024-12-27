@@ -1,0 +1,161 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Schloss.data_layer;
+using Schloss.logic_layer;
+using Schloss.visual_logic_layer;
+
+namespace Schloss;
+
+public class Ghost : CollidingObject
+{
+    
+    /*
+     Öffentliche Funktionen/Methoden:
+     (1) ...
+     Öffentliche Variablen:
+     (2) ...
+     */
+    
+    // Verschiedenes:
+    public EntityType Type { get; set; }
+    private GraphicsDeviceManager _graphics;
+    private Player _player;
+    private ContentManager _content;
+
+    // Für Lebensanzeige:
+    private Texture2D _whitePixel;
+    public SpriteFont _font;
+    
+    // Variablen allgemein:
+    private float _walkingSpeed = 1f; // So schnell Läuft der Gheist.
+    private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
+    private bool _goLeft = false; // Flip sprite if true
+    
+    // Variablen für Tudes SpriteSheets:
+    private Texture2D _spriteSheetWalking;
+    private const int _scaleGhost = 2; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
+
+    // Variablen für den Angriff:
+    private int _damageAmount = 50;
+    
+    // Die States in denen sich der Geist befinden kann:
+    private enum GhostState
+    {
+        STANDING,
+        STANDINGHIGHLIGHTED,
+        WALKING,
+        WALKINGHIGHLIGHTED
+    };
+    private GhostState _ghostState;
+    
+    private Vector2 _position;
+    private Vector2 _walkingtowards; // Zu diesem Punkt ist Trude gerade unterwegs.
+    private Vector2 _direction; // In diese Richtung ist Trude aktuell unterwegs.
+
+    private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+    
+    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player)
+    {
+        
+        _content = content;
+        _graphics = graphics;
+        _player = player;
+        
+        _ghostState = GhostState.WALKING;
+        
+        Type = EntityType.Ghost;
+
+        // Bilder:
+        _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
+        
+        // Weißes Pixel erstellen für Lebensbalken und Balken:
+        _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _whitePixel.SetData(new[] { Color.White });
+
+        // Schrift für Text laden:
+        _font = _content.Load<SpriteFont>("Font");
+
+        _position = new Vector2(200, 200);
+        _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
+        _runtimeAction = 0;
+
+        _random = new Random();
+        
+        Console.WriteLine($"Geist erschaffen an Position: {_position}");
+    }
+    
+    public void Update(GameTime gameTime, World world)
+    {
+            switch (_ghostState)
+            {
+                case GhostState.STANDING:
+                    // Standing...
+                    break;
+                case GhostState.STANDINGHIGHLIGHTED:
+                    // Ausgewählt...
+                    break;
+                case GhostState.WALKING: 
+                case GhostState.WALKINGHIGHLIGHTED:
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    float distance = _direction.Length();
+                    if (distance > 0) _direction.Normalize();
+                    _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+                    break;
+            }
+    }
+    
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+    {
+        
+        // Bereich für aktuellen Frame berechnen:
+        Rectangle sourceRectangle = new Rectangle(0, 0, 32, 32);
+        
+        switch (_ghostState)
+        {
+            case GhostState.STANDING:
+            case GhostState.STANDINGHIGHLIGHTED:
+            case GhostState.WALKING:
+            case GhostState.WALKINGHIGHLIGHTED:
+                spriteBatch.Draw(_spriteSheetWalking,
+                    _position - worldPosition,
+                    sourceRectangle,
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    _scaleGhost,
+                    _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                    0f);
+                // WEIßE Linie zur Spielfigur malen, wenn STANDING:
+                DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_player.position.X, _player.position.Y), Color.White, 2);
+                break;
+        }
+    }
+    
+    private void DrawLine(SpriteBatch spriteBatch, Vector2 start, Vector2 end, Color color, float thickness)
+    {
+        // Berechne die Länge und den Winkel der Linie
+        float length = Vector2.Distance(start, end);
+        float angle = (float)Math.Atan2(end.Y - start.Y, end.X - start.X);
+
+        // Erstelle eine Textur für die Linie
+        Texture2D lineTexture = CreateLineTexture(_graphics.GraphicsDevice, thickness);
+
+        // Zeichne die Linie
+        spriteBatch.Draw(lineTexture, start, null, color, angle, Vector2.Zero, new Vector2(length / lineTexture.Width, 1), SpriteEffects.None, 0);
+    }
+    
+    private Texture2D CreateLineTexture(GraphicsDevice graphics, float thickness)
+    {
+        // Erstelle eine Textur für die Linie
+        Texture2D texture = new Texture2D(graphics, 1, 1);
+        Color[] data = new Color[1];
+        data[0] = Color.White; // Farbe der Linie
+        texture.SetData(data);
+
+        return texture;
+    }
+}
