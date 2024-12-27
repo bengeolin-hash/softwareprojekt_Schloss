@@ -40,9 +40,13 @@ public class Ghost : CollidingObject
     private Vector2 _originShift;
     private const int _scaleGhost = 2; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     private bool _highlighted = false;
+    private Color _currentColor = Color.White;
 
     // Variablen für den Angriff:
     private int _damageAmount = 50;
+    private int _damageAmountMax = 50;
+    private float _damageIntervallTimeDamage = 0.15f;
+    private float _damageIntervallTimeBetween = 1.0f;
     
     // Die States in denen sich der Geist befinden kann:
     private enum GhostState
@@ -93,7 +97,24 @@ public class Ghost : CollidingObject
     
     public void Update(GameTime gameTime, World world)
     {
-            switch (_ghostState)
+        // Ghost macht nur Schaden in gewissen Zeitintervallen:
+        _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+        if (_runtimeAction <= _damageIntervallTimeBetween)
+        {
+            _damageAmount = 0;
+            _currentColor = Color.White;
+        }
+        else if (_runtimeAction > _damageIntervallTimeBetween && _runtimeAction <= _damageIntervallTimeBetween + _damageIntervallTimeDamage)
+        {
+            _damageAmount = _damageAmountMax;
+            _currentColor = Color.LightCoral;
+        }
+        else
+        {
+            _runtimeAction = 0f;
+        }
+
+        switch (_ghostState)
             {
                 case GhostState.STANDING:
                     // Standing...
@@ -138,7 +159,7 @@ public class Ghost : CollidingObject
                     spriteBatch.Draw(_spriteSheetWalking,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        _currentColor,
                         0f,
                         _originShift,
                         _scaleGhost,

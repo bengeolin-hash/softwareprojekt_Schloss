@@ -62,6 +62,7 @@ namespace Schloss.visual_logic_layer
 
         private const string PATH = "savedData.json";
         private SavedData _savedData;
+        private StatisticsScene _statisticsScene;
 
         public ContentManager Content;
 
@@ -91,6 +92,7 @@ namespace Schloss.visual_logic_layer
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _savedData = Load();
+            _statisticsScene = statisticsScene;
 
             if (_savedData != null)
             {
@@ -164,6 +166,21 @@ namespace Schloss.visual_logic_layer
             
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
+            
+            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+            // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+            // TODO: Hier noch mit HashMap abfragen!
+            foreach (var ghost in ghostsInList)
+            {
+                float distToGhost = MathUtils.GetDistance(_trude.GetPosition(), ghost.GhostsPositon());
+                if (distToGhost <= 80)
+                {
+                    _trude.lifePoints -= ghost.GetDamageValue();
+                    // Statistik Schaden gemacht erhöhen:
+                    _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                }
+            }
+
             
             // minimize lifepoints - TEST
             HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);

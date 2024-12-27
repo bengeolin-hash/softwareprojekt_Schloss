@@ -95,6 +95,7 @@ namespace Schloss
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
+            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
