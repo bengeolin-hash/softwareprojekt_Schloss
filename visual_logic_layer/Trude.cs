@@ -65,6 +65,7 @@ public class Trude : CollidingObject
     // Variablen für Trudes Attacks:
     private float _attackRadiusCurrent = 1;
     private float _attackRadiusMax = 50;
+    private float _attackRotation = 0f;
     private double _attackLoadTime = 1.5;
     private int _attackDamage = 25;
     private Texture2D _attackCircleTextureLoading;
@@ -339,6 +340,7 @@ public class Trude : CollidingObject
                     {
                         // Schlag aufladen:
                         _attackRadiusCurrent += 1.25f;
+                        _attackRotation += 1.0f;
                     } else
                     {
                         // Schlag ausführen
@@ -578,9 +580,9 @@ public class Trude : CollidingObject
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
-                    spriteBatch.Draw(_attackCircleTexturePreview, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(255, 255, 255, 25), 0f, new Vector2(_attackCircleTexturePreview.Width / 2f , _attackCircleTexturePreview.Height / 2f),
+                    spriteBatch.Draw(_attackCircleTexturePreview, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(255, 255, 255, 25), _attackRotation, new Vector2(_attackCircleTexturePreview.Width / 2f , _attackCircleTexturePreview.Height / 2f),
                         (1f), SpriteEffects.None, 0f);
-                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), 0f, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f),
+                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), _attackRotation, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f),
                         (1f * _attackRadiusCurrent), SpriteEffects.None, 0f);
                     break;
                 case TrudeState.HEALING:
@@ -593,8 +595,8 @@ public class Trude : CollidingObject
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
-                    // Trude: Hintergrundbalken (grau)
-                    Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, (int)_currentHealingBalkenWidth, 40);
+                    // Castbar Heilzauber
+                    Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, (int)_currentHealingBalkenWidth, 40);
                     spriteBatch.Draw(_whitePixel, HealingRectangke, Color.Green);
                     break;
             }
