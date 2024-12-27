@@ -141,7 +141,16 @@ namespace Schloss.visual_logic_layer
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
             //attack-mode
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            {
+                _player.attacking = true;
+                
+                // Prüfe alle Geister, ob sie angeklickt wurden...
+                foreach (var ghost in _ghostsInList)
+                {
+                    ghost.CheckMouseAndHighlight(_world);
+                }
+            }
             
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);

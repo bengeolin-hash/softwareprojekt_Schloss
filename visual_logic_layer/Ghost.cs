@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Schloss.data_layer;
 using Schloss.logic_layer;
 using Schloss.visual_logic_layer;
@@ -34,9 +35,11 @@ public class Ghost : CollidingObject
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _goLeft = false; // Flip sprite if true
     
-    // Variablen für Tudes SpriteSheets:
+    // Variablen für die Darstellung:
     private Texture2D _spriteSheetWalking;
+    private Vector2 _originShift;
     private const int _scaleGhost = 2; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
+    private bool _highlighted = false;
 
     // Variablen für den Angriff:
     private int _damageAmount = 50;
@@ -70,6 +73,7 @@ public class Ghost : CollidingObject
 
         // Bilder:
         _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
+        _originShift = new Vector2(_spriteSheetWalking.Width / 2f, _spriteSheetWalking.Height / 2f);
         
         // Weißes Pixel erstellen für Lebensbalken und Balken:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
@@ -120,18 +124,35 @@ public class Ghost : CollidingObject
             case GhostState.STANDINGHIGHLIGHTED:
             case GhostState.WALKING:
             case GhostState.WALKINGHIGHLIGHTED:
-                spriteBatch.Draw(_spriteSheetWalking,
-                    _position - worldPosition,
-                    sourceRectangle,
-                    Color.White,
-                    0f,
-                    Vector2.Zero,
-                    _scaleGhost,
-                    _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
-                    0f);
-                // WEIßE Linie zur Spielfigur malen, wenn STANDING:
-                DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_player.position.X, _player.position.Y), Color.White, 2);
-                break;
+                if (!_highlighted)
+                {
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.White,
+                        0f,
+                        _originShift,
+                        _scaleGhost,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // WEIßE Linie zur Spielfigur malen:
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_player.position.X, _player.position.Y), Color.White, 2);
+                }
+                else
+                {
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.Blue,
+                        0f,
+                        _originShift,
+                        _scaleGhost,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // BLAUE Linie zur Maus malen:
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
+                }
+                    break;
         }
     }
     
@@ -157,5 +178,33 @@ public class Ghost : CollidingObject
         texture.SetData(data);
 
         return texture;
+    }
+
+    public Rectangle GhostsRectangle()
+    {
+        return _spriteSheetWalking.Bounds;
+    }
+    
+    public Vector2 GhostsPositon()
+    {
+        return _position;
+    }
+
+    public void CheckMouseAndHighlight(World world)
+    {
+        Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
+        Vector2 gp = new Vector2(_position.X - world.position.X,
+            _position.Y - world.position.Y);
+        float dist = MathUtils.GetDistance(mp, gp);
+        Console.WriteLine($"Geist dist {dist}");
+        if (dist <= _spriteSheetWalking.Width)
+        {
+            MarkAsHighlighted();
+        }
+    }
+    
+    public void MarkAsHighlighted()
+    {
+        _highlighted = true;
     }
 }
