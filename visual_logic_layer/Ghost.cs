@@ -67,7 +67,7 @@ public class Ghost : CollidingObject
         _graphics = graphics;
         _player = player;
         
-        _ghostState = GhostState.WALKING;
+        _ghostState = GhostState.STANDING;
         
         Type = EntityType.Ghost;
 
@@ -101,13 +101,22 @@ public class Ghost : CollidingObject
                 case GhostState.STANDINGHIGHLIGHTED:
                     // Ausgewählt...
                     break;
-                case GhostState.WALKING: 
+                case GhostState.WALKING:
                 case GhostState.WALKINGHIGHLIGHTED:
                     _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
                     float distance = _direction.Length();
                     if (distance > 0) _direction.Normalize();
-                    _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+                    // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
+                    if (distance >= 5)
+                    {
+                        _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+                    }
+                    else
+                    {
+                        _ghostState = GhostState.STANDING;
+                        _highlighted = false;
+                    }
                     break;
             }
     }
@@ -136,7 +145,7 @@ public class Ghost : CollidingObject
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // WEIßE Linie zur Spielfigur malen:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_player.position.X, _player.position.Y), Color.White, 2);
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X,_walkingtowards.Y - worldPosition.Y), Color.White, 2);
                 }
                 else
                 {
@@ -152,7 +161,7 @@ public class Ghost : CollidingObject
                     // BLAUE Linie zur Maus malen:
                     DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
                 }
-                    break;
+                break;
         }
     }
     
@@ -196,15 +205,31 @@ public class Ghost : CollidingObject
         Vector2 gp = new Vector2(_position.X - world.position.X,
             _position.Y - world.position.Y);
         float dist = MathUtils.GetDistance(mp, gp);
-        Console.WriteLine($"Geist dist {dist}");
         if (dist <= _spriteSheetWalking.Width)
         {
-            MarkAsHighlighted();
+            _highlighted = true;
+        } else if (dist > _spriteSheetWalking.Width && _highlighted)
+        {
+            _walkingtowards = world.position + mp;
+            _ghostState = GhostState.WALKING;
+            _highlighted = false;
         }
     }
     
-    public void MarkAsHighlighted()
+    public void SetWalkingTarget()
     {
-        _highlighted = true;
+        if (_highlighted && _ghostState != GhostState.WALKING)
+        {
+            Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
+            _walkingtowards = mp;
+            _ghostState = GhostState.WALKING;
+        }
     }
+
+    public bool Highlighted()
+    {
+        // Gibt zurück, ob der Geist angewählt ist:
+        return _highlighted;
+    }
+    
 }

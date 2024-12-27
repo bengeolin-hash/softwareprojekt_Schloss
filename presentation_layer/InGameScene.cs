@@ -149,7 +149,13 @@ namespace Schloss.visual_logic_layer
                 foreach (var ghost in _ghostsInList)
                 {
                     ghost.CheckMouseAndHighlight(_world);
+                    // ghost.SetWalkingTarget();
                 }
+            }
+            // Update Ghosts:
+            foreach (var ghost in _ghostsInList)
+            {
+                ghost.Update(gameTime, _world);
             }
             
             // Aktualisiere Trude
