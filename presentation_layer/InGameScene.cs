@@ -80,8 +80,8 @@ namespace Schloss.visual_logic_layer
         // Für Lebensanzeige
         Texture2D whitePixel;
 
-        // Geist Test:
-        private Ghost ghost;
+        // Variablen für den Geist:
+        private List<Ghost> _ghostsInList;
 
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
         {
@@ -128,7 +128,10 @@ namespace Schloss.visual_logic_layer
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
             _weaponTexture = Content.Load<Texture2D>("weaponBackground");
-    }
+            
+            // Geisterliste initialisieren:
+            _ghostsInList = new List<Ghost>(1);
+        }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
@@ -169,7 +172,13 @@ namespace Schloss.visual_logic_layer
 
         private void CreateGhost()
         {
-            ghost = new Ghost(Content, _graphics, _player);
+            _ghostsInList.Add(new Ghost(Content, _graphics, _player));
+            /*
+            if (_inventory.CurrentCast.CastType == CastType.Ghost)
+            {
+                _ghostsInList.Add(new Ghost(Content, _graphics, _player));
+            }
+            */
         }
         
 // demo use only. swiching through all weapons with "Z" 
@@ -232,9 +241,12 @@ namespace Schloss.visual_logic_layer
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             _trude.Draw(gameTime, spriteBatch, _world.position);
-            if (ghost != null)
+            if (_ghostsInList != null)
             {
-                ghost.Draw(gameTime, spriteBatch, _world.position);
+                foreach (var ghost in _ghostsInList)
+                {
+                    ghost.Draw(gameTime, spriteBatch, _world.position);
+                }
             }
             
             DrawInventory(spriteBatch);

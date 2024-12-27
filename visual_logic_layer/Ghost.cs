@@ -77,13 +77,13 @@ public class Ghost : CollidingObject
 
         // Schrift für Text laden:
         _font = _content.Load<SpriteFont>("Font");
+        
+        _random = new Random();
 
-        _position = new Vector2(200, 200);
         _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
-
-        _random = new Random();
         
+        _position = new Vector2(_random.Next(0, 600), _random.Next(0, 600));
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
     }
     
