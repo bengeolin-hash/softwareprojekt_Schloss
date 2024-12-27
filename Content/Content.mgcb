@@ -524,7 +524,6 @@
 /processorParam:TextureFormat=Color
 /build:PuzzleSceneBackground.png
 
-#begin PuzzleSceneBackground.webp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -534,7 +533,6 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:PuzzleSceneBackground.webp
 
 #begin ResetStatistics.png
 /importer:TextureImporter
