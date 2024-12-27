@@ -330,6 +330,12 @@ namespace Schloss.visual_logic_layer
                         }
                     }
                 }
+                
+                // ------- Logic Ghost Cast -------------------
+                if (currentCast.CastType == CastType.Ghost)
+                {
+                    CreateGhost();
+                }
             }
             
         }

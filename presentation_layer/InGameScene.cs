@@ -186,20 +186,17 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
             
             // Gheist testweise erzeugen:
-            HandleKeyInput(keyboardState, Keys.G, () => CreateGhost());
+            HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
         }
 
-        private void CreateGhost()
+        public void CreateGhost()
         {
-            _ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(Mouse.GetState().X, Mouse.GetState().Y)));
-            /*
             if (_inventory.CurrentCast.CastType == CastType.Ghost)
             {
-                _ghostsInList.Add(new Ghost(Content, _graphics, _player));
+                _ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
             }
-            */
         }
 
         private void MarkAllGhosts()
