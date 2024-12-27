@@ -80,6 +80,8 @@ namespace Schloss.visual_logic_layer
         // Für Lebensanzeige
         Texture2D whitePixel;
 
+        private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+        
         // Variablen für den Geist:
         private List<Ghost> _ghostsInList;
 
@@ -128,6 +130,9 @@ namespace Schloss.visual_logic_layer
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
             _weaponTexture = Content.Load<Texture2D>("weaponBackground");
+            
+            // Random-Objekt:
+            _random = new Random();
             
             // Geisterliste initialisieren:
             _ghostsInList = new List<Ghost>(1);
@@ -183,6 +188,7 @@ namespace Schloss.visual_logic_layer
             // Gheist testweise erzeugen:
             HandleKeyInput(keyboardState, Keys.G, () => CreateGhost());
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
+            HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
         }
 
         private void CreateGhost()
@@ -201,6 +207,16 @@ namespace Schloss.visual_logic_layer
             foreach (var ghost in _ghostsInList)
             {
                 ghost.Mark();
+            }
+        }
+
+        public void CreateOneThousandGhosts()
+        {
+            int numberOfGhosts = 50; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
+            // Erstelle 1000 zufällige positionierte Geister:
+            for (int i = 0; i < numberOfGhosts; i++)
+            {
+                _ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
             }
         }
         

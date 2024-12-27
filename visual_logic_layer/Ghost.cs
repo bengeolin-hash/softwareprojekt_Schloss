@@ -145,7 +145,7 @@ public class Ghost : CollidingObject
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // WEIßE Linie zur Spielfigur malen:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X,_walkingtowards.Y - worldPosition.Y), Color.White, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X,_walkingtowards.Y - worldPosition.Y), Color.White, 2);
                 }
                 else
                 {
@@ -159,7 +159,7 @@ public class Ghost : CollidingObject
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // BLAUE Linie zur Maus malen:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
                 }
                 break;
         }
