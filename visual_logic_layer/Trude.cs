@@ -39,11 +39,7 @@ public class Trude : CollidingObject
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
-<<<<<<< HEAD
-    
-=======
 
->>>>>>> master
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500;
     public int lifePoints = 500;
@@ -76,15 +72,12 @@ public class Trude : CollidingObject
     private Texture2D _attackCircleTexturePreview;
     private float _distanceToPlayer;
     
-<<<<<<< HEAD
-=======
     // Variablen für Trudes HEALING:
     private int _healingAmount = 300;
     private double _healingLoadTime = 4.3;
     private bool _healingInProgress = false;
     private float _currentHealingBalkenWidth = 0;
     
->>>>>>> master
     // Trude K.O.
     private float _trudeKOTime = 15f;
     private float _trudeKOTimeCountingDown = 15f;
@@ -209,14 +202,10 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-<<<<<<< HEAD
-                    if (_distanceToPlayer < 10)
-=======
                     if (lifePoints <= (maxLifePoints / 3))
                     {
                         _trudeState = TrudeState.HEALING;
                     } else if (_distanceToPlayer < 10)
->>>>>>> master
                     {
                         _trudeState = TrudeState.ATTACKING;
                     } else {
@@ -226,14 +215,10 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-<<<<<<< HEAD
-                    if (_distanceToPlayer < 10)
-=======
                     if (lifePoints <= (maxLifePoints / 3))
                     {
                         _trudeState = TrudeState.HEALING;
                     } else if (_distanceToPlayer < 10)
->>>>>>> master
                     {
                         _trudeState = TrudeState.ATTACKING;
                     } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
@@ -364,11 +349,8 @@ public class Trude : CollidingObject
                         _distanceToPlayer = dire.Length();
                         // Schaden an Player anrichten, wenn Player zu nah
                         if (_distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
-<<<<<<< HEAD
-=======
                         // Statistics Schaden erlitten erhöhen:
                         _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
->>>>>>> master
                         _attackRadiusCurrent = 1;
                         _attackRadiusCurrent = 0;
                         _runtimeAction = 0.0;
@@ -480,10 +462,7 @@ public class Trude : CollidingObject
         _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _attackingAndIgnoringDistance = false;
-<<<<<<< HEAD
-=======
         _currentHealingBalkenWidth = 0.0f;
->>>>>>> master
         _trudeState = TrudeState.WALKING;
     }
 

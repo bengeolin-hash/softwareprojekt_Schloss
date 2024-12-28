@@ -308,8 +308,6 @@
 /processorParam:TextureFormat=Color
 /build:gate.png
 
-<<<<<<< HEAD
-=======
 #begin Ghost.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -322,7 +320,6 @@
 /processorParam:TextureFormat=Color
 /build:Ghost.png
 
->>>>>>> master
 #begin keys.png
 /importer:TextureImporter
 /processor:TextureProcessor

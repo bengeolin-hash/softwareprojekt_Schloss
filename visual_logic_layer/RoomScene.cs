@@ -171,13 +171,6 @@ namespace Schloss.visual_logic_layer
             // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
             HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
 
-<<<<<<< HEAD
-            // update Enemies
-            foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
-                enemy.Update(gameTime, _world);
-            }
-            
-=======
             // Update Enemies:
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world);
@@ -198,7 +191,6 @@ namespace Schloss.visual_logic_layer
                     }
                 }
             }
->>>>>>> master
             
             // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
             foreach (var enemyList in _enemies)
@@ -278,11 +270,8 @@ namespace Schloss.visual_logic_layer
                 if (_trude.lifePoints > 0)
                 {
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
-<<<<<<< HEAD
-=======
                     // Statistik Schaden gemacht erhöhen:
                     _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
->>>>>>> master
                 }
                 else
                 {

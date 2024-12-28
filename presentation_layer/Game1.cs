@@ -130,12 +130,9 @@ namespace Schloss
 
         protected override void Update(GameTime gameTime)
         {
-<<<<<<< HEAD
-=======
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
             
->>>>>>> master
             if (!IsActive)
             {
                 Console.WriteLine("Game is the Background");

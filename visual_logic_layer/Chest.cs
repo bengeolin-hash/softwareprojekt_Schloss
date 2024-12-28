@@ -5,10 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 // importiert um 'List'-Klasse nutzen zu können
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
-<<<<<<< HEAD
-=======
 using Schloss.data_layer;
->>>>>>> master
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace Schloss;
@@ -18,10 +15,7 @@ public class Chest
     public Vector2 chestposition;
     
     private Inventory _inventory;
-<<<<<<< HEAD
-=======
     private StatisticsScene _statistics;
->>>>>>> master
     public List<Item> _itemsToDrop; // Hier sammeln wir die Items, die aus der Truhe kommen
     private Texture2D _chestTextureClosed;
     private Texture2D _chestTextureOpened;
@@ -33,10 +27,7 @@ public class Chest
     {
         _content = content;
         _inventory = inventory;
-<<<<<<< HEAD
-=======
         _statistics = statisticsScene;
->>>>>>> master
         _itemsToDrop = new List<Item>(4);
         this.chestposition = chestposition;
         
@@ -59,12 +50,8 @@ public class Chest
         
         // Schlüssel auswerfen, bzw. anrechnen
         _inventory.countOfCurrentKeys += 1;
-<<<<<<< HEAD
-        
-=======
         _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
             
->>>>>>> master
         // Waffe
         Random random = new Random();
         var randomNumber = random.Next(1, 4); // Generates a random number between 1 (inclusive) and 5 (exclusive)

@@ -127,24 +127,17 @@ namespace Schloss.visual_logic_layer
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
-<<<<<<< HEAD
-            _bannerTexture = Content.Load<Texture2D>("TimerBackground");
-=======
             _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
->>>>>>> master
             _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
             _weaponTexture = Content.Load<Texture2D>("weaponBackground");
-<<<<<<< HEAD
-=======
             
             // Random-Objekt:
             _random = new Random();
             
             // Geisterliste initialisieren:
             ghostsInList = new List<Ghost>(1);
->>>>>>> master
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
@@ -174,8 +167,6 @@ namespace Schloss.visual_logic_layer
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
             
-<<<<<<< HEAD
-=======
             // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
             // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
             // TODO: Hier noch mit HashMap abfragen!
@@ -191,7 +182,6 @@ namespace Schloss.visual_logic_layer
             }
 
             
->>>>>>> master
             // minimize lifepoints - TEST
             HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
             
@@ -211,14 +201,11 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
-<<<<<<< HEAD
-=======
             
             // Gheist testweise erzeugen:
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
->>>>>>> master
         }
 
         public void CreateGhost()
@@ -307,8 +294,6 @@ namespace Schloss.visual_logic_layer
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             _trude.Draw(gameTime, spriteBatch, _world.position);
-<<<<<<< HEAD
-=======
             if (ghostsInList != null)
             {
                 foreach (var ghost in ghostsInList)
@@ -316,7 +301,6 @@ namespace Schloss.visual_logic_layer
                     ghost.Draw(gameTime, spriteBatch, _world.position);
                 }
             }
->>>>>>> master
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
