@@ -119,7 +119,7 @@ namespace Schloss
             _font = Content.Load<SpriteFont>("font");
             timer = new Timer(60f); // 60 Sekunden Timer
             timer.Start();
-            _bannerTexture = Content.Load<Texture2D>("timerBackground");
+            _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         } 
         protected override void UnloadContent()
         {
