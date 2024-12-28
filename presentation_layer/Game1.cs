@@ -38,12 +38,13 @@ namespace Schloss
         private OptionsScene _optionsScene;
         private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
+        private PuzzleScene _puzzleScene;
         private SoundManager _soundManager;
         private static System.Timers.Timer aTimer;
         private static double countdownTime = 60;
         private double bonusTime = 0;
         private bool isTimerRunning = true;
-        private SpriteFont font;
+        private SpriteFont _font;
         private Timer timer;
         private Texture2D _bannerTexture;
 
@@ -78,9 +79,6 @@ namespace Schloss
             // Spieler anlegen:
             _player = new Player(4, 1, Content, _graphics);
             
-            // Trude anlegen:
-            _trude = new Trude(4, 1, Content, _graphics, _player);
-            
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
             
@@ -92,9 +90,14 @@ namespace Schloss
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
+            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene);
+            
+            // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
+            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4);
+            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
@@ -113,10 +116,10 @@ namespace Schloss
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            font = Content.Load<SpriteFont>("font");
+            _font = Content.Load<SpriteFont>("font");
             timer = new Timer(60f); // 60 Sekunden Timer
             timer.Start();
-            _bannerTexture = Content.Load<Texture2D>("TimerBackground");
+            _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         } 
         protected override void UnloadContent()
         {
@@ -127,6 +130,12 @@ namespace Schloss
 
         protected override void Update(GameTime gameTime)
         {
+<<<<<<< HEAD
+=======
+            // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
+            _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
+            
+>>>>>>> master
             if (!IsActive)
             {
                 Console.WriteLine("Game is the Background");
@@ -161,12 +170,12 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
                 if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
                 {
                     _inGameScene.Reset();
-                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude);
+                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
@@ -214,9 +223,19 @@ namespace Schloss
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
                     break;
+                case Scenes.PUZZLE:
+                    _puzzleScene.Update();
+                    break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
+            }
+            
+            // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
+
+            if (Keyboard.GetState().IsKeyDown(Keys.R))
+            {
+                _activeScene.activeScene = Scenes.PUZZLE;
             }
 
             base.Update(gameTime);
@@ -288,6 +307,9 @@ namespace Schloss
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);
                     break;
+                case Scenes.PUZZLE:
+                    _puzzleScene.Draw(_spriteBatch);
+                    break;
             }
 
             if (_activeScene.activeScene == Scenes.ROOM)
@@ -297,16 +319,16 @@ namespace Schloss
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
-                    string bonusText = ($"Bonuszeit: {Math.Ceiling(countdownTime)} Sekunden");
-                    _spriteBatch.DrawString(font, bonusText, new Vector2(345, 43), Color.Black);
+                    _spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
+                    string bonusText = ($"Bonuszeit: {Math.Ceiling(bonusTime)} Sekunden");
+                    _spriteBatch.DrawString(_font, bonusText, new Vector2(345, 43), Color.Black);
                 }
                 else
                 {
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
-                    _spriteBatch.DrawString(font, timerText, new Vector2(360, 25), Color.Black);
+                    _spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
                 }
             }
 
@@ -342,12 +364,14 @@ namespace Schloss
                 _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
+                countdownTime += bonusTime;
                 ResetTimer();
             }
             else if (_activeScene.activeScene == Scenes.ROOM)
             {
                 _activeScene.activeScene = Scenes.LEVEL;
                 _inGameScene = _levelScene;
+                bonusTime += countdownTime;
                 ResetTimer();
             }
         }

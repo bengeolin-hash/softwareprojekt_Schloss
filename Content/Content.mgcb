@@ -308,6 +308,21 @@
 /processorParam:TextureFormat=Color
 /build:gate.png
 
+<<<<<<< HEAD
+=======
+#begin Ghost.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Ghost.png
+
+>>>>>>> master
 #begin keys.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -512,6 +527,30 @@
 /processorParam:TextureFormat=Color
 /build:Projektil.png
 
+#begin PuzzleSceneBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:PuzzleSceneBackground.png
+
+#begin ResetStatistics.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:ResetStatistics.png
+
 #begin Sounds/backgroundMusic.ogg
 /importer:OggImporter
 /processor:SongProcessor
@@ -547,12 +586,6 @@
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:Sounds/fire.wav
-
-#begin Sounds/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/processorParam:Quality=Best
-/build:Sounds/footstep_normal.ogg
 
 #begin Sounds/footstep_normal.wav
 /importer:WavImporter
@@ -644,7 +677,7 @@
 /processorParam:TextureFormat=Color
 /build:temp_ButtonTexture.png
 
-#begin TimerBackground.png
+#begin TimerBackgroundNeuErstellt.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -654,7 +687,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TimerBackground.png
+/build:TimerBackgroundNeuErstellt.png
 
 #begin trudeSprites_attacking.png
 /importer:TextureImporter

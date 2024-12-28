@@ -46,14 +46,16 @@ namespace Schloss.visual_logic_layer
         private Texture2D fireExplosionTexture;
 
         private bool attacking = false;
-        
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude)
-            : base(content, graphics, mainMenuScene, inventory, player, trude)
+        private StatisticsScene _statistics;
+
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
+            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _game = game;
             _content = content;
             _inventory = inventory;
+            _statistics = statisticsScene;
             _graphics = graphics;
             _player = player;
             EnemysAreAllDead = false;
@@ -96,13 +98,13 @@ namespace Schloss.visual_logic_layer
             Rectangle bBox = _player.getBoundingBox();
             // Bewegung des Spielers basierend auf Eingabe
             if (_world.position.Y + bBox.Y > _top + 2)
-                if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
+                if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
             if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
-                if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
+                if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
             if (_world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 2f; _player.goLeft = true; }
+                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 3f; _player.goLeft = true; }
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
+                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
             
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             HandleKeyInput(keyboardState, Keys.O, () => {
@@ -169,12 +171,47 @@ namespace Schloss.visual_logic_layer
             // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
             HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
 
+<<<<<<< HEAD
             // update Enemies
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world);
             }
             
+=======
+            // Update Enemies:
+            foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
+                enemy.Update(gameTime, _world);
+                
+                // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+                foreach (var ghost in ghostsInList)
+                {
+                    float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
+                    if (distToGhost <= 30)
+                    {
+                        enemy.lifePoints -= ghost.GetDamageValue();
+                        // Statistik Schaden gemacht erhöhen:
+                        _statistics.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                        if (enemy.lifePoints <= 0)
+                        {
+                            enemy.WillBeKilledNextUpdate = true;
+                        }
+                    }
+                }
+            }
+>>>>>>> master
             
+            // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
+            foreach (var enemyList in _enemies)
+            foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemy.WillBeKilledNextUpdate)
+                {
+                    enemyList.Remove(enemy);
+                    // Statistik Gegner getötet erhöhen:
+                    _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                }
+            }
+
             // Update Chest            
             // _chest.Update(_world.position);
             base.Update(gameTime, soundManager);
@@ -216,7 +253,7 @@ namespace Schloss.visual_logic_layer
             Vector2 v = levelScene.GetDoorPosition(door);
             _world.position = v + _door.position;
             Inizialize(door);
-            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory);   // position and loot of chest as arguments
+            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory, _statistics);   // position and loot of chest as arguments
             // add more if rooms differ in more
         }
 
@@ -241,6 +278,11 @@ namespace Schloss.visual_logic_layer
                 if (_trude.lifePoints > 0)
                 {
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
+<<<<<<< HEAD
+=======
+                    // Statistik Schaden gemacht erhöhen:
+                    _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
+>>>>>>> master
                 }
                 else
                 {
@@ -259,10 +301,14 @@ namespace Schloss.visual_logic_layer
                     if (enemy.lifePoints > 0)
                     {
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                        // Statistik Schaden gemacht erhöhen:
+                        _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                     }
                     else
                     {
                         enemyList.Remove(enemy);
+                        // Statistik Gegner getötet erhöhen:
+                        _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
                         if (_enemies.Count <= 0)
                         {
@@ -305,6 +351,8 @@ namespace Schloss.visual_logic_layer
                             {
                                 Console.WriteLine($"Enemy at {enemy.position} is dead");
                                 enemyList.Remove(enemy);
+                                // Statistik Gegner getötet erhöhen:
+                                _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                             }    
                         }
                     }
@@ -321,6 +369,12 @@ namespace Schloss.visual_logic_layer
                             currentCast.AttackIce(enemy, 5);
                         }
                     }
+                }
+                
+                // ------- Logic Ghost Cast -------------------
+                if (currentCast.CastType == CastType.Ghost)
+                {
+                    CreateGhost();
                 }
             }
             

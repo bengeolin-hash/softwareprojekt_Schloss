@@ -19,6 +19,7 @@ public enum Scenes
     LEVEL,
     ROOM,
     GAMEOVER,
+    PUZZLE,
     EXIT
 };
 

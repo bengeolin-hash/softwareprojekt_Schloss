@@ -7,5 +7,6 @@ public enum EntityType
     Curse,
     Weapon,
     Potion,
-    Trude
+    Trude,
+    Ghost
 }

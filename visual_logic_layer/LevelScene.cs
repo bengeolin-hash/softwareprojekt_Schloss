@@ -15,6 +15,7 @@ namespace Schloss.visual_logic_layer
         private Floor _floor;
         private Texture2D _backgroundTexture;
         private Player _player;
+        private StatisticsScene _statisticsScene;
         private List<Door> _doorList;
         private Gate _gate;
         private int _level;
@@ -26,10 +27,18 @@ namespace Schloss.visual_logic_layer
         // just for demonstration purposes
         private Color[] _floorColors;
 
+<<<<<<< HEAD
         public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors)
             : base(content, graphics, mainMenuScene, inventory, player, trude)
         {
             _player = player;
+=======
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors, StatisticsScene statisticsScene)
+            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+        {
+            _player = player;
+            _statisticsScene = statisticsScene;
+>>>>>>> master
             _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics
             _content = content;
             _inventory = inventory;
@@ -62,10 +71,17 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
 
             // Bewegung des Spielers basierend auf Eingabe
+<<<<<<< HEAD
             if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 2f;
             if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 2f;
             if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 2f; _player.goLeft = true; }
             if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 2f; _player.goLeft = false; }
+=======
+            if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
+            if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
+            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 3f; _player.goLeft = true; }
+            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
+>>>>>>> master
             base.Update(gameTime, soundManager);
         }
 
@@ -170,7 +186,18 @@ namespace Schloss.visual_logic_layer
                 _inventory.countOfCurrentKeys = 0;
                 _enterLevel = 120;
                 CreateDoors();
+<<<<<<< HEAD
             }
+=======
+                
+                // Statistik erhöhen Level durchgespielt:
+                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
+                // Statistik erhöhen Level durchgespielt:
+                _statisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
+                base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
+            }
+            
+>>>>>>> master
         }
 
         public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)

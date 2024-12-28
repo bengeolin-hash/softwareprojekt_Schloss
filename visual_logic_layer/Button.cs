@@ -72,5 +72,6 @@ public class Button
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(Texture, Hitbox, _currentColor);
+        // TEXT MALEN -> auf Größe des Buttons angepasst
     }
 }
