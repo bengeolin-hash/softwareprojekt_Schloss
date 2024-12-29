@@ -62,6 +62,7 @@ namespace Schloss.visual_logic_layer
 
         private const string PATH = "savedData.json";
         private SavedData _savedData;
+        private StatisticsScene _statisticsScene;
 
         public ContentManager Content;
 
@@ -80,12 +81,18 @@ namespace Schloss.visual_logic_layer
         // Für Lebensanzeige
         Texture2D whitePixel;
 
+        private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+        
+        // Variablen für den Geist:
+        public List<Ghost> ghostsInList;
+
         public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
         {
             Content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _savedData = Load();
+            _statisticsScene = statisticsScene;
 
             if (_savedData != null)
             {
@@ -120,11 +127,17 @@ namespace Schloss.visual_logic_layer
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
-            _bannerTexture = Content.Load<Texture2D>("timerBackground");
+            _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
             _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
             _weaponTexture = Content.Load<Texture2D>("weaponBackground");
+            
+            // Random-Objekt:
+            _random = new Random();
+            
+            // Geisterliste initialisieren:
+            ghostsInList = new List<Ghost>(1);
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
@@ -135,10 +148,39 @@ namespace Schloss.visual_logic_layer
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
             //attack-mode
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed) { _player.attacking = true; }
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            {
+                _player.attacking = true;
+                
+                // Prüfe alle Geister, ob sie angeklickt wurden...
+                foreach (var ghost in ghostsInList)
+                {
+                    ghost.CheckMouseAndHighlight(_world);
+                }
+            }
+            // Update Ghosts:
+            foreach (var ghost in ghostsInList)
+            {
+                ghost.Update(gameTime, _world);
+            }
             
             // Aktualisiere Trude
             _trude.Update(gameTime, _world);
+            
+            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+            // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+            // TODO: Hier noch mit HashMap abfragen!
+            foreach (var ghost in ghostsInList)
+            {
+                float distToGhost = MathUtils.GetDistance(_trude.GetPosition(), ghost.GhostsPositon());
+                if (distToGhost <= 80)
+                {
+                    _trude.lifePoints -= ghost.GetDamageValue();
+                    // Statistik Schaden gemacht erhöhen:
+                    _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                }
+            }
+
             
             // minimize lifepoints - TEST
             HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
@@ -159,8 +201,39 @@ namespace Schloss.visual_logic_layer
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
             HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
+            
+            // Gheist testweise erzeugen:
+            HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
+            HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
+            HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
         }
 
+        public void CreateGhost()
+        {
+            if (_inventory.CurrentCast.CastType == CastType.Ghost)
+            {
+                ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
+            }
+        }
+
+        private void MarkAllGhosts()
+        {
+            foreach (var ghost in ghostsInList)
+            {
+                ghost.Mark();
+            }
+        }
+
+        public void CreateOneThousandGhosts()
+        {
+            int numberOfGhosts = 50; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
+            // Erstelle 1000 zufällige positionierte Geister:
+            for (int i = 0; i < numberOfGhosts; i++)
+            {
+                ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
+            }
+        }
+        
 // demo use only. swiching through all weapons with "Z" 
         protected void CreateExampleItem()
         {
@@ -221,6 +294,13 @@ namespace Schloss.visual_logic_layer
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             _trude.Draw(gameTime, spriteBatch, _world.position);
+            if (ghostsInList != null)
+            {
+                foreach (var ghost in ghostsInList)
+                {
+                    ghost.Draw(gameTime, spriteBatch, _world.position);
+                }
+            }
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);

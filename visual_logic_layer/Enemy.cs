@@ -19,6 +19,7 @@ public class Enemy : Entity
     private int framesPerY = 0;
     public bool IsFrozen = false;
     private float _freezeTimer = 0f;
+    public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
     public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level):
         base( 4, 1, content, graphics, 0.2f)

@@ -39,7 +39,7 @@ public class Trude : CollidingObject
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
-    
+
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500;
     public int lifePoints = 500;
@@ -65,11 +65,18 @@ public class Trude : CollidingObject
     // Variablen für Trudes Attacks:
     private float _attackRadiusCurrent = 1;
     private float _attackRadiusMax = 50;
+    private float _attackRotation = 0f;
     private double _attackLoadTime = 1.5;
     private int _attackDamage = 25;
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
     private float _distanceToPlayer;
+    
+    // Variablen für Trudes HEALING:
+    private int _healingAmount = 300;
+    private double _healingLoadTime = 4.3;
+    private bool _healingInProgress = false;
+    private float _currentHealingBalkenWidth = 0;
     
     // Trude K.O.
     private float _trudeKOTime = 15f;
@@ -83,6 +90,7 @@ public class Trude : CollidingObject
         CHASINGPLAYER,
         KO,
         ATTACKING,
+        HEALING,
         ISNOTWHEREPLAYERIS
     };
     private TrudeState _trudeState;
@@ -194,7 +202,10 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-                    if (_distanceToPlayer < 10)
+                    if (lifePoints <= (maxLifePoints / 3))
+                    {
+                        _trudeState = TrudeState.HEALING;
+                    } else if (_distanceToPlayer < 10)
                     {
                         _trudeState = TrudeState.ATTACKING;
                     } else {
@@ -204,7 +215,10 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-                    if (_distanceToPlayer < 10)
+                    if (lifePoints <= (maxLifePoints / 3))
+                    {
+                        _trudeState = TrudeState.HEALING;
+                    } else if (_distanceToPlayer < 10)
                     {
                         _trudeState = TrudeState.ATTACKING;
                     } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
@@ -279,6 +293,7 @@ public class Trude : CollidingObject
                         _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
                     float distance = _direction.Length();
                     if (distance > 0) _direction.Normalize();
+                    _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
 
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
@@ -293,7 +308,6 @@ public class Trude : CollidingObject
                             _currentFrame = 0;
                         }
                     }
-                    _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
                     break;
                 case TrudeState.KO:
                     // Nach gewissen Sekunden wird Trude wiederbelebt:
@@ -320,11 +334,13 @@ public class Trude : CollidingObject
                     }
                     break;
                 case TrudeState.ATTACKING:
+                    // Trude greift an:
                     _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
                     if (_runtimeAction < _attackLoadTime)
                     {
                         // Schlag aufladen:
                         _attackRadiusCurrent += 1.25f;
+                        _attackRotation += 1.0f;
                     } else
                     {
                         // Schlag ausführen
@@ -336,9 +352,74 @@ public class Trude : CollidingObject
                         // Statistics Schaden erlitten erhöhen:
                         _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
                         _attackRadiusCurrent = 1;
+                        _attackRadiusCurrent = 0;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;
                     }
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+                case TrudeState.HEALING:
+                    if (!_healingInProgress)
+                    {
+                        // Trude läuft (zufällig) in eine der 4 Ecken, in der sie sich dann heilen wird:
+                        int cornerToHealIn = _random.Next(1, 4);
+                        if(cornerToHealIn == 1)
+                        {
+                            _walkingtowards = new Vector2(0 - world.position.X, 0 - world.position.Y);
+                        } else if (cornerToHealIn == 2)
+                        {
+                            _walkingtowards = new Vector2(800 - world.position.X, 0 - world.position.Y);
+                        } else if (cornerToHealIn == 3)
+                        {
+                            _walkingtowards = new Vector2(0 - world.position.X, 600 - world.position.Y);
+                        } else
+                        {
+                            _walkingtowards = new Vector2(800 - world.position.X, 600 - world.position.Y);
+                        }
+
+                        _healingInProgress = true; // Das Heilen findet bereits statt - das Suchen der Ecke wird derweil nicht mehr gestartet.
+                    }
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    float distanceToHealspot = _direction.Length();
+                    if (distanceToHealspot > 0) _direction.Normalize();
+                    
+                    // Trude läuft zum Healing Spot, wenn sie noch weit weg ist ODER sie startet das Heilen:
+                    if (distanceToHealspot > 30)
+                    {
+                        _trudeWalkingSpeed = 5f;
+                        _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                        _trudeWalkingSpeed = 1f;
+                    }
+                    else
+                    {
+                        _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+                        if (_runtimeAction < _healingLoadTime)
+                        {
+                            // Heilung aufladen:
+                            _currentHealingBalkenWidth += 0.85f;
+                        } else {
+                            // Heilen:
+                            lifePoints += _healingAmount;
+                            _currentHealingBalkenWidth = 0;
+                            _healingInProgress = false;
+                            _runtimeAction = 0.0;
+                            _trudeState = TrudeState.CHASINGPLAYER;
+                        }
+                    }
+                    
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
                     if (_timeCounter > _frameRate)
@@ -381,6 +462,7 @@ public class Trude : CollidingObject
         _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _attackingAndIgnoringDistance = false;
+        _currentHealingBalkenWidth = 0.0f;
         _trudeState = TrudeState.WALKING;
     }
 
@@ -500,10 +582,24 @@ public class Trude : CollidingObject
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
-                    spriteBatch.Draw(_attackCircleTexturePreview, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(255, 255, 255, 25), 0f, new Vector2(_attackCircleTexturePreview.Width / 2f , _attackCircleTexturePreview.Height / 2f),
+                    spriteBatch.Draw(_attackCircleTexturePreview, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(255, 255, 255, 25), _attackRotation, new Vector2(_attackCircleTexturePreview.Width / 2f , _attackCircleTexturePreview.Height / 2f),
                         (1f), SpriteEffects.None, 0f);
-                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), 0f, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f),
+                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), _attackRotation, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f),
                         (1f * _attackRadiusCurrent), SpriteEffects.None, 0f);
+                    break;
+                case TrudeState.HEALING:
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.LightGreen,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // Castbar Heilzauber
+                    Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, (int)_currentHealingBalkenWidth, 40);
+                    spriteBatch.Draw(_whitePixel, HealingRectangke, Color.Green);
                     break;
             }
         }
