@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -5,7 +6,7 @@ using Schloss.logic_layer;
 
 namespace Schloss;
 
-public class Entity : CollidingObject
+public class Entity : Collidable
 {
     public EntityType Type { get; set; }         // e g "player" "enemy" "weapon"
     public Texture2D SpriteSheet;
@@ -22,14 +23,17 @@ public class Entity : CollidingObject
     
     public int maxLifePoints = 100;
     public int lifePoints = 20;
-    
-    public Vector2 position;
+
+    private Vector2 _pos;
+    public Vector2 position { get { return _pos; } protected set { _pos = value; } }
     
     protected GraphicsDeviceManager _graphics;
     protected const int RectangleSize = 50;
 
     protected int frameColumns;
     protected int frameRows;
+
+    private Texture2D _pixel;
     
     
     public Entity(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, float frameRate)
@@ -40,6 +44,8 @@ public class Entity : CollidingObject
 
         Content = content;
         _graphics = graphics;
+        _pixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _pixel.SetData(new[] { Color.White });
     }
 
     protected void Initialize()
@@ -62,7 +68,7 @@ public class Entity : CollidingObject
                 currentFrame = 0;
         }
     }
-    
+
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         int columns = SpriteSheet.Width / frameWidth;
@@ -71,6 +77,15 @@ public class Entity : CollidingObject
 
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+        if (true)
+        {
+            Rectangle r = registeredBbox;
+            Rectangle r2 = currentBbox;
+            r2.Offset(-worldPosition);
+            r.Offset(-worldPosition);
+            //spriteBatch.Draw(_pixel, r, Type == EntityType.Enemy ? Color.Red : Color.Green);
+            spriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
+        }
 
         if (Type == EntityType.Enemy)
         {
@@ -95,7 +110,6 @@ public class Entity : CollidingObject
                 scale,
                 goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                 0f);
-
         }
     }
 

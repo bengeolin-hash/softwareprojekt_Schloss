@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Schloss.logic_layer;
 
 namespace Schloss;
 
@@ -67,7 +68,7 @@ public class Enemy : Entity
         _freezeTimer = duration;
     }
 
-    public void Update(GameTime gameTime, World world)
+    public void Update(GameTime gameTime, World world, TileManager tileManager)
     {
         if (IsFrozen)
         {
@@ -81,12 +82,31 @@ public class Enemy : Entity
         
         base.Update(gameTime);
         if (framesPerX-- < 0) {
-            if (position.X < 375 + world.position.X) position.X += _speed; else position.X -= _speed;
+            if (position.X < 375 + world.position.X) moveIfPossible(_speed, 0, tileManager); else moveIfPossible(-_speed, 0, tileManager);
             framesPerX = 2;
         }
         if (framesPerY-- < 0) {
-            if (position.Y < 215 + world.position.Y) position.Y += _speed; else position.Y -= _speed;
+            if (position.Y < 215 + world.position.Y) moveIfPossible(0, _speed, tileManager); else moveIfPossible(0, -_speed, tileManager);
             framesPerY = 2;
         }
+    }
+
+    public void moveIfPossible(int dx, int dy, TileManager tileManager)
+    {
+        Rectangle r = this.getBoundingBox();
+        Rectangle rNew = r; // value copy
+        rNew.Offset(dx, dy);
+        if (tileManager.checkCollision(rNew, this)) return;
+        Vector2 p = position;
+        p.X += dx;
+        p.Y += dy;
+        position = p;
+        // if (dx != 0) _player.goLeft = dx < 0;
+        if (tileManager.NeedRegister(r, rNew) || (dx == 0 && dy == 0))
+        {
+            tileManager.Unregister(this);
+            tileManager.Register(rNew, this);
+        }
+        currentBbox = rNew;
     }
 }

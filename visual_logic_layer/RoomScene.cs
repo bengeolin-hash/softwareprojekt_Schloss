@@ -36,6 +36,7 @@ namespace Schloss.visual_logic_layer
 
         ContentManager _content;
         GraphicsDeviceManager _graphics;
+        private TileManager _tileManager;
 
         private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
@@ -69,15 +70,22 @@ namespace Schloss.visual_logic_layer
             fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
         }
         private void Inizialize(Door door) {
+            _tileManager = new TileManager(100);
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
             _enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
             foreach (int x in door.army)
             {
                 _enemies.Add(new List<Enemy>());
-                for (int i = 0; i < x; i++) { _enemies[type].Add(new Enemy(_content, _graphics, r, type, door.level)); }  // arguments for enemy: position, texture, type
+                for (int i = 0; i < x; i++)
+                {
+                    Enemy enemy = new Enemy(_content, _graphics, r, type, door.level);
+                    enemy.moveIfPossible(0, 0, _tileManager);
+                    _enemies[type].Add(enemy);
+                }
                 type++;
             }
+            _player.moveIfPossible(0, 0, _world, _tileManager);
         }
 
         public override void  Update(GameTime gameTime, SoundManager soundManager)
@@ -98,14 +106,14 @@ namespace Schloss.visual_logic_layer
             Rectangle bBox = _player.getBoundingBox();
             // Bewegung des Spielers basierend auf Eingabe
             if (_world.position.Y + bBox.Y > _top + 2)
-                if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
+                if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager); //_world.position.Y -= 3f;
             if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
-                if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
+                if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
             if (_world.position.X + bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) { _world.position.X -= 3f; _player.goLeft = true; }
+                if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager); // { _world.position.X -= 3f; _player.goLeft = true; }
             if (_world.position.X + bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
-            
+                if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
+
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             HandleKeyInput(keyboardState, Keys.O, () => {
                 _chest.OpenChest();
@@ -173,7 +181,7 @@ namespace Schloss.visual_logic_layer
 
             // update Enemies
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
-                enemy.Update(gameTime, _world);
+                enemy.Update(gameTime, _world, _tileManager);
             }
             
             
@@ -193,7 +201,7 @@ namespace Schloss.visual_logic_layer
             }
 
         }
-        
+
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
         {
             List<Enemy> enemiesInRange = new List<Enemy>();
@@ -269,6 +277,7 @@ namespace Schloss.visual_logic_layer
                     else
                     {
                         enemyList.Remove(enemy);
+                        _tileManager.Unregister(enemy);
                         // Statistik Gegner getötet erhöhen:
                         _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
@@ -313,7 +322,8 @@ namespace Schloss.visual_logic_layer
                             {
                                 Console.WriteLine($"Enemy at {enemy.position} is dead");
                                 enemyList.Remove(enemy);
-                            }    
+                                _tileManager.Unregister(enemy);
+                            }
                         }
                     }
                     
