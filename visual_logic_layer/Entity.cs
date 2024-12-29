@@ -77,7 +77,7 @@ public class Entity : Collidable
 
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-        if (true)
+        if (false)
         {
             Rectangle r = registeredBbox;
             Rectangle r2 = currentBbox;
