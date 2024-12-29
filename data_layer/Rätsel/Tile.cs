@@ -24,7 +24,7 @@ public enum TileId
     Tile9
 }
         
-public class Tile
+public class PuzzleTile
 {
     public Texture2D TileTexture;
     public float HeightTile;
@@ -36,7 +36,7 @@ public class Tile
     public int PostionList; // Position in der Liste. -> unsicher ob es ein Attribut sein soll?
     public int Scaling;
 
-    public Tile(ContentManager content, TileId tileId, bool isMoveable)
+    public PuzzleTile(ContentManager content, TileId tileId, bool isMoveable)
     {
         this.IsMoveable = isMoveable;
         this.TileId = tileId;
@@ -78,17 +78,17 @@ public class Tile
         //..
     }
 
-    public void Draw(SpriteBatch spriteBatch, Tile tile)
+    public void Draw(SpriteBatch spriteBatch, PuzzleTile tile)
     { 
         spriteBatch.Draw(tile.TileTexture, tile.PositionScreen, null, Color.White, tile.PostionRotation, new Vector2(tile.TileTexture.Width / 2, tile.TileTexture.Height / 2), tile.Scaling, SpriteEffects.None, 0f);
     }
 
-    public void RandomizedList(Tile tile, int listSize)
+    public void RandomizedList(PuzzleTile tile, int listSize)
     {
         // Creates a random list of tiles with the given listSize.
     }
 
-    public void DrawList(SpriteBatch spriteBatch, List<Tile> list)
+    public void DrawList(SpriteBatch spriteBatch, List<PuzzleTile> list)
     {
         // Draws the list. 
     }
