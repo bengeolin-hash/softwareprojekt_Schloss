@@ -28,6 +28,7 @@ public class PuzzleScene
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_PuzzleBackgroundTexture, new Vector2(0, 0), Color.White);
+        
     }
 }
 
