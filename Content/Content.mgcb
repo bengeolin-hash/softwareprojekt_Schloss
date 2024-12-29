@@ -584,12 +584,6 @@
 /processorParam:Quality=Best
 /build:Sounds/fire.wav
 
-#begin Sounds/footstep_normal.ogg
-/importer:OggImporter
-/processor:SongProcessor
-/processorParam:Quality=Best
-/build:Sounds/footstep_normal.ogg
-
 #begin Sounds/footstep_normal.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
