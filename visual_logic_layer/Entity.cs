@@ -82,6 +82,7 @@ public class Entity : Collidable
             tileManager.Register(rNew, this);
         }
         currentBbox = rNew;
+        System.Diagnostics.Debug.Assert(currentBbox == getWorldBBox(world));
     }
 
     public virtual void moveBy(int dx, int dy, World world) {}

@@ -126,7 +126,7 @@ public class TileManager
             //rother.Height++;
             if (rme.Intersects(rother))
             {
-                System.Diagnostics.Debug.WriteLine(rme.ToString() + " " + rother.ToString());
+                // System.Diagnostics.Debug.WriteLine(rme.ToString() + " " + rother.ToString());
                 return true;
             }
         }

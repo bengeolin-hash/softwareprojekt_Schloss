@@ -22,6 +22,7 @@ namespace Schloss.visual_logic_layer
         private ContentManager _content;
         private Inventory _inventory;
         private int _enterLevel;
+        private TileManager _tileManager;
         private Game1 _game;
 
         // just for demonstration purposes
@@ -46,6 +47,7 @@ namespace Schloss.visual_logic_layer
             _floorColors[2] = Color.BlanchedAlmond;
             _floorColors[3] = Color.Firebrick;
             CreateDoors();
+            AdjustLevel();
         }
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
@@ -178,6 +180,11 @@ namespace Schloss.visual_logic_layer
                 base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
             }
             
+        }
+
+        public void AdjustLevel()
+        {
+            _tileManager = new TileManager(100);
         }
 
         public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)

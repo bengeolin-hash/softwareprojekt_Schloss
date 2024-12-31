@@ -366,6 +366,7 @@ namespace Schloss
             }
             else if (_activeScene.activeScene == Scenes.ROOM)
             {
+                _levelScene.AdjustLevel();
                 _activeScene.activeScene = Scenes.LEVEL;
                 _inGameScene = _levelScene;
                 bonusTime += countdownTime;
