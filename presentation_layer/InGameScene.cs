@@ -91,12 +91,13 @@ namespace Schloss.visual_logic_layer
             Content = content;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
+            _world = new World(Vector2.Zero);
             _savedData = Load();
             _statisticsScene = statisticsScene;
-
             if (_savedData != null)
             {
-                _world = new World(new Vector2 (_savedData.X_position, _savedData.Y_position));
+                _world.position.X = _savedData.X_position;
+                _world.position.Y = _savedData.Y_position;
             }
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
@@ -428,7 +429,7 @@ namespace Schloss.visual_logic_layer
         {
             _savedData ??= new SavedData();
 
-            _world = new World(Vector2.Zero);
+            _world.position = Vector2.Zero;
             _savedData.X_position = _world.position.X;
             _savedData.Y_position = _world.position.X;
             

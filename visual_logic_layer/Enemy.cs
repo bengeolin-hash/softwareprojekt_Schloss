@@ -54,13 +54,15 @@ public class Enemy : Entity
                 break;
         }
 
+        Initialize();
         // random x, y for enemy spawn
         Random rnd = new Random();
+        roomArea.Width -= frameWidth * scale;
+        roomArea.Height -= frameHeight * scale;
         int x = rnd.Next(roomArea.X, roomArea.Width / 2);
         if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
         int y = rnd.Next(roomArea.Y, roomArea.Height);
         position = new Vector2(x, y);
-        Initialize();
     }
 
     public void Freeze(float duration)

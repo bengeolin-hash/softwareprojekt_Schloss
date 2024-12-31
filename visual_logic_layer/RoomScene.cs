@@ -86,7 +86,21 @@ namespace Schloss.visual_logic_layer
                 }
                 type++;
             }
+            makeWall(_tileManager, _left - 1, _top, 1, _bot - _top);
+            makeWall(_tileManager, _right,    _top, 1, _bot - _top);
+            makeWall(_tileManager, _left, _top - 1, 375 - _left, 1);
+            makeWall(_tileManager, 375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
+            makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
+            makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
+        }
+
+        private void makeWall(TileManager tileManager, int left, int top, int width, int height)
+        {
+            Wall w = new Wall();
+            Rectangle wr = new Rectangle(left, top, width, height);
+            tileManager.Register(wr, w);
+            w.currentBbox = wr;
         }
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
@@ -106,14 +120,10 @@ namespace Schloss.visual_logic_layer
 
             Rectangle bBox = _player.getWorldBBox(_world);
             // Bewegung des Spielers basierend auf Eingabe
-            if (bBox.Y > _top + 2)
-                if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager); //_world.position.Y -= 3f;
-            if (bBox.Y + bBox.Height < _bot - 2)
-                if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
-            if (bBox.X > _left + 2)
-                if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager); // { _world.position.X -= 3f; _player.goLeft = true; }
-            if (bBox.X + bBox.Width < _right + 2)
-                if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
 
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             HandleKeyInput(keyboardState, Keys.O, () => {
