@@ -69,6 +69,23 @@ public class Entity : Collidable
         }
     }
 
+    public void moveIfPossible(int dx, int dy, World world, TileManager tileManager)
+    {
+        Rectangle r = getWorldBBox(world);
+        Rectangle rNew = r; // value copy
+        rNew.Offset(dx, dy);
+        if (tileManager.checkCollision(rNew, this)) return;
+        moveBy(dx, dy, world);
+        if (tileManager.NeedRegister(r, rNew) || (dx == 0 && dy == 0))
+        {
+            tileManager.Unregister(this);
+            tileManager.Register(rNew, this);
+        }
+        currentBbox = rNew;
+    }
+
+    public virtual void moveBy(int dx, int dy, World world) {}
+
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         int columns = SpriteSheet.Width / frameWidth;
@@ -83,7 +100,7 @@ public class Entity : Collidable
             Rectangle r2 = currentBbox;
             r2.Offset(-worldPosition);
             r.Offset(-worldPosition);
-            //spriteBatch.Draw(_pixel, r, Type == EntityType.Enemy ? Color.Red : Color.Green);
+            spriteBatch.Draw(_pixel, r, Type == EntityType.Enemy ? Color.Red : Color.Green);
             spriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
         }
 

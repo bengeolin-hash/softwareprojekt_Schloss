@@ -12,6 +12,8 @@ public class Collidable
 {
     public Rectangle registeredBbox;
     public Rectangle currentBbox;
+
+    public virtual Rectangle getWorldBBox(World world) { return new Rectangle(); }
 }
 
 

@@ -83,31 +83,24 @@ public class Enemy : Entity
         
         base.Update(gameTime);
         if (framesPerX-- < 0) {
-            if (position.X < 375 + world.position.X) moveIfPossible(_speed, 0, tileManager); else moveIfPossible(-_speed, 0, tileManager);
+            if (position.X < 375 + world.position.X) moveIfPossible(_speed, 0, world, tileManager); else moveIfPossible(-_speed, 0, world, tileManager);
             framesPerX = 2;
         }
         if (framesPerY-- < 0) {
-            if (position.Y < 215 + world.position.Y) moveIfPossible(0, _speed, tileManager); else moveIfPossible(0, -_speed, tileManager);
+            if (position.Y < 215 + world.position.Y) moveIfPossible(0, _speed, world, tileManager); else moveIfPossible(0, -_speed, world, tileManager);
             framesPerY = 2;
         }
     }
-
-    public void moveIfPossible(int dx, int dy, TileManager tileManager)
+    public override void moveBy(int dx, int dy, World world)
     {
-        Rectangle r = this.getBoundingBox();
-        Rectangle rNew = r; // value copy
-        rNew.Offset(dx, dy);
-        if (tileManager.checkCollision(rNew, this)) return;
         Vector2 p = position;
         p.X += dx;
         p.Y += dy;
         position = p;
-        // if (dx != 0) _player.goLeft = dx < 0;
-        if (tileManager.NeedRegister(r, rNew) || (dx == 0 && dy == 0))
-        {
-            tileManager.Unregister(this);
-            tileManager.Register(rNew, this);
-        }
-        currentBbox = rNew;
+    }
+
+    public override Rectangle getWorldBBox(World world)
+    {
+        return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
     }
 }

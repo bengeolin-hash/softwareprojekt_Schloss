@@ -69,6 +69,7 @@ namespace Schloss.visual_logic_layer
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
             fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
         }
+
         private void Inizialize(Door door) {
             _tileManager = new TileManager(100);
             int type = 0;
@@ -80,7 +81,7 @@ namespace Schloss.visual_logic_layer
                 for (int i = 0; i < x; i++)
                 {
                     Enemy enemy = new Enemy(_content, _graphics, r, type, door.level);
-                    enemy.moveIfPossible(0, 0, _tileManager);
+                    enemy.moveIfPossible(0, 0, _world, _tileManager);
                     _enemies[type].Add(enemy);
                 }
                 type++;
@@ -88,7 +89,7 @@ namespace Schloss.visual_logic_layer
             _player.moveIfPossible(0, 0, _world, _tileManager);
         }
 
-        public override void  Update(GameTime gameTime, SoundManager soundManager)
+        public override void Update(GameTime gameTime, SoundManager soundManager)
         {
             // check if player is dead
             if (!_player.isAlive())
@@ -103,15 +104,15 @@ namespace Schloss.visual_logic_layer
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
 
-            Rectangle bBox = _player.getBoundingBox();
+            Rectangle bBox = _player.getWorldBBox(_world);
             // Bewegung des Spielers basierend auf Eingabe
-            if (_world.position.Y + bBox.Y > _top + 2)
+            if (bBox.Y > _top + 2)
                 if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager); //_world.position.Y -= 3f;
-            if (_world.position.Y + bBox.Y + bBox.Height < _bot - 2)
+            if (bBox.Y + bBox.Height < _bot - 2)
                 if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
-            if (_world.position.X + bBox.X > _left + 2)
+            if (bBox.X > _left + 2)
                 if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager); // { _world.position.X -= 3f; _player.goLeft = true; }
-            if (_world.position.X + bBox.X + bBox.Width < _right + 2)
+            if (bBox.X + bBox.Width < _right + 2)
                 if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
 
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
@@ -420,10 +421,8 @@ namespace Schloss.visual_logic_layer
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = _door.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                r.Y - (int)_world.position.Y, r.Width, r.Height);
-            Rectangle pr = _player.getBoundingBox();
-            bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+            Rectangle pr = _player.getWorldBBox(_world);
+            bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
                 _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);

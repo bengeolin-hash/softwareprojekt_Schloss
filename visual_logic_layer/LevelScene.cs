@@ -140,10 +140,8 @@ namespace Schloss.visual_logic_layer
                     * 3: for this copy of r is needed to be modified without changing the original
                     */
                     Rectangle r = door.getBoundingBox();
-                    Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                        r.Y - (int)_world.position.Y, r.Width, r.Height);
-                    Rectangle pr = _player.getBoundingBox();
-                    bool isColliding = CollisonManager.CheckCollisionRectangle(re, pr);
+                    Rectangle pr = _player.getWorldBBox(_world);
+                    bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
                         _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
