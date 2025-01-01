@@ -21,7 +21,6 @@ namespace Schloss.visual_logic_layer
         public bool EnemysAreAllDead;
         private  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         private Chest _chest;
-        private Player _player;
         private Door _door;
         private Game1 _game;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
@@ -35,7 +34,6 @@ namespace Schloss.visual_logic_layer
         private int _right = 1000;   // will be adjusted in draw
 
         ContentManager _content;
-        GraphicsDeviceManager _graphics;
         private TileManager _tileManager;
 
         private Texture2D _background;
@@ -57,8 +55,6 @@ namespace Schloss.visual_logic_layer
             _content = content;
             _inventory = inventory;
             _statistics = statisticsScene;
-            _graphics = graphics;
-            _player = player;
             EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));

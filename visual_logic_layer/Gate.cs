@@ -24,8 +24,6 @@ public class Gate
     private int _frameWidth;
     private int _frameHeight;
     private int _currentFrame;           // aktueller Frame
-    private double _timeCounter;         // Zeit f�r den Frame wechsel
-    private double _frameRate;           // Sekunden pro Frame (z.B 0.1s f�r 10 fps)
     private int _totalFrames;            // gesamtzahl der Frames im Sprite Sheet
     private int _frameColumns;
     private int _frameRows;

@@ -14,7 +14,6 @@ namespace Schloss.visual_logic_layer
     {
         private Floor _floor;
         private Texture2D _backgroundTexture;
-        private Player _player;
         private StatisticsScene _statisticsScene;
         private List<Door> _doorList;
         private Gate _gate;
@@ -31,7 +30,6 @@ namespace Schloss.visual_logic_layer
         public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors, StatisticsScene statisticsScene)
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
-            _player = player;
             _statisticsScene = statisticsScene;
             _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics
             _content = content;
