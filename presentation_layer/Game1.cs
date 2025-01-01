@@ -12,7 +12,6 @@ using Schloss.visual_logic_layer;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Timers;
-using Schloss.visual_logic_layer;
 using Microsoft.Xna.Framework.Content; // benötigt für RoomScene
 
 
@@ -77,7 +76,7 @@ namespace Schloss
         protected override void Initialize()
         {
             // Spieler anlegen:
-            _player = new Player(4, 1, Content, _graphics);
+            _player = new Player(Content, _graphics);
             
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
@@ -95,7 +94,6 @@ namespace Schloss
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _inGameScene = new InGameScene(Content, _graphics, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);

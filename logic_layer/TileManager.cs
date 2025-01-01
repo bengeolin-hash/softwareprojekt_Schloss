@@ -8,12 +8,9 @@ using Microsoft.Xna.Framework;
 namespace Schloss.logic_layer;
 
 
-public class Collidable
+public abstract class Collidable
 {
-    public Rectangle registeredBbox;
     public Rectangle currentBbox;
-
-    public virtual Rectangle getWorldBBox(World world) { return new Rectangle(); }
 }
 
 
@@ -76,20 +73,19 @@ public class TileManager
         return result;
     }
 
-    public void Register(Rectangle r, Collidable c)
+    public void Register(Collidable c)
     {
-        System.Diagnostics.Debug.Assert(!r.IsEmpty);
-        foreach (NumTile numTile in getNumTiles(r))
+        System.Diagnostics.Debug.Assert(!c.currentBbox.IsEmpty);
+        foreach (NumTile numTile in getNumTiles(c.currentBbox))
         {
             if (!_tiles.ContainsKey(numTile)) _tiles[numTile] = new Tile();
             _tiles[numTile].collidables.Add(c);
-            c.registeredBbox = r;
         }
     }
 
     public void Unregister(Collidable c)
     {
-        foreach (NumTile numTile in getNumTiles(c.registeredBbox))
+        foreach (NumTile numTile in getNumTiles(c.currentBbox))
         {
             if (!_tiles.ContainsKey(numTile)) continue;
             _tiles[numTile].collidables.Remove(c);
@@ -119,11 +115,7 @@ public class TileManager
         {
             if (collidable == myself) continue;
             Rectangle rme = r;
-            //rme.Width++;
-            //rme.Height++;
             Rectangle rother = collidable.currentBbox;
-            //rother.Width++;
-            //rother.Height++;
             if (rme.Intersects(rother))
             {
                 // System.Diagnostics.Debug.WriteLine(rme.ToString() + " " + rother.ToString());

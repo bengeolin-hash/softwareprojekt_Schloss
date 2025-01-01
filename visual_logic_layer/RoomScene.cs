@@ -99,8 +99,8 @@ namespace Schloss.visual_logic_layer
         {
             Wall w = new Wall();
             Rectangle wr = new Rectangle(left, top, width, height);
-            tileManager.Register(wr, w);
             w.currentBbox = wr;
+            tileManager.Register(w);
         }
 
         public override void Update(GameTime gameTime, SoundManager soundManager)

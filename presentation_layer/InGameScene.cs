@@ -29,7 +29,7 @@ namespace Schloss.visual_logic_layer
      */
     
     
-    public class InGameScene : InputHandler
+    public abstract class InGameScene : InputHandler
     {
         public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
         

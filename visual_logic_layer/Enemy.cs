@@ -93,12 +93,27 @@ public class Enemy : Entity
             framesPerY = 2;
         }
     }
+
+    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
+    {
+        int columns = SpriteSheet.Width / frameWidth;
+        int row = currentFrame / columns;
+        int column = currentFrame % columns;
+        drawDebugBox(worldPosition, spriteBatch);
+        // bereich f�r aktuellen Frame berechnen
+        Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+        spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, Vector2.Zero,
+                        scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+    }
+
     public override void moveBy(int dx, int dy, World world)
     {
         Vector2 p = position;
         p.X += dx;
         p.Y += dy;
         position = p;
+        if (dx != 0) goLeft = dx < 0;
+        currentBbox = getWorldBBox(world);
     }
 
     public override Rectangle getWorldBBox(World world)

@@ -6,7 +6,7 @@ using Schloss.logic_layer;
 
 namespace Schloss;
 
-public class Entity : Collidable
+public abstract class Entity : Collidable
 {
     public EntityType Type { get; set; }         // e g "player" "enemy" "weapon"
     public Texture2D SpriteSheet;
@@ -75,65 +75,33 @@ public class Entity : Collidable
         Rectangle rNew = r; // value copy
         rNew.Offset(dx, dy);
         if (tileManager.checkCollision(rNew, this)) return;
-        moveBy(dx, dy, world);
         if (tileManager.NeedRegister(r, rNew) || (dx == 0 && dy == 0))
         {
             tileManager.Unregister(this);
-            tileManager.Register(rNew, this);
+            moveBy(dx, dy, world);
+            tileManager.Register(this);
         }
-        currentBbox = rNew;
-        System.Diagnostics.Debug.Assert(currentBbox == getWorldBBox(world));
+        else moveBy(dx, dy, world);
+        System.Diagnostics.Debug.Assert(currentBbox == rNew);
     }
 
-    public virtual void moveBy(int dx, int dy, World world) {}
+    public abstract void moveBy(int dx, int dy, World world);
 
-    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
-    {
-        int columns = SpriteSheet.Width / frameWidth;
-        int row = currentFrame / columns;
-        int column = currentFrame % columns;
-
-        // bereich f�r aktuellen Frame berechnen
-        Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-        if (false)
-        {
-            Rectangle r = registeredBbox;
-            Rectangle r2 = currentBbox;
-            r2.Offset(-worldPosition);
-            r.Offset(-worldPosition);
-            spriteBatch.Draw(_pixel, r, Type == EntityType.Enemy ? Color.Red : Color.Green);
-            spriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
-        }
-
-        if (Type == EntityType.Enemy)
-        {
-            spriteBatch.Draw(SpriteSheet,
-                position - worldPosition,
-                sourceRectangle,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                scale,
-                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
-                0f);
-
-        } else if (Type == EntityType.Player)
-        {
-            spriteBatch.Draw(SpriteSheet,
-                position,
-                sourceRectangle,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                scale,
-                goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
-                0f);
-        }
-    }
+    public abstract Rectangle getWorldBBox(World world);
 
     public Rectangle getBoundingBox()
     {
         return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
+    }
+
+    protected void drawDebugBox(Vector2 worldPosition, SpriteBatch spriteBatch)
+    {
+        if (false)
+        {
+            Rectangle r2 = currentBbox;
+            r2.Offset(-worldPosition);
+            spriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
+        }
     }
     
     // check
