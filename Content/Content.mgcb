@@ -674,7 +674,7 @@
 /processorParam:TextureFormat=Color
 /build:temp_ButtonTexture.png
 
-#begin TileTextures/Tile1.png
+#begin Tile1.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -684,9 +684,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile1.png
+/build:Tile1.png
 
-#begin TileTextures/Tile2.png
+#begin Tile2.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -696,9 +696,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile2.png
+/build:Tile2.png
 
-#begin TileTextures/Tile3.png
+#begin Tile3.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -708,9 +708,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile3.png
+/build:Tile3.png
 
-#begin TileTextures/Tile4.png
+#begin Tile4.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -720,9 +720,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile4.png
+/build:Tile4.png
 
-#begin TileTextures/Tile5.png
+#begin Tile5.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -732,9 +732,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile5.png
+/build:Tile5.png
 
-#begin TileTextures/Tile6.png
+#begin Tile6.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -744,9 +744,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile6.png
+/build:Tile6.png
 
-#begin TileTextures/Tile7.png
+#begin Tile7.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -756,9 +756,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile7.png
+/build:Tile7.png
 
-#begin TileTextures/Tile8.png
+#begin Tile8.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -768,9 +768,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile8.png
+/build:Tile8.png
 
-#begin TileTextures/Tile9.png
+#begin Tile9.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -780,7 +780,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:TileTextures/Tile9.png
+/build:Tile9.png
 
 #begin TimerBackgroundNeuErstellt.png
 /importer:TextureImporter
