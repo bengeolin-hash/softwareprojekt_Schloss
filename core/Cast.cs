@@ -1,0 +1,115 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace Schloss;
+
+public class Cast : Item
+{
+    public CastType CastType;
+    public float angle = 0f;
+    public Vector2 position = new Vector2(0, 0);
+    public int _damage;
+    public int _range;
+    public AttackSpeed _attackSpeed;
+    public int _coolDownTime = 3;
+    public bool canCast = true;     // indicates whether the Spell is ready to be cast after the cool down.
+    
+
+    public enum AttackSpeed
+    {
+        Fast, Slow, Medium
+    }
+
+    public Cast(CastType castType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    {
+        CastType = castType;
+        ItemType = ItemType.Cast;
+
+        switch (CastType)
+        {
+            case CastType.None:
+                _damage = 0;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 0;
+                break;
+            case CastType.Fire:
+                _damage = 100;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 300;
+                position = new Vector2(48f, 32f);
+                break;
+            case CastType.Ice:
+                _damage = 5;
+                _attackSpeed = AttackSpeed.Slow;
+                _range = 200;
+                position = new Vector2(80f, 30f);
+                angle = 0.9f;
+                break;
+            case CastType.Ghost:
+                _damage = 10;
+                _attackSpeed = AttackSpeed.Fast;
+                _range = 10;
+                position = new Vector2(25f, 25f); 
+                break;
+        }
+
+        ItemTexture = GetCastTexture(content);
+    }
+
+    public Texture2D GetCastTexture(ContentManager content)
+    {
+        switch (CastType)
+        {
+            case CastType.Fire:
+                return content.Load<Texture2D>("Projektil");
+            case CastType.Ice:
+                return content.Load<Texture2D>("castIce");
+            case CastType.Ghost:
+                return content.Load<Texture2D>("castGhost");
+            default:
+                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+        }
+    }
+    
+    // We might need this later.
+    /*public bool Attack(RoomScene roomScene)
+    {
+        switch (CastType)
+        {
+            case CastType.None:
+                return false;
+            case CastType.Fire:
+                return AttackFire(roomScene);
+            case CastType.Ice:
+                return AttackIce(roomScene);
+            case CastType.Ghost:
+                return AttackGhost();
+        }
+
+        return false;
+    }*/
+    
+    // Reduces the life points and returns the list of enemies that are dead.
+    public int AttackFire(Enemy affectedEnemy)
+    {   
+        Console.WriteLine($"Enemy at {affectedEnemy.position} took {_damage} Fire Damage");
+        affectedEnemy.lifePoints -= _damage;
+        return affectedEnemy.lifePoints;
+
+    }
+
+    public void AttackIce(Enemy affectedEnemy, float duration)
+    {
+        affectedEnemy.Freeze(duration);
+    }
+    
+    public bool AttackGhost()
+    {
+        // erhöht die Krit der Waffe
+        return true;
+    }
+}

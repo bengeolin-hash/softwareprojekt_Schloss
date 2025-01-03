@@ -39,6 +39,18 @@
       <Compile Remove="visual_logic_layer\OptionsMenu.cs" />
       <Compile Remove="Content\TileTextures\**" />
     </ItemGroup>
+    <ItemGroup>
+      <Folder Include="data_layer\" />
+      <Folder Include="logic_layer\" />
+      <Folder Include="presentation_layer\" />
+      <Folder Include="visual_logic_layer\" />
+    </ItemGroup>
+    <ItemGroup>
+      <Content Include="all_files\.idea\encodings.xml" />
+      <Content Include="all_files\.idea\indexLayout.xml" />
+      <Content Include="all_files\.idea\projectSettingsUpdater.xml" />
+      <Content Include="all_files\.idea\workspace.xml" />
+    </ItemGroup>
     <Target Name="RestoreDotnetTools" BeforeTargets="Restore">
         <Message Text="Restoring dotnet tools" Importance="High" />
         <Exec Command="dotnet tool restore" />

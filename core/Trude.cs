@@ -1,0 +1,665 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+
+
+namespace Schloss;
+
+public class Trude : CollidingObject
+{
+    
+    /*
+     Öffentliche Funktionen/Methoden:
+     (1) (void) 'ToggleIfTrudeIsWherePlayerIs()' schaltet Trude in dem Raum, in dem die Spielfirur sich befindet an oder aus.
+     (2) (void) 'SetLifepoints(int points)' der eingegebene int-Wert wird mit Trudes Leben verrechnet: 50 = +50 Leben; -440 = -440 Leben.
+     (3) (Vector2) 'GetPosition()' gibt trudes Position zurück als 'Vector2'
+     (4) (void) 'Revive()' belebt Trude wieder aus dem K.O. Zustand
+     (5) (bool) 'CheckTrudeKO()' gibt TRUE zurück, wenn Trude KO ist
+     (6) (void) 'GetTrudeInRoom()' Trude in den Raum lassen
+     (7) (void) 'KickTrudeOutOfRoom()' Trude aus dem Raum entfernen
+     (8) (bool) 'CheckIfTrudeIsInSameRoom()' Gibt TRUE zurück, wenn Trude im gleichen Raum ist
+     Öffentliche Variablen:
+     (4) maxLifePoints (int) 
+     (5) lifePoints (int)
+     */
+    
+    // Verschiedenes:
+    public EntityType Type { get; set; }
+    private GraphicsDeviceManager _graphics;
+    private Player _player;
+    private StatisticsScene _statisticsScene;
+    private ContentManager _content;
+
+    // Variablen für Trudes generelles Handling:
+    private bool _isWherePlayerIs = false;
+    private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
+    private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
+    private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
+
+    // Leben von Trude (öffentlich zugreifbar):
+    public int maxLifePoints = 500;
+    public int lifePoints = 500;
+    
+    // Für Lebensanzeige:
+    private Texture2D _whitePixel;
+    public SpriteFont _font;
+    
+    // Variablen für Tudes SpriteSheets:
+    private Texture2D _spriteSheetStanding;
+    private Texture2D _spriteSheetWalking;
+    private Texture2D _spriteSheetKO;
+    private Texture2D _spriteSheetAttacking;
+    private int _frameWidth;
+    private int _frameHeight;
+    private int _currentFrame; // Aktueller Frame
+    private double _timeCounter; // Zeit bis zum Wechsel des Frames
+    private double _frameRate = 0.5; // Sekunden pro Frame
+    private int _totalFrames; // Gesamtzahl der Frames im Sprite Sheet
+    private bool _goLeft = false; // Flip sprite if true
+    private const int _scaleTrude = 10; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
+    
+    // Variablen für Trudes Attacks:
+    private float _attackRadiusCurrent = 1;
+    private float _attackRadiusMax = 50;
+    private float _attackRotation = 0f;
+    private double _attackLoadTime = 1.5;
+    private int _attackDamage = 25;
+    private Texture2D _attackCircleTextureLoading;
+    private Texture2D _attackCircleTexturePreview;
+    private float _distanceToPlayer;
+    
+    // Variablen für Trudes HEALING:
+    private int _healingAmount = 300;
+    private double _healingLoadTime = 4.3;
+    private bool _healingInProgress = false;
+    private float _currentHealingBalkenWidth = 0;
+    
+    // Trude K.O.
+    private float _trudeKOTime = 15f;
+    private float _trudeKOTimeCountingDown = 15f;
+    
+    // Die States in denen sich Trude befinden kann:
+    private enum TrudeState
+    {
+        STANDING,
+        WALKING,
+        CHASINGPLAYER,
+        KO,
+        ATTACKING,
+        HEALING,
+        ISNOTWHEREPLAYERIS
+    };
+    private TrudeState _trudeState;
+    
+    private Vector2 _position;
+    private Vector2 _walkingtowards; // Zu diesem Punkt ist Trude gerade unterwegs.
+    private Vector2 _direction; // In diese Richtung ist Trude aktuell unterwegs.
+
+    private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+    
+    protected const int RectangleSize = 50;
+    
+    // Für das Auslesen der einzelnen Bilder aus dem Sprite
+    protected int frameColumns;
+    protected int frameRows;
+    
+    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, Player player, StatisticsScene statisticsScene)
+    {
+        _content = content;
+        _graphics = graphics;
+        _player = player;
+        _statisticsScene = statisticsScene;
+        
+        this.frameColumns = frameColumns;
+        this.frameRows = frameRows;
+        
+        _trudeState = TrudeState.STANDING;
+        
+        Type = EntityType.Trude;
+        // Trudes Bilder:
+        _spriteSheetStanding = _content.Load<Texture2D>("trudeSprites_standing");
+        _spriteSheetWalking = _content.Load<Texture2D>("trudeSprites_walking");
+        _spriteSheetKO = _content.Load<Texture2D>("trudeSprites_KO");
+        _spriteSheetAttacking = _content.Load<Texture2D>("trudeSprites_attacking");
+        
+        // Attacking Bildmaterial:
+        _attackCircleTextureLoading = MathUtils.CreateCircle(1, Color.Red, graphics.GraphicsDevice);
+        _attackCircleTexturePreview = MathUtils.CreateCircle(1, Color.Snow, graphics.GraphicsDevice);
+        // Weißes Pixel erstellen für Lebensbalken und Balken hinter Trudes K.O.-Timer:
+        _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _whitePixel.SetData(new[] { Color.White });
+        // Schrift für Text laden:
+        _font = _content.Load<SpriteFont>("Font");
+
+        _position = new Vector2(_graphics.PreferredBackBufferWidth / (float)2 - RectangleSize / (float)2,
+            _graphics.PreferredBackBufferHeight / (float)2 - RectangleSize / (float)2);
+        _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
+        _runtimeAction = 0;
+
+        _random = new Random();
+        
+        Initialize();
+    }
+
+    protected void Initialize()
+    {
+        _frameWidth = _spriteSheetStanding.Width / frameColumns;
+        _frameHeight = _spriteSheetStanding.Height / frameRows;
+        _totalFrames = frameColumns * frameRows;
+    }
+
+    public void SetLifepoints(int points)
+    {
+        /*
+         Verrechnet Trudes Lebenspunkte mit dem eingegebenen Wert.
+         -50 zieht 50 Punkte ab
+         80 addiert 80 Punkte hinzu
+         */
+        
+        // Falls ein Überlauf stattfinden sollte, wird stattdessen nur das Maximum erreicht.
+        if ((lifePoints + points) >= maxLifePoints)
+        {
+            lifePoints = maxLifePoints;
+        } else if ((lifePoints + points) <= 0)
+        {
+            lifePoints = 0;
+        } else
+        {
+            lifePoints += points;
+        }
+    }
+    
+    public void Update(GameTime gameTime, World world)
+    {
+        if (_isWherePlayerIs)
+        {
+            // Wenn Leben aufgebraucht, dann in den K.O Stand setzen:
+            if (lifePoints <= 0)
+            {
+                _trudeState = TrudeState.KO;
+            }
+            else
+            {
+                /*
+                 Trudes mögliche States:
+                    (1) Standing = Trude steht an der Stelle, an der sie sich als letztes befunden hat.
+                    Walking:
+                        (2) Möglichkeit 1: Trude läuft zu einem zufälligen Punkt im Raum.
+                        (3) Möglichkeit 2: Trude läuft zur Position der Spielfigur.
+                    K.O. = Trude ist eine Zeit lang K.O.
+                    Attacking:
+                        (4) Möglichkeit 1: Trude lädt einen Schlag auf und schlägt dann zu.
+                        (...) Möglichkeit 2: ... (weitere Möglichkeiten folgen)
+                 */
+                
+                // Wenn Trude gerade im Modus ist, dass sie die Entfernung ignoriert und einfach angreift, dann geht sie nicht in WALKING über, sollte man sich enfernen:
+                if (_attackingAndIgnoringDistance)
+                {
+                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = dire.Length();
+                    if (lifePoints <= (maxLifePoints / 3))
+                    {
+                        _trudeState = TrudeState.HEALING;
+                    } else if (_distanceToPlayer < 10)
+                    {
+                        _trudeState = TrudeState.ATTACKING;
+                    } else {
+                        _trudeState = TrudeState.CHASINGPLAYER;
+                    }
+                } else {
+                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = dire.Length();
+                    if (lifePoints <= (maxLifePoints / 3))
+                    {
+                        _trudeState = TrudeState.HEALING;
+                    } else if (_distanceToPlayer < 10)
+                    {
+                        _trudeState = TrudeState.ATTACKING;
+                    } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
+                    {
+                        _trudeState = TrudeState.CHASINGPLAYER;
+                        _attackRadiusCurrent = 1;
+                    } else if (_trudeState != TrudeState.ATTACKING)
+                    {
+                        _trudeState = TrudeState.WALKING;
+                    }
+                }
+            }
+            
+            switch (_trudeState)
+            {
+                case TrudeState.STANDING:
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                         // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+                case TrudeState.CHASINGPLAYER:
+                    _trudeWalkingSpeed = 2f;
+                    _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+                    // Ziel korrigieren, wenn eine gewisse Zeit vergangen ist:
+                    if (_runtimeAction >= 0.25)
+                    {
+                        _walkingtowards = new Vector2(_player.position.X, _player.position.Y);
+                        _runtimeAction = 0.0;
+                    }
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _player.position.X, _player.position.Y);
+                    _distanceToPlayer = _direction.Length();
+                    if (_distanceToPlayer > 0) _direction.Normalize();
+
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                    _trudeWalkingSpeed = 1f;
+                    break;
+                case TrudeState.WALKING:
+                    _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+                    // Neues Ziel wählen, wenn eine gewisse Zeit vergangen ist:
+                    if (_runtimeAction >= 5.0)
+                    {
+                        // Random x, y für den Punkt zu dem Trude als nächstes läuft...
+                        // TODO: Auf die aktuelle Raumgröße anpassen! Wo kriegen wir die Informationen her.
+                        _walkingtowards = new Vector2(_random.Next(0, 800) - world.position.X, _random.Next(0, 600) - world.position.Y);
+                        _runtimeAction = 0.0;
+                    }
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    float distance = _direction.Length();
+                    if (distance > 0) _direction.Normalize();
+                    _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+                case TrudeState.KO:
+                    // Nach gewissen Sekunden wird Trude wiederbelebt:
+                    _trudeKOTimeCountingDown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                    // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
+                    if (_trudeKOTimeCountingDown <= 0)
+                    {
+                        lifePoints = maxLifePoints;
+                        _trudeKOTimeCountingDown = _trudeKOTime;
+                        _attackingAndIgnoringDistance = false;
+                    }
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+                case TrudeState.ATTACKING:
+                    // Trude greift an:
+                    _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_runtimeAction < _attackLoadTime)
+                    {
+                        // Schlag aufladen:
+                        _attackRadiusCurrent += 1.25f;
+                        _attackRotation += 1.0f;
+                    } else
+                    {
+                        // Schlag ausführen
+                        Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                            _player.position.X, _player.position.Y);
+                        _distanceToPlayer = dire.Length();
+                        // Schaden an Player anrichten, wenn Player zu nah
+                        if (_distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
+                        // Statistics Schaden erlitten erhöhen:
+                        _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
+                        _attackRadiusCurrent = 1;
+                        _attackRadiusCurrent = 0;
+                        _runtimeAction = 0.0;
+                        _trudeState = TrudeState.STANDING;
+                    }
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+                case TrudeState.HEALING:
+                    if (!_healingInProgress)
+                    {
+                        // Trude läuft (zufällig) in eine der 4 Ecken, in der sie sich dann heilen wird:
+                        int cornerToHealIn = _random.Next(1, 4);
+                        if(cornerToHealIn == 1)
+                        {
+                            _walkingtowards = new Vector2(0 - world.position.X, 0 - world.position.Y);
+                        } else if (cornerToHealIn == 2)
+                        {
+                            _walkingtowards = new Vector2(800 - world.position.X, 0 - world.position.Y);
+                        } else if (cornerToHealIn == 3)
+                        {
+                            _walkingtowards = new Vector2(0 - world.position.X, 600 - world.position.Y);
+                        } else
+                        {
+                            _walkingtowards = new Vector2(800 - world.position.X, 600 - world.position.Y);
+                        }
+
+                        _healingInProgress = true; // Das Heilen findet bereits statt - das Suchen der Ecke wird derweil nicht mehr gestartet.
+                    }
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    float distanceToHealspot = _direction.Length();
+                    if (distanceToHealspot > 0) _direction.Normalize();
+                    
+                    // Trude läuft zum Healing Spot, wenn sie noch weit weg ist ODER sie startet das Heilen:
+                    if (distanceToHealspot > 30)
+                    {
+                        _trudeWalkingSpeed = 5f;
+                        _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                        _trudeWalkingSpeed = 1f;
+                    }
+                    else
+                    {
+                        _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+                        if (_runtimeAction < _healingLoadTime)
+                        {
+                            // Heilung aufladen:
+                            _currentHealingBalkenWidth += 0.85f;
+                        } else {
+                            // Heilen:
+                            lifePoints += _healingAmount;
+                            _currentHealingBalkenWidth = 0;
+                            _healingInProgress = false;
+                            _runtimeAction = 0.0;
+                            _trudeState = TrudeState.CHASINGPLAYER;
+                        }
+                    }
+                    
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+            }
+        }
+        else
+        {
+            _trudeState = TrudeState.STANDING;
+            // Trudes K.O. Timer soll auch laufen, wenn Trude nicht im Raum ist:
+            {
+                // Nach gewissen Sekunden wird Trude wiederbelebt:
+                _trudeKOTimeCountingDown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
+                if (_trudeKOTimeCountingDown <= 0)
+                {
+                    lifePoints = maxLifePoints;
+                    _trudeKOTimeCountingDown = _trudeKOTime;
+                    _attackingAndIgnoringDistance = false;
+                    _trudeState = TrudeState.WALKING; // Trude läuft wieder
+                    _isWherePlayerIs = true; // Trude in den Raum holen
+                }
+            }
+        }
+    }
+
+    public void Revive()
+    {
+        lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
+        _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
+        _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
+        _attackingAndIgnoringDistance = false;
+        _currentHealingBalkenWidth = 0.0f;
+        _trudeState = TrudeState.WALKING;
+    }
+
+    public bool CheckIfTrudeIsInSameRoom()
+    {
+        return _isWherePlayerIs;
+    }
+
+    public void GetTrudeInRoom()
+    {
+        _isWherePlayerIs = true;
+    }
+
+    public void KickTrudeOutOfRoom()
+    {
+        _isWherePlayerIs = false;
+    }
+    
+    public bool CheckTrudeKO()
+    {
+        if (_trudeState == TrudeState.KO)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+    {
+        if (_isWherePlayerIs)
+        {
+            int columns = _spriteSheetStanding.Width / _frameWidth;
+            int row = _currentFrame / columns;
+            int column = _currentFrame % columns;
+
+            // Bereich für aktuellen Frame berechnen:
+            Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
+
+            // Trude: Hintergrundbalken (grau)
+            Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, 200, 20);
+            spriteBatch.Draw(_whitePixel, backgroundRectTrude, Color.Gray);
+            // Trude: Lebensbalken (rot)
+            int lifeBarWidthTrude = (int)(200 * ((float)lifePoints / maxLifePoints)); // Breite basierend auf Lebenspunkten
+            Rectangle lifeBarRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, lifeBarWidthTrude, 20);
+            spriteBatch.Draw(_whitePixel, lifeBarRectTrude, Color.Red);
+            // Trude: Lebensbalken Text
+            spriteBatch.DrawString(_font, $"{lifePoints}/{maxLifePoints}", new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 20), Color.White);
+
+            
+            switch (_trudeState)
+            {
+                case TrudeState.STANDING:
+                    spriteBatch.Draw(_spriteSheetStanding,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.White,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // WEIßE Linie zur Spielfigur malen, wenn STANDING:
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_player.position.X, _player.position.Y), Color.White, 2);
+                    break;
+                case TrudeState.WALKING:
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.White,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // GRÜNE Linie zum aktullen Ziel malen, wenn WALKING:
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X, _walkingtowards.Y - worldPosition.Y), Color.Green, 2);
+                    break;
+                case TrudeState.CHASINGPLAYER:
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.Red,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // ROTE Linie zum aktullen Ziel (Spielfigur) malen, wenn CHASINGPLAYER:
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X, _walkingtowards.Y), Color.Red, 4);
+                    break;
+                case TrudeState.KO:
+                    spriteBatch.Draw(_spriteSheetKO,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.White,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // Hintergrundbalken für die K.O.-Zeit malen:
+                    Rectangle koBarRectangle = new Rectangle((int)(_position.X - worldPosition.X), (int)(_position.Y - worldPosition.Y - 48), 150, 20);
+                    spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
+                    // Countdown für die K.O.-Zeit schreiben:
+                    spriteBatch.DrawString(_font, ($"K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)} Sekunden"), new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 48), Color.Black);
+                    break;
+                case TrudeState.ATTACKING:
+                    spriteBatch.Draw(_spriteSheetAttacking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.White,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    spriteBatch.Draw(_attackCircleTexturePreview, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(255, 255, 255, 25), _attackRotation, new Vector2(_attackCircleTexturePreview.Width / 2f , _attackCircleTexturePreview.Height / 2f),
+                        (1f), SpriteEffects.None, 0f);
+                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), _attackRotation, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f),
+                        (1f * _attackRadiusCurrent), SpriteEffects.None, 0f);
+                    break;
+                case TrudeState.HEALING:
+                    spriteBatch.Draw(_spriteSheetWalking,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.LightGreen,
+                        0f,
+                        Vector2.Zero,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // Castbar Heilzauber
+                    Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, (int)_currentHealingBalkenWidth, 40);
+                    spriteBatch.Draw(_whitePixel, HealingRectangke, Color.Green);
+                    break;
+            }
+        }
+        else
+        {
+            // Trude is not here...
+            // But we draw her K.O.-Time:
+            // Hintergrundbalken für die K.O.-Zeit malen:
+            Rectangle koBarRectangle = new Rectangle(0, 0, 150, 20);
+            spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
+            // Countdown für die K.O.-Zeit schreiben:
+            spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)}s"), new Vector2(0, 0), Color.Black);
+        }
+    }
+
+    public Rectangle GetBoundingBox()
+    {
+        return new Rectangle((int) _position.X, (int) _position.Y, _frameWidth * _scaleTrude, _frameHeight * _scaleTrude);
+    }
+
+    public Vector2 GetPosition()
+    {
+        return _position;
+    }
+
+    public void SetToAttackMode()
+    {
+        _attackingAndIgnoringDistance = true;
+        _trudeState = TrudeState.CHASINGPLAYER;
+        _isWherePlayerIs = true;
+    }
+    
+    private void DrawLine(SpriteBatch spriteBatch, Vector2 start, Vector2 end, Color color, float thickness)
+    {
+        // Berechne die Länge und den Winkel der Linie
+        float length = Vector2.Distance(start, end);
+        float angle = (float)Math.Atan2(end.Y - start.Y, end.X - start.X);
+
+        // Erstelle eine Textur für die Linie
+        Texture2D lineTexture = CreateLineTexture(_graphics.GraphicsDevice, thickness);
+
+        // Zeichne die Linie
+        spriteBatch.Draw(lineTexture, start, null, color, angle, Vector2.Zero, new Vector2(length / lineTexture.Width, 1), SpriteEffects.None, 0);
+    }
+
+    public void ToggleIfTrudeIsWherePlayerIs()
+    {
+        /*
+         This function toggles on or off if Trude is where the player is located.
+         */
+        
+        if (_isWherePlayerIs) _isWherePlayerIs = false; else _isWherePlayerIs = true;
+    }
+    
+    private Texture2D CreateLineTexture(GraphicsDevice graphics, float thickness)
+    {
+        // Erstelle eine Textur für die Linie
+        Texture2D texture = new Texture2D(graphics, 1, 1);
+        Color[] data = new Color[1];
+        data[0] = Color.White; // Farbe der Linie
+        texture.SetData(data);
+
+        return texture;
+    }
+}
