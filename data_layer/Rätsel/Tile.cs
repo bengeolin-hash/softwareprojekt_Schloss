@@ -40,7 +40,7 @@ public class PuzzleTile
     public float PositionRotation;
     public Vector2 RotationOrigin;
     
-    public int Scaling = 1;
+    public float Scaling = 1;
     private Random _random = new Random();
     private ContentManager _content;
 
