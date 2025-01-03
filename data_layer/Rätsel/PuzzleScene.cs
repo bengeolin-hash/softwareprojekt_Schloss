@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -28,16 +29,20 @@ public class PuzzleScene
         _graphics = graphics;
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
         
-        Console.WriteLine($"items in tiles {_tiles.Count} is ");
+        // Valid Tiles excluding None
+        Array tileIds = Enum.GetValues(typeof(TileId));
+        List<TileId> validTileIds = tileIds.Cast<TileId>().Where(id => id != TileId.None).ToList();
         
+        
+        // creating n many instances of tiles, with random positions and IDs. 
         for (int i = 0; i < _numberOfTilesInPuzzle; i++)
         {
-            var tile = new PuzzleTile(content, TileId.Tile1, false); // Create a new tile
+            var tile = new PuzzleTile(content, TileId.Tile5, false); // Create a new tile
             GetPuzzlePosition(tile); 
-            CreateRandomPuzzleTile(tile);
+            CreateRandomPuzzleTile(tile, validTileIds);
             _tiles.Add(tile);
+            Console.WriteLine($"Initialized Tile {i}: ID={tile.TileId}, Position={tile.PositionScreen}");
         }
-        Console.WriteLine($"items in tiles {_tiles.Count} is ");
     }
 
     // Sets the postion of a tile to a random position on the screen.
@@ -52,12 +57,11 @@ public class PuzzleScene
         tile.PositionScreen = new Vector2(x, y);
     }
     
-    public void CreateRandomPuzzleTile(PuzzleTile tile)
+    public void CreateRandomPuzzleTile(PuzzleTile tile, List<TileId> validTileIds)
     {
         // Randomize ID
-        Array tileIds = Enum.GetValues(typeof(TileId));
-        TileId randomTileId = (TileId)tileIds.GetValue(_random.Next(tileIds.Length));
-        tile.TileId = randomTileId;
+        tile.TileId = validTileIds[_random.Next(validTileIds.Count)];
+        tile.LoadTexture();
 
         // Randomize Rotation
         

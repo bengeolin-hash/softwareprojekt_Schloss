@@ -35,51 +35,21 @@ public class PuzzleTile
     public float HeightTile;
     public float WidthTile;
     public bool IsMoveable;     //unterscheidet zwischen Beispiel Reihe und Player Reihe
-    public TileId TileId;         // Jedes Design hat einen id jeweils. Für die Kontrolle später wichtig.
-    public Vector2 PositionScreen;
+    public TileId TileId { get; set; }         // Jedes Design hat einen id jeweils. Für die Kontrolle später wichtig.
+    public Vector2 PositionScreen { get; set; }
     public float PositionRotation;
     public Vector2 RotationOrigin;
     
     public int Scaling = 1;
     private Random _random = new Random();
+    private ContentManager _content;
 
     public PuzzleTile(ContentManager content, TileId tileId, bool isMoveable)
     {
+        _content = content;
         IsMoveable = isMoveable;
         TileId = tileId;
-        PositionScreen = new Vector2(250,250);
-        PositionRotation = MathHelper.ToRadians(0);
-        
-        switch (tileId)
-        {
-            case TileId.Tile1:
-                _tileTexture = content.Load<Texture2D>("Tile1");
-                break;
-            case TileId.Tile2:
-                _tileTexture = content.Load<Texture2D>("Tile2");
-                break;
-            case TileId.Tile3:
-                _tileTexture = content.Load<Texture2D>("Tile3");
-                break;
-            case TileId.Tile4:
-                _tileTexture = content.Load<Texture2D>("Tile4");
-                break;
-            case TileId.Tile5:
-                _tileTexture = content.Load<Texture2D>("Tile5");
-                break;
-            case TileId.Tile6:
-                _tileTexture = content.Load<Texture2D>("Tile6");
-                break;
-            case TileId.Tile7:
-                _tileTexture = content.Load<Texture2D>("Tile7");
-                break;
-            case TileId.Tile8:
-                _tileTexture = content.Load<Texture2D>("Tile8");
-                break;
-            case TileId.Tile9:
-                _tileTexture = content.Load<Texture2D>("Tile9");
-                break;
-        }
+        LoadTexture();
         
         HeightTile= _tileTexture.Height;
         WidthTile = _tileTexture.Width;
@@ -95,8 +65,40 @@ public class PuzzleTile
     { 
         spriteBatch.Draw(_tileTexture, PositionScreen, null, Color.White, PositionRotation, RotationOrigin, Scaling, SpriteEffects.None, 0);
     }
-    
-    
+
+    public void LoadTexture()
+    {
+        switch (TileId)
+        {
+            case TileId.Tile1:
+                _tileTexture = _content.Load<Texture2D>("Tile1");
+                break;
+            case TileId.Tile2:
+                _tileTexture = _content.Load<Texture2D>("Tile2");
+                break;
+            case TileId.Tile3:
+                _tileTexture = _content.Load<Texture2D>("Tile3");
+                break;
+            case TileId.Tile4:
+                _tileTexture = _content.Load<Texture2D>("Tile4");
+                break;
+            case TileId.Tile5:
+                _tileTexture = _content.Load<Texture2D>("Tile5");
+                break;
+            case TileId.Tile6:
+                _tileTexture = _content.Load<Texture2D>("Tile6");
+                break;
+            case TileId.Tile7:
+                _tileTexture = _content.Load<Texture2D>("Tile7");
+                break;
+            case TileId.Tile8:
+                _tileTexture = _content.Load<Texture2D>("Tile8");
+                break;
+            case TileId.Tile9:
+                _tileTexture = _content.Load<Texture2D>("Tile9");
+                break;
+        }
+    }
     public void DrawList(SpriteBatch spriteBatch, List<PuzzleTile> list)
     {
         // Draws the list. 
