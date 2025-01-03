@@ -15,13 +15,14 @@ public class PuzzleScene
     private ContentManager _content;
     
     private Texture2D _puzzleBackgroundTexture;
+    private Texture2D _bannerTexture;
     //private float _stretchBackgroundBy = 1;
 
     private List<TileId> _validTileIds;
     private List<PuzzleTile> _exampleTiles = new List<PuzzleTile>();
     private List<PuzzleTile> _playerTiles = new List<PuzzleTile>();
     private int _numberOfTilesInPuzzle = 12;
-    private bool PuzzleIsSolved = false;
+    private bool _puzzleIsSolved = false;
     
     //Screen Variables
     private float _exampleTilePosition;
@@ -39,16 +40,28 @@ public class PuzzleScene
     private int _lineThickness = 3;
     private Color _glowColor = Color.Yellow;
     
+    // Timer
+    private float _timeRemaining;
+    private bool _isGameOver;
+    private const float _maxTime = 60f;
+    private SpriteFont _font;
+    
     public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
-        _graphics = graphics;
-        _content = content;
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
+        _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _font = content.Load<SpriteFont>("font");
+        
+        _content = content;
+        _graphics = graphics;
         _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
         _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _glowTexture.SetData(new[] { Color.Yellow });       // Create a yellow glow around the selected tiles.
         
+        // Timer
+        _timeRemaining = _maxTime;
+        _isGameOver = false;
 
         // Valid Tiles excluding None
         Array tileIds = Enum.GetValues(typeof(TileId));
@@ -166,6 +179,23 @@ public class PuzzleScene
             spriteBatch.Draw(_glowTexture, glowRectangle, Color.Yellow * 0.5f); // Semi-transparent yellow
         }
         
+        // Draw Timer
+        Vector2 bannerPosition = new Vector2(325, 10);
+        spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
+
+        if (_timeRemaining > 0)
+        {
+            string timerText = ($"Timer: {Math.Ceiling(_timeRemaining)} Sekunden");
+            spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
+
+        }
+        else
+        {
+            string timerText = ($"Zeit ist abgelaufen");
+            spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
+
+        }
+        
     }
     
     private void DrawRectangleFrame(SpriteBatch spriteBatch, Rectangle rectangle, int thickness, Color color)
@@ -183,7 +213,18 @@ public class PuzzleScene
     public void Update(GameTime gameTime)
     {
         // Stops updating if the puzzle is complete.
-        if (PuzzleIsSolved) return;
+        if (_puzzleIsSolved || _isGameOver) return;
+        
+        // Decrement timer
+        _timeRemaining -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+        
+        // Check if timer has run out
+        if (_timeRemaining <= 0)
+        {
+            _isGameOver = true;
+            Console.WriteLine("Game Over");
+            return;
+        }
         
         KeyboardState currentKeyboardState = Keyboard.GetState();
         
@@ -209,7 +250,7 @@ public class PuzzleScene
 
         if (Check())
         {
-            PuzzleIsSolved = true;
+            _puzzleIsSolved = true;
             Console.Write("You have finished the puzzle successfully");
         }
         
@@ -223,7 +264,7 @@ public class PuzzleScene
             (_playerTiles[_selectedTileIndex], _playerTiles[_selectedTileIndex - 1]) = 
                 (_playerTiles[_selectedTileIndex - 1], _playerTiles[_selectedTileIndex]);
             
-            // Update the selection index to the swapped tile
+            // Update the selection index to the swapped tile - this makes so the swapped tile stays selected. But we don't want that. 
             //_selectedTileIndex--;
             
             //Update Player Position after Swap
