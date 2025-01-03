@@ -32,7 +32,6 @@ public class PuzzleTile
     private Texture2D _tileTexture;
     public float HeightTile;
     public float WidthTile;
-    public bool IsMoveable;     //unterscheidet zwischen Beispiel Reihe und Player Reihe
     public TileId TileId { get; set; }         // Jedes Design hat einen id jeweils. Für die Kontrolle später wichtig.
     public Vector2 PositionScreen { get; set; }
     public float PositionRotation;
@@ -41,10 +40,9 @@ public class PuzzleTile
     public float Scaling = 1;
     private ContentManager _content;
 
-    public PuzzleTile(ContentManager content, TileId tileId, bool isMoveable)
+    public PuzzleTile(ContentManager content, TileId tileId)
     {
         _content = content;
-        IsMoveable = isMoveable;
         TileId = tileId;
         LoadTexture();
         

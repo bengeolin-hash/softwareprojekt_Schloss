@@ -216,7 +216,7 @@ namespace Schloss
                     _gameOverScene.Update();
                     break;
                 case Scenes.PUZZLE:
-                    _puzzleScene.Update();
+                    _puzzleScene.Update(gameTime);
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
