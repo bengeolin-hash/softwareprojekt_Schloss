@@ -1,6 +1,4 @@
-﻿// using Microsoft.Xna.Framework;
-
-using System;
+﻿//using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -41,7 +39,6 @@ public class PuzzleTile
     public Vector2 RotationOrigin;
     
     public float Scaling = 1;
-    private Random _random = new Random();
     private ContentManager _content;
 
     public PuzzleTile(ContentManager content, TileId tileId, bool isMoveable)
