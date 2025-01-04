@@ -86,7 +86,7 @@ namespace Schloss
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
-            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene);
+            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
             
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);

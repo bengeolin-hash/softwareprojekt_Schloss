@@ -13,6 +13,8 @@ public class PuzzleScene
 {
     private GraphicsDeviceManager _graphics;
     private ContentManager _content;
+    private StatisticsScene _statistics;
+    private Game1 _game;
     
     private Texture2D _puzzleBackgroundTexture;
     private Texture2D _bannerTexture;
@@ -47,18 +49,23 @@ public class PuzzleScene
     private const float _maxTime = 45f;
     private SpriteFont _font;
     
-    public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+    public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, StatisticsScene statistics, Game1 game)
     {
+        _content = content;
+        _graphics = graphics;
+        _statistics = statistics;
+        _game = game;
+        
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
         _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _font = content.Load<SpriteFont>("font");
-        
-        _content = content;
-        _graphics = graphics;
         _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
         _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _glowTexture.SetData(new[] { Color.Yellow });       // Create a yellow glow around the selected tiles.
+        
+        //var previousActiveScene = activeScene;
+        //Console.Write("previous scene:" + previousActiveScene.activeScene);
         
         // Timer
         _timeRemaining = _maxTime;
@@ -239,7 +246,7 @@ public class PuzzleScene
         if (_timeRemaining <= 0)
         {
             _isGameOver = true;
-            Console.WriteLine("Game Over");
+            _game.GameOver();
             return;
         }
         
@@ -268,9 +275,10 @@ public class PuzzleScene
         if (Check())
         {
             _puzzleIsSolved = true;
+            // update statistics
+            _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.RaetselDone);
             Console.Write("You have finished the puzzle successfully");
         }
-        
     }
 
     private void SwapWithNeighbor()
