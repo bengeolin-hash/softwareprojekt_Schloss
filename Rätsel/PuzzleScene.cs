@@ -15,6 +15,7 @@ public class PuzzleScene
     private ContentManager _content;
     private StatisticsScene _statistics;
     private Game1 _game;
+    private ScenesClass _activeScene = null;
     
     private Texture2D _puzzleBackgroundTexture;
     private Texture2D _bannerTexture;
@@ -55,6 +56,7 @@ public class PuzzleScene
         _graphics = graphics;
         _statistics = statistics;
         _game = game;
+        _activeScene = activeScene;
         
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
         _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");

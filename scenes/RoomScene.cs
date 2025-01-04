@@ -46,14 +46,21 @@ namespace Schloss
         private bool attacking = false;
 
         private StatisticsScene _statistics;
+        private PuzzleScene _puzzle;
+        private ScenesClass _activeScene;
+        
+        public bool triggerPuzzle = false;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, PuzzleScene puzzleScene, ScenesClass activeScene)
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _game = game;
             _content = content;
             _inventory = inventory;
             _statistics = statisticsScene;
+            _puzzle = puzzleScene;
+            _activeScene = activeScene;
+            
             EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));
@@ -233,8 +240,18 @@ namespace Schloss
                 }
             }
 
+            if (countdownTime <= 0)
+            {
+                triggerPuzzle = true;
+            }
         }
-
+        
+        // getter for countdown time. Used to trigger puzzle scene in the game class.
+        public double GetCountDownTime()
+        {
+            return countdownTime;
+        }
+        
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
         {
             List<Enemy> enemiesInRange = new List<Enemy>();

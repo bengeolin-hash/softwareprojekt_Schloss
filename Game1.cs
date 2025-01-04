@@ -91,7 +91,7 @@ namespace Schloss
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _puzzleScene, _activeScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
             
@@ -167,7 +167,7 @@ namespace Schloss
                 if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
                 {
                     _inGameScene.Reset();
-                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
+                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _puzzleScene, _activeScene);
                 }
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
@@ -226,6 +226,12 @@ namespace Schloss
             // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
 
             if (Keyboard.GetState().IsKeyDown(Keys.R))
+            {
+                _activeScene.activeScene = Scenes.PUZZLE;
+            }
+
+            // Trigger puzzles if the timer in room scene ends.
+            if (_roomScene.triggerPuzzle)
             {
                 _activeScene.activeScene = Scenes.PUZZLE;
             }
@@ -317,6 +323,9 @@ namespace Schloss
                 }
                 else
                 {
+                    // trigger puzzle if the timer runs out
+                    _activeScene.activeScene = Scenes.PUZZLE;
+                    
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
