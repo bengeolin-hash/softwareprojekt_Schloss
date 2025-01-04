@@ -25,7 +25,7 @@ public class PuzzleScene
     private List<PuzzleTile> _exampleTiles = new List<PuzzleTile>();
     private List<PuzzleTile> _playerTiles = new List<PuzzleTile>();
     private int _numberOfTilesInPuzzle = 12;
-    private bool _puzzleIsSolved = false;
+    public bool _puzzleIsSolved = false;
     
     //Screen Variables
     private float _exampleTilePosition;

@@ -46,20 +46,15 @@ namespace Schloss
         private bool attacking = false;
 
         private StatisticsScene _statistics;
-        private PuzzleScene _puzzle;
-        private ScenesClass _activeScene;
-        
-        public bool triggerPuzzle = false;
 
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, PuzzleScene puzzleScene, ScenesClass activeScene)
+
+        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _game = game;
             _content = content;
             _inventory = inventory;
             _statistics = statisticsScene;
-            _puzzle = puzzleScene;
-            _activeScene = activeScene;
             
             EnemysAreAllDead = false;
             _allItems = new List<Item>();
@@ -238,11 +233,6 @@ namespace Schloss
                 {
                     _activeExplosions.RemoveAt(i);
                 }
-            }
-
-            if (countdownTime <= 0)
-            {
-                triggerPuzzle = true;
             }
         }
         
