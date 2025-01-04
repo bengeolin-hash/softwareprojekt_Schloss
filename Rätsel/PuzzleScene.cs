@@ -30,6 +30,7 @@ public class PuzzleScene
     private Random _random = new Random();
     private int _screenWidth;
     private int _screenHeight;
+    private float _padding = 10f;
     
     // Input Handling
     private int _selectedTileIndex;
@@ -43,7 +44,7 @@ public class PuzzleScene
     // Timer
     private float _timeRemaining;
     private bool _isGameOver;
-    private const float _maxTime = 60f;
+    private const float _maxTime = 45f;
     private SpriteFont _font;
     
     public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
@@ -67,19 +68,23 @@ public class PuzzleScene
         Array tileIds = Enum.GetValues(typeof(TileId));
         _validTileIds = tileIds.Cast<TileId>().Where(id => id != TileId.None).ToList();
         
-        _exampleTilePosition = _screenHeight / 2f - 50;
-        _playerTilePosition = _screenHeight / 2f + 50;
+        // position of both rows on the  y-axis
+        _exampleTilePosition = _screenHeight / 2f;
+        _playerTilePosition = _screenHeight / 2f + 100;
+        
+        
+        //_exampleTilePosition = 300f;
+        //_playerTilePosition = 350f;
         
         // Create example Line
-        CreateRandomPuzzleLine(_exampleTiles, _exampleTilePosition, 20f);
-        //CreateRandomPuzzleLine(_playerTiles, playerTilePosition, 20f);
+        CreateRandomPuzzleLine(_exampleTiles, _exampleTilePosition, _padding);
         
         // Create the Line players will have to modify. Randomizes the example line.
         List<PuzzleTile> randomList = _exampleTiles.OrderBy(x => _random.Next()).ToList();
         foreach (PuzzleTile tile in randomList)
         {
             var newTile = new PuzzleTile(_content, tile.TileId);
-            GetTilePosition(newTile, randomList.IndexOf(tile), 20f, _playerTilePosition);
+            GetTilePosition(newTile, randomList.IndexOf(tile), _padding, _playerTilePosition);
             _playerTiles.Add(newTile);
         }
     }
@@ -182,12 +187,23 @@ public class PuzzleScene
         // Draw Timer
         Vector2 bannerPosition = new Vector2(325, 10);
         spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
-
-        if (_timeRemaining > 0)
+        
+        if (_timeRemaining > 0 && _puzzleIsSolved == false)
         {
             string timerText = ($"Timer: {Math.Ceiling(_timeRemaining)} Sekunden");
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
 
+        }
+        else if (_puzzleIsSolved == true)
+        {
+            string timerText = ($"Puzzle is solved!");
+            spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
+
+        }
+        else if (_isGameOver == true)
+        {
+            string timerText = ($"Game over!");     // the spacing doesn't look right.
+            spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
         }
         else
         {
@@ -195,6 +211,7 @@ public class PuzzleScene
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
 
         }
+        
         
     }
     
@@ -276,7 +293,7 @@ public class PuzzleScene
     {
         for (int i = 0; i < _numberOfTilesInPuzzle; i++)
         {
-            GetTilePosition(_playerTiles[i], i, 20f, _playerTilePosition);
+            GetTilePosition(_playerTiles[i], i, _padding, _playerTilePosition);
         }
     }
 }
