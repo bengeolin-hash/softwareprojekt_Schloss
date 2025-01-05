@@ -11,6 +11,7 @@ namespace Schloss;
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
+    private GraphicUtils _graphicUtils;
     
     private Texture2D _AchievementsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
@@ -23,25 +24,12 @@ public class AchievementsScene
     public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicUtils = new GraphicUtils(graphics);
         
-        // Hintergrundbild über gesamtes Fenster strecken
+        
         _AchievementsMenuBackgroundTexture = content.Load<Texture2D>("AchievementsMenu_Background");
-        
-        // Calculate the scaling factor to stretch or shrink the background texture
-        if (_AchievementsMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
-        {
-            //Scale down if the texture is wider than the scree.
-            _stretchBackgroundBy = (float)_AchievementsMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_AchievementsMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
-        {
-            // Scale up if the texture is narrower than the screen
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_AchievementsMenuBackgroundTexture.Width;
-        }
-        else
-        {
-            // No scaling needed if the texture matches the screen width
-            _stretchBackgroundBy = 1;
-        }
+        // Hintergrundbild über gesamtes Fenster strecken
+        _stretchBackgroundBy = _graphicUtils.StretchBackgroundBy(_AchievementsMenuBackgroundTexture);
 
     }
     
