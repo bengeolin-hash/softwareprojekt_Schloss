@@ -90,13 +90,7 @@ namespace Schloss
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _world = new World(Vector2.Zero);
-            _savedData = Load();
-            _statisticsScene = statisticsScene;
-            if (_savedData != null)
-            {
-                _world.position.X = _savedData.X_position;
-                _world.position.Y = _savedData.Y_position;
-            }
+            
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
             font = Content.Load<SpriteFont>("font");
@@ -137,6 +131,18 @@ namespace Schloss
             
             // Geisterliste initialisieren:
             ghostsInList = new List<Ghost>(1);
+            
+            // Loading Game Data
+            _savedData = Load();
+            _statisticsScene = statisticsScene;
+            if (_savedData != null)
+            {
+                _world.position.X = _savedData.X_position;
+                _world.position.Y = _savedData.Y_position;
+                player.lifePoints = _savedData.PlayerHealth;
+                _inventory.countOfCurrentKeys = _savedData.KeyCount;
+            }
+
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
@@ -408,17 +414,17 @@ namespace Schloss
         }
 
 
-        protected void Save()
+        public void Save()
         {
             _savedData ??= new SavedData();
-
             
             _savedData.X_position = _world.position.X;
             _savedData.Y_position = _world.position.Y;
+            _savedData.PlayerHealth = _player.lifePoints;
+            _savedData.KeyCount = _inventory.countOfCurrentKeys;
             
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);
-            Console.WriteLine($"Saved : {_savedData.X_position}; {_savedData.Y_position}, world.position.x = {_world.position.X}, world.position.y = {_world.position.Y}");
         }
         
         // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
