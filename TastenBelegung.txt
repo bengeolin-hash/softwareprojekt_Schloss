@@ -29,7 +29,7 @@ D5
 
 //Trude
 U - Toggle Trude on, off
-O - Trudes Leben auf 0 setzen = K.O. --->(Konflikt mit der Truhe)
+T - Trudes Leben auf 0 setzen = K.O. --->(Konflikt mit der Truhe)
 P - Trudes Leben auf 500 setzen = nicht mehr K.O.
 
 

@@ -122,7 +122,6 @@ namespace Schloss
             _trude = trude;
             _inventory = inventory;
             _allItems = [];       
-            
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
@@ -137,17 +136,24 @@ namespace Schloss
             
             // Geisterliste initialisieren:
             ghostsInList = new List<Ghost>(1);
+            Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
+        
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
             _soundManager = soundManager;
-            
             // Aktualisiere den Spieler
             _player.Update(gameTime);
+            // Aktualisiere Trude
+            _trude.Update(gameTime, _world);
+            // checking keyboard inputs
             var keyboardState = Keyboard.GetState();
-            //attack-mode
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            CheckAll(Keyboard.GetState(), Mouse.GetState());
+
+// checking mouse inputs
+if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+
             {
                 _player.attacking = true;
                 
@@ -162,11 +168,7 @@ namespace Schloss
             {
                 ghost.Update(gameTime, _world);
             }
-            
-            // Aktualisiere Trude
-            _trude.Update(gameTime, _world);
-            
-            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+// Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
             // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
             // TODO: Hier noch mit HashMap abfragen!
             foreach (var ghost in ghostsInList)
@@ -180,9 +182,6 @@ namespace Schloss
                 }
             }
 
-            // check "L" lifepoint-30 and "T":
-            CheckAll(Keyboard.GetState(), Mouse.GetState());
-           
             // Gegenstände aufnehmen
             // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
@@ -197,7 +196,8 @@ namespace Schloss
             // Taste T = Trudes Leben auf 0 setzen = K.O.
             // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
-            HandleKeyInput(keyboardState, Keys.T, () => _trude.SetLifepoints(-75));
+            
+
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
             
             // Gheist testweise erzeugen:

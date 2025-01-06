@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
@@ -10,14 +11,17 @@ namespace Schloss;
  *
  * Hier können dann noch weitere Sachen reinkommen, wie das gedrückt Halten von einer Taste und etc
  */
+// Spiel speichern
 public class InputHandler
 {
     Player _player;
-    private Trude _trude;
+    Trude _trude;
     KeyboardState _currentKeyboardState;
     // create directory with key and mouse function assignemnts
-    Dictionary<Keys, Action<Keys>> actions; 
+    Dictionary<Keys, Action> actions; 
     private Dictionary<Keys, bool> keyStates = new();
+    private Dictionary<Keys, bool> _prevKeyStates = new();
+
     
     Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
 
@@ -25,52 +29,66 @@ public class InputHandler
     public InputHandler(Player player, Trude trude)
     {
         _player = player;
+
         _trude = trude;
-           actions = new Dictionary<Keys, Action<Keys>>
+           actions = new Dictionary<Keys, Action>
         {
             { Keys.L, ActionL },
-            { Keys.T, ActionT }
+            { Keys.T, ActionT }, 
+            {Keys.M, ActionM}
         };
 
     }
-
-
+    // check all method with checking whether the button was released in the meantime
     protected void CheckAll(KeyboardState keyboardState, MouseState mouseState)
+    {
+        _currentKeyboardState = keyboardState;
+        // TODO: check mouse input
+        // should we even do a similar thing with the mouse?
+        // check all assigned keyboard inputs
+        Keys[] pressedKeys = _currentKeyboardState.GetPressedKeys();
+        
+        foreach (Keys key in pressedKeys)
         {
-            _currentKeyboardState = keyboardState;
-            // TODO: check mouse input
-            // should we even do a similar thing with the mouse?
-            // check all assigned keyboard inputs
-            Keys[] pressedKeys = _currentKeyboardState.GetPressedKeys();
-            
-            foreach (Keys key in pressedKeys)
+            if (!_prevKeyStates.ContainsKey(key))
             {
-                if (!keyStates.ContainsKey(key)) keyStates[key] = false;
-
-                if (keyboardState.IsKeyDown(key))
-                {
-                    keyStates[key] = true;
-                }
-                else if (keyStates[key] && actions.ContainsKey(key))
-                {
-                    keyStates[key] = false;
-                    actions[key](key);
-                    Console.WriteLine($"Action key: {key}");                }
-                    Console.WriteLine($"Pressed key: {key}");
+                _prevKeyStates.Add(key, false);
             }
-            
-
+            if (!_prevKeyStates[key]&&actions.ContainsKey(key))
+            {
+                _prevKeyStates[key] = true;
+                actions[key]();
+                Console.WriteLine($"Action key: {key}");                
+            }
         }
 
-        protected void ActionL(Keys key)
+        foreach (Keys k in _prevKeyStates.Keys)
+        {
+            if (!pressedKeys.Contains(k))
+            {
+                _prevKeyStates[k] = false;
+            }
+        }
+            
+
+    }
+
+        protected void ActionL()
         {
             _player.lifePoints -= 30;
-            Console.WriteLine("Invoked action " + key);
+       
+
         }
 
-        protected void ActionT(Keys key)
+        protected void ActionT()
         {
-            HandleKeyInput(_currentKeyboardState, key, () => _trude.SetLifepoints(-75));        }
+             _trude.SetLifepoints(-75);
+        }
+        protected void ActionM()
+        {
+            //Save
+        }
+        
     protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
     {
         if (!keyStates.ContainsKey(key)) keyStates[key] = false;
@@ -158,5 +176,8 @@ public class InputHandler
         Right,
         Middle
     }
+    
+
+
 
 }
