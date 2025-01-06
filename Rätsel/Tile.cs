@@ -1,6 +1,4 @@
-﻿// using Microsoft.Xna.Framework;
-
-using System;
+﻿//using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -34,20 +32,17 @@ public class PuzzleTile
     private Texture2D _tileTexture;
     public float HeightTile;
     public float WidthTile;
-    public bool IsMoveable;     //unterscheidet zwischen Beispiel Reihe und Player Reihe
     public TileId TileId { get; set; }         // Jedes Design hat einen id jeweils. Für die Kontrolle später wichtig.
     public Vector2 PositionScreen { get; set; }
     public float PositionRotation;
     public Vector2 RotationOrigin;
     
     public float Scaling = 1;
-    private Random _random = new Random();
     private ContentManager _content;
 
-    public PuzzleTile(ContentManager content, TileId tileId, bool isMoveable)
+    public PuzzleTile(ContentManager content, TileId tileId)
     {
         _content = content;
-        IsMoveable = isMoveable;
         TileId = tileId;
         LoadTexture();
         

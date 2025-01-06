@@ -14,6 +14,10 @@
         <None Remove="Icon.ico" />
         <None Remove="Icon.bmp" />
         <None Remove="Content\TileTextures\**" />
+        <None Remove="data_layer\**" />
+        <None Remove="logic_layer\**" />
+        <None Remove="presentation_layer\**" />
+        <None Remove="visual_logic_layer\**" />
     </ItemGroup>
     <ItemGroup>
         <MonoGameContentReference Include="Content\Content.mgcb" />
@@ -26,6 +30,10 @@
             <LogicalName>Icon.bmp</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Remove="Content\TileTextures\**" />
+        <EmbeddedResource Remove="data_layer\**" />
+        <EmbeddedResource Remove="logic_layer\**" />
+        <EmbeddedResource Remove="presentation_layer\**" />
+        <EmbeddedResource Remove="visual_logic_layer\**" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.2.1105" />
@@ -38,12 +46,10 @@
       <Compile Remove="visual_logic_layer\was_called_Potion.cs" />
       <Compile Remove="visual_logic_layer\OptionsMenu.cs" />
       <Compile Remove="Content\TileTextures\**" />
-    </ItemGroup>
-    <ItemGroup>
-      <Folder Include="data_layer\" />
-      <Folder Include="logic_layer\" />
-      <Folder Include="presentation_layer\" />
-      <Folder Include="visual_logic_layer\" />
+      <Compile Remove="data_layer\**" />
+      <Compile Remove="logic_layer\**" />
+      <Compile Remove="presentation_layer\**" />
+      <Compile Remove="visual_logic_layer\**" />
     </ItemGroup>
     <ItemGroup>
       <Content Include="all_files\.idea\encodings.xml" />

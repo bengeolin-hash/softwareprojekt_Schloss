@@ -85,7 +85,7 @@ namespace Schloss
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
-            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene);
+            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
             
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
@@ -215,7 +215,7 @@ namespace Schloss
                     _gameOverScene.Update();
                     break;
                 case Scenes.PUZZLE:
-                    _puzzleScene.Update();
+                    _puzzleScene.Update(gameTime);
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
@@ -227,6 +227,22 @@ namespace Schloss
             if (Keyboard.GetState().IsKeyDown(Keys.R))
             {
                 _activeScene.activeScene = Scenes.PUZZLE;
+            }
+
+            // Trigger puzzles if the timer in room scene ends.
+            if (_activeScene.activeScene == Scenes.ROOM && countdownTime <= 0)
+            {
+                _activeScene.activeScene = Scenes.PUZZLE;
+            }
+            
+            // If puzzle is solved, switch to level scene.
+            if (_activeScene.activeScene == Scenes.PUZZLE && _puzzleScene._puzzleIsSolved)
+            {
+                _levelScene.AdjustLevel();
+                _activeScene.activeScene = Scenes.LEVEL;
+                _inGameScene = _levelScene;
+                bonusTime += countdownTime;
+                ResetTimer();
             }
 
             base.Update(gameTime);
@@ -316,6 +332,9 @@ namespace Schloss
                 }
                 else
                 {
+                    // trigger puzzle if the timer runs out
+                    //_activeScene.activeScene = Scenes.PUZZLE;
+                    
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
@@ -366,6 +385,14 @@ namespace Schloss
                 bonusTime += countdownTime;
                 ResetTimer();
             }
+            /*else if (_activeScene.activeScene == Scenes.PUZZLE)
+            {
+                _levelScene.AdjustLevel();
+                _activeScene.activeScene = Scenes.LEVEL;
+                _inGameScene = _levelScene;
+                bonusTime += countdownTime;
+                ResetTimer();
+            }*/
         }
 
         public void GameOver()
