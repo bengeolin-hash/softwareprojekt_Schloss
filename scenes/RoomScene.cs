@@ -109,11 +109,12 @@ namespace Schloss
                 
             }
             
+            
             // Hier sind die Tastaturbelegungen:
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
-
             Rectangle bBox = _player.getWorldBBox(_world);
+            
             // Bewegung des Spielers basierend auf Eingabe
             if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
             if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);

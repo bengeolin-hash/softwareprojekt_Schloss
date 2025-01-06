@@ -12,6 +12,65 @@ namespace Schloss;
  */
 public class InputHandler
 {
+    Player _player;
+    private Trude _trude;
+    KeyboardState _currentKeyboardState;
+    // create directory with key and mouse function assignemnts
+    Dictionary<Keys, Action<Keys>> actions; 
+    private Dictionary<Keys, bool> keyStates = new();
+    
+    Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
+
+
+    public InputHandler(Player player, Trude trude)
+    {
+        _player = player;
+        _trude = trude;
+           actions = new Dictionary<Keys, Action<Keys>>
+        {
+            { Keys.L, ActionL },
+            { Keys.T, ActionT }
+        };
+
+    }
+
+
+    protected void CheckAll(KeyboardState keyboardState, MouseState mouseState)
+        {
+            _currentKeyboardState = keyboardState;
+            // TODO: check mouse input
+            // should we even do a similar thing with the mouse?
+            // check all assigned keyboard inputs
+            Keys[] pressedKeys = _currentKeyboardState.GetPressedKeys();
+            
+            foreach (Keys key in pressedKeys)
+            {
+                if (!keyStates.ContainsKey(key)) keyStates[key] = false;
+
+                if (keyboardState.IsKeyDown(key))
+                {
+                    keyStates[key] = true;
+                }
+                else if (keyStates[key] && actions.ContainsKey(key))
+                {
+                    keyStates[key] = false;
+                    actions[key](key);
+                    Console.WriteLine($"Action key: {key}");                }
+                    Console.WriteLine($"Pressed key: {key}");
+            }
+            
+
+        }
+
+        protected void ActionL(Keys key)
+        {
+            _player.lifePoints -= 30;
+            Console.WriteLine("Invoked action " + key);
+        }
+
+        protected void ActionT(Keys key)
+        {
+            HandleKeyInput(_currentKeyboardState, key, () => _trude.SetLifepoints(-75));        }
     protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
     {
         if (!keyStates.ContainsKey(key)) keyStates[key] = false;
@@ -27,10 +86,7 @@ public class InputHandler
         }
     }
 
-    private Dictionary<Keys, bool> keyStates = new();
     
-    Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
-
     protected void HandleMouseInput(MouseState mouseState, MouseButton button, Action action)
     {
         if (!mouseButtonStates.ContainsKey(button)) 

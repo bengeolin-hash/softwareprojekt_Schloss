@@ -84,7 +84,7 @@ namespace Schloss
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) : base(player, trude)
         {
             Content = content;
             _graphics = graphics;
@@ -180,10 +180,9 @@ namespace Schloss
                 }
             }
 
-            
-            // minimize lifepoints - TEST
-            HandleKeyInput(keyboardState, Keys.L, () => _player.lifePoints -= 30);
-            
+            // check "L" lifepoint-30 and "T":
+            CheckAll(Keyboard.GetState(), Mouse.GetState());
+           
             // Gegenstände aufnehmen
             // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
             HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
@@ -195,10 +194,10 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.M, () => Save());
             
             // Taste U = Toggle Trude on, off
-            // Taste O = Trudes Leben auf 0 setzen = K.O.
+            // Taste T = Trudes Leben auf 0 setzen = K.O.
             // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
             HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
-            HandleKeyInput(keyboardState, Keys.O, () => _trude.SetLifepoints(-75));
+            HandleKeyInput(keyboardState, Keys.T, () => _trude.SetLifepoints(-75));
             HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
             
             // Gheist testweise erzeugen:
