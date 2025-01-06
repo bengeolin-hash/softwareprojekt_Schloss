@@ -136,6 +136,18 @@ namespace Schloss
             
             // Geisterliste initialisieren:
             ghostsInList = new List<Ghost>(1);
+            
+            // Loading Game Data
+            _savedData = Load();
+            _statisticsScene = statisticsScene;
+            if (_savedData != null)
+            {
+                _world.position.X = _savedData.X_position;
+                _world.position.Y = _savedData.Y_position;
+                player.lifePoints = _savedData.PlayerHealth;
+                _inventory.countOfCurrentKeys = _savedData.KeyCount;
+            }
+
             Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
         }
@@ -145,9 +157,6 @@ namespace Schloss
             _soundManager = soundManager;
             // Aktualisiere den Spieler
             _player.Update(gameTime);
-            // Aktualisiere Trude
-            _trude.Update(gameTime, _world);
-            // checking keyboard inputs
             var keyboardState = Keyboard.GetState();
             CheckAll(Keyboard.GetState(), Mouse.GetState());
 
@@ -407,32 +416,27 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
         }
 
 
-        protected void Save()
+        public void Save()
         {
             _savedData ??= new SavedData();
-
             
             _savedData.X_position = _world.position.X;
             _savedData.Y_position = _world.position.Y;
+            _savedData.PlayerHealth = _player.lifePoints;
+            _savedData.KeyCount = _inventory.countOfCurrentKeys;
             
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);
-            Console.WriteLine($"Saved : {_savedData.X_position}; {_savedData.Y_position}, world.position.x = {_world.position.X}, world.position.y = {_world.position.Y}");
         }
         
         // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
         // TODO: Diese Funktion noch auf das Zurücksetzen aller Daten erweitern
         public void Reset()
         {
-            _savedData ??= new SavedData();
-
-            _world.position = Vector2.Zero;
-            _savedData.X_position = _world.position.X;
-            _savedData.Y_position = _world.position.X;
+            _savedData = new SavedData();
             
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);
-            Console.WriteLine($"Reset: {_savedData.X_position}; {_savedData.Y_position} world.position.x = {_world.position.X} world.position.y = {_world.position.Y}");
         }
 
         protected SavedData Load()

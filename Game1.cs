@@ -129,7 +129,6 @@ namespace Schloss
             
             if (!IsActive)
             {
-                Console.WriteLine("Game is the Background");
                 return;
             }
             
@@ -385,6 +384,8 @@ namespace Schloss
                 bonusTime += countdownTime;
                 ResetTimer();
             }
+
+            _inGameScene.Save();
             /*else if (_activeScene.activeScene == Scenes.PUZZLE)
             {
                 _levelScene.AdjustLevel();
