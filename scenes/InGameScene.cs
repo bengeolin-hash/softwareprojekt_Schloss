@@ -84,7 +84,9 @@ namespace Schloss
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) : base(player, trude)
+        // base is the input handler
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
+            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             Content = content;
             _graphics = graphics;
@@ -158,7 +160,8 @@ namespace Schloss
             // Aktualisiere den Spieler
             _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
-            CheckAll(Keyboard.GetState(), Mouse.GetState());
+            // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
+            CheckAllKeyboardInputs(Keyboard.GetState());
 
 // checking mouse inputs
 if (Mouse.GetState().LeftButton == ButtonState.Pressed)
@@ -177,7 +180,7 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             {
                 ghost.Update(gameTime, _world);
             }
-// Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
             // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
             // TODO: Hier noch mit HashMap abfragen!
             foreach (var ghost in ghostsInList)
@@ -191,23 +194,13 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                 }
             }
 
-            // Gegenstände aufnehmen
-            // HandleKeyInput(keyboardState, Keys.F, () => PickUpItem());
-            HandleKeyInput(keyboardState, Keys.Z, () => CreateExampleItem());
+
             
             // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
 
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
-            
-            // Taste U = Toggle Trude on, off
-            // Taste T = Trudes Leben auf 0 setzen = K.O.
-            // Taste P = Trudes Leben auf 500 setzen = nicht mehr K.O.
-            HandleKeyInput(keyboardState, Keys.U, () => _trude.ToggleIfTrudeIsWherePlayerIs());
-            
-
-            HandleKeyInput(keyboardState, Keys.P, () => _trude.Revive());
             
             // Gheist testweise erzeugen:
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
@@ -241,39 +234,7 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             }
         }
         
-// demo use only. swiching through all weapons with "Z" 
-        protected void CreateExampleItem()
-        {
-            if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
-            {
-                Console.WriteLine("Sword switched to Dagger");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, Content,
-                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }
-            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
-            {
-                Console.WriteLine("Dagger switched to Axe");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, Content,
-                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }
-            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
-            {
-                Console.WriteLine("Axe switched to Speer");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, Content,
-                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }
-            else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
-            {
-                Console.WriteLine("Speer switched to Sword");
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, Content,
-                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }            
-            else
-            {
-                _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, Content,
-                    new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
-            }
-        }
+
         
         protected void PickUpItem()
         {

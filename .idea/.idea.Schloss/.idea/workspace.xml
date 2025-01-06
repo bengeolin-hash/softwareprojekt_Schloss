@@ -14,18 +14,15 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="firstShow" value="false" />
+    <option name="autoShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/data/SavedOptionsData.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/frank/OneDrive/Dokumente/academics/studium/uni/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/frank/OneDrive/Dokumente/academics/studium/uni/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{

@@ -57,6 +57,9 @@
       <Content Include="all_files\.idea\projectSettingsUpdater.xml" />
       <Content Include="all_files\.idea\workspace.xml" />
     </ItemGroup>
+    <ItemGroup>
+      <Folder Include="abgabe\gdd\final\" />
+    </ItemGroup>
     <Target Name="RestoreDotnetTools" BeforeTargets="Restore">
         <Message Text="Restoring dotnet tools" Importance="High" />
         <Exec Command="dotnet tool restore" />
