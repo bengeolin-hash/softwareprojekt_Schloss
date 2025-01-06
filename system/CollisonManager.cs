@@ -125,8 +125,8 @@ public class CollisonManager
             Vector2 p2Center = p2.GetCenter();
             float distance = Vector2.Distance(p1Center, p2Center);
     
-            float p1Radius = (p1.Texture.Width * p1.scaling + p1.Texture.Height * p1.scaling) / 4f;
-            float p2Radius = (p2.Texture.Width * p2.scaling + p2.Texture.Height * p2.scaling) / 4f;
+            float p1Radius = (p1.Texture.Width * p1.GetScaling() + p1.Texture.Height * p1.GetScaling()) / 4f;
+            float p2Radius = (p2.Texture.Width * p2.GetScaling() + p2.Texture.Height * p2.GetScaling()) / 4f;
     
             return distance < (p1Radius + p2Radius);
         }
