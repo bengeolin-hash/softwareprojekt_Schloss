@@ -75,6 +75,9 @@ public class Trude : CollidingObject
     private double _healingLoadTime = 4.3;
     private bool _healingInProgress = false;
     private float _currentHealingBalkenWidth = 0;
+    private bool _healingJustUsed = false;
+    private double _timeBetweenHealing = 5.0;
+    private double _healingCooldown = 0.0;
     
     // Trude K.O.
     private float _trudeKOTime = 15f;
@@ -200,7 +203,7 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-                    if (lifePoints <= (maxLifePoints / 3))
+                    if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed)
                     {
                         _trudeState = TrudeState.HEALING;
                     } else if (_distanceToPlayer < 10)
@@ -213,7 +216,7 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-                    if (lifePoints <= (maxLifePoints / 3))
+                    if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed)
                     {
                         _trudeState = TrudeState.HEALING;
                     } else if (_distanceToPlayer < 10)
@@ -228,6 +231,21 @@ public class Trude : CollidingObject
                         _trudeState = TrudeState.WALKING;
                     }
                 }
+                
+                // Wenn Trude eben schon geheilt hat, hat sie einen Cooldown auf die Fähigkeit:
+                // Der Cooldown wird hier abgewartet.
+                if (_healingJustUsed)
+                {
+                    _healingCooldown += gameTime.ElapsedGameTime.TotalSeconds;
+                    Console.WriteLine($"Cooldown Heilung: {_healingCooldown}");
+                    if (_healingCooldown >= _timeBetweenHealing)
+                    {
+                        _healingJustUsed = false;
+                        _healingCooldown = 0.0;
+                        Console.WriteLine("HEALING RESET!");
+                    }
+                }
+                
             }
             
             switch (_trudeState)
@@ -369,6 +387,20 @@ public class Trude : CollidingObject
                     }
                     break;
                 case TrudeState.HEALING:
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+
                     if (!_healingInProgress)
                     {
                         // Trude läuft (zufällig) in eine der 4 Ecken, in der sie sich dann heilen wird:
@@ -415,20 +447,7 @@ public class Trude : CollidingObject
                             _healingInProgress = false;
                             _runtimeAction = 0.0;
                             _trudeState = TrudeState.CHASINGPLAYER;
-                        }
-                    }
-                    
-                    // Zeit für das nächste Frame-Update berechnen:
-                    _timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
-                    if (_timeCounter > _frameRate)
-                    {
-                        _currentFrame++; // Nächster Frame.
-                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
-
-                        // Zurück zum Anfang wenn Frames durch sind:
-                        if (_currentFrame >= _totalFrames)
-                        {
-                            _currentFrame = 0;
+                            _healingJustUsed = true;
                         }
                     }
                     break;
