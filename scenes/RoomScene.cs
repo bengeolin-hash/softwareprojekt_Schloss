@@ -83,6 +83,13 @@ namespace Schloss
                 }
                 type++;
             }
+            {
+                int x, y = 0;
+                for (x = _left; x < _right; x += _background.Width * _scale) { }
+                for (y = _top; y < _bot; y += _background.Height * _scale) { }
+                _bot = y;
+                _right = x;
+            }
             makeWall(_tileManager, _left - 1, _top, 1, _bot - _top);
             makeWall(_tileManager, _right,    _top, 1, _bot - _top);
             makeWall(_tileManager, _left, _top - 1, 375 - _left, 1);
@@ -505,8 +512,8 @@ namespace Schloss
                     DrawPiece(spriteBatch, _background, x, y);
                 }
             }
-            _bot = y;
-            _right = x;
+            System.Diagnostics.Debug.Assert(_bot == y);
+            System.Diagnostics.Debug.Assert(_right == x);
             // draw walls arround (_left,_top) ---- (x,_top)
             //                         |             |
             //                    (_left,y)    ---- (x,y)
