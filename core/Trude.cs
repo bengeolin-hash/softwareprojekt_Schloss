@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -37,6 +38,7 @@ public class Trude : CollidingObject
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
+    private bool _trudeIsAllowedToSwitchStates = true; // Diese Variable steuert, ob Trude in einer Stellung verharren muss oder wechseln darf.
 
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500;
@@ -62,7 +64,7 @@ public class Trude : CollidingObject
     private bool _goLeft = false; // Flip sprite if true
     private const int _scaleTrude = 10; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     
-    // Variablen für Trudes Attacks:
+    // Variablen für Trudes ATTACK (Angriff 1, der auflädt und dann Schaden macht):
     private float _attackRadiusCurrent = 1;
     private float _attackRadiusMax = 50;
     private float _attackRotation = 0f;
@@ -71,6 +73,16 @@ public class Trude : CollidingObject
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
     private float _distanceToPlayer;
+
+    // Variablen für Trudes SHOOTING (Trude schießt ein paar Projektile Richtung der Spielfigur):
+    private int _maxProjectiles = 5;
+    private List<Projectile> _projectilesList;
+    private double _timeBetweenShots = 1.0;
+    private int _projectileDamage = 20;
+    private bool _shootingInProgress = false;
+    private bool _shootingJustDone = false;
+    private double _timeBetweenShooting = 15.0;
+    private double _shootingCooldown = 0.0;
     
     // Variablen für Trudes HEALING:
     private int _healingAmount = 300;
@@ -78,7 +90,7 @@ public class Trude : CollidingObject
     private bool _healingInProgress = false;
     private float _currentHealingBalkenWidth = 0;
     private bool _healingJustUsed = false;
-    private double _timeBetweenHealing = 5.0;
+    private double _timeBetweenHealing = 10.0;
     private double _healingCooldown = 0.0;
     
     // Trude K.O.
@@ -141,12 +153,17 @@ public class Trude : CollidingObject
         // Schrift für Text laden:
         _font = _content.Load<SpriteFont>("Font");
 
+        // Laufen und angreifen:
         _position = new Vector2(_graphics.PreferredBackBufferWidth / (float)2 - RectangleSize / (float)2,
             _graphics.PreferredBackBufferHeight / (float)2 - RectangleSize / (float)2);
         _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
 
+        // Random Generator:
         _random = new Random();
+        
+        // Projectile List initialisieren:
+        _projectilesList = new List<Projectile>(_maxProjectiles);
         
         Initialize();
     }
@@ -208,34 +225,40 @@ public class Trude : CollidingObject
                     Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
                         _player.position.X, _player.position.Y);
                     _distanceToPlayer = dire.Length();
-                    if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed)
+                    if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed && !_shootingInProgress)
                     {
-                        _trudeState = TrudeState.HEALING;
+                        if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.HEALING;
                     } else if (_distanceToPlayer < 10)
                     {
-                        // _trudeState = TrudeState.ATTACKING;
-                        _trudeState = TrudeState.SHOOTINGFROMDISTANCE;
+                        if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.ATTACKING;
                     } else {
-                        _trudeState = TrudeState.CHASINGPLAYER;
+                        if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.CHASINGPLAYER;
+                        _attackRadiusCurrent = 1;
                     }
                 } else {
-                    Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
-                        _player.position.X, _player.position.Y);
-                    _distanceToPlayer = dire.Length();
-                    if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed)
+                    if (!_shootingJustDone && !_healingInProgress)
                     {
-                        _trudeState = TrudeState.HEALING;
-                    } else if (_distanceToPlayer < 10)
+                        if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.SHOOTINGFROMDISTANCE;
+                    }
+                    else
                     {
-                        // _trudeState = TrudeState.ATTACKING;
-                        _trudeState = TrudeState.SHOOTINGFROMDISTANCE;
-                    } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
-                    {
-                        _trudeState = TrudeState.CHASINGPLAYER;
-                        _attackRadiusCurrent = 1;
-                    } else if (_trudeState != TrudeState.ATTACKING)
-                    {
-                        _trudeState = TrudeState.WALKING;
+                        Vector2 dire = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                            _player.position.X, _player.position.Y);
+                        _distanceToPlayer = dire.Length();
+                        if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed && !_shootingInProgress)
+                        {
+                            _trudeState = TrudeState.HEALING;
+                        } else if (_distanceToPlayer < 10)
+                        {
+                            _trudeState = TrudeState.ATTACKING;
+                        } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
+                        {
+                            _trudeState = TrudeState.CHASINGPLAYER;
+                            _attackRadiusCurrent = 1;
+                        } else if (_trudeState != TrudeState.ATTACKING)
+                        {
+                            _trudeState = TrudeState.CHASINGPLAYER;
+                        }
                     }
                 }
                 
@@ -244,12 +267,24 @@ public class Trude : CollidingObject
                 if (_healingJustUsed)
                 {
                     _healingCooldown += gameTime.ElapsedGameTime.TotalSeconds;
-                    Console.WriteLine($"Cooldown Heilung: {_healingCooldown}");
                     if (_healingCooldown >= _timeBetweenHealing)
                     {
                         _healingJustUsed = false;
                         _healingCooldown = 0.0;
-                        Console.WriteLine("HEALING RESET!");
+                        Console.WriteLine($"HEALING RESET! {DateTime.Now}");
+                    }
+                }
+                
+                // Wenn Trude im Shooting Modus war, kann sie eine Weile nicht wieder da hinein:
+                // Der Cooldown wird hier abgewartet.
+                if (_shootingJustDone)
+                {
+                    _shootingCooldown += gameTime.ElapsedGameTime.TotalSeconds;
+                    if (_shootingCooldown >= _timeBetweenShooting)
+                    {
+                        _shootingJustDone = false;
+                        _shootingCooldown = 0.0;
+                        Console.WriteLine($"SHOOTING RESET! {DateTime.Now}");
                     }
                 }
                 
@@ -375,7 +410,6 @@ public class Trude : CollidingObject
                         // Statistics Schaden erlitten erhöhen:
                         _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
                         _attackRadiusCurrent = 1;
-                        _attackRadiusCurrent = 0;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;
                     }
@@ -407,6 +441,60 @@ public class Trude : CollidingObject
                             _currentFrame = 0;
                         }
                     }
+                    
+                    
+                    if (!_shootingInProgress)
+                    {
+                        // Trude läuft (zufällig) in eine der 4 Ecken, von der aus sie dann schießt:
+                        int cornerToHealIn = _random.Next(1, 4);
+                        if(cornerToHealIn == 1)
+                        {
+                            _walkingtowards = new Vector2(0 - world.position.X, 0 - world.position.Y);
+                        } else if (cornerToHealIn == 2)
+                        {
+                            _walkingtowards = new Vector2(800 - world.position.X, 0 - world.position.Y);
+                        } else if (cornerToHealIn == 3)
+                        {
+                            _walkingtowards = new Vector2(0 - world.position.X, 600 - world.position.Y);
+                        } else
+                        {
+                            _walkingtowards = new Vector2(800 - world.position.X, 600 - world.position.Y);
+                        }
+
+                        _shootingInProgress = true; // Das Schießen findet bereits statt - das Suchen der Ecke wird derweil nicht mehr gestartet.
+                    }
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
+                        _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    float distanceToShootingPosition = _direction.Length();
+                    if (distanceToShootingPosition > 0) _direction.Normalize();
+                    
+                    // Trude läuft zum Shooting Spot, wenn sie noch weit weg ist ODER sie startet das Schießen:
+                    if (distanceToShootingPosition > 30)
+                    {
+                        _trudeWalkingSpeed = 5f;
+                        _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                        _trudeWalkingSpeed = 1f;
+                    }
+                    else
+                    {
+                        _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+                        if (_runtimeAction >= _timeBetweenShots)
+                        {
+                            // Trude schießt Projektile in Richtung der Spielfigur:
+                            // Projektile erzeugen:
+                            for (int i = 0; i < _maxProjectiles; i++)
+                            {
+                                Vector2 randPos = new Vector2(_random.Next(-400, 400), _random.Next(-65, 65));
+                                _projectilesList.Add(new Projectile(world, _spriteSheetShootingProjectile,
+                                    new Vector2(_position.X, _position.Y - 400) + randPos, _player.position + world.position + randPos, 3f, 4f));
+                                if (lifePoints + _projectileDamage <= maxLifePoints) lifePoints += _projectileDamage; // Trude heilt sich auch um eine gewisse Menge.
+                            }
+                            _shootingInProgress = false;
+                            _shootingJustDone = true;
+                            _runtimeAction = 0.0;
+                        }
+                    }
+                    
                     break;
                 case TrudeState.HEALING:
                     // Zeit für das nächste Frame-Update berechnen:
@@ -473,6 +561,25 @@ public class Trude : CollidingObject
                         }
                     }
                     break;
+            }
+            // Update Projectiles:
+            foreach (Projectile projectile in _projectilesList)
+            {
+                projectile.Update(gameTime);
+            }
+            // Check if projectiles hit player:
+            foreach (Projectile projectile in _projectilesList)
+            {
+                if (projectile.IsActive)
+                {
+                    if (MathUtils.GetDistance(projectile.GetCenter(), _player.position + new Vector2(32, 32) + world.position) <= projectile.GetSize())
+                    {
+                        _player.lifePoints -= _projectileDamage;
+                        projectile.IsActive = false;
+                        // Statistics Schaden erlitten erhöhen:
+                        _statisticsScene.RaiseStatistic(_projectileDamage, StatisticsScene.StatisticType.DmgTaken);
+                    }
+                }
             }
         }
         else
@@ -651,6 +758,11 @@ public class Trude : CollidingObject
                     Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, (int)_currentHealingBalkenWidth, 40);
                     spriteBatch.Draw(_whitePixel, HealingRectangke, Color.Green);
                     break;
+            }
+            // Draw Projectiles:
+            foreach (Projectile projectile in _projectilesList)
+            {
+                projectile.Draw(spriteBatch);
             }
         }
         else
