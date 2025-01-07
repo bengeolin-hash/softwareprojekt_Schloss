@@ -20,7 +20,7 @@ public class OptionsScene
 {
     private GraphicsDeviceManager _graphics;
     
-    private Texture2D _OptionsMenuBackgroundTexture;
+    private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
 
     private MouseState _prevMouseState;
@@ -62,13 +62,13 @@ public class OptionsScene
 
 
         // Hintergrundbild über gesamtes Fenster strecken
-        _OptionsMenuBackgroundTexture = content.Load<Texture2D>("OptionsMenu_Background");
-        if (_OptionsMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        optionsBackground = content.Load<Texture2D>("optionsBackground");
+        if (optionsBackground.Width > _graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = (float)_OptionsMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_OptionsMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+            _stretchBackgroundBy = (float)optionsBackground.Width / _graphics.PreferredBackBufferWidth;
+        } else if (optionsBackground.Width < _graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_OptionsMenuBackgroundTexture.Width;
+            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)optionsBackground.Width;
         }
         else
         {
@@ -155,6 +155,8 @@ public class OptionsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        
         graphicsTabButton.Draw(spriteBatch);
         string graphics = "Grafik Einstellungen";
         Vector2 fontGraphics = _font.MeasureString(graphics) / 2;
