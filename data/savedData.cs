@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
@@ -21,4 +22,11 @@ public class SavedData
     
     [JsonPropertyName("Current Cast")] public CastType currentCast = CastType.None;
 
+    // Zustand der Kisten in einer verschachtelten Struktur
+    /*
+     * Level-ID (z. B. “Level1”) -> Raum-ID (z. B. “Room1”) -> Kisten-ID (z. B. “Chest1”) -> Zustand (true für geöffnet, false für geschlossen).
+     */
+    [JsonPropertyName("Chest States")]
+    public Dictionary<int, Dictionary<int, Dictionary<int, bool>>> ChestStates { get; set; } =
+        new Dictionary<int, Dictionary<int, Dictionary<int, bool>>>();
 }

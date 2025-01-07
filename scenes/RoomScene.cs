@@ -17,13 +17,10 @@ namespace Schloss
 
     public class RoomScene : InGameScene
     {
-        public bool EnemysAreAllDead;
-        private  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         private Chest _chest;
         private Door _door;
         private Game1 _game;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
-        private List<Explosion> _activeExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
 
         private const int _scale = 5;
         // dimensions of floor
@@ -33,19 +30,14 @@ namespace Schloss
         private int _right = 1000;   // will be adjusted in draw
 
         ContentManager _content;
-        private TileManager _tileManager;
 
         private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
 
-        private Texture2D circleTexture;
-
-        private Texture2D fireExplosionTexture;
-
         private bool attacking = false;
 
-        private StatisticsScene _statistics;
+        
 
 
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
@@ -54,17 +46,11 @@ namespace Schloss
             _game = game;
             _content = content;
             _inventory = inventory;
-            _statistics = statisticsScene;
             
-            EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background  = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-            _activeExplosions = [];
-
-            circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
-            fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
         }
 
         private void Inizialize(Door door) {
@@ -117,10 +103,10 @@ namespace Schloss
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
             HandleKeyInput(keyboardState, Keys.O, () => {
                 _chest.OpenChest();
+                UpdateChestState(savedData.Level , 1, 1, true);
                 _allItems.AddRange(_chest._itemsToDrop);
                 _chest._itemsToDrop.Clear();
             });
-            
             
             HandleKeyInput(keyboardState, Keys.F, () =>
             {
@@ -130,54 +116,44 @@ namespace Schloss
                     {
                         _allItems.Remove(item);
 
-                        if (item is Weapon weapon)
+                        switch (item)
                         {
-                            if (_inventory.CurrentWeapon.WeaponType != WeaponType.None)
+                            case Weapon weapon:
                             {
-                                _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
-                                _allItems.Add(_inventory.CurrentWeapon);
+                                if (_inventory.CurrentWeapon.WeaponType != WeaponType.None)
+                                {
+                                    _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
+                                    _allItems.Add(_inventory.CurrentWeapon);
+                                }
+                                _inventory.PickUpItem(weapon: weapon);
+                                break;
                             }
-                            _inventory.PickUpItem(weapon: weapon);
-                        }
-
-                        if (item is Cast cast)
-                        {
-                            if (_inventory.CurrentCast.CastType != CastType.None)
+                            case Cast cast:
                             {
-                                _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
-                                _allItems.Add(_inventory.CurrentCast);
+                                if (_inventory.CurrentCast.CastType != CastType.None)
+                                {
+                                    _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
+                                    _allItems.Add(_inventory.CurrentCast);
+                                }
+                                _inventory.PickUpItem(cast: cast);
+                                break;
                             }
-                            _inventory.PickUpItem(cast: cast);
-                        }
-
-                        if (item is Potion potion)
-                        {
-                            if (_inventory.CurrentPotion.PotionType != PotionType.None)
+                            case Potion potion:
                             {
-                                _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
-                                _allItems.Add(_inventory.CurrentPotion);
+                                if (_inventory.CurrentPotion.PotionType != PotionType.None)
+                                {
+                                    _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
+                                    _allItems.Add(_inventory.CurrentPotion);
+                                }
+                                _inventory.PickUpItem(potion: potion);
+                                break;
                             }
-                            _inventory.PickUpItem(potion: potion);
                         }
                     }
                 }
             });
 
-            // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
-            if (mouseState.LeftButton == ButtonState.Released)
-            {
-                _player.attacking = false;
-            }
-            
-            // Taste C drücken, um Zauber zu werfen
-            HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
-            
-            //Taste I drücken, für Ice Zauber Demo
-            HandleKeyInput(keyboardState, Keys.I, DemoIceCast);
-            
-            // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
-            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
+
 
             // Update Enemies:
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
@@ -227,6 +203,29 @@ namespace Schloss
                 }
             }
         }
+
+        public void UpdateChestState(int levelId, int roomId, int chestId, bool isOpened)
+        {
+            if (!savedData.ChestStates.ContainsKey(levelId))
+            {
+                savedData.ChestStates[levelId] = new Dictionary<int, Dictionary<int, bool>>();
+            }
+
+            if (!savedData.ChestStates[levelId].ContainsKey(roomId))
+            {
+                savedData.ChestStates[levelId][roomId] = new Dictionary<int, bool>();
+            }
+
+            savedData.ChestStates[levelId][roomId][chestId] = isOpened;
+        }
+        
+        public bool IsChestOpened(int levelId, int roomId, int chestId)
+        {
+            return savedData.ChestStates.ContainsKey(levelId) &&
+                   savedData.ChestStates[levelId].ContainsKey(roomId) &&
+                   savedData.ChestStates[levelId][roomId].ContainsKey(chestId) &&
+                   savedData.ChestStates[levelId][roomId][chestId];
+        }
         
         // getter for countdown time. Used to trigger puzzle scene in the game class.
         public double GetCountDownTime()
@@ -234,31 +233,18 @@ namespace Schloss
             return countdownTime;
         }
         
-        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
-        {
-            List<Enemy> enemiesInRange = new List<Enemy>();
-            
-            foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
-                float distance = MathUtils.GetDistance(enemy.position, playerPosition + _world.position);
-                if (distance <= range)
-                {
-                    enemiesInRange.Add(enemy);
-                    //Console.WriteLine($"distance: {distance}, range: {range}");
-                }
-                else
-                {
-                    Console.WriteLine("No enemies in Range");
-                }
-            }
-            return enemiesInRange;
-        }
+        
         
         public void AdjustRoom(LevelScene levelScene, Door door)
         {
             Vector2 v = levelScene.GetDoorPosition(door);
             _world.position = v + _door.position;
             Inizialize(door);
-            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory, _statistics);   // position and loot of chest as arguments
+
+            if (!IsChestOpened(1, 1, 1))
+            {
+                _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory, _statistics);   // position and loot of chest as arguments
+            }
             // add more if rooms differ in more
         }
 
@@ -267,150 +253,8 @@ namespace Schloss
             Console.WriteLine("Zeit ist abgelaufen");
         }
 
-        void Attacking()
-        {
-            _player.attacking = true;
-
-            _inventory.CurrentWeapon.Attack(_player.attacking);
-
-            // Logic for attacking Trude specifically:
-            var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
-            if (distanceToTrude <= _inventory.CurrentWeapon._range)
-            {
-                Console.WriteLine("Trude in Range of Weapon.");
-                // play correct sound
-                _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
-                if (_trude.lifePoints > 0)
-                {
-                    _trude.lifePoints -= _inventory.CurrentWeapon._damage;
-                    // Statistik Schaden gemacht erhöhen:
-                    _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
-                }
-                else
-                {
-                    _trude.lifePoints = 0;  // Trude auf K.O. setzen
-                }
-            }
-            
-            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
-            {
-                // Logic for attacking the enemy
-                var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
-                if (distance <= _inventory.CurrentWeapon._range)
-                {
-                    // play correct sound
-                    _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
-                    if (enemy.lifePoints > 0)
-                    {
-                        enemy.lifePoints -= _inventory.CurrentWeapon._damage;
-                        // Statistik Schaden gemacht erhöhen:
-                        _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
-                    }
-                    else
-                    {
-                        enemyList.Remove(enemy);
-                        _tileManager.Unregister(enemy);
-                        // Statistik Gegner getötet erhöhen:
-                        _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-                        if (_enemies.Count <= 0)
-                        {
-                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
-                            _chest.ChestOpened = true;
-                        }
-                    }
-                }
-            }
-        }
         
         
-        // Spell Casting Logic
-        public void HandleSpellCasting()
-        {
-            var currentCast = _inventory.CurrentCast;
-            var enemiesInRange = this.GetEnemiesInRange(_player.position, currentCast._range);
-            
-            if (currentCast.CastType == CastType.None)
-            {
-                return; // No spell equipped or invalid spell
-            }
-
-            // TODO: Implement CoolDown
-            if (currentCast.canCast)    // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
-            {   
-                // --------- Logic Fire Cast --------------
-                if (currentCast.CastType == CastType.Fire)
-                {
-                    _activeExplosions.Add(new Explosion(fireExplosionTexture, _player.position, 96, 96, 32, 150f, 1.5f));
-                    foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
-                    {
-                        // if the enemies are in range, 
-                        if (enemiesInRange.Contains(enemy))
-                        { 
-                            currentCast.AttackFire(enemy);
-                            
-                            // Enemies dying
-                            if (currentCast.AttackFire(enemy) <= 0)
-                            {
-                                Console.WriteLine($"Enemy at {enemy.position} is dead");
-                                enemyList.Remove(enemy);
-                                _tileManager.Unregister(enemy);
-                                // Statistik Gegner getötet erhöhen:
-                                _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                            }    
-                        }
-                    }
-                    
-                }
-                
-                // ------- Logic Ice Cast -------------------
-                if (currentCast.CastType == CastType.Ice)
-                {
-                    foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
-                    {
-                        if (enemiesInRange.Contains(enemy))
-                        { 
-                            currentCast.AttackIce(enemy, 5);
-                        }
-                    }
-                }
-                
-                // ------- Logic Ghost Cast -------------------
-                if (currentCast.CastType == CastType.Ghost)
-                {
-                    CreateGhost();
-                }
-            }
-            
-        }
-        
-        // For Demo purpose only, remove after the switching between the Casts has been implemented.
-        protected void DemoIceCast()
-        {
-            var enemiesInRange = this.GetEnemiesInRange(_player.position, 200); // range is the CastType.Ice --> _range
-            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
-            {
-                if (enemiesInRange.Contains(enemy))
-                { 
-                    enemy.Freeze(5);
-                }
-            }
-        }
-
-        public void HandlePotionCasting()
-        {
-            var currentPotion = _inventory.CurrentPotion;
-            
-            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
-            {
-                return; // No spell equipped or invalid spell
-            }
-            
-            if (currentPotion.PotionType == PotionType.Healing)
-            {
-                currentPotion.UseHealing(_player);
-            }
-        }
 
         protected override void ChangeScene()
         {
@@ -455,10 +299,7 @@ namespace Schloss
                 spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
             }
 
-            if (_player.attacking == true)
-            {
-                spriteBatch.Draw(circleTexture, new (_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight / 2f), null, new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f , circleTexture.Height / 2f), 1f, SpriteEffects.None, 0f);
-            }
+
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(gameTime, spriteBatch);
             
@@ -529,36 +370,6 @@ namespace Schloss
         }
         
         
-        // Methode zum Erstellen einer Kreistextur
-        private Texture2D CreateCircle(int radius, Color color, GraphicsDevice graphics)
-        {
-            int diameter = radius * 2;
-            Texture2D texture = new Texture2D(graphics, diameter, diameter);
-
-            Color[] data = new Color[diameter * diameter];
-
-            float center = radius;
-            float radiusSquared = radius * radius;
-
-            for (int y = 0; y < diameter; y++)
-            {
-                for (int x = 0; x < diameter; x++)
-                {
-                    // Überprüfen, ob der Punkt innerhalb des Kreises liegt
-                    float distanceSquared = (x - center) * (x - center) + (y - center) * (y - center);
-                    if (distanceSquared <= radiusSquared)
-                    {
-                        data[y * diameter + x] = color;
-                    }
-                    else
-                    {
-                        data[y * diameter + x] = Color.Transparent;
-                    }
-                }
-            }
-
-            texture.SetData(data);
-            return texture;
-        }
+        
     }
 }
