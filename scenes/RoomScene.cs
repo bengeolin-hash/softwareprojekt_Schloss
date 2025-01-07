@@ -38,8 +38,7 @@ namespace Schloss
         private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
-
-
+        
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game,
             MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude,
             StatisticsScene statisticsScene)
@@ -266,8 +265,7 @@ namespace Schloss
         {
             Console.WriteLine("Zeit ist abgelaufen");
         }
-
-
+        
         // Spell Casting Logic
         public void HandleSpellCasting()
         {
@@ -278,8 +276,7 @@ namespace Schloss
             {
                 return; // No spell equipped or invalid spell
             }
-
-            // TODO: Implement CoolDown
+            
             if (currentCast
                 .canCast) // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
             {

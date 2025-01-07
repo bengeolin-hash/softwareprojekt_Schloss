@@ -19,6 +19,9 @@ public class Projectile
 
     private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled = 0f; // Bereits zurückgelegte Distanz
+    
+    private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
+    private static float _cooldownTimer = 0f;
 
     // Konstruktor der Klasse
     public Projectile(World world, Texture2D texture, Vector2 position, Vector2 targetPosition, float scaling, float projectileSpeed)
@@ -34,6 +37,11 @@ public class Projectile
         IsActive = true; // Projektil zu Beginn aktiv
     }
 
+    // Cooldown Logik für Zauber/Projektile
+    public static void UpdateCooldown(GameTime gameTime)
+    {
+        
+    }
     // Methode zum Aktualisieren der Projektilposition
     public void Update(GameTime gameTime)
     {

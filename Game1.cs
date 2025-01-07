@@ -142,6 +142,9 @@ namespace Schloss
                     case Scenes.EXIT:
                         Exit();
                         break;
+                    case Scenes.MAINMENU:
+                        _activeScene.activeScene = Scenes.LEVEL;
+                        break;
                     default:
                         _activeScene.activeScene = Scenes.MAINMENU;
                         break;

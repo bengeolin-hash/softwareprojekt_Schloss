@@ -1,8 +1,9 @@
 ﻿using System;
-using System.Numerics;
 using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Vector2 = System.Numerics.Vector2;
 
 namespace Schloss;
 
@@ -14,6 +15,9 @@ public class Weapon : Item
     public int _damage;
     public int _range;
     public AttackSpeed _attackSpeed;
+    
+    private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
+    private static float _cooldownTimer = 0f;
 
     public enum AttackSpeed
     {
@@ -31,17 +35,20 @@ public class Weapon : Item
                 _damage = 0;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 0;
+                _cooldownTime = 0;
                 break;
             case WeaponType.Sword:
                 _damage = 50;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
+                _cooldownTime = 5f;
                 position = new Vector2(48f, 32f);
                 break;
             case WeaponType.Speer:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
+                _cooldownTime = 7f;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
@@ -49,6 +56,7 @@ public class Weapon : Item
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
+                _cooldownTime = 2f;
                 position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
@@ -62,6 +70,8 @@ public class Weapon : Item
 
         ItemTexture = GetWeaponTexture(content);
     }
+    
+    
 
     public Texture2D GetWeaponTexture(ContentManager content)
     {

@@ -23,6 +23,9 @@ public class InputHandler
     private Trude _trude;
     ContentManager _content;
     private StatisticsScene _statisticsScene;
+    
+    private static bool _cooldown = false;
+    private static double _cooldownTimer = 0;
 
     // 
     KeyboardState _currentKeyboardState;
@@ -165,8 +168,6 @@ public class InputHandler
                 _prevKeyStates[k] = false;
             }
         }
-            
-
     }
 
     protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
