@@ -18,6 +18,7 @@ public class Enemy : Entity
     private int framesPerY = 0;
     public bool IsFrozen = false;
     private float _freezeTimer = 0f;
+    private int _lastMove = 0;
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
     public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level):
@@ -111,7 +112,11 @@ public class Enemy : Entity
         p.X += dx;
         p.Y += dy;
         position = p;
-        if (dx != 0) goLeft = dx < 0;
+        if (dx != 0)
+        {
+            goLeft = dx < 0 && _lastMove < 0;
+            _lastMove = dx;
+        }
         currentBbox = getWorldBBox(world);
     }
 

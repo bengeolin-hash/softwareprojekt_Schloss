@@ -101,9 +101,11 @@ namespace Schloss
                 _world.position.Y = _savedData.Y_position;
             }
 
+
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
             font = Content.Load<SpriteFont>("font");
+            
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
             _smallDown = content.Load<Texture2D>("WallSprites/smallDown");
@@ -144,13 +146,7 @@ namespace Schloss
             // Loading Game Data
             _savedData = Load();
             _statisticsScene = statisticsScene;
-            if (_savedData != null)
-            {
-                _world.position.X = _savedData.X_position;
-                _world.position.Y = _savedData.Y_position;
-                player.lifePoints = _savedData.PlayerHealth;
-                _inventory.countOfCurrentKeys = _savedData.KeyCount;
-            }
+            player.lifePoints = _savedData.PlayerHealth;
 
             Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
 
@@ -337,7 +333,7 @@ namespace Schloss
             // Hintergrund Schlüssel
             //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
-
+            
             // Hintergrund Waffe
             Vector2 weaponPosition = new Vector2(_graphics.PreferredBackBufferWidth - 140,
                 _graphics.PreferredBackBufferHeight + 20); // Position des Banners
@@ -419,12 +415,13 @@ namespace Schloss
         public void Save()
         {
             _savedData ??= new SavedData();
-
-            _savedData.X_position = _world.position.X;
-            _savedData.Y_position = _world.position.Y;
+            
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
-
+            _savedData.currentWeapon = _inventory.CurrentWeapon.WeaponType;
+            _savedData.currentPotion = _inventory.CurrentPotion.PotionType;
+            _savedData.currentCast = _inventory.CurrentCast.CastType;
+            
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);
         }
@@ -453,40 +450,5 @@ namespace Schloss
                 return Load();
             }
         }
-
-        protected void terminateCurrentGame()
-        {
-            this.Reset();
-        }
-
-        public void LoadOrResetFunction()
-        {
-            // Lade gespeicherte Daten
-            switch (_mainMenuScene.MainMenuChoice)
-            {
-                case MainMenuChoice.LOADGAME:
-                    _savedData = Load();
-                    Console.WriteLine(
-                        $"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
-
-                    _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                    break;
-                case MainMenuChoice.NEWGAME:
-                    Reset(); // Setzt die Json-Datei auf die Standardwerte zurück
-                    Console.WriteLine($"Reset()");
-                    _savedData = Load();
-                    Console.WriteLine($"Loaded the reset Data! world.position={_world.position.ToString()}");
-                    _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                    break;
-                case MainMenuChoice.NOTCHOSEN:
-                    // _savedData = Load();
-                    break;
-                default:
-                    _savedData = Load();
-                    break;
-            }
-        }
-        
-        
     }
 }
