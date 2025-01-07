@@ -21,9 +21,10 @@ public class Trude : CollidingObject
      (6) (void) 'GetTrudeInRoom()' Trude in den Raum lassen
      (7) (void) 'KickTrudeOutOfRoom()' Trude aus dem Raum entfernen
      (8) (bool) 'CheckIfTrudeIsInSameRoom()' Gibt TRUE zurück, wenn Trude im gleichen Raum ist
+     
      Öffentliche Variablen:
-     (4) maxLifePoints (int) 
-     (5) lifePoints (int)
+     maxLifePoints (int) 
+     lifePoints (int)
      */
     
     // Verschiedenes:
@@ -574,6 +575,7 @@ public class Trude : CollidingObject
                 {
                     if (MathUtils.GetDistance(projectile.GetCenter(), _player.position + new Vector2(32, 32) + world.position) <= projectile.GetSize())
                     {
+                        Console.WriteLine($"Projektil trifft player - remove and do damage! {_projectileDamage}");
                         _player.lifePoints -= _projectileDamage;
                         projectile.IsActive = false;
                         // Statistics Schaden erlitten erhöhen:

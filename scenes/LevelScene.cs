@@ -118,6 +118,7 @@ namespace Schloss
 
         protected override void ChangeScene()
         {
+            Console.WriteLine($"Trude wird auf KO getestet: {_trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
             if (_trude.CheckTrudeKO())
             {

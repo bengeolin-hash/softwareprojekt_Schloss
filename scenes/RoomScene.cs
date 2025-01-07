@@ -48,6 +48,7 @@ namespace Schloss
             _game = game;
             _content = content;
             _inventory = inventory;
+            _statistics = statisticsScene;
 
             EnemysAreAllDead = false;
             _allItems = new List<Item>();

@@ -171,6 +171,9 @@ namespace Schloss
             var keyboardState = Keyboard.GetState();
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
             CheckAllKeyboardInputs(Keyboard.GetState());
+            
+            // Update Trude
+            _trude.Update(gameTime, _world);
 
             MouseState mouseState = Mouse.GetState();
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
@@ -259,14 +262,14 @@ namespace Schloss
                     {
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;
                         // Statistik Schaden gemacht erhöhen:
-                        _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
+                        _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                     }
                     else
                     {
                         enemyList.Remove(enemy);
                         _tileManager.Unregister(enemy);
                         // Statistik Gegner getötet erhöhen:
-                        _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                        _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
                         if (_enemies.Count <= 0)
                         {

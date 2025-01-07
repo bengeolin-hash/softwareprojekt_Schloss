@@ -161,7 +161,7 @@ namespace Schloss
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
                 _inGameScene.Reset();
-                _player = new Player(Content, _graphics);
+                // _player = new Player(Content, _graphics);
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
@@ -171,7 +171,7 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
-                _player = new Player(Content, _graphics);
+                // _player = new Player(Content, _graphics);
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
