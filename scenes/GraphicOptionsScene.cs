@@ -33,7 +33,7 @@ public class GraphicOptionsScene
         // Vollbildschirm aktivieren
         _fullscreenButtonPosition = new Vector2(100, 100);
         _fullscreenButton = new Button("Vollbidschirm", buttonTexture, _fullscreenButtonPosition,
-            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.1f, () => { ChangeFullscreenState(); });
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.2f, () => { ChangeFullscreenState(); });
     }
 
     public void Update(MouseState mouseState, MouseState prevMouseState)
@@ -44,7 +44,7 @@ public class GraphicOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _fullscreenButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Vollbildschirm: {_graphics.IsFullScreen}", _fullscreenButtonPosition, Color.White);
+        spriteBatch.DrawString(_font, $"Vollbildschirm: {_graphics.IsFullScreen}", new Vector2(120, 120), Color.Black);
     }
     
     private void ChangeFullscreenState()

@@ -44,6 +44,9 @@ public class OptionsScene
     private Button audioTabButton;
     private readonly Vector2 audioTabButtonPosition;
     private readonly Vector2 graphicsTabButtonPosition;
+    private Vector2 fontPositionGraphics;
+    private Vector2 fontPositionAudio;
+    private Vector2 fontPositionOptionsreseten;
 
 
     public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
@@ -75,10 +78,10 @@ public class OptionsScene
         
         
         // Optionen Zurücksetzen
-        graphicsTabButtonPosition = new Vector2(0, 20);
+        graphicsTabButtonPosition = new Vector2(25, 20);
         
         graphicsTabButton = new Button("Grafik Tab", _buttonTexture,graphicsTabButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.23f, () =>
+            new Vector2(_buttonTexture.Width + 20, _buttonTexture.Height) * 0.23f, () =>
             {
                 _currentView = OptionsSceneTypes.Graphics;
             });
@@ -91,10 +94,10 @@ public class OptionsScene
                 _currentView = OptionsSceneTypes.Audio;
             });
         
-        _resetOptionsButtonPosition = new Vector2(0, _graphics.PreferredBackBufferHeight - _buttonTexture.Height * 0.1f);
+        _resetOptionsButtonPosition = new Vector2(600, 20);
 
         _resetOptionsButton = new Button("Standard Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.1f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.2f, () =>
             {
                 ResetOptions();
             });
@@ -153,11 +156,14 @@ public class OptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         graphicsTabButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, "Grafik", graphicsTabButtonPosition, Color.White);
+        string graphics = "Grafik Einstellungen";
+        Vector2 fontGraphics = _font.MeasureString(graphics) / 2;
+        spriteBatch.DrawString(_font, graphics, new Vector2(130, 50), Color.Black, 0, fontGraphics, 1.2f, SpriteEffects.None, 0.5f);
         
         audioTabButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, "Audio", audioTabButtonPosition, Color.White);
-
+        string audio = "Audio Einstellungen";
+        Vector2 fontAudio = _font.MeasureString(audio) / 2;
+        spriteBatch.DrawString(_font, audio, new Vector2(400, 50), Color.Black, 0, fontAudio, 1.2f, SpriteEffects.None, 0.5f);
         
         switch (_currentView)
         {
@@ -170,6 +176,8 @@ public class OptionsScene
         }
         
         _resetOptionsButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, "Optionen zuruecksetzen", _resetOptionsButtonPosition, Color.White);
+        string optionen = "Optionen zuruecksetzen";
+        Vector2 fontOptionen = _font.MeasureString(optionen) / 2;
+        spriteBatch.DrawString(_font, optionen, new Vector2(690, 50), Color.Black, 0, fontOptionen, 1.0f, SpriteEffects.None, 0.5f);
     }
 }

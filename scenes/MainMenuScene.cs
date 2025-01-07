@@ -99,6 +99,7 @@ public class MainMenuScene
     {
         MouseState mouse = Mouse.GetState();
         Point mousePosition = mouse.Position;
+        var keyboardState = Keyboard.GetState();
         
         // Die einzelnen Buttons schalten um, welchen Enum State von MainMenuChoice gewählt wurde
         if (Mouse.GetState().LeftButton == ButtonState.Pressed)

@@ -48,7 +48,7 @@ public class AudioOptionsScene
         // Spiel Stummschalten
         _muteSoundButtonPosition = new Vector2(100, 200);
         _muteSoundButton = new Button("Alle Sounds stumm schalten", _buttonTexture, _muteSoundButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.15f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.2f, () =>
             {
                 MuteSound();
             });
@@ -56,7 +56,7 @@ public class AudioOptionsScene
         // Nur Musik stummschalten
         _muteMusicButtonPosition = new Vector2(100, 300); 
         _muteMusicButton = new Button("Musik stumm schalten", _buttonTexture, _muteMusicButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.15f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.2f, () =>
             {
                 MuteMusic();
             });
@@ -105,18 +105,18 @@ public class AudioOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _muteSoundButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Sounds\nstummschalten: {IsAllSoundMuted}", _muteSoundButtonPosition, Color.White);
+        spriteBatch.DrawString(_font, $"Sounds\nstummschalten: {IsAllSoundMuted}", new Vector2(110, 210), Color.Black);
         
         _muteMusicButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Musik\nstummschalten: {IsMusicMuted}", _muteMusicButtonPosition, Color.White);
+        spriteBatch.DrawString(_font, $"Musik\nstummschalten: {IsMusicMuted}", new Vector2(110, 310), Color.Black);
         
         
         _volumeSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"In Game Audio Lautstarke: {_volumeSlider.SliderValue}", new Vector2(350, 180), Color.White);
+        spriteBatch.DrawString(_font, $"In Game Audio Lautstarke: {_volumeSlider.SliderValue}", new Vector2(350, 180), Color.Black);
 
         
         _musicSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Musik Audio Lautstarke: {_musicSlider.SliderValue}", new Vector2(350, 280), Color.White);
+        spriteBatch.DrawString(_font, $"Musik Audio Lautstarke: {_musicSlider.SliderValue}", new Vector2(350, 280), Color.Black);
 
     }
 
