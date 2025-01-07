@@ -45,6 +45,18 @@ namespace Schloss
         private Texture2D _potionTexture;
         private Texture2D _castTexture;
         private Texture2D _weaponTexture;
+        
+        //
+        public bool EnemysAreAllDead;
+        protected  List<List<Enemy>> _enemies; // list of lists of all enemy objects
+        protected List<Explosion> _activeExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
+        protected TileManager _tileManager;
+        protected Texture2D circleTexture;
+        protected Texture2D fireExplosionTexture;        
+        protected bool attacking = false;
+        protected StatisticsScene _statistics;
+
+
 
         // Wall-Textures
         protected Texture2D _down;
@@ -143,6 +155,12 @@ namespace Schloss
 
             Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
+            _activeExplosions = [];
+            circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
+            fireExplosionTexture = content.Load<Texture2D>("FireCastExplosion_96x96");
+            
+            _tileManager = new TileManager(100);
+            _enemies = [];
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
@@ -154,9 +172,16 @@ namespace Schloss
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
             CheckAllKeyboardInputs(Keyboard.GetState());
 
-// checking mouse inputs
-if (Mouse.GetState().LeftButton == ButtonState.Pressed)
-
+            MouseState mouseState = Mouse.GetState();
+            // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            if (mouseState.LeftButton == ButtonState.Released)
+            {
+                _player.attacking = false;
+            }
+            
+            // checking mouse inputs
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             {
                 _player.attacking = true;
                 
@@ -184,8 +209,6 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                     _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
                 }
             }
-
-
             
             // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
@@ -197,6 +220,62 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
+        }
+        
+        protected void Attacking()
+        {
+            _player.attacking = true;
+
+            _inventory.CurrentWeapon.Attack(_player.attacking);
+
+            // Logic for attacking Trude specifically:
+            var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
+            if (distanceToTrude <= _inventory.CurrentWeapon._range)
+            {
+                Console.WriteLine("Trude in Range of Weapon.");
+                // play correct sound
+                _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
+                if (_trude.lifePoints > 0)
+                {
+                    _trude.lifePoints -= _inventory.CurrentWeapon._damage;
+                    // Statistik Schaden gemacht erhöhen:
+                    // statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
+                }
+                else
+                {
+                    _trude.lifePoints = 0;  // Trude auf K.O. setzen
+                }
+            }
+            
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                // Logic for attacking the enemy
+                var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
+                if (distance <= _inventory.CurrentWeapon._range)
+                {
+                    // play correct sound
+                    _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
+                    if (enemy.lifePoints > 0)
+                    {
+                        enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                        // Statistik Schaden gemacht erhöhen:
+                        _statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
+                    }
+                    else
+                    {
+                        enemyList.Remove(enemy);
+                        _tileManager.Unregister(enemy);
+                        // Statistik Gegner getötet erhöhen:
+                        _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+                        if (_enemies.Count <= 0)
+                        {
+                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+                            // _chest.ChestOpened = true;
+                        }
+                    }
+                }
+            }
         }
 
         public void CreateGhost()
@@ -259,6 +338,14 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                 {
                     ghost.Draw(gameTime, spriteBatch, _world.position);
                 }
+            }
+            
+            if (_player.attacking == true)
+            {
+                spriteBatch.Draw(circleTexture,
+                    new(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight / 2f), null,
+                    new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
+                    1f, SpriteEffects.None, 0f);
             }
             
             DrawInventory(spriteBatch);
@@ -406,5 +493,37 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                 return Load();
             }
         }
+        // Methode zum Erstellen einer Kreistextur
+        private Texture2D CreateCircle(int radius, Color color, GraphicsDevice graphics)
+        {
+            int diameter = radius * 2;
+            Texture2D texture = new Texture2D(graphics, diameter, diameter);
+
+            Color[] data = new Color[diameter * diameter];
+
+            float center = radius;
+            float radiusSquared = radius * radius;
+
+            for (int y = 0; y < diameter; y++)
+            {
+                for (int x = 0; x < diameter; x++)
+                {
+                    // Überprüfen, ob der Punkt innerhalb des Kreises liegt
+                    float distanceSquared = (x - center) * (x - center) + (y - center) * (y - center);
+                    if (distanceSquared <= radiusSquared)
+                    {
+                        data[y * diameter + x] = color;
+                    }
+                    else
+                    {
+                        data[y * diameter + x] = Color.Transparent;
+                    }
+                }
+            }
+
+            texture.SetData(data);
+            return texture;
+        }
+        
     }
 }
