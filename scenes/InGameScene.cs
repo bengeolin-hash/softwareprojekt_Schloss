@@ -20,17 +20,17 @@ namespace Schloss
      *
      * Also sind alle Variablen hier in der Klasse die Variablen die von beiden Szenen genutzt werden. In den Klassen
      * der jeweiligen Szenen findet man dann die Szenen-spezifischen Variablen und Methoden.
-     * 
+     *
      * In der Draw und Update Funktion wird im Switch Statement zwischen LevelScene und RoomScene unterschieden. Nachdem
      * Switch Statement werden dann Sachen gedrawt / Geupdated die immer geupdated werden müssen. Unabhängig von der Szene
-     * 
+     *
      */
-    
-    
+
+
     public abstract class InGameScene : InputHandler
     {
         public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
-        
+
         protected Inventory _inventory;
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
@@ -69,23 +69,24 @@ namespace Schloss
         private Song collision;
 
         protected World _world;
-        
+
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Weapon> _allItems;
         private int _minimumDistanceToPickUpItem = 50;
-        
+
         CollisonManager _collisonManager;
-        
+
         // Für Lebensanzeige
         Texture2D whitePixel;
 
         private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
-        
+
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
         // base is the input handler
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
+        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene,
+            Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             Content = content;
@@ -99,6 +100,7 @@ namespace Schloss
                 _world.position.X = _savedData.X_position;
                 _world.position.Y = _savedData.Y_position;
             }
+
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
             font = Content.Load<SpriteFont>("font");
@@ -123,7 +125,7 @@ namespace Schloss
             _player = player;
             _trude = trude;
             _inventory = inventory;
-            _allItems = [];       
+            _allItems = [];
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
@@ -132,13 +134,13 @@ namespace Schloss
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
             _weaponTexture = Content.Load<Texture2D>("weaponBackground");
-            
+
             // Random-Objekt:
             _random = new Random();
-            
+
             // Geisterliste initialisieren:
             ghostsInList = new List<Ghost>(1);
-            
+
             // Loading Game Data
             _savedData = Load();
             _statisticsScene = statisticsScene;
@@ -151,68 +153,54 @@ namespace Schloss
             }
 
             Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
-        
+
         }
 
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
-            _soundManager = soundManager;
-            // Aktualisiere den Spieler
-            _player.Update(gameTime);
+
             var keyboardState = Keyboard.GetState();
-            // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
-            CheckAllKeyboardInputs(Keyboard.GetState());
+            var mouseState = Mouse.GetState();
 
-// checking mouse inputs
-if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            //PLAYER
+            _player.Update(gameTime);
 
-            {
-                _player.attacking = true;
-                
-                // Prüfe alle Geister, ob sie angeklickt wurden...
-                foreach (var ghost in ghostsInList)
-                {
-                    ghost.CheckMouseAndHighlight(_world);
-                }
-            }
-            // Update Ghosts:
-            foreach (var ghost in ghostsInList)
-            {
-                ghost.Update(gameTime, _world);
-            }
-            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
-            // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
-            // TODO: Hier noch mit HashMap abfragen!
-            foreach (var ghost in ghostsInList)
-            {
-                float distToGhost = MathUtils.GetDistance(_trude.GetPosition(), ghost.GhostsPositon());
-                if (distToGhost <= 80)
-                {
-                    _trude.lifePoints -= ghost.GetDamageValue();
-                    // Statistik Schaden gemacht erhöhen:
-                    _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
-                }
-            }
-
-
-            
+            // KEYBOARD
+            //CheckAllKeyboardInputs(keyboardState); 
+            // Trude
+            HandleKeyInput(keyboardState, Keys.T, _trude.ToggleIfTrudeIsWherePlayerIs);
+            HandleKeyInput(keyboardState, Keys.P, _trude.Revive);
+            HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
+            // player
+            HandleKeyInput(keyboardState, Keys.T, () => { _player.lifePoints -= 30; });
             // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
-
-            // Spiel speichern
+            // Speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
-            
             // Gheist testweise erzeugen:
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
+            
+
+
+            // GHOSTS
+            // checking mouse inputs
+            HighlightGhosts(mouseState);
+            // Update Ghosts:
+            UpdateAllGhosts(gameTime);
+            // TODO: Hier noch mit HashMap abfragen!
+            CheckForEnemysInGhostReach();
+
         }
+        
 
         public void CreateGhost()
         {
             if (_inventory.CurrentCast.CastType == CastType.Ghost)
             {
-                ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
+                ghostsInList.Add(new Ghost(Content, _graphics, _player,
+                    new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
             }
         }
 
@@ -230,12 +218,49 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             // Erstelle 1000 zufällige positionierte Geister:
             for (int i = 0; i < numberOfGhosts; i++)
             {
-                ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
+                ghostsInList.Add(new Ghost(Content, _graphics, _player,
+                    new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
             }
         }
-        
 
-        
+        // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+        // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+        private void CheckForEnemysInGhostReach()
+        {
+            foreach (var ghost in ghostsInList)
+            {
+                float distToGhost = MathUtils.GetDistance(_trude.GetPosition(), ghost.GhostsPositon());
+                if (distToGhost <= 80)
+                {
+                    _trude.lifePoints -= ghost.GetDamageValue();
+                    // Statistik Schaden gemacht erhöhen:
+                    _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                }
+            }
+        }
+
+        private void UpdateAllGhosts(GameTime gameTime)
+        {
+            foreach (var ghost in ghostsInList)
+            {
+                ghost.Update(gameTime, _world);
+            }
+        }
+
+        private void HighlightGhosts(MouseState mouseState)
+        {
+            if (mouseState.LeftButton == ButtonState.Pressed)
+            {
+                _player.attacking = true;
+                // Prüfe alle Geister, ob sie angeklickt wurden...
+                foreach (var ghost in ghostsInList)
+                {
+                    ghost.CheckMouseAndHighlight(_world);
+                }
+            }
+        }
+
+
         protected void PickUpItem()
         {
             if (_allItems != null)
@@ -244,7 +269,7 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                 {
                     var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - _player.position);
                     Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
-                 
+
                     if (distance <= _minimumDistanceToPickUpItem)
                     {
                         _inventory.PickUpItem(item);
@@ -255,10 +280,13 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
 
         }
 
-        protected virtual void ChangeScene() {}
+        protected virtual void ChangeScene()
+        {
+
+        }
 
         public virtual void Draw(GameTime gameTime, SpriteBatch spriteBatch)
-        {   
+        {
             // Zeichne gemeinsame Inhalte
             _player.Draw(spriteBatch, _world.position);
             _trude.Draw(gameTime, spriteBatch, _world.position);
@@ -269,7 +297,7 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                     ghost.Draw(gameTime, spriteBatch, _world.position);
                 }
             }
-            
+
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
             DrawItems(spriteBatch);
@@ -286,38 +314,44 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                 }
             }
         }
-        
+
         private void DrawInventory(SpriteBatch spriteBatch)
         {
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
-                _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                _player.attacking =
+                    _inventory.CurrentWeapon
+                        .Attack(_player.attacking); // change weapon properties according to attack stage
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
+                    _player.position + _inventory.CurrentWeapon.position, null, Color.White,
+                    _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
         }
-        
-        
-        private void DrawHud(SpriteBatch spriteBatch) 
+
+
+        private void DrawHud(SpriteBatch spriteBatch)
         {
             Vector2 sliderPosition = new Vector2(35, 50); // Abstand von 20 Pixeln von links und oben
-            
+
             // Hintergrund Schlüssel
             //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
-            
+
             // Hintergrund Waffe
-            Vector2 weaponPosition = new Vector2(_graphics.PreferredBackBufferWidth - 140, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            Vector2 weaponPosition = new Vector2(_graphics.PreferredBackBufferWidth - 140,
+                _graphics.PreferredBackBufferHeight + 20); // Position des Banners
             spriteBatch.Draw(_weaponTexture, weaponPosition, Color.White);
-            
+
             // Hintergrund Potion
-            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2f - 30, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2f - 30,
+                _graphics.PreferredBackBufferHeight + 20); // Position des Banners
             spriteBatch.Draw(_potionTexture, potionPosition, Color.White);
-            
+
             // Hintergrund Cast
-            Vector2 castPosition = new Vector2(20 , _graphics.PreferredBackBufferHeight + 20); // Position des Banners
+            Vector2 castPosition = new Vector2(20, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
             spriteBatch.Draw(_castTexture, castPosition, Color.White);
-            
+
             // Hintergrund Leben
             Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
             spriteBatch.Draw(_lifelineTexture, lifelinePosition, Color.White);
@@ -325,24 +359,28 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             // Hintergrundbalken (grau)
             Rectangle backgroundRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, 200, 20);
             spriteBatch.Draw(whitePixel, backgroundRect, Color.Gray);
-            
+
             // Lebensbalken (grün)
-            int lifeBarWidth = (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
+            int lifeBarWidth =
+                (int)(200 * ((float)_player.lifePoints / _player.maxLifePoints)); // Breite basierend auf Lebenspunkten
             Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
-            
+
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
             Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.PreferredBackBufferWidth - 150, 0, 150, 20);
             spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
-            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 5)}", new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"),
+                $" Level Zeit: {(float)Math.Round(secondsPerLevel, 5)}",
+                new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
-            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}",
+                new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
-                new Vector2(650 , 10), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(650, 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             // Cast (unten links)
             spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
@@ -350,7 +388,8 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                 new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
             // Potion (unten Mitte)
             spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight + 45), null,
+                Color.White, 0f, Vector2.Zero,
                 new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
@@ -373,29 +412,29 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                     )
                     , Color.Black);
             }
-            
+
         }
 
 
         public void Save()
         {
             _savedData ??= new SavedData();
-            
+
             _savedData.X_position = _world.position.X;
             _savedData.Y_position = _world.position.Y;
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
-            
+
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);
         }
-        
+
         // Die Funktion Reset() setzt die Spieldaten auf den Stand eines neuen Spiels
         // TODO: Diese Funktion noch auf das Zurücksetzen aller Daten erweitern
         public void Reset()
         {
             _savedData = new SavedData();
-            
+
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);
         }
@@ -419,7 +458,7 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
         {
             this.Reset();
         }
-        
+
         public void LoadOrResetFunction()
         {
             // Lade gespeicherte Daten
@@ -427,8 +466,9 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
             {
                 case MainMenuChoice.LOADGAME:
                     _savedData = Load();
-                    Console.WriteLine($"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
-                    
+                    Console.WriteLine(
+                        $"Loaded old game! world.position={(_savedData.X_position.ToString(), _savedData.Y_position)}");
+
                     _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                     break;
                 case MainMenuChoice.NEWGAME:
@@ -446,5 +486,7 @@ if (Mouse.GetState().LeftButton == ButtonState.Pressed)
                     break;
             }
         }
+        
+        
     }
 }

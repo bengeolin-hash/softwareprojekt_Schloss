@@ -48,26 +48,27 @@ namespace Schloss
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
         {
-            // check if player is dead
-            if (!_player.isAlive())
-            {
-                Console.WriteLine("Player is dead\n    GAME OVER");
-                // open the GameOverScene
-                _game.GameOver();
-                
-            }
-            _gate.Update(gameTime, _enterLevel);
-            if (_enterLevel > 0) _enterLevel--;
             var keyboardState = Keyboard.GetState();
-            HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
 
+            // PLAYER
+            if (!_player.isAlive()) _game.GameOver();
             // Bewegung des Spielers basierend auf Eingabe
             if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
             if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
             if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 3f; _player.goLeft = true; }
             if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
+            
+            // LEVEL
+            _gate.Update(gameTime, _enterLevel);
+            if (_enterLevel > 0) _enterLevel--;
+            
+            // KEYBOARD
+            HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
+            
+            // BASE-FUNCTION
             base.Update(gameTime, soundManager);
         }
+
 
         private void CreateDoors()
         {

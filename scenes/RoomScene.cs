@@ -102,93 +102,78 @@ namespace Schloss
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
         {
-            // check if player is dead
-            if (!_player.isAlive())
-            {
-                Console.WriteLine("Player is dead\n    GAME OVER");
-                // open the GameOverScene
-                _game.GameOver();
-                
-            }
-            
-            
-            // Hier sind die Tastaturbelegungen:
-            MouseState mouseState = Mouse.GetState();
+            var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
             Rectangle bBox = _player.getWorldBBox(_world);
             
+            // PLAYER
+            if (!_player.isAlive()) _game.GameOver();
             // Bewegung des Spielers basierend auf Eingabe
             if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
             if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
             if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager);
             if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
 
+            // EXPLOSIONS
+            // Update all Explosions in Room 
+            UpdateAllExplosions(gameTime);
+            
+            // ENEMIES
+            // Update Enemies:
+            UpdateAllEnemies(gameTime);
+            // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
+            RemoveDeadEnemies();
+            
+            // KEYBOARD
             // Wenn Taste 'O' Gedrückt, können wir die Truhe öffnen
-            HandleKeyInput(keyboardState, Keys.O, () => {
-                _chest.OpenChest();
-                _allItems.AddRange(_chest._itemsToDrop);
-                _chest._itemsToDrop.Clear();
-            });
-            
-            
-            HandleKeyInput(keyboardState, Keys.F, () =>
-            {
-                foreach (var item in _allItems.ToList())
-                {
-                    if (MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition) < 50)
-                    {
-                        _allItems.Remove(item);
-
-                        if (item is Weapon weapon)
-                        {
-                            if (_inventory.CurrentWeapon.WeaponType != WeaponType.None)
-                            {
-                                _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
-                                _allItems.Add(_inventory.CurrentWeapon);
-                            }
-                            _inventory.PickUpItem(weapon: weapon);
-                        }
-
-                        if (item is Cast cast)
-                        {
-                            if (_inventory.CurrentCast.CastType != CastType.None)
-                            {
-                                _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
-                                _allItems.Add(_inventory.CurrentCast);
-                            }
-                            _inventory.PickUpItem(cast: cast);
-                        }
-
-                        if (item is Potion potion)
-                        {
-                            if (_inventory.CurrentPotion.PotionType != PotionType.None)
-                            {
-                                _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
-                                _allItems.Add(_inventory.CurrentPotion);
-                            }
-                            _inventory.PickUpItem(potion: potion);
-                        }
-                    }
-                }
-            });
-
+            HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
+            // Picking up the Items that are in Range, meanwhile dropping Items of same Item Class
+            HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest);
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
-            if (mouseState.LeftButton == ButtonState.Released)
-            {
-                _player.attacking = false;
-            }
-            
+            if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             // Taste C drücken, um Zauber zu werfen
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
-            
             //Taste I drücken, für Ice Zauber Demo
             HandleKeyInput(keyboardState, Keys.I, DemoIceCast);
-            
             // Taste H drücken, um Potion zu verwenden (zuerst nur Healing)
             HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting);
+            
+            // CHEST            
+            // _chest.Update(_world.position);
+            
+            // BASE-FUNCTION
+            base.Update(gameTime, soundManager);
+        }
 
-            // Update Enemies:
+        public void RemoveDeadEnemies()
+        {
+            foreach (var enemyList in _enemies)
+            foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemy.WillBeKilledNextUpdate)
+                {
+                    enemyList.Remove(enemy);
+                    // Statistik Gegner getötet erhöhen:
+                    _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                }
+            }
+
+        }
+
+        public void UpdateAllExplosions(GameTime gameTime)
+        {
+            for (int i = _activeExplosions.Count - 1; i >= 0; i--)
+            {
+                _activeExplosions[i].Update(gameTime);
+                if (_activeExplosions[i].IsFinished)
+                {
+                    _activeExplosions.RemoveAt(i);
+                }
+            }
+        }
+        public void UpdateAllEnemies(GameTime gameTime)
+        {
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList) {
                 enemy.Update(gameTime, _world, _tileManager);
                 
@@ -208,34 +193,60 @@ namespace Schloss
                     }
                 }
             }
-            
-            // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
-            foreach (var enemyList in _enemies)
-            foreach (var enemy in new List<Enemy>(enemyList))
-            {
-                if (enemy.WillBeKilledNextUpdate)
-                {
-                    enemyList.Remove(enemy);
-                    // Statistik Gegner getötet erhöhen:
-                    _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                }
-            }
+        }
 
-            // Update Chest            
-            // _chest.Update(_world.position);
-            base.Update(gameTime, soundManager);
-            
-            
-            // Update all Explosions in Room 
-            for (int i = _activeExplosions.Count - 1; i >= 0; i--)
+        
+        // Open Chest and put all Items in it around
+        public void OpenChestAndSpillItems()
+        {
+            _chest.OpenChest();
+            _allItems.AddRange(_chest._itemsToDrop);
+            _chest._itemsToDrop.Clear();
+        }
+
+        // pick up Items around Chest -> eg drop Weapon if Weapon is picked up
+        public void PickUpItemsAroundChest()
+        {
+            foreach (var item in _allItems.ToList())
             {
-                _activeExplosions[i].Update(gameTime);
-                if (_activeExplosions[i].IsFinished)
+                if (MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition) < 50)
                 {
-                    _activeExplosions.RemoveAt(i);
+                    _allItems.Remove(item);
+
+                    if (item is Weapon weapon)
+                    {
+                        if (_inventory.CurrentWeapon.WeaponType != WeaponType.None)
+                        {
+                            _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
+                            _allItems.Add(_inventory.CurrentWeapon);
+                        }
+                        _inventory.PickUpItem(weapon: weapon);
+                    }
+
+                    if (item is Cast cast)
+                    {
+                        if (_inventory.CurrentCast.CastType != CastType.None)
+                        {
+                            _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
+                            _allItems.Add(_inventory.CurrentCast);
+                        }
+                        _inventory.PickUpItem(cast: cast);
+                    }
+
+                    if (item is Potion potion)
+                    {
+                        if (_inventory.CurrentPotion.PotionType != PotionType.None)
+                        {
+                            _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
+                            _allItems.Add(_inventory.CurrentPotion);
+                        }
+                        _inventory.PickUpItem(potion: potion);
+                    }
                 }
             }
         }
+
+
         
         // getter for countdown time. Used to trigger puzzle scene in the game class.
         public double GetCountDownTime()
