@@ -32,6 +32,7 @@ namespace Schloss
         private int _left = 0;
         private int _right = 1000; // will be adjusted in draw
 
+        // private TileManager _tileManager;
         ContentManager _content;
 
 
@@ -60,6 +61,7 @@ namespace Schloss
 
         private void Inizialize(Door door)
         {
+            _tileManager = new TileManager(100);
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
             _enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
@@ -72,17 +74,21 @@ namespace Schloss
                     enemy.moveIfPossible(0, 0, _world, _tileManager);
                     _enemies[type].Add(enemy);
                 }
-
                 type++;
             }
-
+            {
+                int x, y = 0;
+                for (x = _left; x < _right; x += _background.Width * _scale) { }
+                for (y = _top; y < _bot; y += _background.Height * _scale) { }
+                _bot = y;
+                _right = x;
+            }
             makeWall(_tileManager, _left - 1, _top, 1, _bot - _top);
-            makeWall(_tileManager, _right, _top, 1, _bot - _top);
+            makeWall(_tileManager, _right,    _top, 1, _bot - _top);
             makeWall(_tileManager, _left, _top - 1, 375 - _left, 1);
-            makeWall(_tileManager, 375 + _door.getBoundingBox().Width, _top - 1,
-                _right - (375 + _door.getBoundingBox().Width), 1);
-            makeWall(_tileManager, 375, -19 * _scale - 1, _door.getBoundingBox().Width, 1);
-            makeWall(_tileManager, _left, _bot, _right - _left, 1);
+            makeWall(_tileManager, 375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
+            makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
+            makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
         }
 
@@ -455,9 +461,8 @@ namespace Schloss
                     DrawPiece(spriteBatch, _background, x, y);
                 }
             }
-
-            _bot = y;
-            _right = x;
+            System.Diagnostics.Debug.Assert(_bot == y);
+            System.Diagnostics.Debug.Assert(_right == x);
             // draw walls arround (_left,_top) ---- (x,_top)
             //                         |             |
             //                    (_left,y)    ---- (x,y)
