@@ -85,8 +85,8 @@ public class MainMenuScene
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
         // Positionierung der Buttons
-        _buttonSize.X = 300;
-        _buttonSize.Y = 60;
+        _buttonSize.X = 200;
+        _buttonSize.Y = 65;
         _gapBetweenButtons = 10;
         _positionOfFirstButton.X = _graphics.PreferredBackBufferWidth / 2;
         _positionOfFirstButton.Y = _gapBetweenButtons;
