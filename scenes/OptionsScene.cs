@@ -176,7 +176,7 @@ public class OptionsScene
         }
         
         _resetOptionsButton.Draw(spriteBatch);
-        string optionen = "Optionen zuruecksetzen";
+        string optionen = "Optionen zurücksetzen";
         Vector2 fontOptionen = _font.MeasureString(optionen) / 2;
         spriteBatch.DrawString(_font, optionen, new Vector2(690, 50), Color.Black, 0, fontOptionen, 1.0f, SpriteEffects.None, 0.5f);
     }

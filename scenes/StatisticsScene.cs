@@ -91,10 +91,10 @@ public class StatisticsScene
     private List<int> _integerStatistics; // [_raetselDone, _levelFinished, _keysCollected, _enemysKilled]
     private Dictionary<int, string> _dictionaryPrefixTextIntValues = new Dictionary<int, string>
     {
-        { 0, "Raetsel geloest: " },
+        { 0, "Rätsel gelöst: " },
         { 1, "Level beendet: " },
-        { 2, "Schluessel gesammelt: " },
-        { 3, "Gegner getoetet: " }
+        { 2, "Schlüssel gesammelt: " },
+        { 3, "Gegner getötet: " }
     };
     // Liste für alle bisherigen Levelzeiten - aus der dann die schnellste Levelzeit und die Durchschnittszeit berechnet wird:
     private List<float> _allLevelTimesSoFar;

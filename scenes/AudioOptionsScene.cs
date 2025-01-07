@@ -112,11 +112,11 @@ public class AudioOptionsScene
         
         
         _volumeSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"In Game Audio Lautstarke: {_volumeSlider.SliderValue}", new Vector2(350, 180), Color.Black);
+        spriteBatch.DrawString(_font, $"In Game Audio Lautstärke: {_volumeSlider.SliderValue}", new Vector2(350, 180), Color.Black);
 
         
         _musicSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Musik Audio Lautstarke: {_musicSlider.SliderValue}", new Vector2(350, 280), Color.Black);
+        spriteBatch.DrawString(_font, $"Musik Audio Lautstärke: {_musicSlider.SliderValue}", new Vector2(350, 280), Color.Black);
 
     }
 
