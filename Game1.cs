@@ -158,17 +158,37 @@ namespace Schloss
                 }
             }
 
-            if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME or MainMenuChoice.LOADGAME)
+            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
-                if (_mainMenuScene.MainMenuChoice is MainMenuChoice.NEWGAME)
-                {
-                    _inGameScene.Reset();
-                    _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
-                }
+                _inGameScene.Reset();
+                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                _activeScene.activeScene = Scenes.LEVEL;
+                
+                Console.WriteLine("Eywa Eywa atay sheba");
+
             }
+
+            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            {
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
+                _inGameScene = _levelScene;
+                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
+                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                
+                
+                _activeScene.activeScene = Scenes.LEVEL;
+            }
+            
+            if (!_player.isAlive() && _activeScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            {
+                _activeScene.activeScene = Scenes.GAMEOVER;
+                Console.WriteLine($"Spieler tot. HP: {_player.lifePoints}");
+            }
+            
+            Console.WriteLine($"Spieler tot. HP: {_player.lifePoints}");
             
             _soundManager.InGameMuted = _musicMuted;
             _soundManager.checkIfBackgroundMusicIsMuted();
@@ -212,6 +232,20 @@ namespace Schloss
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
+                    
+                    if (_gameOverScene.SelectedGameOverOption == GameOverOptions.NewGame)
+                    {
+                        _mainMenuScene.MainMenuChoice = MainMenuChoice.NEWGAME;
+                        _gameOverScene.SelectedGameOverOption = GameOverOptions.NothingSelected;
+                    }
+
+                    if (_gameOverScene.SelectedGameOverOption == GameOverOptions.ReturnToMainMenu)
+                    {
+                        _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                        _gameOverScene.SelectedGameOverOption = GameOverOptions.NothingSelected;
+                        _activeScene.activeScene = Scenes.MAINMENU;
+                    }
+                    
                     break;
                 case Scenes.PUZZLE:
                     _puzzleScene.Update(gameTime);

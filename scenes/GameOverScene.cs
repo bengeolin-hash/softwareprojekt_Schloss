@@ -37,7 +37,8 @@ public class GameOverScene
     
     SavedOptionsData _optionsData;
     private const string Path = "savedData.json";
-    
+
+    public GameOverOptions SelectedGameOverOption; 
     
     public GameOverScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
@@ -76,11 +77,12 @@ public class GameOverScene
         _endGameButton = new Button("MainMenuButton_SpielBeenden", _buttonTexture, _endGameButtonPosition,
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.23f, () =>
             {
-                EndGame();
+                ReturnToMainMenu();
             });
         
        
         _prevMouseState = Mouse.GetState();
+        SelectedGameOverOption = GameOverOptions.NothingSelected;
     }
 
     public void Update()
@@ -101,17 +103,13 @@ public class GameOverScene
     // New game is started by deleting json and changing current scene to LEVEL
     private void NewGame()
     {
-        MainMenuChoice = MainMenuChoice.NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
-        
-        _activeScene.activeScene = Scenes.LEVEL;
-        Console.WriteLine($"Button 'Neues Spiel' pressed: {MainMenuChoice.ToString()}");;
+        SelectedGameOverOption = GameOverOptions.NewGame;
     }
 
     // Ending the game via changing Scene to EXIT
-    private void EndGame()
+    private void ReturnToMainMenu()
     {
-        _activeScene.activeScene = Scenes.EXIT; // Diese Scene führt dazu, dass das Spiel gecshlossen wird
-
+        SelectedGameOverOption = GameOverOptions.ReturnToMainMenu;
     }
     
     // Drawing background and buttons
@@ -123,7 +121,7 @@ public class GameOverScene
         spriteBatch.DrawString(_font, $"neues Spiel", _newGameButtonPosition, Color.White);
         
         _endGameButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Spiel beenden", _endGameButtonPosition, Color.White);
+        spriteBatch.DrawString(_font, $"Zuruck zum Hauptmenu", _endGameButtonPosition, Color.White);
         
         
     }

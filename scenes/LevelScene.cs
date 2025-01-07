@@ -48,14 +48,7 @@ namespace Schloss
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
         {
-            // check if player is dead
-            if (!_player.isAlive())
-            {
-                Console.WriteLine("Player is dead\n    GAME OVER");
-                // open the GameOverScene
-                _game.GameOver();
-                
-            }
+
             _gate.Update(gameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
             var keyboardState = Keyboard.GetState();

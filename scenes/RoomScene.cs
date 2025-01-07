@@ -83,13 +83,6 @@ namespace Schloss
                 }
                 type++;
             }
-            {
-                int x, y = 0;
-                for (x = _left; x < _right; x += _background.Width * _scale) { }
-                for (y = _top; y < _bot; y += _background.Height * _scale) { }
-                _bot = y;
-                _right = x;
-            }
             makeWall(_tileManager, _left - 1, _top, 1, _bot - _top);
             makeWall(_tileManager, _right,    _top, 1, _bot - _top);
             makeWall(_tileManager, _left, _top - 1, 375 - _left, 1);
@@ -118,12 +111,11 @@ namespace Schloss
                 
             }
             
-            
             // Hier sind die Tastaturbelegungen:
             MouseState mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
+
             Rectangle bBox = _player.getWorldBBox(_world);
-            
             // Bewegung des Spielers basierend auf Eingabe
             if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
             if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
@@ -512,8 +504,8 @@ namespace Schloss
                     DrawPiece(spriteBatch, _background, x, y);
                 }
             }
-            System.Diagnostics.Debug.Assert(_bot == y);
-            System.Diagnostics.Debug.Assert(_right == x);
+            _bot = y;
+            _right = x;
             // draw walls arround (_left,_top) ---- (x,_top)
             //                         |             |
             //                    (_left,y)    ---- (x,y)
