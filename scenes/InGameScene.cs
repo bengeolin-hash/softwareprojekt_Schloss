@@ -95,11 +95,6 @@ namespace Schloss
             _world = new World(Vector2.Zero);
             _savedData = Load();
             _statisticsScene = statisticsScene;
-            if (_savedData != null)
-            {
-                _world.position.X = _savedData.X_position;
-                _world.position.Y = _savedData.Y_position;
-            }
 
 
             // Initialisierung von Content und Assets
