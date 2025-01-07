@@ -114,25 +114,8 @@ public class Inventory
     {
         if (weapon != null)
         {
-            bool pickedUp = false;    
-            for (int i = 0; i < _weaponSlots; i++)
-            {
-                if (WeaponsInTheInventory[i].WeaponType == WeaponType.None)
-                {
-                    WeaponsInTheInventory[i] = weapon;
-                    pickedUp = true;
-                    break;
-                }
-            }
-
-            if (!pickedUp)
-            {
-                WeaponsInTheInventory[_currentWeaponSlot] = weapon;
-                SwitchWeapon(_currentWeaponSlot);
-            }
+            CurrentWeapon = weapon;
         }
-
- 
         if (cast != null)
         {
             CurrentCast = cast;

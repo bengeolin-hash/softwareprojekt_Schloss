@@ -7,10 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Man kann jetzt im Hauptraum kämpfen #230">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/Inventory.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,6 +35,7 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
@@ -219,7 +219,15 @@
       <option name="project" value="LOCAL" />
       <updated>1736251011064</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Man kann jetzt im Hauptraum kämpfen #230">
+      <option name="closed" value="true" />
+      <created>1736260491024</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1736260491024</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -251,6 +259,7 @@
     <MESSAGE value="Waffen werden jetzt richtig aufgehoben und fallen gelassen&#10;&#10;close #200" />
     <MESSAGE value="Speichern #221&#10;&#10;- Die Lebenspunkte des Spielers werden jetzt gespeichert&#10;- Die Anzahl der Schlüssel werden jetzt gespeichert &#10;- Jetzt wird automatisch gespeichert, wenn man den Raum wechselt" />
     <MESSAGE value="Gameover Menu funktioniert jetzt #222" />
-    <option name="LAST_COMMIT_MESSAGE" value="" />
+    <MESSAGE value="Man kann jetzt im Hauptraum kämpfen #230" />
+    <option name="LAST_COMMIT_MESSAGE" value="Man kann jetzt im Hauptraum kämpfen #230" />
   </component>
 </project>
