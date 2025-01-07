@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Net.Mime;
 using System.Numerics;
+using System.Text.Json;
 using Schloss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -63,54 +65,28 @@ public class Inventory
     private int _potionSlots = 2; // Man kann ingesamt 2 Potions haben
     private ContentManager _content;
     
+    // Saving
+    private SavedData _inventoryData;
+    
 
     public Inventory(ContentManager content, Player player)
     {
         _content = content;
         _player = player;
-        
-        // TODO: Lade die Waffen aus dem Speicher
-        List<Weapon> emptyWeaponInventory = [new (WeaponType.Sword, content, new(0, 0), ItemType.Weapon)];
-        for (int i = 1; i < _weaponSlots; i++)
-        {
-            emptyWeaponInventory.Add(
-                new Weapon(WeaponType.None, content, new(0,0), ItemType.Weapon)
-            );
-        }
 
-        WeaponsInTheInventory = emptyWeaponInventory;
+        _inventoryData = LoadInventory();
         
-        _currentWeaponSlot = 0;
-        CurrentWeapon = WeaponsInTheInventory[_currentWeaponSlot];
+        // Weapon
+        CurrentWeapon = new Weapon(_inventoryData.currentWeapon, content, new(0, 0), ItemType.Weapon);
         
         // Casts
-        List<Cast> emptyCastInventory = [];
-        for (int i = 0; i < _castSlots; i++)
-        {
-            emptyCastInventory.Add(new Cast(CastType.None, content, new(0, 0), ItemType.Cast));
-        }
-        
-        CastsInTheInventory = emptyCastInventory;
-        _currentCastSlot = 0;
-        CurrentCast = CastsInTheInventory[_currentCastSlot];
+        CurrentCast = new Cast(_inventoryData.currentCast, content, new(0, 0), ItemType.Cast);
         
         // Potion
-        List<Potion> emptyPotionInventory = [];
-        for (int i = 0; i < _potionSlots; i++)
-        {
-            emptyPotionInventory.Add(new Potion(PotionType.None, content, new(0, 0), ItemType.Potion));
-        }
-        
-        PotionsInTheInventory = emptyPotionInventory;
-        _currentPotionSlot = 0;
-        CurrentPotion = PotionsInTheInventory[_currentPotionSlot];
+        CurrentPotion = new Potion(_inventoryData.currentPotion, content, new(0, 0), ItemType.Potion);
         
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
-        countOfCurrentKeys = 0;
-
-        // Aktuell gehaltenen Zauber mit Platzhaltern füllen
-        CurrentCast = new Cast(CastType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Cast);
-        CurrentPotion = new Potion(PotionType.None, content, new System.Numerics.Vector2(0, 0), ItemType.Potion);
+        countOfCurrentKeys = _inventoryData.KeyCount;
     }
 
     public void Update()
@@ -165,5 +141,11 @@ public class Inventory
         {
             CurrentPotion = potion;
         }
+    }
+
+    SavedData LoadInventory()
+    {
+        var fileContents = File.ReadAllText("savedData.json");
+        return JsonSerializer.Deserialize<SavedData>(fileContents);
     }
 }

@@ -102,14 +102,6 @@ namespace Schloss
 
         public override void Update(GameTime gameTime, SoundManager soundManager)
         {
-            // check if player is dead
-            if (!_player.isAlive())
-            {
-                Console.WriteLine("Player is dead\n    GAME OVER");
-                // open the GameOverScene
-                _game.GameOver();
-                
-            }
             
             // Hier sind die Tastaturbelegungen:
             MouseState mouseState = Mouse.GetState();

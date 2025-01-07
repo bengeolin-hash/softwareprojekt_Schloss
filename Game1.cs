@@ -95,7 +95,7 @@ namespace Schloss
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
-            _activeScene.activeScene = Scenes.LEVEL;
+            _activeScene.activeScene = Scenes.MAINMENU;
             _inGameScene = _levelScene;
 
             // Achievements initialisieren
@@ -160,19 +160,18 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
+                _inGameScene.Reset();
+                _player = new Player(Content, _graphics);
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
-                _inGameScene.Reset();
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 _activeScene.activeScene = Scenes.LEVEL;
-                
-                Console.WriteLine("Eywa Eywa atay sheba");
-
             }
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
+                _player = new Player(Content, _graphics);
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
@@ -185,10 +184,8 @@ namespace Schloss
             if (!_player.isAlive() && _activeScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
                 _activeScene.activeScene = Scenes.GAMEOVER;
-                Console.WriteLine($"Spieler tot. HP: {_player.lifePoints}");
             }
             
-            Console.WriteLine($"Spieler tot. HP: {_player.lifePoints}");
             
             _soundManager.InGameMuted = _musicMuted;
             _soundManager.checkIfBackgroundMusicIsMuted();

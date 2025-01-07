@@ -11,11 +11,14 @@ public class SavedData
 {
     [JsonPropertyName("Level")] public int Level { get; set; } = 1;
     
-    [JsonPropertyName("X Position of the World")] public float X_position { get; set; } = 0;
-    
-    [JsonPropertyName("Y Position of the World")] public float Y_position { get; set; } = 0;
-    
     [JsonPropertyName("Key Count")] public int KeyCount { get; set; } = 0;
     
     [JsonPropertyName("Player Health")] public int PlayerHealth { get; set; } = 100;
+
+    [JsonPropertyName("Current Weapon")] public WeaponType currentWeapon = WeaponType.Sword;
+    
+    [JsonPropertyName("Current Potion")] public PotionType currentPotion = PotionType.None;
+    
+    [JsonPropertyName("Current Cast")] public CastType currentCast = CastType.None;
+
 }
