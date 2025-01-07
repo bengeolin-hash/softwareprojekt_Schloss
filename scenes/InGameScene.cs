@@ -166,64 +166,48 @@ namespace Schloss
         public virtual void Update(GameTime gameTime, SoundManager soundManager)
         {
             _soundManager = soundManager;
-            // Aktualisiere den Spieler
-            _player.Update(gameTime);
             var keyboardState = Keyboard.GetState();
-            // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
-            CheckAllKeyboardInputs(Keyboard.GetState());
+            var mouseState = Mouse.GetState(); 
             
-            // Update Trude
+            // PLAYER
+            _player.Update(gameTime);
+            
+            // TRUDE
             _trude.Update(gameTime, _world);
-
-            MouseState mouseState = Mouse.GetState();
-            // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
-            if (mouseState.LeftButton == ButtonState.Released)
-            {
-                _player.attacking = false;
-            }
             
-            // checking mouse inputs
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
-            {
-                _player.attacking = true;
-                
-                // Prüfe alle Geister, ob sie angeklickt wurden...
-                foreach (var ghost in ghostsInList)
-                {
-                    ghost.CheckMouseAndHighlight(_world);
-                }
-            }
-            // Update Ghosts:
-            foreach (var ghost in ghostsInList)
-            {
-                ghost.Update(gameTime, _world);
-            }
-            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
-            // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+            // GHOSTS
+            HighlightGhosts(mouseState);
+            UpdateAllGhosts(gameTime);
             // TODO: Hier noch mit HashMap abfragen!
-            foreach (var ghost in ghostsInList)
-            {
-                float distToGhost = MathUtils.GetDistance(_trude.GetPosition(), ghost.GhostsPositon());
-                if (distToGhost <= 80)
-                {
-                    _trude.lifePoints -= ghost.GetDamageValue();
-                    // Statistik Schaden gemacht erhöhen:
-                    _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
-                }
-            }
+            CheckForEnemysInGhostReach();
             
+            // KEYBOARD
+            //CheckAllKeyboardInputs(keyboardState); 
+            // Trude
+            HandleKeyInput(keyboardState, Keys.T, _trude.ToggleIfTrudeIsWherePlayerIs);
+            HandleKeyInput(keyboardState, Keys.P, _trude.Revive);
+            HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
+            // player
+            HandleKeyInput(keyboardState, Keys.T, () => { _player.lifePoints -= 30; });
             // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
-
             // Spiel speichern
             HandleKeyInput(keyboardState, Keys.M, () => Save());
-            
             // Gheist testweise erzeugen:
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
-        }
+            // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
+           // CheckAllKeyboardInputs(Keyboard.GetState());
+           
+
+            // MOUSE
+            // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
+   
+                }
+        
         
         protected void Attacking()
         {
@@ -306,8 +290,46 @@ namespace Schloss
                 ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
             }
         }
-        
 
+        public void HighlightGhosts(MouseState mouseState)
+        {
+            
+            if (mouseState.LeftButton == ButtonState.Pressed)
+            {
+                _player.attacking = true;
+                
+                // Prüfe alle Geister, ob sie angeklickt wurden...
+                foreach (var ghost in ghostsInList)
+                {
+                    ghost.CheckMouseAndHighlight(_world);
+                }
+            }
+        }
+
+        public void UpdateAllGhosts(GameTime gameTime)
+        {
+            foreach (var ghost in ghostsInList)
+            {
+                ghost.Update(gameTime, _world);
+            }
+        }
+        // TODO: Hier noch mit HashMap abfragen!
+        public void CheckForEnemysInGhostReach()
+        {
+            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+            // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+            // TODO: Hier noch mit HashMap abfragen!
+            foreach (var ghost in ghostsInList)
+            {
+                float distToGhost = MathUtils.GetDistance(_trude.GetPosition(), ghost.GhostsPositon());
+                if (distToGhost <= 80)
+                {
+                    _trude.lifePoints -= ghost.GetDamageValue();
+                    // Statistik Schaden gemacht erhöhen:
+                    _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                }
+            }
+        }
         
         protected void PickUpItem()
         {
