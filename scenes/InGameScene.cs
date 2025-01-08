@@ -72,7 +72,7 @@ namespace Schloss
         protected Texture2D _upRight;
 
         private const string PATH = "savedData.json";
-        private SavedData _savedData;
+        protected SavedData _savedData;
         private StatisticsScene _statisticsScene;
 
         public ContentManager Content;
@@ -152,7 +152,8 @@ namespace Schloss
             // Loading Game Data
             _savedData = Load();
             _statisticsScene = statisticsScene;
-            player.lifePoints = _savedData.PlayerHealth;
+            if (_savedData != null)
+                player.lifePoints = _savedData.PlayerHealth;
 
             Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
