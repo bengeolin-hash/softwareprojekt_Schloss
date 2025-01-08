@@ -6,7 +6,7 @@ using Microsoft.Xna.Framework.Input;
 using Point = System.Drawing.Point;
 using Rectangle = System.Drawing.Rectangle;
 
-namespace Schloss.system;
+namespace Schloss;
 
 public class SliderView
 {

@@ -4,8 +4,7 @@ using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 
-namespace Schloss.data;
-using Schloss.enums;
+namespace Schloss;
 
 
 using System.Text.Json.Serialization;

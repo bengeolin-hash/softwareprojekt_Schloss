@@ -12,7 +12,6 @@ using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 
 using Vector2 = Microsoft.Xna.Framework.Vector2;
-using Schloss.data;
 
 
 namespace Schloss;

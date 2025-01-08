@@ -6,8 +6,6 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
-using Schloss.system;
-using Schloss.enums;
 
 
 namespace Schloss;
