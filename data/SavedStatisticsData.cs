@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Schloss;
+namespace Schloss.data;
 
 public class SavedStatisticsData
 {

@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Media;
 
-namespace Schloss;
+namespace Schloss.system;
 
 // available: door, sword, axe, speer, dagger, steps, ice-potion, fire-potion, dringing(heiltrank)
 
