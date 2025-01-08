@@ -130,7 +130,15 @@ public class Inventory
 
     SavedData LoadInventory()
     {
-        var fileContents = File.ReadAllText("savedData.json");
-        return JsonSerializer.Deserialize<SavedData>(fileContents);
+        if (File.Exists("savedData.json"))
+        {
+            var fileContents = File.ReadAllText("savedData.json");
+            return JsonSerializer.Deserialize<SavedData>(fileContents);
+        }
+        else
+        {
+            Console.WriteLine($"No Save File: {"savedData.json"}");
+            return new SavedData();
+        }
     }
 }
