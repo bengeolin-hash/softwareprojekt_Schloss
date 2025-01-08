@@ -4,7 +4,7 @@ using System.Text.Json;
 using Microsoft.Xna.Framework;
 using System.Text.Json.Serialization;
 
-namespace Schloss.data;
+namespace Schloss;
 
 public class SavedOptionsData
 {

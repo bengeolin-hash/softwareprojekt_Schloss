@@ -1,4 +1,4 @@
-﻿namespace Schloss.enums;
+﻿namespace Schloss;
 
 public enum CastType
 {

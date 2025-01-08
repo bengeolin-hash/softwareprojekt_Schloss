@@ -10,8 +10,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Timers;
 using Microsoft.Xna.Framework.Content; // benötigt für RoomScene
-using Schloss.system;
-using Schloss.data;
+
 
 namespace Schloss
 {

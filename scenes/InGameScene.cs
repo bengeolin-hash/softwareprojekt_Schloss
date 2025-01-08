@@ -9,9 +9,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
-using Schloss.system;
-using Schloss.data;
-using Schloss.enums;
+
 
 
 
@@ -191,10 +189,10 @@ namespace Schloss
             
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState); 
-            HandleKeyInput(keyboardState, Keys.T, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
+            HandleKeyInput(keyboardState, Keys.O, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
             HandleKeyInput(keyboardState, Keys.P, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
-            HandleKeyInput(keyboardState, Keys.T, () => { _player.lifePoints -= 30; });
+            HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 

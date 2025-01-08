@@ -7,7 +7,6 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Content;
 using Schloss;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
-using Schloss.data;
 
 // Creates a "Game Over" Menu that pops up when player lifepoints < 0.
 // Shows two Buttons: New Game and End Game 

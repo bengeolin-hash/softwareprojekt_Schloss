@@ -9,8 +9,7 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Schloss;
 using Vector2 = System.Numerics.Vector2;
-using Schloss.system;
-using Schloss.data;
+
 
 
 
