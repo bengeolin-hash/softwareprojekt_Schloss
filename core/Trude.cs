@@ -232,7 +232,10 @@ public class Trude : CollidingObject
                     } else if (_distanceToPlayer < 10)
                     {
                         if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.ATTACKING;
-                    } else {
+                    } else
+                    {
+                        if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.SHOOTINGFROMDISTANCE;
+                        _trudeIsAllowedToSwitchStates = false;
                         if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.CHASINGPLAYER;
                         _attackRadiusCurrent = 1;
                     }
@@ -493,6 +496,7 @@ public class Trude : CollidingObject
                             _shootingInProgress = false;
                             _shootingJustDone = true;
                             _runtimeAction = 0.0;
+                            _trudeIsAllowedToSwitchStates = true;
                         }
                     }
                     
