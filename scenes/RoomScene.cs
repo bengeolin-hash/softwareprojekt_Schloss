@@ -108,15 +108,7 @@ namespace Schloss
             
             // PLAYER
             if (!_player.isAlive()) _game.GameOver(); 
-            // Bewegung des Spielers basierend auf Eingabe
-            if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
-
-            // EXPLOSIONS
-            // Update all Explosions in Room 
-            UpdateAllExplosions(gameTime);
+            
             
             // ENEMIES
             // Update Enemies:
@@ -154,17 +146,6 @@ namespace Schloss
 
         }
 
-        public void UpdateAllExplosions(GameTime gameTime)
-        {
-            for (int i = _activeExplosions.Count - 1; i >= 0; i--)
-            {
-                _activeExplosions[i].Update(gameTime);
-                if (_activeExplosions[i].IsFinished)
-                {
-                    _activeExplosions.RemoveAt(i);
-                }
-            }
-        }
 
         public void UpdateAllEnemies(GameTime gameTime)
         {

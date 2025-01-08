@@ -49,14 +49,9 @@ namespace Schloss
         public override void Update(GameTime gameTime, SoundManager soundManager)
         {
             var keyboardState = Keyboard.GetState();
-
+            
             // PLAYER
             if (!_player.isAlive()) _game.GameOver();
-            // Bewegung des Spielers basierend auf Eingabe
-            if (keyboardState.IsKeyDown(Keys.W)) _world.position.Y -= 3f;
-            if (keyboardState.IsKeyDown(Keys.S)) _world.position.Y += 3f;
-            if (keyboardState.IsKeyDown(Keys.A)) {_world.position.X -= 3f; _player.goLeft = true; }
-            if (keyboardState.IsKeyDown(Keys.D)) {_world.position.X += 3f; _player.goLeft = false; }
             
             // LEVEL
             _gate.Update(gameTime, _enterLevel);

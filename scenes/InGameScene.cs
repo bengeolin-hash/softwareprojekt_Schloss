@@ -171,9 +171,13 @@ namespace Schloss
             
             // PLAYER
             _player.Update(gameTime);
+            MovePlayerIfPossible(keyboardState);
             
             // TRUDE
             _trude.Update(gameTime, _world);
+            
+            // EXPLOSIONS
+            UpdateAllExplosions(gameTime);
             
             // GHOSTS
             HighlightGhosts(mouseState);
@@ -183,20 +187,15 @@ namespace Schloss
             
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState); 
-            // Trude
-            HandleKeyInput(keyboardState, Keys.T, _trude.ToggleIfTrudeIsWherePlayerIs);
+            HandleKeyInput(keyboardState, Keys.T, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
             HandleKeyInput(keyboardState, Keys.P, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
-            // player
             HandleKeyInput(keyboardState, Keys.T, () => { _player.lifePoints -= 30; });
-            // zwischen Level und Room wechseln
-            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());
-            // Spiel speichern
-            HandleKeyInput(keyboardState, Keys.M, () => Save());
-            // Gheist testweise erzeugen:
-            HandleKeyInput(keyboardState, Keys.C, () => CreateGhost());
-            HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts()); // Alle Geister auswählen
-            HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts()); // 1000 Geister erstellen
+            HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
+            HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
+            HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
+            HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
            
@@ -205,10 +204,28 @@ namespace Schloss
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
-   
+        }
+
+        public void MovePlayerIfPossible(KeyboardState keyboardState)
+        {
+            if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager);
+            if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
+        }
+        
+        public void UpdateAllExplosions(GameTime gameTime)
+        {
+            for (int i = _activeExplosions.Count - 1; i >= 0; i--)
+            {
+                _activeExplosions[i].Update(gameTime);
+                if (_activeExplosions[i].IsFinished)
+                {
+                    _activeExplosions.RemoveAt(i);
                 }
-        
-        
+            }
+        }
+
         protected void Attacking()
         {
             _player.attacking = true;
