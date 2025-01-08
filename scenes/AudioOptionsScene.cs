@@ -30,8 +30,8 @@ public class AudioOptionsScene
     SavedOptionsData _optionsData;
     private const string Path = "savedOptionsData.json";
     
-    public bool IsAllSoundMuted = true;
-    public bool IsMusicMuted = true;
+    public bool IsAllSoundMuted = false;
+    public bool IsMusicMuted = false;
     
     private SliderView _volumeSlider;
     private SliderView _musicSlider;
