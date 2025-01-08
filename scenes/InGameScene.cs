@@ -458,7 +458,7 @@ namespace Schloss
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
             Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.PreferredBackBufferWidth - 150, 0, 150, 20);
             spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
-            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 5)}", new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
