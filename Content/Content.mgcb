@@ -284,7 +284,7 @@
 /processorParam:Quality=Best
 /build:footstep_normal.mp3
 
-#begin GameOverMenu_Background.png
+#begin GameOverMenu_Background.jpeg
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -294,7 +294,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:GameOverMenu_Background.png
+/build:GameOverMenu_Background.jpeg
 
 #begin gate.png
 /importer:TextureImporter
@@ -319,6 +319,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Ghost.png
+
+#begin Hauptmenu.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Hauptmenu.png
 
 #begin keys.png
 /importer:TextureImporter
