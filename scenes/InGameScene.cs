@@ -192,7 +192,7 @@ namespace Schloss
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState); 
             HandleKeyInput(keyboardState, Keys.O, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
-            HandleKeyInput(keyboardState, Keys.R, _trude.Revive);
+            HandleKeyInput(keyboardState, Keys.Z, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
             HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
             HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
@@ -201,6 +201,7 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+            //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
            

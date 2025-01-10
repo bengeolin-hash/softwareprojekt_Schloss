@@ -164,6 +164,7 @@ namespace Schloss
                     Console.WriteLine("Zeit ist abgelaufen"); // Optional: Debug-Ausgabe
                 }
             }
+            
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
