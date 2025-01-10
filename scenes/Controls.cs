@@ -1,6 +1,4 @@
-﻿using System;
-using Schloss;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input; // Für Mausabfrage
@@ -123,7 +121,7 @@ public class Controls
             spriteBatch.DrawString(_font, "Linke Maustaste", new Vector2(120,310), Color.Black);
             spriteBatch.DrawString(_font, "Schlagen", new Vector2(270,310), Color.Black);
             
-            spriteBatch.DrawString(_font, "Test-Tasten:", new Vector2(120,330), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Test-Tasten:", new Vector2(120,325), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
             spriteBatch.DrawString(_font, "O", new Vector2(120,350), Color.Black);
             spriteBatch.DrawString(_font, "Truhe öffnen", new Vector2(270,350), Color.Black);
             

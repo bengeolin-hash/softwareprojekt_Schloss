@@ -485,11 +485,9 @@ namespace Schloss
                 Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
 
                 // Das hier ist ein Text der anzeigt welchen Waffenslot man gerade ausgerüstet hat
-                spriteBatch.DrawString(font, _inventory._currentWeaponSlot.ToString(), new Vector2(
-                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 30, // 10px margin from the right
-                        _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 25 // 10px margin from the bottom
-                    )
-                    , Color.Black);
+                //spriteBatch.DrawString(font, _inventory._currentWeaponSlot.ToString(), new Vector2(
+                        //_graphics.GraphicsDevice.Viewport.Width - textSize.X - 30,
+                        //_graphics.GraphicsDevice.Viewport.Height - textSize.Y - 25, Color.Black);
                 spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
                     new Vector2(_graphics.PreferredBackBufferWidth - 110, _graphics.PreferredBackBufferHeight + 45),
                     null, Color.White, 0f, Vector2.Zero, new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
