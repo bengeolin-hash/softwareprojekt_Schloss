@@ -117,10 +117,13 @@ public class Controls
             spriteBatch.DrawString(_font, "M", new Vector2(120,270), Color.Black);
             spriteBatch.DrawString(_font, "Speichern", new Vector2(270,270), Color.Black);
             
-            spriteBatch.DrawString(_font, "Linke Maustaste", new Vector2(120,290), Color.Black);
-            spriteBatch.DrawString(_font, "Schlagen", new Vector2(270,290), Color.Black);
+            spriteBatch.DrawString(_font, "P", new Vector2(120,290), Color.Black);
+            spriteBatch.DrawString(_font, "Pause", new Vector2(270,290), Color.Black);
             
-            spriteBatch.DrawString(_font, "Test-Tasten:", new Vector2(120,320), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Linke Maustaste", new Vector2(120,310), Color.Black);
+            spriteBatch.DrawString(_font, "Schlagen", new Vector2(270,310), Color.Black);
+            
+            spriteBatch.DrawString(_font, "Test-Tasten:", new Vector2(120,330), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
             spriteBatch.DrawString(_font, "O", new Vector2(120,350), Color.Black);
             spriteBatch.DrawString(_font, "Truhe öffnen", new Vector2(270,350), Color.Black);
             
