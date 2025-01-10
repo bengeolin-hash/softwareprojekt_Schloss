@@ -43,6 +43,10 @@ public class PauseScene
     private readonly Vector2 _optionMenuPosition;
     private readonly Texture2D _optionMenuTexture;
     
+    private readonly Button _saveGameButton;
+    private readonly Vector2 _saveGamePosition;
+    private readonly Texture2D _saveGameTexture;
+    
     private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
@@ -75,10 +79,11 @@ public class PauseScene
         }
 
 
-        _continueTexture = content.Load<Texture2D>("MainMenuButton_SpielLaden");
-        _MainmenuTexture = content.Load<Texture2D>("Hauptmenu");
-        _explanationTexture = content.Load<Texture2D>("Hauptmenu");
-        _optionMenuTexture = content.Load<Texture2D>("MainMenuButton_Optionen");
+        _continueTexture = content.Load<Texture2D>("ContinueButton");
+        _MainmenuTexture = content.Load<Texture2D>("HauptmenüButton");
+        _explanationTexture = content.Load<Texture2D>("AnleitungButton");
+        _optionMenuTexture = content.Load<Texture2D>("OptionenButton");
+        _saveGameTexture = content.Load<Texture2D>("SaveGameButton");
 
         // continue Button
         _continueButtonPosition = new Vector2(100, 100);
@@ -112,6 +117,11 @@ public class PauseScene
                 SelectedPauseSceneOption = PauseSceneOptions.OptionMenu;
             });
         
+        // Save game Button
+        _saveGamePosition = new Vector2(300, 500);
+        _saveGameButton = new Button("Hauptmenu", _saveGameTexture, _saveGamePosition,
+            new Vector2(_saveGameTexture.Width, _saveGameTexture.Height) * 1f,
+            () => { SelectedPauseSceneOption = PauseSceneOptions.SaveGame; });
        
         _prevMouseState = Mouse.GetState();
         SelectedPauseSceneOption = PauseSceneOptions.NothingSelected;
@@ -125,6 +135,7 @@ public class PauseScene
         _MainmenuButton.Update(mouseState, _prevMouseState);
         _explanationButton.Update(mouseState, _prevMouseState);
         _optionMenuButton.Update(mouseState, _prevMouseState);
+        _saveGameButton.Update(mouseState, _prevMouseState);
 
         
         // Nur aktualisieren, wenn sich der Zustand verändert hat
@@ -159,7 +170,13 @@ public class PauseScene
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             _activeScene.activeScene = Scenes.OPTIONS;
         }
-        
+
+        if (SelectedPauseSceneOption == PauseSceneOptions.SaveGame)
+        {
+            //TODO: Save the game
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+        }
+
         SelectedPauseSceneOption = PauseSceneOptions.NothingSelected;
 
     }
@@ -178,6 +195,8 @@ public class PauseScene
         _MainmenuButton.Draw(spriteBatch);
         _explanationButton.Draw(spriteBatch);
         _optionMenuButton.Draw(spriteBatch);
+        _saveGameButton.Draw(spriteBatch);
+
         
         string gameover = "GAME PAUSED";
         // Find the center of the string
@@ -185,13 +204,7 @@ public class PauseScene
         // Draw the string
         spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
         
-        /*_newGameButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Neues Spiel", _newGameButtonPosition, Color.Black);
-        
-        _MainmenuButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Zurück zum Hauptmenu", _MainmenuButtonPosition, Color.Black);
-        */
-        
+      
     }
     
     

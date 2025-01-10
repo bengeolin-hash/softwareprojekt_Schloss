@@ -6,5 +6,6 @@ public enum PauseSceneOptions
     Continue,
     ReturnToMainMenu,
     Explanation,
-    OptionMenu
+    OptionMenu,
+    SaveGame,
 }
