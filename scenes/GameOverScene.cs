@@ -98,7 +98,25 @@ public class GameOverScene
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
+            UpdateScene();
             _prevMouseState = mouseState;
+        }
+    }
+
+    public void UpdateScene()
+    {
+                            
+        if (SelectedGameOverOption == GameOverOptions.NewGame)
+        {
+            MainMenuChoice = MainMenuChoice.NEWGAME;
+            SelectedGameOverOption = GameOverOptions.NothingSelected;
+        }
+
+        if (SelectedGameOverOption == GameOverOptions.ReturnToMainMenu)
+        {
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            SelectedGameOverOption = GameOverOptions.NothingSelected;
+            _activeScene.activeScene = Scenes.MAINMENU;
         }
     }
 

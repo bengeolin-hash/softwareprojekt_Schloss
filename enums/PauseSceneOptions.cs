@@ -3,8 +3,7 @@
 public enum PauseSceneOptions
 {
     NothingSelected,
-    NewGame,
-    LoadGame,
+    Continue,
     ReturnToMainMenu,
     Explanation,
     OptionMenu

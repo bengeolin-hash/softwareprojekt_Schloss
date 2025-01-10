@@ -239,20 +239,6 @@ namespace Schloss
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
-                    
-                    if (_gameOverScene.SelectedGameOverOption == GameOverOptions.NewGame)
-                    {
-                        _mainMenuScene.MainMenuChoice = MainMenuChoice.NEWGAME;
-                        _gameOverScene.SelectedGameOverOption = GameOverOptions.NothingSelected;
-                    }
-
-                    if (_gameOverScene.SelectedGameOverOption == GameOverOptions.ReturnToMainMenu)
-                    {
-                        _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                        _gameOverScene.SelectedGameOverOption = GameOverOptions.NothingSelected;
-                        _activeScene.activeScene = Scenes.MAINMENU;
-                    }
-                    
                     break;
                 case Scenes.PUZZLE:
                     _puzzleScene.Update(gameTime);
