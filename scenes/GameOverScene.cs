@@ -22,17 +22,17 @@ public class GameOverScene
     private GraphicsDeviceManager _graphics;
     
     private Texture2D _GameOverBackgroundTexture;
+    private readonly Texture2D _GameoverTexture;
     private float _stretchBackgroundBy;
 
     private readonly Button _newGameButton;
     private readonly Vector2 _newGameButtonPosition;
+    private readonly Texture2D _newgameTexture;
     
     private readonly Button _MainmenuButton;
     private readonly Vector2 _MainmenuButtonPosition;
-    
-    private readonly Texture2D _newgameTexture;
     private readonly Texture2D _MainmenuTexture;
-    private readonly Texture2D _GameoverTexture;
+    
     private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
@@ -108,7 +108,7 @@ public class GameOverScene
         SelectedGameOverOption = GameOverOptions.NewGame;
     }
 
-    // Ending the game via changing Scene to EXIT
+    // Ending the game via changing Scene to Hauptmenü
     private void ReturnToMainMenu()
     {
         SelectedGameOverOption = GameOverOptions.ReturnToMainMenu;

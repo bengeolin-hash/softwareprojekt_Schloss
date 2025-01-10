@@ -76,7 +76,7 @@ public class Ghost : CollidingObject
 
         // Bilder:
         _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
-        _originShift = new Vector2(_spriteSheetWalking.Width / 2f, _spriteSheetWalking.Height / 2f);
+        _originShift = new Vector2(_spriteSheetWalking.Width, _spriteSheetWalking.Height);
         
         // Weißes Pixel erstellen für Lebensbalken und Balken:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);

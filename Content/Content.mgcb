@@ -163,6 +163,18 @@
 /processorParam:TextureFormat=Color
 /build:chestSprites.png
 
+#begin Controls_Background.jpeg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Controls_Background.jpeg
+
 #begin damageRadius_placeholder.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -379,6 +391,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:MainMenuButton_Achievements.png
+
+#begin MainMenuButton_Controls.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:MainMenuButton_Controls.png
 
 #begin MainMenuButton_NeuesSpiel.png
 /importer:TextureImporter

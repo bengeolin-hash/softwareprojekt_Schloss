@@ -35,6 +35,7 @@ namespace Schloss
         private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
         private PuzzleScene _puzzleScene;
+        private Controls _controlsScene;
         private SoundManager _soundManager;
         private static System.Timers.Timer aTimer;
         private static double countdownTime = 60;
@@ -87,6 +88,7 @@ namespace Schloss
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
+            _controlsScene = new Controls(Content, _graphics, _activeScene);
             
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
@@ -251,6 +253,9 @@ namespace Schloss
                 case Scenes.PUZZLE:
                     _puzzleScene.Update(gameTime);
                     break;
+                case Scenes.CONTROLS:
+                    _controlsScene.Update();
+                    break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
@@ -350,6 +355,9 @@ namespace Schloss
                     break;
                 case Scenes.PUZZLE:
                     _puzzleScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.CONTROLS:
+                    _controlsScene.Draw(_spriteBatch);
                     break;
             }
 

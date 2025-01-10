@@ -38,6 +38,8 @@ public class MainMenuScene
     private Texture2D _buttonTextureButtonAchievements;
     private Texture2D _buttonTextureButtonStatistiken;
     private Texture2D _buttonTextureButtonOptionen;
+    private Texture2D _buttonTextureButtonControls;
+    private Texture2D _mainMenuBackgroundTexture;
 
     private Texture2D _buttonTextureButtonSpielBeenden;
 
@@ -47,9 +49,9 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonAchievements;
     private Rectangle _buttonHitboxButtonStatistiken;
     private Rectangle _buttonHitboxButtonOptionen;
+    private Rectangle _buttonHitboxButtonControls;
     private Rectangle _buttonHitboxButtonSpielBeenden;
-
-    private Texture2D _mainMenuBackgroundTexture;
+    
     private float _stretchBackgroundBy;
     private SpriteBatch _spriteBatch;
     private readonly ContentManager _content;
@@ -64,6 +66,7 @@ public class MainMenuScene
         _buttonTextureButtonAchievements = content.Load<Texture2D>("MainMenuButton_Achievements");
         _buttonTextureButtonStatistiken = content.Load<Texture2D>("MainMenuButton_Statistiken");
         _buttonTextureButtonOptionen = content.Load<Texture2D>("MainMenuButton_Optionen");
+        _buttonTextureButtonControls = content.Load<Texture2D>("MainMenuButton_Controls");
         _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
 
         // Hintergrundbild über gesamtes Fenster strecken
@@ -105,10 +108,12 @@ public class MainMenuScene
         _buttonHitboxButtonOptionen = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
-        _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
+        _buttonHitboxButtonControls = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 5 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
-
+        _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
+            (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
+            (int)(_buttonSize.Y));
     }
 
     public void Update()
@@ -153,6 +158,10 @@ public class MainMenuScene
             {
                 _activeScene.activeScene = Scenes.OPTIONS;
             }
+            else if (_buttonHitboxButtonControls.Contains(mousePosition.X, mousePosition.Y))
+            {
+                _activeScene.activeScene = Scenes.CONTROLS;
+            }
             else if (_buttonHitboxButtonSpielBeenden.Contains(mousePosition.X, mousePosition.Y))
             {
                 _activeScene.activeScene = Scenes.EXIT; // Diese Scene führt dazu, dass das Spiel geschlossen wird
@@ -179,6 +188,9 @@ public class MainMenuScene
             spriteBatch.Draw(_buttonTextureButtonOptionen,
                 new Vector2(_buttonHitboxButtonOptionen.X, _buttonHitboxButtonOptionen.Y), null, Color.White, 0f,
                 Vector2.Zero, 1f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(_buttonTextureButtonControls,
+                new Vector2(_buttonHitboxButtonControls.X, _buttonHitboxButtonControls.Y), null, Color.White,
+                0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
             spriteBatch.Draw(_buttonTextureButtonSpielBeenden,
                 new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y), null, Color.White,
                 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
