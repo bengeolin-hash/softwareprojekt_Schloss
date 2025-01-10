@@ -11,9 +11,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Ghost.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Ghost.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/GameOverScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/GameOverScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/MainMenuScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/MainMenuScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/Scenes.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/Scenes.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -22,7 +22,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="firstShow" value="false" />
+    <option name="autoShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />

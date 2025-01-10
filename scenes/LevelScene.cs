@@ -27,7 +27,7 @@ namespace Schloss
         private Color[] _floorColors;
 
         public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors, StatisticsScene statisticsScene)
-            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _statisticsScene = statisticsScene;
             _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics

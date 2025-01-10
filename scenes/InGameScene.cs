@@ -32,6 +32,7 @@ namespace Schloss
     {
         public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
         
+        protected Game1 _game;
         protected Inventory _inventory;
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
@@ -98,10 +99,11 @@ namespace Schloss
         public List<Ghost> ghostsInList;
 
         // base is the input handler
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
+        public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             Content = content;
+            _game = game;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _world = new World(Vector2.Zero);
@@ -190,9 +192,10 @@ namespace Schloss
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState); 
             HandleKeyInput(keyboardState, Keys.O, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
-            HandleKeyInput(keyboardState, Keys.P, _trude.Revive);
+            HandleKeyInput(keyboardState, Keys.R, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
             HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
+            HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
@@ -207,6 +210,7 @@ namespace Schloss
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
         }
+        
 
         public void MovePlayerIfPossible(KeyboardState keyboardState)
         {

@@ -36,6 +36,7 @@ namespace Schloss
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
         private PuzzleScene _puzzleScene;
         private Controls _controlsScene;
+        private PauseScene _pauseScene;
         private SoundManager _soundManager;
         private static System.Timers.Timer aTimer;
         private static double countdownTime = 60;
@@ -89,13 +90,14 @@ namespace Schloss
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
             _controlsScene = new Controls(Content, _graphics, _activeScene);
-            
+            _pauseScene = new PauseScene(Content, _graphics, _activeScene);
+            _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
+
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
-            _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.MAINMENU;
@@ -130,10 +132,9 @@ namespace Schloss
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
             
-            if (!IsActive)
-            {
-                return;
-            }
+            // check if game is running
+            if (!IsActive) return;
+            
             
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
@@ -228,6 +229,9 @@ namespace Schloss
                     _musicMuted = _optionsData.MusicMuted;
                     Console.WriteLine($"ALl sounds Muted: {_allSoundMuted}");
                     Console.WriteLine($"Music Muted: {_musicMuted}");
+                    break;
+                case Scenes.PAUSE:
+                    _pauseScene.Update();
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
@@ -346,6 +350,9 @@ namespace Schloss
                 case Scenes.OPTIONS:
                     _optionsScene.Draw(_spriteBatch);
                     break;
+                case Scenes.PAUSE:
+                    _pauseScene.Draw(_spriteBatch);
+                    break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
                     _inGameScene.Draw(gameTime, _spriteBatch);
@@ -359,6 +366,7 @@ namespace Schloss
                 case Scenes.CONTROLS:
                     _controlsScene.Draw(_spriteBatch);
                     break;
+ 
             }
 
             if (_activeScene.activeScene == Scenes.ROOM)
@@ -443,6 +451,11 @@ namespace Schloss
         {
             _activeScene.activeScene = Scenes.GAMEOVER;
 
+        }
+
+        public void Pause()
+        {
+            _activeScene.activeScene = Scenes.PAUSE;
         }
         
 

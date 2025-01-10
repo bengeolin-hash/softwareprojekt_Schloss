@@ -45,7 +45,7 @@ namespace Schloss
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game,
             MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude,
             StatisticsScene statisticsScene)
-            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
         {
             _game = game;
             _content = content;

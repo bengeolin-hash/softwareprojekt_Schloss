@@ -21,6 +21,7 @@ public enum Scenes
     GAMEOVER,
     PUZZLE,
     CONTROLS,
+    PAUSE,
     EXIT
 };
 
