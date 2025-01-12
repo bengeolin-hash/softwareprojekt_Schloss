@@ -56,6 +56,8 @@ namespace Schloss
         protected Texture2D circleTexture;
         protected Texture2D fireExplosionTexture;        
         protected bool attacking = false;
+        private int _dash = 0;
+        private int _lmx, _lmy; // last move x/y
         protected StatisticsScene _statistics;
 
 
@@ -171,12 +173,25 @@ namespace Schloss
         {
             _soundManager = soundManager;
             var keyboardState = Keyboard.GetState();
-            var mouseState = Mouse.GetState(); 
-            
+            var mouseState = Mouse.GetState();
+
             // PLAYER
-            _player.Update(gameTime);
-            MovePlayerIfPossible(keyboardState);
-            
+            if (_dash > 0)
+            {
+                _dash--;
+                _player.moveIfPossible(_lmx * 10, _lmy * 10, _world, _tileManager);   // actual dash: dash distance = _dash * 20
+                if (_dash == 0) { _player.vulnarable = true; _dash = -200; } // start cooldown for 200 frames
+            }
+            else
+            {
+                _player.Update(gameTime);
+                if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(_lmx=0, _lmy=-3, _world, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(_lmx=0, _lmy=3, _world, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(_lmx=-3, _lmy=0, _world, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(_lmx=3, _lmy=0, _world, _tileManager);
+                if (_dash < 0) _dash++; // cooldown
+            }
+
             // TRUDE
             _trude.Update(gameTime, _world);
             
@@ -197,6 +212,7 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
             HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
             HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
@@ -211,16 +227,7 @@ namespace Schloss
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
         }
-        
 
-        public void MovePlayerIfPossible(KeyboardState keyboardState)
-        {
-            if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
-        }
-        
         public void UpdateAllExplosions(GameTime gameTime)
         {
             for (int i = _activeExplosions.Count - 1; i >= 0; i--)
@@ -287,6 +294,13 @@ namespace Schloss
                     }
                 }
             }
+        }
+
+        private void StartDashing()
+        {
+            if (_dash < 0) return;
+            _dash = 10;
+            _player.vulnarable = false;
         }
 
         public void CreateGhost()
