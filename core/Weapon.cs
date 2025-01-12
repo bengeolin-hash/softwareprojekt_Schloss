@@ -12,8 +12,10 @@ public class Weapon : Item
     public WeaponType WeaponType;
     public float angle = 0f;
     public Vector2 position = new Vector2(0, 0);
-    public int _damage;
+    private int __damage;
+    public int _damage { get { if (krit) return __damage * 2; return __damage; } set { __damage = value; } }
     public int _range;
+    public bool krit = false;
     public AttackSpeed _attackSpeed;
     
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
@@ -38,7 +40,7 @@ public class Weapon : Item
                 _cooldownTime = 0;
                 break;
             case WeaponType.Sword:
-                _damage = 50;
+                _damage = 10;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
                 _cooldownTime = 5f;
