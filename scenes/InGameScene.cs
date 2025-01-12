@@ -56,6 +56,8 @@ namespace Schloss
         protected Texture2D circleTexture;
         protected Texture2D fireExplosionTexture;        
         protected bool attacking = false;
+        private Random _kritRnd = new Random();
+        private int _kritCount = 0;
         private int _dash = 0;
         private int _lmx, _lmy; // last move x/y
         protected StatisticsScene _statistics;
@@ -226,6 +228,8 @@ namespace Schloss
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
+            if (_kritCount > 0) _kritCount--;
+            if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
@@ -255,6 +259,10 @@ namespace Schloss
                 _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
                 if (_trude.lifePoints > 0)
                 {
+                    // krit?
+                    int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
+                    if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
+                    else _inventory.CurrentWeapon.krit = false;
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
                     // Statistik Schaden gemacht erhöhen:
                     // statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
@@ -275,6 +283,10 @@ namespace Schloss
                     _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
                     if (enemy.lifePoints > 0)
                     {
+                        // krit ???
+                        int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
+                        if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
+                        else _inventory.CurrentWeapon.krit = false;
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;
                         // Statistik Schaden gemacht erhöhen:
                         _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
@@ -434,7 +446,7 @@ namespace Schloss
             if (_inventory.CurrentWeapon != null)
             {
                 _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, _inventory.CurrentWeapon.krit ? Color.Red : Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
         }
         
