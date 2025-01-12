@@ -45,7 +45,10 @@ namespace Schloss
 
         public override Rectangle getWorldBBox(World world)
         {
-            return new Rectangle((int)(position.X + world.position.X), (int)(position.Y + world.position.Y), frameWidth * scale, frameHeight * scale);
+            Rectangle r = new Rectangle((int)(position.X + world.position.X), (int)(position.Y + world.position.Y), frameWidth * scale, frameHeight * scale);
+            r.Y += 6 * scale; // Helmfeder weg
+            r.Height -= 7 * scale;
+            return r;
         }
     }
 }

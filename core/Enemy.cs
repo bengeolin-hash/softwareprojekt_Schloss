@@ -123,6 +123,11 @@ public class Enemy : Entity
 
     public override Rectangle getWorldBBox(World world)
     {
-        return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
+        Rectangle r = new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
+        r.X += r.Width/10;
+        r.Y += r.Height/10;
+        r.Width -= r.Width/5;
+        r.Height -= r.Height/5;
+        return r;
     }
 }
