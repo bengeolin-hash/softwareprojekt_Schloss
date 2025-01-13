@@ -416,12 +416,21 @@ namespace Schloss
             }
             
             if (_player.attacking == true)
-            {
-                spriteBatch.Draw(circleTexture,
-                    new(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight / 2f), null,
-                    new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
-                    1f, SpriteEffects.None, 0f);
-            }
+                if (_inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
+                {
+                    spriteBatch.Draw(circleTexture,
+                        new(_graphics.PreferredBackBufferWidth / 2f + 50, _graphics.PreferredBackBufferHeight / 2f + 50), null,
+                        new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
+                        1f, SpriteEffects.None, 0f);
+                }
+                else
+                {
+                    spriteBatch.Draw(circleTexture,
+                        new(_graphics.PreferredBackBufferWidth / 2f + 10, _graphics.PreferredBackBufferHeight / 2f + 30), null,
+                        new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
+                        1f, SpriteEffects.None, 0f);
+                }
+            
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
