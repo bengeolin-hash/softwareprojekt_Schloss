@@ -58,7 +58,7 @@ public class OptionsScene
         _graphicsScene = new GraphicOptionsScene(_graphics, content);
         _audioScene = new AudioOptionsScene(_graphics, content);
         
-        _buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
+        _buttonTexture = content.Load<Texture2D>("audioBanner");
         _font = content.Load<SpriteFont>("font");
 
 
@@ -82,7 +82,7 @@ public class OptionsScene
         graphicsTabButtonPosition = new Vector2(25, 20);
         
         graphicsTabButton = new Button("Grafik Tab", _buttonTexture,graphicsTabButtonPosition,
-            new Vector2(_buttonTexture.Width + 20, _buttonTexture.Height) * 0.23f, () =>
+            new Vector2(_buttonTexture.Width + 20, _buttonTexture.Height) * 0.8f, () =>
             {
                 _currentView = OptionsSceneTypes.Graphics;
             });
@@ -90,15 +90,15 @@ public class OptionsScene
         audioTabButtonPosition = new Vector2(300, 20);
 
         audioTabButton = new Button("Audio Tab", _buttonTexture,audioTabButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.23f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 _currentView = OptionsSceneTypes.Audio;
             });
         
-        _resetOptionsButtonPosition = new Vector2(600, 20);
+        _resetOptionsButtonPosition = new Vector2(590, 20);
 
         _resetOptionsButton = new Button("Standard Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.2f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 ResetOptions();
             });
@@ -161,12 +161,12 @@ public class OptionsScene
         graphicsTabButton.Draw(spriteBatch);
         string graphics = "Grafik Einstellungen";
         Vector2 fontGraphics = _font.MeasureString(graphics) / 2;
-        spriteBatch.DrawString(_font, graphics, new Vector2(130, 50), Color.Black, 0, fontGraphics, 1.2f, SpriteEffects.None, 0.5f);
+        spriteBatch.DrawString(_font, graphics, new Vector2(130, 50), Color.Black, 0, fontGraphics, 1.1f, SpriteEffects.None, 0.5f);
         
         audioTabButton.Draw(spriteBatch);
         string audio = "Audio Einstellungen";
         Vector2 fontAudio = _font.MeasureString(audio) / 2;
-        spriteBatch.DrawString(_font, audio, new Vector2(400, 50), Color.Black, 0, fontAudio, 1.2f, SpriteEffects.None, 0.5f);
+        spriteBatch.DrawString(_font, audio, new Vector2(400, 50), Color.Black, 0, fontAudio, 1.1f, SpriteEffects.None, 0.5f);
         
         switch (_currentView)
         {
