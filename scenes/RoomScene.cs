@@ -403,7 +403,7 @@ namespace Schloss
             foreach (var item in _allItems)
             {
                 spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
-                    Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
             }
             
 

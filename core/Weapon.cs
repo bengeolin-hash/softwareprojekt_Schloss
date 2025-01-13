@@ -40,14 +40,14 @@ public class Weapon : Item
                 _cooldownTime = 0;
                 break;
             case WeaponType.Sword:
-                _damage = 10;
+                _damage = 1;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
                 _cooldownTime = 5f;
                 position = new Vector2(48f, 32f);
                 break;
             case WeaponType.Speer:
-                _damage = 10;
+                _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
                 _cooldownTime = 7f;
@@ -55,14 +55,14 @@ public class Weapon : Item
                 angle = 0.9f;
                 break;
             case WeaponType.Dagger:
-                _damage = 10;
+                _damage = 5;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
                 _cooldownTime = 2f;
                 position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
-                _damage = 10;
+                _damage = 1;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
                 position = new Vector2(35f, 60f);
