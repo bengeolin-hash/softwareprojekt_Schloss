@@ -219,6 +219,7 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); //erstmal nur Healing
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
@@ -308,6 +309,22 @@ namespace Schloss
             }
         }
 
+        public void HandlePotionCasting()
+        {
+            var currentPotion = _inventory.CurrentPotion;
+
+            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+
+            if (currentPotion.PotionType == PotionType.Healing)
+            {
+                currentPotion.UseHealing(_player);
+                _inventory.RemovePotion(); // Potion nach einmaligem Nutzen entfernen.
+            }
+        }
+        
         private void StartDashing()
         {
             if (_dash < 0) return;

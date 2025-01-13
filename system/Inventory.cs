@@ -127,6 +127,13 @@ public class Inventory
         }
     }
 
+    public void RemovePotion()
+    {
+        // Entfernt die Potion aus _inventoryData und aus CurrentPotion:
+        _inventoryData.currentPotion = PotionType.None;
+        CurrentPotion = new Potion(PotionType.None, _content, System.Numerics.Vector2.Zero, ItemType.Potion);
+    }
+    
     SavedData LoadInventory()
     {
         if (File.Exists("savedData.json"))
