@@ -7,23 +7,19 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Timers;
-using Microsoft.Xna.Framework.Content; // benötigt für RoomScene
-
 
 namespace Schloss
 {
     public class Game1 : Game
     {
-        private GraphicsDeviceManager _graphics;
+        private readonly GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        private Song _backgroundMusic;
 
         private Player _player;
         private Trude _trude;
         private Inventory _inventory;
-        private List<Chest> _chest;
+        private readonly List<Chest> _chest;
 
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
@@ -37,17 +33,13 @@ namespace Schloss
         private PuzzleScene _puzzleScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
-        private SoundManager _soundManager;
-        private static System.Timers.Timer aTimer;
-        private static double countdownTime = 60;
-        private double bonusTime = 0;
-        private bool isTimerRunning = true;
+        private readonly SoundManager _soundManager;
+        private static Timer _aTimer;
+        private static double _countdownTime = 60;
+        private double _bonusTime = 0;
+        private bool _isTimerRunning = true;
         private SpriteFont _font;
-        private Timer timer;
         private Texture2D _bannerTexture;
-
-
-        private AchievementManager _achievementManager;
         
         SavedOptionsData _optionsData;
         private const string PATH = "savedOptionsData.json";
@@ -56,8 +48,9 @@ namespace Schloss
         private bool _musicMuted;
 
         // Main game class responsible for initializing and managing the game loop and scenes
-        public Game1()
+        public Game1(List<Chest> chest)
         {
+            _chest = chest;
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
@@ -79,9 +72,6 @@ namespace Schloss
             
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
-            
-            // Truhe anlegen
-            //_chest = new Chest();
 
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
@@ -102,10 +92,6 @@ namespace Schloss
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.MAINMENU;
             _inGameScene = _levelScene;
-
-            // Achievements initialisieren
-            _achievementManager = new AchievementManager();
-            _achievementManager.InitializeAchievements();
             
             base.Initialize();
         }
@@ -116,8 +102,8 @@ namespace Schloss
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _font = Content.Load<SpriteFont>("font");
-            timer = new Timer(60f); // 60 Sekunden Timer
-            timer.Start();
+            _aTimer = new Timer(60f); // 60 Sekunden Timer
+            _aTimer.Start();
             _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         } 
         protected override void UnloadContent()
@@ -154,13 +140,13 @@ namespace Schloss
                         break;
                 }
             }
-            if (isTimerRunning)
+            if (_isTimerRunning)
             {
-                countdownTime -= gameTime.ElapsedGameTime.TotalSeconds; // Zeit abziehen
-                if (countdownTime <= 0)
+                _countdownTime -= gameTime.ElapsedGameTime.TotalSeconds; // Zeit abziehen
+                if (_countdownTime <= 0)
                 {
-                    countdownTime = 0; // Sicherstellen, dass der Countdown nicht negativ wird
-                    isTimerRunning = false; // Timer stoppen
+                    _countdownTime = 0; // Sicherstellen, dass der Countdown nicht negativ wird
+                    _isTimerRunning = false; // Timer stoppen
                     Console.WriteLine("Zeit ist abgelaufen"); // Optional: Debug-Ausgabe
                 }
             }
@@ -179,7 +165,6 @@ namespace Schloss
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
-                // _player = new Player(Content, _graphics);
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
@@ -260,7 +245,7 @@ namespace Schloss
             }
 
             // Trigger puzzles if the timer in room scene ends.
-            if (_activeScene.activeScene == Scenes.ROOM && countdownTime <= 0)
+            if (_activeScene.activeScene == Scenes.ROOM && _countdownTime <= 0)
             {
                 _activeScene.activeScene = Scenes.PUZZLE;
             }
@@ -271,7 +256,7 @@ namespace Schloss
                 _levelScene.AdjustLevel();
                 _activeScene.activeScene = Scenes.LEVEL;
                 _inGameScene = _levelScene;
-                bonusTime += countdownTime;
+                _bonusTime += _countdownTime;
                 ResetTimer();
             }
 
@@ -293,25 +278,25 @@ namespace Schloss
         }
         private static void OnTimedEvent(object source, ElapsedEventArgs e)
         {
-            if (countdownTime > 0)
+            if (_countdownTime > 0)
             {
-                while (countdownTime > 0)
+                while (_countdownTime > 0)
                 {
-                    countdownTime -= 1;
+                    _countdownTime -= 1;
                 }
                 Console.Clear();
-                Console.WriteLine($"{countdownTime} Sekunden verbleiben.");
+                Console.WriteLine($"{_countdownTime} Sekunden verbleiben.");
             }
             else
             {
-                aTimer.Stop();
+                _aTimer.Stop();
                 Console.WriteLine("Zeit ist abgelaufen");
             }
         }
-        public void ResetTimer()
+        private void ResetTimer()
         {
-            countdownTime = 60;
-            isTimerRunning = true; // Timer aktivieren
+            _countdownTime = 60;
+            _isTimerRunning = true; // Timer aktivieren
         }
 
         // Draws the current Scene
@@ -358,13 +343,13 @@ namespace Schloss
 
             if (_activeScene.activeScene == Scenes.ROOM)
             {
-                if (countdownTime > 0)
+                if (_countdownTime > 0)
                 {
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
-                    string timerText = ($"Timer: {Math.Ceiling(countdownTime)} Sekunden");
+                    string timerText = ($"Timer: {Math.Ceiling(_countdownTime)} Sekunden");
                     _spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
-                    string bonusText = ($"Bonuszeit: {Math.Ceiling(bonusTime)} Sekunden");
+                    string bonusText = ($"Bonuszeit: {Math.Ceiling(_bonusTime)} Sekunden");
                     _spriteBatch.DrawString(_font, bonusText, new Vector2(345, 43), Color.Black);
                 }
                 else
@@ -399,9 +384,9 @@ namespace Schloss
                 {
                     if (chest.ChestOpened)
                     {
-                        bonusTime += countdownTime; // Bonuszeit hinzufügen
-                        countdownTime = 0; // Timer stoppen
-                        Console.WriteLine($"Bonuszeit hinzugefügt: {bonusTime}");
+                        _bonusTime += _countdownTime; // Bonuszeit hinzufügen
+                        _countdownTime = 0; // Timer stoppen
+                        Console.WriteLine($"Bonuszeit hinzugefügt: {_bonusTime}");
                         break; // Nur die erste gefundene geöffnete Truhe verarbeiten
                     }
                 }
@@ -411,7 +396,7 @@ namespace Schloss
                 _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
-                countdownTime += bonusTime;
+                _countdownTime += _bonusTime;
                 ResetTimer();
             }
             else if (_activeScene.activeScene == Scenes.ROOM)
@@ -419,7 +404,7 @@ namespace Schloss
                 _levelScene.AdjustLevel();
                 _activeScene.activeScene = Scenes.LEVEL;
                 _inGameScene = _levelScene;
-                bonusTime += countdownTime;
+                _bonusTime += _countdownTime;
                 ResetTimer();
             }
 
