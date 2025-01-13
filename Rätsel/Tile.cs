@@ -30,15 +30,15 @@ public enum Rotation
 public class PuzzleTile
 {
     private Texture2D _tileTexture;
-    public float HeightTile;
-    public float WidthTile;
+    public readonly float HeightTile;
+    public readonly float WidthTile;
     public TileId TileId { get; set; }         // Jedes Design hat einen id jeweils. Für die Kontrolle später wichtig.
     public Vector2 PositionScreen { get; set; }
-    public float PositionRotation;
-    public Vector2 RotationOrigin;
+    private float _positionRotation;
+    private readonly Vector2 _rotationOrigin;
     
     public float Scaling = 1;
-    private ContentManager _content;
+    private readonly ContentManager _content;
 
     public PuzzleTile(ContentManager content, TileId tileId)
     {
@@ -48,7 +48,7 @@ public class PuzzleTile
         
         HeightTile= _tileTexture.Height;
         WidthTile = _tileTexture.Width;
-        RotationOrigin = new Vector2(_tileTexture.Height/2f, _tileTexture.Width/2f);
+        _rotationOrigin = new Vector2(_tileTexture.Height/2f, _tileTexture.Width/2f);
     }
     
     public void Update()
@@ -58,7 +58,7 @@ public class PuzzleTile
 
     public void Draw(SpriteBatch spriteBatch)
     { 
-        spriteBatch.Draw(_tileTexture, PositionScreen, null, Color.White, PositionRotation, RotationOrigin, Scaling, SpriteEffects.None, 0);
+        spriteBatch.Draw(_tileTexture, PositionScreen, null, Color.White, _positionRotation, _rotationOrigin, Scaling, SpriteEffects.None, 0);
     }
 
     public void LoadTexture()

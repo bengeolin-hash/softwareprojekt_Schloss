@@ -11,44 +11,44 @@ namespace Schloss;
 
 public class PuzzleScene
 {
-    private GraphicsDeviceManager _graphics;
-    private ContentManager _content;
-    private StatisticsScene _statistics;
-    private Game1 _game;
-    private ScenesClass _activeScene = null;
+    private readonly GraphicsDeviceManager _graphics;
+    private readonly ContentManager _content;
+    private readonly StatisticsScene _statistics;
+    private readonly Game1 _game;
+    private readonly ScenesClass _activeScene = null;
     
-    private Texture2D _puzzleBackgroundTexture;
-    private Texture2D _bannerTexture;
+    private readonly Texture2D _puzzleBackgroundTexture;
+    private readonly Texture2D _bannerTexture;
     //private float _stretchBackgroundBy = 1;
 
-    private List<TileId> _validTileIds;
-    private List<PuzzleTile> _exampleTiles = new List<PuzzleTile>();
-    private List<PuzzleTile> _playerTiles = new List<PuzzleTile>();
-    private int _numberOfTilesInPuzzle = 12;
-    public bool _puzzleIsSolved = false;
+    private readonly List<TileId> _validTileIds;
+    private readonly List<PuzzleTile> _exampleTiles = new List<PuzzleTile>();
+    private readonly List<PuzzleTile> _playerTiles = new List<PuzzleTile>();
+    private readonly int _numberOfTilesInPuzzle = 12;
+    public bool PuzzleIsSolved = false;
     
     //Screen Variables
-    private float _exampleTilePosition;
-    private float _playerTilePosition;
-    private Random _random = new Random();
-    private int _screenWidth;
-    private int _screenHeight;
-    private float _padding = 10f;
-    
+    private readonly float _exampleTilePosition;
+    private readonly float _playerTilePosition;
+    private readonly Random _random = new Random();
+    private readonly int _screenWidth;
+    private readonly int _screenHeight;
+    private const float Padding = 10f;
+
     // Input Handling
     private int _selectedTileIndex;
     private KeyboardState _previousKeyboardState;
     
     // Draw Cursor around selected tiles
-    private Texture2D _glowTexture;
-    private int _lineThickness = 3;
+    private readonly Texture2D _glowTexture;
+    // private readonly int _lineThickness = 3;
     private Color _glowColor = Color.Yellow;
     
     // Timer
     private float _timeRemaining;
     private bool _isGameOver;
     private const float _maxTime = 45f;
-    private SpriteFont _font;
+    private readonly SpriteFont _font;
     
     public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, StatisticsScene statistics, Game1 game)
     {
@@ -86,14 +86,14 @@ public class PuzzleScene
         //_playerTilePosition = 350f;
         
         // Create example Line
-        CreateRandomPuzzleLine(_exampleTiles, _exampleTilePosition, _padding);
+        CreateRandomPuzzleLine(_exampleTiles, _exampleTilePosition, Padding);
         
         // Create the Line players will have to modify. Randomizes the example line.
         List<PuzzleTile> randomList = _exampleTiles.OrderBy(x => _random.Next()).ToList();
         foreach (PuzzleTile tile in randomList)
         {
             var newTile = new PuzzleTile(_content, tile.TileId);
-            GetTilePosition(newTile, randomList.IndexOf(tile), _padding, _playerTilePosition);
+            GetTilePosition(newTile, randomList.IndexOf(tile), Padding, _playerTilePosition);
             _playerTiles.Add(newTile);
         }
     }
@@ -197,13 +197,13 @@ public class PuzzleScene
         Vector2 bannerPosition = new Vector2(325, 10);
         spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
         
-        if (_timeRemaining > 0 && _puzzleIsSolved == false)
+        if (_timeRemaining > 0 && PuzzleIsSolved == false)
         {
             string timerText = ($"Timer: {Math.Ceiling(_timeRemaining)} Sekunden");
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
 
         }
-        else if (_puzzleIsSolved == true)
+        else if (PuzzleIsSolved == true)
         {
             string timerText = ($"Puzzle is solved!");
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
@@ -239,7 +239,7 @@ public class PuzzleScene
     public void Update(GameTime gameTime)
     {
         // Stops updating if the puzzle is complete.
-        if (_puzzleIsSolved || _isGameOver) return;
+        if (PuzzleIsSolved || _isGameOver) return;
         
         // Decrement timer
         _timeRemaining -= (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -276,7 +276,7 @@ public class PuzzleScene
 
         if (Check())
         {
-            _puzzleIsSolved = true;
+            PuzzleIsSolved = true;
             // update statistics
             _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.RaetselDone);
             Console.Write("You have finished the puzzle successfully");
@@ -303,7 +303,7 @@ public class PuzzleScene
     {
         for (int i = 0; i < _numberOfTilesInPuzzle; i++)
         {
-            GetTilePosition(_playerTiles[i], i, _padding, _playerTilePosition);
+            GetTilePosition(_playerTiles[i], i, Padding, _playerTilePosition);
         }
     }
 }

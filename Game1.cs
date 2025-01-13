@@ -251,7 +251,7 @@ namespace Schloss
             }
             
             // If puzzle is solved, switch to level scene.
-            if (_activeScene.activeScene == Scenes.PUZZLE && _puzzleScene._puzzleIsSolved)
+            if (_activeScene.activeScene == Scenes.PUZZLE && _puzzleScene.PuzzleIsSolved)
             {
                 _levelScene.AdjustLevel();
                 _activeScene.activeScene = Scenes.LEVEL;
@@ -372,17 +372,11 @@ namespace Schloss
         //Switch betweeen the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 
         public void ChangeScene(Door door)
         {
-            /*if (_chest.Count > 0 && _chest[0].ChestOpened) // Greift auf die erste Truhe in der Liste zu
-            {
-                bonusTime += countdownTime; // Bonuszeit hinzufügen
-                countdownTime = 0; // Timer stoppen
-                Console.WriteLine($"Bonuszeit hinzugefügt: {bonusTime}");
-            }*/
             if (chest != null)
             {
-                foreach (var chest in chest)
+                foreach (var chest1 in chest)
                 {
-                    if (chest.ChestOpened)
+                    if (chest1.ChestOpened)
                     {
                         _bonusTime += _countdownTime; // Bonuszeit hinzufügen
                         _countdownTime = 0; // Timer stoppen
@@ -429,7 +423,5 @@ namespace Schloss
         {
             _activeScene.activeScene = Scenes.PAUSE;
         }
-        
-
     }
 }
