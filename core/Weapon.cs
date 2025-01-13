@@ -40,7 +40,7 @@ public class Weapon : Item
                 _cooldownTime = 0;
                 break;
             case WeaponType.Sword:
-                _damage = 1;
+                _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
                 _cooldownTime = 5f;
@@ -62,7 +62,7 @@ public class Weapon : Item
                 position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
-                _damage = 1;
+                _damage = 5;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
                 position = new Vector2(35f, 60f);
