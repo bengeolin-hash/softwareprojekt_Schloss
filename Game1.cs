@@ -19,7 +19,7 @@ namespace Schloss
         private Player _player;
         private Trude _trude;
         private Inventory _inventory;
-        private readonly List<Chest> _chest;
+        public List<Chest> chest;
 
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
@@ -48,9 +48,9 @@ namespace Schloss
         private bool _musicMuted;
 
         // Main game class responsible for initializing and managing the game loop and scenes
-        public Game1(List<Chest> chest)
+        public Game1()
         {
-            _chest = chest;
+            chest = chest;
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
@@ -378,9 +378,9 @@ namespace Schloss
                 countdownTime = 0; // Timer stoppen
                 Console.WriteLine($"Bonuszeit hinzugefügt: {bonusTime}");
             }*/
-            if (_chest != null)
+            if (chest != null)
             {
-                foreach (var chest in _chest)
+                foreach (var chest in chest)
                 {
                     if (chest.ChestOpened)
                     {
