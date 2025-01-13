@@ -24,6 +24,8 @@ namespace Schloss
         private Door _door;
         private Game1 _game;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
+        private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
+
 
 
         private const int _scale = 5;
@@ -117,7 +119,20 @@ namespace Schloss
             UpdateAllEnemies(gameTime);
             // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
             RemoveDeadEnemies();
-            
+            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
+            if (!_allEnemyListsAreEnmty)
+            {
+                foreach (var enemyList in _enemies)
+                {
+                    if (enemyList.Count > 0)
+                    {
+                        break; // Abbrechen, wenn eine Liste noch nicht leer ist.
+                    }
+                    _allEnemyListsAreEnmty = true;
+                    OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
+                }
+            }
+
             // KEYBOARD
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
             HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
@@ -175,6 +190,7 @@ namespace Schloss
         
         public void OpenChestAndSpillItems()
         {
+            Console.WriteLine($"Enemy List ist wie lang? {_enemies.Count}");
             _chest.OpenChest();
             _allItems.AddRange(_chest._itemsToDrop);
             _chest._itemsToDrop.Clear();
