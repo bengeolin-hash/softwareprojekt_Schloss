@@ -120,7 +120,6 @@ namespace Schloss
             
             // KEYBOARD
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
-            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); //erstmal nur HEaling
             HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
             HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
@@ -343,22 +342,7 @@ namespace Schloss
                 }
             }
         }
-
-        public void HandlePotionCasting()
-        {
-            var currentPotion = _inventory.CurrentPotion;
-
-            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
-            {
-                return; // No spell equipped or invalid spell
-            }
-
-            if (currentPotion.PotionType == PotionType.Healing)
-            {
-                currentPotion.UseHealing(_player);
-            }
-        }
-
+        
         protected override void ChangeScene()
         {
             // Trude wird erstmal im anderenRaum ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
