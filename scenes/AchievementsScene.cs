@@ -158,7 +158,7 @@ public class AchievementsScene
         _resetButton = new Button("ResetAchievements", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
-                ResetAllAchievements();
+                ResetAllAchievements(); // Reset json-Data.
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
         // Back to Main Menu Button anlegen:
