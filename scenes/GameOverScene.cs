@@ -40,14 +40,16 @@ public class GameOverScene
     SavedOptionsData _optionsData;
     private const string Path = "savedData.json";
 
-    public GameOverOptions SelectedGameOverOption; 
-    
+    public GameOverOptions SelectedGameOverOption;
+    private readonly GraphicsDevice _graphicsDevice;
+
     public GameOverScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
         _activeScene = activeScene;
         _font = content.Load<SpriteFont>("font");
         _GameoverTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         
         // Hintergrundbild über gesamtes Fenster strecken
         _GameOverBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
@@ -94,7 +96,6 @@ public class GameOverScene
         _newGameButton.Update(mouseState, _prevMouseState);
         _MainmenuButton.Update(mouseState, _prevMouseState);
         
-        
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
@@ -105,7 +106,6 @@ public class GameOverScene
 
     public void UpdateScene()
     {
-                            
         if (SelectedGameOverOption == GameOverOptions.NewGame)
         {
             MainMenuChoice = MainMenuChoice.NEWGAME;
@@ -118,6 +118,7 @@ public class GameOverScene
             SelectedGameOverOption = GameOverOptions.NothingSelected;
             _activeScene.activeScene = Scenes.MAINMENU;
         }
+        
     }
 
     // New game is started by deleting json and changing current scene to LEVEL
@@ -135,6 +136,8 @@ public class GameOverScene
     // Drawing background and buttons
     public void Draw(SpriteBatch spriteBatch)
     {
+        _graphicsDevice.Clear(Color.Black);
+        
         spriteBatch.Draw(_GameOverBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
         spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
@@ -153,7 +156,6 @@ public class GameOverScene
         _MainmenuButton.Draw(spriteBatch);
         spriteBatch.DrawString(_font, $"Zurück zum Hauptmenu", _MainmenuButtonPosition, Color.Black);
         */
-        
     }
     
     
