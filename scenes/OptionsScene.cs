@@ -148,7 +148,6 @@ public class OptionsScene
     private void ResetOptions()
     {
         _optionsData = new SavedOptionsData();
-        Console.WriteLine("Optionen resseted");
         var serializedData = JsonSerializer.Serialize(_optionsData);
         File.WriteAllText(Path, serializedData); 
     }

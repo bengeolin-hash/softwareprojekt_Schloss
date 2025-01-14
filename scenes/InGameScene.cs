@@ -44,8 +44,6 @@ namespace Schloss
         public SoundManager _soundManager;
         private Texture2D _bannerTexture;
         private Texture2D _lifelineTexture;
-        private Texture2D _potionTexture;
-        private Texture2D _castTexture;
         private Texture2D _itemBackgroundTexture;
         
         //
@@ -139,14 +137,13 @@ namespace Schloss
             _player = player;
             _trude = trude;
             _inventory = inventory;
+            
             _allItems = [];       
             // Weißes Pixel erstellen
             whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
             whitePixel.SetData(new[] { Color.White });
             _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
             _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
-            _potionTexture = Content.Load<Texture2D>("PotionBackground");
-            _castTexture = Content.Load<Texture2D>("castBackground");
             _itemBackgroundTexture = Content.Load<Texture2D>("PotionBackground");
             
             // Random-Objekt:
@@ -231,8 +228,20 @@ namespace Schloss
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
-            
-            
+
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemy.attackingThePlayer(_player.position) == true)
+                {
+                    enemy.attackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+                    if (enemy.attackingThePlayer(_player.position) && enemy.attackTimer <= 0f)
+                    {
+                        _player.lifePoints -= enemy._damage; // Damage the player
+                        enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
+                    }
+                }
+            }
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
@@ -257,7 +266,7 @@ namespace Schloss
             var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
             if (distanceToTrude <= _inventory.CurrentWeapon._range)
             {
-                Console.WriteLine("Trude in Range of Weapon.");
+                // Console.WriteLine("Trude in Range of Weapon.");
                 // play correct sound
                 _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
                 if (_trude.lifePoints > 0)
@@ -661,7 +670,7 @@ namespace Schloss
             
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
-                new Vector2(650 , 10), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(_graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width, 10), null, Color.White, 0f, new (_keysTexture.Width / 2f, _keysTexture.Height / 2f),
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
   
@@ -681,6 +690,9 @@ namespace Schloss
             
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
+            
+            Console.WriteLine(_inventory.CurrentWeapon.WeaponType);
+            
             _savedData.currentWeapon = _inventory.CurrentWeapon.WeaponType;
             _savedData.currentPotion = _inventory.CurrentPotion.PotionType;
             _savedData.currentCast = _inventory.CurrentCast.CastType;
