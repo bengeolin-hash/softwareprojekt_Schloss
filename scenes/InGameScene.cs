@@ -46,7 +46,7 @@ namespace Schloss
         private Texture2D _lifelineTexture;
         private Texture2D _potionTexture;
         private Texture2D _castTexture;
-        private Texture2D _weaponTexture;
+        private Texture2D _itemBackgroundTexture;
         
         //
         public bool EnemysAreAllDead;
@@ -147,7 +147,7 @@ namespace Schloss
             _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
-            _weaponTexture = Content.Load<Texture2D>("weaponBackground");
+            _itemBackgroundTexture = Content.Load<Texture2D>("PotionBackground");
             
             // Random-Objekt:
             _random = new Random();
@@ -488,16 +488,72 @@ namespace Schloss
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
             
             // Hintergrund Waffe
-            Vector2 weaponPosition = new Vector2(_graphics.PreferredBackBufferWidth - 140, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_weaponTexture, weaponPosition, Color.White);
+            Vector2 weaponSlotHudPosition = new Vector2(_graphics.GraphicsDevice.Viewport.Width - _itemBackgroundTexture.Width, _graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5); // Position des Banners
+            // Ursprung in der Mitte der Textur
+            Vector2 backgroundOrigin = new Vector2(
+                _itemBackgroundTexture.Width / 2f,
+                _itemBackgroundTexture.Height / 2f
+            );
+
+            // Position für das Zeichnen der Textur
+            Vector2 slotCenterPosition = new Vector2(
+                weaponSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                weaponSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+
+            // Zeichnen der Textur mit Ursprung in der Mitte
+            spriteBatch.Draw(
+                _itemBackgroundTexture,
+                slotCenterPosition,   // Position der Textur
+                null,                 // Vollständige Textur verwenden
+                Color.White,          // Standardfarbe
+                0f,                   // Keine Rotation
+                backgroundOrigin,     // Ursprung in der Mitte
+                1f,                   // Keine Skalierung
+                SpriteEffects.None,   // Keine Effekte
+                0f                    // Standard-Depth
+            );         
+            
             
             // Hintergrund Potion
-            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2f - 30, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_potionTexture, potionPosition, Color.White);
+            Vector2 potionSlotHudPosition = new Vector2((_graphics.GraphicsDevice.Viewport.Width - _itemBackgroundTexture.Width) / 2f, _graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5); // Position des Banners
+            
+            slotCenterPosition = new Vector2(
+                potionSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                potionSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            spriteBatch.Draw(
+                _itemBackgroundTexture,
+                slotCenterPosition,   // Position der Textur
+                null,                 // Vollständige Textur verwenden
+                Color.White,          // Standardfarbe
+                0f,                   // Keine Rotation
+                backgroundOrigin,     // Ursprung in der Mitte
+                1f,                   // Keine Skalierung
+                SpriteEffects.None,   // Keine Effekte
+                0f                    // Standard-Depth
+            );
             
             // Hintergrund Cast
-            Vector2 castPosition = new Vector2(20 , _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_castTexture, castPosition, Color.White);
+            Vector2 castSlotHudPosition = new Vector2(0 , _graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners
+            
+            slotCenterPosition = new Vector2(
+                castSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            spriteBatch.Draw(
+                _itemBackgroundTexture,
+                slotCenterPosition,   // Position der Textur
+                null,                 // Vollständige Textur verwenden
+                Color.White,          // Standardfarbe
+                0f,                   // Keine Rotation
+                backgroundOrigin,     // Ursprung in der Mitte
+                1f,                   // Keine Skalierung
+                SpriteEffects.None,   // Keine Effekte
+                0f                    // Standard-Depth
+            );            
             
             // Hintergrund Leben
             Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
@@ -521,37 +577,100 @@ namespace Schloss
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
+            
+            // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
+            Vector2 itemOrigin = new Vector2(
+                _inventory.CurrentPotion.ItemTexture.Width / 2f,
+                _inventory.CurrentPotion.ItemTexture.Height / 2f
+            );
+            
+            // Berechnung des Zentrums des Slots
+            Vector2 slotCenter = new Vector2(
+                potionSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                potionSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            // Zeichnen der Waffe zentriert im Slot
+            spriteBatch.Draw(
+                _inventory.CurrentPotion.ItemTexture,
+                slotCenter,
+                null,
+                Color.White,
+                0f,
+                itemOrigin,
+                new Vector2(1.5f, 1.5f),
+                SpriteEffects.None,
+                0f
+            );
+            
+            // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
+            itemOrigin = new Vector2(
+                _inventory.CurrentCast.ItemTexture.Width / 2f,
+                _inventory.CurrentCast.ItemTexture.Height / 2f
+            );
+            
+            // Berechnung des Zentrums des Slots
+            slotCenter = new Vector2(
+                castSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            // Zeichnen der Waffe zentriert im Slot
+            spriteBatch.Draw(
+                _inventory.CurrentCast.ItemTexture,
+                slotCenter,              
+                null,             
+                Color.White,  
+                0f,    
+                itemOrigin,
+                new Vector2(1.5f, 1.5f),
+                SpriteEffects.None,
+                0f  
+            );
+            
+            // Current Weapon
+            if (_inventory.CurrentWeapon != null)
+            {
+                // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
+                itemOrigin = new Vector2(
+                    _inventory.CurrentWeapon.ItemTexture.Width / 2f,
+                    _inventory.CurrentWeapon.ItemTexture.Height / 2f
+                );
+            
+                // Berechnung des Zentrums des Slots
+                slotCenter = new Vector2(
+                    weaponSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                    weaponSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+                );
+
+                // Zeichnen der Waffe zentriert im Slot
+                spriteBatch.Draw(
+                    _inventory.CurrentWeapon.ItemTexture,
+                    slotCenter,            
+                    null,           
+                    Color.White,                  
+                    0f,                    
+                    itemOrigin,                   
+                    new Vector2(1.5f, 1.5f), 
+                    SpriteEffects.None,           
+                    0f                   
+                );
+            }
+                
+            
+            
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
                 new Vector2(650 , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
-            // Cast (unten links)
-            spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
-                new Vector2(45, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
-            // Potion (unten Mitte)
-            spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
-            // Current Weapon
-            if (_inventory.CurrentWeapon != null)
-            {
-                Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
-
-                // Das hier ist ein Text der anzeigt welchen Waffenslot man gerade ausgerüstet hat
-                //spriteBatch.DrawString(font, _inventory._currentWeaponSlot.ToString(), new Vector2(
-                        //_graphics.GraphicsDevice.Viewport.Width - textSize.X - 30,
-                        //_graphics.GraphicsDevice.Viewport.Height - textSize.Y - 25, Color.Black);
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_graphics.PreferredBackBufferWidth - 110, _graphics.PreferredBackBufferHeight + 45),
-                    null, Color.White, 0f, Vector2.Zero, new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
-                // Anzahl der Schlüssel oben rechts hinmalen.
-                spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
-                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
-                        30 + textSize.Y // 10px margin from the bottom
-                    )
-                    , Color.Black);
-            }
+            Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
+  
+            // Anzahl der Schlüssel oben rechts hinmalen.
+            spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
+                    _graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
+                    30 + textSize.Y // 10px margin from the bottom
+                )
+                , Color.Black);
             
         }
 
