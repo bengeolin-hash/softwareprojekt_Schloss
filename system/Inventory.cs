@@ -76,6 +76,7 @@ public class Inventory
         _player = player;
 
         _inventoryData = LoadInventory();
+        Console.WriteLine(_inventoryData.currentCast);
         
         // Weapon
         CurrentWeapon = new Weapon(_inventoryData.currentWeapon, content, new(0, 0), ItemType.Weapon);
