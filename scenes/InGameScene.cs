@@ -438,14 +438,14 @@ namespace Schloss
                 if (_inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.PreferredBackBufferWidth / 2f + 50, _graphics.PreferredBackBufferHeight / 2f + 50), null,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 50, _graphics.GraphicsDevice.Viewport.Height / 2f + 50), null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
                 else
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.PreferredBackBufferWidth / 2f + 10, _graphics.PreferredBackBufferHeight / 2f + 30), null,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 10, _graphics.GraphicsDevice.Viewport.Height / 2f + 30), null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
@@ -569,9 +569,9 @@ namespace Schloss
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
             
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
-            Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.PreferredBackBufferWidth - 150, 0, 150, 20);
+            Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
             spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
-            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(_graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
@@ -661,7 +661,7 @@ namespace Schloss
             
             // Keys (oben rechts)
             spriteBatch.Draw(_keysTexture,
-                new Vector2(650 , 10), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(_graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
   
