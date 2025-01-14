@@ -153,18 +153,18 @@ public class AchievementsScene
         _achievementsData = AchievementsToJsonLoad();
         
         // Reset Button anlegen:
-        _resetButtonTexture = content.Load<Texture2D>("ResetStatistics");
+        _resetButtonTexture = content.Load<Texture2D>("ResetAchievements");
         _resetButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, _graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
-        _resetButton = new Button("ResetStatistics", _resetButtonTexture, _resetButtonPosition,
+        _resetButton = new Button("ResetAchievements", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
                 ResetAllAchievements();
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
         // Back to Main Menu Button anlegen:
-        _mainMenuButtonTexture = content.Load<Texture2D>("ResetStatistics");
+        _mainMenuButtonTexture = content.Load<Texture2D>("ZumHauptmenu");
         _mainMenuButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _mainMenuButtonTexture.Width - 5, 5);
-        _mainMenuButton = new Button("ResetStatistics", _mainMenuButtonTexture, _mainMenuButtonPosition,
+        _mainMenuButton = new Button("ZumHauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
             {
                 // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
