@@ -174,6 +174,8 @@ public class Trude : CollidingObject
         _frameWidth = _spriteSheetStanding.Width / frameColumns;
         _frameHeight = _spriteSheetStanding.Height / frameRows;
         _totalFrames = frameColumns * frameRows;
+        _trudeState = TrudeState.WALKING;
+        lifePoints = maxLifePoints;
     }
 
     public void SetLifepoints(int points)

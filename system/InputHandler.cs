@@ -24,6 +24,7 @@ public class InputHandler
     private Trude _trude;
     ContentManager _content;
     private StatisticsScene _statisticsScene;
+    private AchievementsScene _achievementsScene;
     
     private static bool _cooldown = false;
     private static double _cooldownTimer = 0;
@@ -37,9 +38,142 @@ public class InputHandler
 
     
     Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
-    
 
-    public void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
+
+    public InputHandler(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene)
+    {
+        _content = content;
+        _graphics = graphics;
+        _mainMenuScene = mainMenuScene;
+        _inventory = inventory;
+        _player = player;
+        _trude = trude;
+        _statisticsScene = statisticsScene;
+        _achievementsScene = achievementsScene;
+           actions = new Dictionary<Keys, Action>
+        {
+            { Keys.Z, ActionZ }, // Swich between Weapons anytime (demo use)
+            { Keys.L, ActionL }, // -30 LP from player
+            { Keys.T, ActionT }, // -75 LP from Trude
+            { Keys.M, ActionM }, // Save
+            { Keys.P, ActionP }, // Revive Trude
+            { Keys.U, ActionU }, // Trude an oder ausschalten.
+            { Keys.C, ActionC }, // Create 1 Ghost
+            { Keys.B, ActionB }, // Save
+            { Keys.A, ActionA } // Save
+        
+        };
+
+    }
+    // Functions 
+    protected void ActionA()
+    {
+        //
+    }
+    protected void ActionB()
+    {
+        //
+    }
+    protected void ActionC()
+    {
+        if (_inventory.CurrentCast.CastType == CastType.Ghost)
+        {
+            //ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
+        }
+        
+    }
+
+    protected void ActionU()
+    {
+        _trude.ToggleIfTrudeIsWherePlayerIs();
+    }
+    
+    protected void ActionP()
+    {
+        _trude.Revive();
+    }
+    protected void ActionL()
+    {
+        _player.lifePoints -= 30;
+    }
+
+    protected void ActionT()
+    {
+        _trude.SetLifepoints(-75);
+    }
+        
+    protected void ActionM()
+    {
+        //Save
+    }
+
+    protected void ActionZ()
+    {
+        if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
+        {
+            Console.WriteLine("Sword switched to Dagger");
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        }
+        else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
+        {
+            Console.WriteLine("Dagger switched to Axe");
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        }
+        else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
+        {
+            Console.WriteLine("Axe switched to Speer");
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        }
+        else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
+        {
+            Console.WriteLine("Speer switched to Sword");
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        }            
+        else
+        {
+            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
+                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+        }
+    }
+
+
+    // check all method with checking whether the button was released in the meantime
+    protected void CheckAllKeyboardInputs(KeyboardState keyboardState)
+    {
+        _currentKeyboardState = keyboardState;
+        // TODO: check mouse input
+        // should we even do a similar thing with the mouse?
+        // check all assigned keyboard inputs
+        Keys[] pressedKeys = _currentKeyboardState.GetPressedKeys();
+        
+        foreach (Keys key in pressedKeys)
+        {
+            if (!_prevKeyStates.ContainsKey(key))
+            {
+                _prevKeyStates.Add(key, false);
+            }
+            if (!_prevKeyStates[key]&&actions.ContainsKey(key))
+            {
+                _prevKeyStates[key] = true;
+                actions[key]();
+                Console.WriteLine($"Action key: {key}");                
+            }
+        }
+
+        foreach (Keys k in _prevKeyStates.Keys)
+        {
+            if (!pressedKeys.Contains(k))
+            {
+                _prevKeyStates[k] = false;
+            }
+        }
+    }
+
+    protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
     {
         if (!keyStates.ContainsKey(key)) keyStates[key] = false;
 

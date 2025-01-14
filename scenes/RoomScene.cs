@@ -43,16 +43,20 @@ namespace Schloss
         private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
+
+        private StatisticsScene _statisticsScene;
+        private AchievementsScene _achievementsScene;
         
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game,
             MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude,
-            StatisticsScene statisticsScene)
-            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+            StatisticsScene statisticsScene, AchievementsScene achievementsScene)
+            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
         {
             _game = game;
             _content = content;
             _inventory = inventory;
-            _statistics = statisticsScene;
+            _statisticsScene = statisticsScene;
+            _achievementsScene = achievementsScene;
 
             EnemysAreAllDead = false;
             _allItems = new List<Item>();
@@ -80,6 +84,7 @@ namespace Schloss
                 }
                 type++;
             }
+            _allEnemyListsAreEnmty = false; // Die Liste der Enemies ist wieder gefüllt.
             {
                 int x, y = 0;
                 for (x = _left; x < _right; x += _background.Width * _scale) { }
@@ -156,7 +161,7 @@ namespace Schloss
                 {
                     enemyList.Remove(enemy);
                     // Statistik Gegner getötet erhöhen:
-                    _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                    _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                 }
             }
 
@@ -178,7 +183,7 @@ namespace Schloss
                     {
                         enemy.lifePoints -= ghost.GetDamageValue();
                         // Statistik Schaden gemacht erhöhen:
-                        _statistics.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                        _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
                         if (enemy.lifePoints <= 0)
                         {
                             enemy.WillBeKilledNextUpdate = true;
@@ -273,7 +278,7 @@ namespace Schloss
             _world.position = v + _door.position;
             Inizialize(door);
             _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory,
-                _statistics); // position and loot of chest as arguments
+                _statisticsScene); // position and loot of chest as arguments
             // add more if rooms differ in more
         }
 
@@ -316,7 +321,7 @@ namespace Schloss
                                 enemyList.Remove(enemy);
                                 _tileManager.Unregister(enemy);
                                 // Statistik Gegner getötet erhöhen:
-                                _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                             }
                         }
                     }
