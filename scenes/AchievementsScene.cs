@@ -54,6 +54,9 @@ public class AchievementsScene
     private Button _resetButton;
     private Vector2 _resetButtonPosition;
     private Texture2D _resetButtonTexture;
+    private Button _mainMenuButton;
+    private Vector2 _mainMenuButtonPosition;
+    private Texture2D _mainMenuButtonTexture;
     private MouseState _prevMouseState;
 
     // Achievements Variablen:
@@ -158,6 +161,15 @@ public class AchievementsScene
                 ResetAllAchievements();
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
+        // Back to Main Menu Button anlegen:
+        _mainMenuButtonTexture = content.Load<Texture2D>("ResetStatistics");
+        _mainMenuButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _mainMenuButtonTexture.Width - 5, 5);
+        _mainMenuButton = new Button("ResetStatistics", _mainMenuButtonTexture, _mainMenuButtonPosition,
+            new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
+            {
+                // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
+                Console.WriteLine("Back to Home Button pressed!");
+            });
         _prevMouseState = Mouse.GetState();
     }
     public void Update()
@@ -165,7 +177,9 @@ public class AchievementsScene
         // Abfragen, ob der Reset-Button gedrückt wurde:
         var mouseState = Mouse.GetState();
         _resetButton.Update(mouseState, _prevMouseState);
-        
+        // Abfragen, ob der MainMenu-Button gedrückt wurde:
+        _mainMenuButton.Update(mouseState, _prevMouseState);
+
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
@@ -280,7 +294,8 @@ public class AchievementsScene
             linesPrintedCounter += 1;
         }
         
-        // Draw Reset Button:
+        // Button(s):
         _resetButton.Draw(spriteBatch);
+        _mainMenuButton.Draw(spriteBatch);
     }
 }
