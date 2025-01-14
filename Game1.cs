@@ -20,6 +20,8 @@ namespace Schloss
         private Trude _trude;
         private Inventory _inventory;
         public List<Chest> chest;
+        
+        InputHandler _input;
 
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
@@ -93,6 +95,9 @@ namespace Schloss
             _activeScene.activeScene = Scenes.MAINMENU;
             _inGameScene = _levelScene;
             
+            _input = new InputHandler(Content, _graphics, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
+
+            
             base.Initialize();
         }
         
@@ -124,22 +129,19 @@ namespace Schloss
             
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
-                Keyboard.GetState().IsKeyDown(Keys.Escape))
+            _input.HandleKeyInput(Keyboard.GetState(), Keys.Escape, () =>
             {
                 switch (_activeScene.activeScene)
                 {
                     case Scenes.EXIT:
                         Exit();
                         break;
-                    case Scenes.MAINMENU:
-                        _activeScene.activeScene = Scenes.LEVEL;
-                        break;
                     default:
                         _activeScene.activeScene = Scenes.MAINMENU;
                         break;
                 }
-            }
+            });
+
             if (_isTimerRunning)
             {
                 _countdownTime -= gameTime.ElapsedGameTime.TotalSeconds; // Zeit abziehen

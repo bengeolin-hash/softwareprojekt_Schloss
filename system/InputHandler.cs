@@ -25,22 +25,25 @@ public class InputHandler
     ContentManager _content;
     private StatisticsScene _statisticsScene;
     private AchievementsScene _achievementsScene;
-    
+
     private static bool _cooldown = false;
     private static double _cooldownTimer = 0;
 
     // 
     KeyboardState _currentKeyboardState;
+
     // create directory with key and mouse function assignemnts
-    Dictionary<Keys, Action> actions; 
+    Dictionary<Keys, Action> actions;
     private Dictionary<Keys, bool> keyStates = new();
     private Dictionary<Keys, bool> _prevKeyStates = new();
 
-    
+
     Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
 
 
-    public InputHandler(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene)
+    public InputHandler(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene,
+        Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene,
+        AchievementsScene achievementsScene)
     {
         _content = content;
         _graphics = graphics;
@@ -50,7 +53,7 @@ public class InputHandler
         _trude = trude;
         _statisticsScene = statisticsScene;
         _achievementsScene = achievementsScene;
-           actions = new Dictionary<Keys, Action>
+        actions = new Dictionary<Keys, Action>
         {
             { Keys.Z, ActionZ }, // Swich between Weapons anytime (demo use)
             { Keys.L, ActionL }, // -30 LP from player
@@ -60,30 +63,32 @@ public class InputHandler
             { Keys.U, ActionU }, // Trude an oder ausschalten.
             { Keys.C, ActionC }, // Create 1 Ghost
             { Keys.B, ActionB }, // Save
-            { Keys.A, ActionA } // Save
-        
+            { Keys.A, ActionA }, // Save
         };
 
     }
+
     // Functions 
     protected void ActionA()
     {
         //
     }
+
     protected void ActionB()
     {
         //
     }
+
     protected void ActionC()
     {
         if (_inventory.CurrentCast.CastType == CastType.Ghost)
         {
             //ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
         }
-        
+
     }
 
-    protected void ActionU()
+protected void ActionU()
     {
         _trude.ToggleIfTrudeIsWherePlayerIs();
     }
@@ -173,7 +178,7 @@ public class InputHandler
         }
     }
 
-    protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
+    public void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
     {
         if (!keyStates.ContainsKey(key)) keyStates[key] = false;
 
