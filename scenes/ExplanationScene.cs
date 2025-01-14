@@ -30,6 +30,8 @@ public class ExplanationScene
     private readonly Vector2 _closeButtonPosition;
     private readonly Texture2D _closeTexture;
   
+    private readonly string _explanationText;
+    private readonly Vector2 _textPosition;
     
     private readonly SpriteFont _font;
 
@@ -45,6 +47,7 @@ public class ExplanationScene
     {
         _graphics = graphics;
         _activeScene = activeScene;
+        _textPosition = new Vector2(100, 100);
         _font = content.Load<SpriteFont>("font");
         _ExplanationTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
@@ -77,6 +80,17 @@ public class ExplanationScene
         
         _prevMouseState = Mouse.GetState();
         SelectedGameOverOption = GameOverOptions.NothingSelected;
+
+        _explanationText = "Schnell! Dein Bruder wurde entführ und befindet sich ganz oben in diesem Schloss! \n " +
+                           "Befreie ihn!\n" +
+                           "In jeder Etage musst du in den Räumen Schlüssel sammeln, um durch die große Tür \n " +
+                           "in die nächste Etage zu gelangen. Läuft die Zeit in den Räumen ab, kann die Tür \n" +
+                           "jeweils einmal per Mini-Rätsel erneut öffnen. Löst du das Rätsel in der Zeit nicht \n" +
+                           "erfolgreich, ist das Spiel zu ende. Um in die Räume zu kommen musst du erst an der \n" +
+                           "Hüterin des Schlosses vorbei: Trude Sie hat deinen Bruder entführt und versucht die \n" +
+                           "Befreiung zu sabotieren. Sollte sie in einem Raum mehr Gegener als du töten erhält \n" +
+                           "sie den Schlüssel und du musst erst sie wieder besiegen und ihre Schlüssel abnehmen, \n" +
+                           "bevor du in die nächste Etage kommst.";
     }
 
     public void Update()
@@ -94,6 +108,7 @@ public class ExplanationScene
 
     private void Close()
     {
+        _closeExplanation = false;
         _activeScene.activeScene = Scenes.PAUSE;
 
     }
@@ -112,12 +127,9 @@ public class ExplanationScene
         // Draw the string
         spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
         
-        /*_newGameButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Neues Spiel", _newGameButtonPosition, Color.Black);
-        
-        _MainmenuButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Zurück zum Hauptmenu", _MainmenuButtonPosition, Color.Black);
-        */
+      
+        spriteBatch.DrawString(_font, _explanationText, _textPosition, Color.White);
+
     }
     
     
