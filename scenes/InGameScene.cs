@@ -79,6 +79,7 @@ namespace Schloss
         private const string PATH = "savedData.json";
         protected SavedData _savedData;
         private StatisticsScene _statisticsScene;
+        private AchievementsScene _achievementsScene;
 
         public ContentManager Content;
 
@@ -103,8 +104,8 @@ namespace Schloss
         public List<Ghost> ghostsInList;
 
         // base is the input handler
-        public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
-        
+        public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene) 
+            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
         {
             Content = content;
             _game = game;
@@ -113,6 +114,7 @@ namespace Schloss
             _world = new World(Vector2.Zero);
             _savedData = Load();
             _statisticsScene = statisticsScene;
+            _achievementsScene = achievementsScene;
 
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
@@ -231,8 +233,6 @@ namespace Schloss
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
-            
-            
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
@@ -255,7 +255,7 @@ namespace Schloss
 
             // Logic for attacking Trude specifically:
             var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
-            if (distanceToTrude <= _inventory.CurrentWeapon._range)
+            if (distanceToTrude <= _inventory.CurrentWeapon._range && !_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
             {
                 Console.WriteLine("Trude in Range of Weapon.");
                 // play correct sound

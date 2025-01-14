@@ -20,6 +20,8 @@ namespace Schloss
         private Trude _trude;
         private Inventory _inventory;
         public List<Chest> chest;
+        
+        InputHandler _input;
 
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
@@ -33,9 +35,7 @@ namespace Schloss
         private PuzzleScene _puzzleScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
-        private ExplanationScene _explanationScene;
         private readonly SoundManager _soundManager;
-        private readonly InputHandler _inputHandler;
         private static Timer _aTimer;
         private static double _countdownTime = 60;
         private double _bonusTime = 0;
@@ -59,7 +59,6 @@ namespace Schloss
             
             LoadOptions();
             _soundManager = new SoundManager(Content);
-            _inputHandler = new InputHandler();
             _allSoundMuted = _optionsData.Muted;
             _musicMuted = _optionsData.MusicMuted;
             _graphics.IsFullScreen = _optionsData.FullScreen;
@@ -85,17 +84,19 @@ namespace Schloss
             _controlsScene = new Controls(Content, _graphics, _activeScene);
             _pauseScene = new PauseScene(Content, _graphics, _activeScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
-            _explanationScene = new ExplanationScene(Content, _graphics, _activeScene);
 
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene);
+            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
+            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene, _achievementsScene);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.MAINMENU;
             _inGameScene = _levelScene;
+            
+            _input = new InputHandler(Content, _graphics, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
+
             
             base.Initialize();
         }
@@ -119,22 +120,66 @@ namespace Schloss
 
         protected override void Update(GameTime gameTime)
         {
-            var keyboard = Keyboard.GetState();
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
             
             // check if game is running
             if (!IsActive) return;
-            if (_isTimerRunning) TimerCountdown(gameTime);
+            
+            
+            // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
+            // Sonst kehren wir ins Hauptmenü zurück.
+            _input.HandleKeyInput(Keyboard.GetState(), Keys.Escape, () =>
+            {
+                switch (_activeScene.activeScene)
+                {
+                    case Scenes.EXIT:
+                        Exit();
+                        break;
+                    default:
+                        _activeScene.activeScene = Scenes.MAINMENU;
+                        break;
+                }
+            });
 
-            // SCENES
-            _inputHandler.HandleKeyInput(keyboard, Keys.Escape, ExitScene);
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed) ExitScene();
-            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME) NewGame();
-            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME) LoadGame();
+            if (_isTimerRunning)
+            {
+                _countdownTime -= gameTime.ElapsedGameTime.TotalSeconds; // Zeit abziehen
+                if (_countdownTime <= 0)
+                {
+                    _countdownTime = 0; // Sicherstellen, dass der Countdown nicht negativ wird
+                    _isTimerRunning = false; // Timer stoppen
+                    Console.WriteLine("Zeit ist abgelaufen"); // Optional: Debug-Ausgabe
+                }
+            }
+            
 
-            // PLAYER
-            if (!_player.isAlive() && _activeScene.activeScene is Scenes.LEVEL or Scenes.ROOM) _activeScene.activeScene = Scenes.GAMEOVER;
+            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
+            {
+                _inGameScene.Reset();
+                // _player = new Player(Content, _graphics);
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene, _achievementsScene);
+                _inGameScene = _levelScene;
+                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
+                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                _activeScene.activeScene = Scenes.LEVEL;
+            }
+
+            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            {
+                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene, _achievementsScene);
+                _inGameScene = _levelScene;
+                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
+                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                
+                
+                _activeScene.activeScene = Scenes.LEVEL;
+            }
+            
+            if (!_player.isAlive() && _activeScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            {
+                _activeScene.activeScene = Scenes.GAMEOVER;
+            }
             
             
             _soundManager.InGameMuted = _musicMuted;
@@ -164,9 +209,6 @@ namespace Schloss
                     break;
                 case Scenes.STATISTICS:
                     _statisticsScene.Update();
-                    break;
-                case Scenes.EXPLANATION:
-                    _explanationScene.Update();
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
@@ -221,55 +263,6 @@ namespace Schloss
             }
 
             base.Update(gameTime);
-        }
-
-        private void LoadGame()
-        {
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
-            _inGameScene = _levelScene;
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
-            _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                
-                
-            _activeScene.activeScene = Scenes.LEVEL;
-        }
-
-        private void NewGame()
-        {
-            _inGameScene.Reset();
-            // _player = new Player(Content, _graphics);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene);
-            _inGameScene = _levelScene;
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene);
-            _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-            _activeScene.activeScene = Scenes.LEVEL;
-        }
-
-        private void TimerCountdown(GameTime gameTime)
-        {
-            _countdownTime -= gameTime.ElapsedGameTime.TotalSeconds; // Zeit abziehen
-            if (_countdownTime <= 0)
-            {
-                _countdownTime = 0; // Sicherstellen, dass der Countdown nicht negativ wird
-                _isTimerRunning = false; // Timer stoppen
-                Console.WriteLine("Zeit ist abgelaufen"); // Optional: Debug-Ausgabe
-            }
-        }
-
-        private void ExitScene()
-        {
-            switch (_activeScene.activeScene)
-            {
-                case Scenes.EXIT:
-                    Exit();
-                    break;
-                case Scenes.MAINMENU:
-                    _activeScene.activeScene = Scenes.LEVEL;
-                    break;
-                default:
-                    _activeScene.activeScene = Scenes.MAINMENU;
-                    break;
-            }
         }
 
         private void LoadOptions()
@@ -330,9 +323,6 @@ namespace Schloss
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Draw(_spriteBatch);
-                    break;
-                case Scenes.EXPLANATION:
-                    _explanationScene.Draw(_spriteBatch);
                     break;
                 case Scenes.PAUSE:
                     _pauseScene.Draw(_spriteBatch);

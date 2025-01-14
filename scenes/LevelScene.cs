@@ -14,6 +14,7 @@ namespace Schloss
         private Floor _floor;
         private Texture2D _backgroundTexture;
         private StatisticsScene _statisticsScene;
+        private AchievementsScene _achievementsScene;
         private List<Door> _doorList;
         private Gate _gate;
         private int _level;
@@ -26,10 +27,11 @@ namespace Schloss
         // just for demonstration purposes
         private Color[] _floorColors;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors, StatisticsScene statisticsScene)
-            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors, StatisticsScene statisticsScene, AchievementsScene achievementsScene)
+            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
         {
             _statisticsScene = statisticsScene;
+            _achievementsScene = achievementsScene;
             _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics
             _content = content;
             _inventory = inventory;

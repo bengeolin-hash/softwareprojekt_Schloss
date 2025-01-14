@@ -63,7 +63,6 @@ INTEGER --------------------------
     LevelFinished = wird gesammelt
     KeysCollected = wird gesammelt
     EnemysKilled = wird gesammelt
-
  */
 
 public class StatisticsScene
