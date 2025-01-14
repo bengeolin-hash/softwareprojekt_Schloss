@@ -1,5 +1,4 @@
-﻿//using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
@@ -36,6 +35,8 @@ public class PuzzleTile
     public Vector2 PositionScreen { get; set; }
     private float _positionRotation;
     private readonly Vector2 _rotationOrigin;
+
+    private float _scaling = 2;
     
     public float Scaling = 1;
     private readonly ContentManager _content;
@@ -48,10 +49,10 @@ public class PuzzleTile
         
         HeightTile= _tileTexture.Height;
         WidthTile = _tileTexture.Width;
-        _rotationOrigin = new Vector2(_tileTexture.Height/2f, _tileTexture.Width/2f);
+        _rotationOrigin = new Vector2(_tileTexture.Height/ _scaling, _tileTexture.Width/ _scaling);
     }
     
-    public void Update()
+    public static void Update()
     {
         //..
     }

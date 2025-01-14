@@ -19,7 +19,7 @@ public class PuzzleScene
     
     private readonly Texture2D _puzzleBackgroundTexture;
     private readonly Texture2D _bannerTexture;
-    //private float _stretchBackgroundBy = 1;
+    private float _scaling = 2;
 
     private readonly List<TileId> _validTileIds;
     private readonly List<PuzzleTile> _exampleTiles = new List<PuzzleTile>();
@@ -66,9 +66,6 @@ public class PuzzleScene
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _glowTexture.SetData(new[] { Color.Yellow });       // Create a yellow glow around the selected tiles.
         
-        //var previousActiveScene = activeScene;
-        //Console.Write("previous scene:" + previousActiveScene.activeScene);
-        
         // Timer
         _timeRemaining = _maxTime;
         _isGameOver = false;
@@ -78,9 +75,8 @@ public class PuzzleScene
         _validTileIds = tileIds.Cast<TileId>().Where(id => id != TileId.None).ToList();
         
         // position of both rows on the  y-axis
-        _exampleTilePosition = _screenHeight / 2f;
-        _playerTilePosition = _screenHeight / 2f + 100;
-        
+        _exampleTilePosition = _screenHeight / _scaling;
+        _playerTilePosition = _screenHeight / _scaling + 100;
         
         //_exampleTilePosition = 300f;
         //_playerTilePosition = 350f;

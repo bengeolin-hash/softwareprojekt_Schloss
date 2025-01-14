@@ -9,7 +9,6 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="fix">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Rätsel/PuzzleScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Rätsel/PuzzleScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Rätsel/Tile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Rätsel/Tile.cs" afterDir="false" />
     </list>
