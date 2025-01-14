@@ -104,7 +104,7 @@ namespace Schloss
 
         // base is the input handler
         public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
-            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+        
         {
             Content = content;
             _game = game;
@@ -231,6 +231,8 @@ namespace Schloss
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
+            
+            
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
