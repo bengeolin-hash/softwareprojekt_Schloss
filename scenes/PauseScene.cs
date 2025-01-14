@@ -105,8 +105,7 @@ public class PauseScene
         _explanationButton = new Button("Hauptmenu", _explanationTexture, _explanationButtonPosition,
             new Vector2(_explanationTexture.Width, _explanationTexture.Height) * 1f, () =>
             {
-                // TODO:Explanation
-                SelectedPauseSceneOption = PauseSceneOptions.ReturnToMainMenu;
+                SelectedPauseSceneOption = PauseSceneOptions.Explanation;
             });
         
         //Otion menu Button
@@ -162,8 +161,10 @@ public class PauseScene
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.Explanation)
         {
-            //TODO: create Explanation Scene
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            _activeScene.activeScene = Scenes.EXPLANATION;
+            Console.WriteLine("opened Explanation");
+
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.OptionMenu)
         {

@@ -22,6 +22,7 @@ public enum Scenes
     PUZZLE,
     CONTROLS,
     PAUSE,
+    EXPLANATION,
     EXIT
 };
 

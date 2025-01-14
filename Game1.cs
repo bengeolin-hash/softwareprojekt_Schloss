@@ -33,6 +33,7 @@ namespace Schloss
         private PuzzleScene _puzzleScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
+        private ExplanationScene _explanationScene;
         private readonly SoundManager _soundManager;
         private readonly InputHandler _inputHandler;
         private static Timer _aTimer;
@@ -84,6 +85,7 @@ namespace Schloss
             _controlsScene = new Controls(Content, _graphics, _activeScene);
             _pauseScene = new PauseScene(Content, _graphics, _activeScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
+            _explanationScene = new ExplanationScene(Content, _graphics, _activeScene);
 
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
             _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
@@ -162,6 +164,9 @@ namespace Schloss
                     break;
                 case Scenes.STATISTICS:
                     _statisticsScene.Update();
+                    break;
+                case Scenes.EXPLANATION:
+                    _explanationScene.Update();
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
@@ -325,6 +330,9 @@ namespace Schloss
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.EXPLANATION:
+                    _explanationScene.Draw(_spriteBatch);
                     break;
                 case Scenes.PAUSE:
                     _pauseScene.Draw(_spriteBatch);
