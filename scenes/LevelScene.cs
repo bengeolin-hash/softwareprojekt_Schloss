@@ -116,7 +116,6 @@ namespace Schloss
 
         protected override void ChangeScene()
         {
-            _achievementsScene.RaiseAchievement(true, AchievementsScene.AchievementsType.lichtgeschwDone);
             Console.WriteLine($"Trude wird auf KO getestet: {_trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
             if (_trude.CheckTrudeKO())
