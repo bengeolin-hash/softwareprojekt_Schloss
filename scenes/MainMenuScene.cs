@@ -28,21 +28,34 @@ public class MainMenuScene
     private Vector2 _positionOfFirstButton;
     private int _gapBetweenButtons;
     private MouseState _prevMouseState;
-    private readonly Texture2D _buttonTexture;
-    private SpriteFont _font;
     public GraphicsDevice GraphicsDevice { get; set; }
 
+    private readonly Texture2D _mainMenuBackgroundTexture;
+    
     // Button Texturen
-    private Texture2D _buttonTextureButtonNeuesSpiel;
-    private Texture2D _buttonTextureButtonSpielLaden;
-    private Texture2D _buttonTextureButtonAchievements;
-    private Texture2D _buttonTextureButtonStatistiken;
-    private Texture2D _buttonTextureButtonOptionen;
-    private Texture2D _buttonTextureButtonControls;
-    private Texture2D _mainMenuBackgroundTexture;
-
-    private Texture2D _buttonTextureButtonSpielBeenden;
-
+    private readonly Texture2D _buttonTextureButtonNeuesSpiel;
+    private readonly Texture2D _buttonTextureButtonSpielLaden;
+    private readonly Texture2D _buttonTextureButtonAchievements;
+    private readonly Texture2D _buttonTextureButtonStatistiken;
+    private readonly Texture2D _buttonTextureButtonOptionen;
+    private readonly Texture2D _buttonTextureButtonControls;
+    private readonly Texture2D _buttonTextureButtonSpielBeenden;
+    
+    private readonly Button _newGameButton;
+    private readonly Vector2 _newGameButtonPosition;   
+    private readonly Button _loadGameButton;
+    private readonly Vector2 _loadGameButtonPosition;   
+    private readonly Button _achievementsButton;
+    private readonly Vector2 _achievementsButtonPosition;   
+    private readonly Button _statisticsButton;
+    private readonly Vector2 _statisticsButtonPosition;   
+    private readonly Button _optionsButton;
+    private readonly Vector2 _optionsButtonPosition;   
+    private readonly Button _controlsButton;
+    private readonly Vector2 _controlsButtonPosition;   
+    private readonly Button _exitButton;
+    private readonly Vector2 _exitButtonPosition;
+    
     // Hitboxes der Buttons für den Mausklick
     private Rectangle _buttonHitboxButtonNeuesSpiel;
     private Rectangle _buttonHitboxButtonSpielLaden;
@@ -53,7 +66,6 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonSpielBeenden;
     
     private float _stretchBackgroundBy;
-    private SpriteBatch _spriteBatch;
     private readonly ContentManager _content;
 
     public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
@@ -83,7 +95,7 @@ public class MainMenuScene
         {
             _stretchBackgroundBy = 1;
         }
-
+        
         _activeScene = activeScene;
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
@@ -114,6 +126,55 @@ public class MainMenuScene
         _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
+        
+        _newGameButtonPosition = new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y);
+        _newGameButton = new Button("Neues Spiel", _buttonTextureButtonNeuesSpiel, _newGameButtonPosition,
+            new Vector2(_buttonTextureButtonNeuesSpiel.Width, _buttonTextureButtonNeuesSpiel.Height) * 1f, () =>
+            {
+                MainMenuChoice =
+                    MainMenuChoice
+                        .NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
+                _activeScene.activeScene = Scenes.LEVEL;
+            });
+        _loadGameButtonPosition = new Vector2(_buttonHitboxButtonSpielLaden.X, _buttonHitboxButtonSpielLaden.Y);
+        _loadGameButton = new Button("Spiel laden", _buttonTextureButtonSpielLaden, _loadGameButtonPosition,
+            new Vector2(_buttonTextureButtonSpielLaden.Width, _buttonTextureButtonSpielLaden.Height) * 1f, () =>
+            {
+                MainMenuChoice =
+                    MainMenuChoice
+                        .LOADGAME; // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
+                _activeScene.activeScene = Scenes.LEVEL;
+            });
+        _achievementsButtonPosition = new Vector2(_buttonHitboxButtonAchievements.X, _buttonHitboxButtonAchievements.Y);
+        _achievementsButton = new Button("Achievements", _buttonTextureButtonAchievements, _achievementsButtonPosition,
+            new Vector2(_buttonTextureButtonAchievements.Width, _buttonTextureButtonAchievements.Height) * 1f, () =>
+            {
+                _activeScene.activeScene = Scenes.ACHIEVEMENTS;
+            });
+        _statisticsButtonPosition = new Vector2(_buttonHitboxButtonStatistiken.X, _buttonHitboxButtonStatistiken.Y);
+        _statisticsButton = new Button("Statistiken", _buttonTextureButtonStatistiken, _statisticsButtonPosition,
+            new Vector2(_buttonTextureButtonStatistiken.Width, _buttonTextureButtonStatistiken.Height) * 1f, () =>
+            {
+                _activeScene.activeScene = Scenes.STATISTICS;
+            });
+        _optionsButtonPosition = new Vector2(_buttonHitboxButtonOptionen.X, _buttonHitboxButtonOptionen.Y);
+        _optionsButton = new Button("Optionen", _buttonTextureButtonOptionen, _optionsButtonPosition,
+            new Vector2(_buttonTextureButtonOptionen.Width, _buttonTextureButtonOptionen.Height) * 1f, () =>
+            {
+                _activeScene.activeScene = Scenes.OPTIONS;
+            });
+        _controlsButtonPosition = new Vector2(_buttonHitboxButtonControls.X, _buttonHitboxButtonControls.Y);
+        _controlsButton = new Button("Controls", _buttonTextureButtonControls, _controlsButtonPosition,
+            new Vector2(_buttonTextureButtonControls.Width, _buttonTextureButtonControls.Height) * 1f, () =>
+            {
+                _activeScene.activeScene = Scenes.CONTROLS;
+            });
+        _exitButtonPosition = new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y);
+        _exitButton = new Button("Exit", _buttonTextureButtonSpielBeenden, _exitButtonPosition,
+            new Vector2(_buttonTextureButtonSpielBeenden.Width, _buttonTextureButtonSpielBeenden.Height) * 1f, () =>
+            {
+                _activeScene.activeScene = Scenes.EXIT;
+            });
     }
 
     public void Update()
@@ -126,7 +187,14 @@ public class MainMenuScene
         MouseState mouse = Mouse.GetState();
         Point mousePosition = mouse.Position;
         var keyboardState = Keyboard.GetState();
-
+        _newGameButton.Update(mouse, _prevMouseState);
+        _loadGameButton.Update(mouse, _prevMouseState);
+        _achievementsButton.Update(mouse, _prevMouseState);
+        _statisticsButton.Update(mouse, _prevMouseState);
+        _optionsButton.Update(mouse, _prevMouseState);
+        _controlsButton.Update(mouse, _prevMouseState);
+        _exitButton.Update(mouse, _prevMouseState);
+        
         // Die einzelnen Buttons schalten um, welchen Enum State von MainMenuChoice gewählt wurde
         if (Mouse.GetState().LeftButton == ButtonState.Pressed)
         {
@@ -173,7 +241,15 @@ public class MainMenuScene
         {
             spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero,
                 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-            spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,
+            
+            _newGameButton.Draw(spriteBatch);
+            _loadGameButton.Draw(spriteBatch);
+            _achievementsButton.Draw(spriteBatch);
+            _statisticsButton.Draw(spriteBatch);
+            _optionsButton.Draw(spriteBatch);
+            _controlsButton.Draw(spriteBatch);
+            _exitButton.Draw(spriteBatch);
+            /*spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,
                 new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y), null, Color.White, 0f,
                 Vector2.Zero, 1f, SpriteEffects.None, 0f);
             spriteBatch.Draw(_buttonTextureButtonSpielLaden,
@@ -193,7 +269,7 @@ public class MainMenuScene
                 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
             spriteBatch.Draw(_buttonTextureButtonSpielBeenden,
                 new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y), null, Color.White,
-                0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+                0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);*/
         }
     }
 

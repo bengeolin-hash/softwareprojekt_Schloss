@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
@@ -7,11 +6,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
-using Schloss;
 using Vector2 = System.Numerics.Vector2;
-
-
-
 
 namespace Schloss;
 
@@ -24,9 +19,6 @@ public class AudioOptionsScene
     private readonly Vector2 _muteMusicButtonPosition;
     
     private readonly Texture2D _audioTexture;
-    private readonly Texture2D _musicTexture;
-    private readonly Texture2D _muteMusicTexture;
-    private readonly Texture2D _muteSoundTexture;
     private readonly SpriteFont _font;
     
     SavedOptionsData _optionsData;
@@ -35,10 +27,10 @@ public class AudioOptionsScene
     public bool IsAllSoundMuted = false;
     public bool IsMusicMuted = false;
     
-    private SliderView _volumeSlider;
-    private SliderView _musicSlider;
+    private readonly SliderView _volumeSlider;
+    private readonly SliderView _musicSlider;
     
-    ContentManager _content;
+    private readonly ContentManager _content;
     
     public AudioOptionsScene(GraphicsDeviceManager _graphics, ContentManager content)
     {

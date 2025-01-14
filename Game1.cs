@@ -50,7 +50,7 @@ namespace Schloss
         // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
         {
-            chest = chest;
+            //chest = chest;
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
