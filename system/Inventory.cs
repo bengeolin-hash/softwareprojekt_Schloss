@@ -77,17 +77,38 @@ public class Inventory
 
         _inventoryData = LoadInventory();
         
-        // Weapon
-        CurrentWeapon = new Weapon(_inventoryData.CurrentWeapon, content, new(0, 0), ItemType.Weapon);
+        if (_inventoryData != null)
+        {
+            // Weapon
+            CurrentWeapon = new Weapon(_inventoryData.CurrentWeapon, content, new(0, 0), ItemType.Weapon);
         
-        // Casts
-        CurrentCast = new Cast(_inventoryData.CurrentCast, content, new(0, 0), ItemType.Cast);
+            // Casts
+            CurrentCast = new Cast(_inventoryData.CurrentCast, content, new(0, 0), ItemType.Cast);
         
-        // Potion
-        CurrentPotion = new Potion(_inventoryData.CurrentPotion, content, new(0, 0), ItemType.Potion);
+            // Potion
+            CurrentPotion = new Potion(_inventoryData.CurrentPotion, content, new(0, 0), ItemType.Potion);
+            
+            countOfCurrentKeys = _inventoryData.KeyCount;
+
+        }
+        else
+        {
+            // Weapon
+            CurrentWeapon = new Weapon(WeaponType.Sword, content, new(0, 0), ItemType.Weapon);
+        
+            // Casts
+            CurrentCast = new Cast(CastType.None, content, new(0, 0), ItemType.Cast);
+        
+            // Potion
+            CurrentPotion = new Potion(PotionType.None, content, new(0, 0), ItemType.Potion);
+
+            countOfCurrentKeys = 0;
+        }
+        
+        
+
         
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
-        countOfCurrentKeys = _inventoryData.KeyCount;
     }
 
     public void Update()
