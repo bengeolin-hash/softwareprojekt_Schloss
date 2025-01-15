@@ -30,7 +30,7 @@ public class MainMenuScene
     private MouseState _prevMouseState;
     public GraphicsDevice GraphicsDevice { get; set; }
 
-    private readonly Texture2D _mainMenuBackgroundTexture;
+    private  Texture2D _mainMenuBackgroundTexture;
     
     // Button Texturen
     private readonly Texture2D _buttonTextureButtonNeuesSpiel;
@@ -81,21 +81,9 @@ public class MainMenuScene
         _buttonTextureButtonControls = content.Load<Texture2D>("MainMenuButton_Controls");
         _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
 
-        // Hintergrundbild über gesamtes Fenster strecken
-        _mainMenuBackgroundTexture = content.Load<Texture2D>("MainMenu_Background");
-        if (_mainMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_mainMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        }
-        else if (_mainMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_mainMenuBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
         
+        _mainMenuBackgroundTexture = _content.Load<Texture2D>("MainMenu_Background");
+
         _activeScene = activeScene;
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
@@ -103,7 +91,7 @@ public class MainMenuScene
         _buttonSize.X = 200;
         _buttonSize.Y = 65;
         _gapBetweenButtons = 10;
-        _positionOfFirstButton.X = _graphics.PreferredBackBufferWidth / 2;
+        _positionOfFirstButton.X = _graphics.GraphicsDevice.Viewport.Width / 2;
         _positionOfFirstButton.Y = _gapBetweenButtons;
 
         _buttonHitboxButtonNeuesSpiel = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
@@ -180,6 +168,20 @@ public class MainMenuScene
     public void Update()
     {
         Input();
+        
+        // Hintergrundbild über gesamtes Fenster strecken
+        if (_mainMenuBackgroundTexture.Width > _graphics.GraphicsDevice.Viewport.Width)
+        {
+            _stretchBackgroundBy = (float)_mainMenuBackgroundTexture.Width / _graphics.GraphicsDevice.Viewport.Width;
+        }
+        else if (_mainMenuBackgroundTexture.Width < _graphics.GraphicsDevice.Viewport.Width)
+        {
+            _stretchBackgroundBy = _graphics.GraphicsDevice.Viewport.Width / (float)_mainMenuBackgroundTexture.Width;
+        }
+        else
+        {
+            _stretchBackgroundBy = 1;
+        }
     }
 
     private void Input()

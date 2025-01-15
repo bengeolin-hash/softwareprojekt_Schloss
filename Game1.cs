@@ -220,8 +220,6 @@ namespace Schloss
                     LoadOptions();
                     _allSoundMuted = _optionsData.Muted;
                     _musicMuted = _optionsData.MusicMuted;
-                    Console.WriteLine($"ALl sounds Muted: {_allSoundMuted}");
-                    Console.WriteLine($"Music Muted: {_musicMuted}");
                     break;
                 case Scenes.PAUSE:
                     _pauseScene.Update();

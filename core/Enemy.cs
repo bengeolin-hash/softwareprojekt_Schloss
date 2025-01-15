@@ -45,8 +45,8 @@ public class Enemy : Entity
                 lifePoints = 50 * level;
                 attackRange = 100;
                 _speed = 3;
-                _damage = 12;
-                attackCooldown = 0.8f;
+                _damage = 15;
+                attackCooldown = 0.5f;
                 break;
             case 2:
                 SpriteSheet = content.Load<Texture2D>("enemyDemon");

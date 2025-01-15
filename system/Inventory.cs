@@ -76,19 +76,39 @@ public class Inventory
         _player = player;
 
         _inventoryData = LoadInventory();
-        Console.WriteLine(_inventoryData.currentCast);
         
-        // Weapon
-        CurrentWeapon = new Weapon(_inventoryData.currentWeapon, content, new(0, 0), ItemType.Weapon);
+        if (_inventoryData != null)
+        {
+            // Weapon
+            CurrentWeapon = new Weapon(_inventoryData.CurrentWeapon, content, new(0, 0), ItemType.Weapon);
         
-        // Casts
-        CurrentCast = new Cast(_inventoryData.currentCast, content, new(0, 0), ItemType.Cast);
+            // Casts
+            CurrentCast = new Cast(_inventoryData.CurrentCast, content, new(0, 0), ItemType.Cast);
         
-        // Potion
-        CurrentPotion = new Potion(_inventoryData.currentPotion, content, new(0, 0), ItemType.Potion);
+            // Potion
+            CurrentPotion = new Potion(_inventoryData.CurrentPotion, content, new(0, 0), ItemType.Potion);
+            
+            countOfCurrentKeys = _inventoryData.KeyCount;
+
+        }
+        else
+        {
+            // Weapon
+            CurrentWeapon = new Weapon(WeaponType.Sword, content, new(0, 0), ItemType.Weapon);
+        
+            // Casts
+            CurrentCast = new Cast(CastType.None, content, new(0, 0), ItemType.Cast);
+        
+            // Potion
+            CurrentPotion = new Potion(PotionType.None, content, new(0, 0), ItemType.Potion);
+
+            countOfCurrentKeys = 0;
+        }
+        
+        
+
         
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
-        countOfCurrentKeys = _inventoryData.KeyCount;
     }
 
     public void Update()
@@ -131,7 +151,6 @@ public class Inventory
     public void RemovePotion()
     {
         // Entfernt die Potion aus _inventoryData und aus CurrentPotion:
-        _inventoryData.currentPotion = PotionType.None;
         CurrentPotion = new Potion(PotionType.None, _content, System.Numerics.Vector2.Zero, ItemType.Potion);
     }
     
@@ -145,7 +164,7 @@ public class Inventory
         else
         {
             Console.WriteLine($"No Save File: {"savedData.json"}");
-            return new SavedData();
+            return null;
         }
     }
 }
