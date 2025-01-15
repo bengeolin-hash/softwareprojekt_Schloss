@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 
 
 
-namespace Schloss.system;
+namespace Schloss;
 
 
 public abstract class Collidable

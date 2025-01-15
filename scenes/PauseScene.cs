@@ -1,0 +1,212 @@
+﻿using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+
+// importiert um 'List'-Klasse nutzen zu können
+using Microsoft.Xna.Framework.Content;
+using Schloss;
+using Vector2 = Microsoft.Xna.Framework.Vector2;
+
+// Creates a "Game Over" Menu that pops up when player lifepoints < 0.
+// Shows two Buttons: New Game and End Game 
+
+namespace Schloss;
+
+
+public class PauseScene
+{
+    // vars for the instances of the needed classes
+    public MainMenuChoice MainMenuChoice;
+    private ScenesClass _activeScene;
+    private GraphicsDeviceManager _graphics;
+    
+    private Texture2D _PauseSceneBackgroundTexture;
+    private readonly Texture2D _PauseSceneTexture;
+    private float _stretchBackgroundBy;
+
+    private readonly Button _continueButton;
+    private readonly Vector2 _continueButtonPosition;
+    private readonly Texture2D _continueTexture;
+    
+    private readonly Button _MainmenuButton;
+    private readonly Vector2 _MainmenuButtonPosition;
+    private readonly Texture2D _MainmenuTexture;
+    
+        
+    private readonly Button _explanationButton;
+    private readonly Vector2 _explanationButtonPosition;
+    private readonly Texture2D _explanationTexture;
+    
+        
+    private readonly Button _optionMenuButton;
+    private readonly Vector2 _optionMenuPosition;
+    private readonly Texture2D _optionMenuTexture;
+    
+    private readonly Button _saveGameButton;
+    private readonly Vector2 _saveGamePosition;
+    private readonly Texture2D _saveGameTexture;
+    
+    private readonly SpriteFont _font;
+
+    private MouseState _prevMouseState;
+    
+    SavedOptionsData _optionsData;
+    private const string Path = "savedData.json";
+
+    public PauseSceneOptions SelectedPauseSceneOption;
+
+    public PauseScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+    {
+        _graphics = graphics;
+        _activeScene = activeScene;
+        _font = content.Load<SpriteFont>("font");
+        _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+
+        // Hintergrundbild über gesamtes Fenster strecken
+        _PauseSceneBackgroundTexture = content.Load<Texture2D>("pauseMenu");
+        if (_PauseSceneBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        {
+            _stretchBackgroundBy = (float)_PauseSceneBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
+        }
+        else if (_PauseSceneBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+        {
+            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_PauseSceneBackgroundTexture.Width;
+        }
+        else
+        {
+            _stretchBackgroundBy = 1;
+        }
+
+
+        _continueTexture = content.Load<Texture2D>("ContinueButton");
+        _MainmenuTexture = content.Load<Texture2D>("HauptmenüButton");
+        _explanationTexture = content.Load<Texture2D>("AnleitungButton");
+        _optionMenuTexture = content.Load<Texture2D>("OptionenButton");
+        _saveGameTexture = content.Load<Texture2D>("SaveGameButton");
+
+        // continue Button
+        _continueButtonPosition = new Vector2(100, 100);
+        _continueButton = new Button("Hauptmenu", _continueTexture, _continueButtonPosition,
+            new Vector2(_continueTexture.Width, _continueTexture.Height) * 1f,
+            () => { SelectedPauseSceneOption = PauseSceneOptions.Continue; });
+    
+
+    //Hauptmenü Button
+        _MainmenuButtonPosition = new Vector2(500, 100);
+        _MainmenuButton = new Button("Hauptmenu",_MainmenuTexture, _MainmenuButtonPosition,
+            new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f, () =>
+            {
+                SelectedPauseSceneOption = PauseSceneOptions.ReturnToMainMenu;
+            });
+        
+        //explanation Button
+        _explanationButtonPosition = new Vector2(100, 300);
+        _explanationButton = new Button("Hauptmenu", _explanationTexture, _explanationButtonPosition,
+            new Vector2(_explanationTexture.Width, _explanationTexture.Height) * 1f, () =>
+            {
+                SelectedPauseSceneOption = PauseSceneOptions.Explanation;
+            });
+        
+        //Otion menu Button
+        _optionMenuPosition = new Vector2(500, 300);
+        _optionMenuButton = new Button("Hauptmenu", _optionMenuTexture, _optionMenuPosition,
+            new Vector2(_optionMenuTexture.Width, _optionMenuTexture.Height) * 1f, () =>
+            {
+                SelectedPauseSceneOption = PauseSceneOptions.OptionMenu;
+            });
+        
+        // Save game Button
+        _saveGamePosition = new Vector2(300, 500);
+        _saveGameButton = new Button("Hauptmenu", _saveGameTexture, _saveGamePosition,
+            new Vector2(_saveGameTexture.Width, _saveGameTexture.Height) * 1f,
+            () => { SelectedPauseSceneOption = PauseSceneOptions.SaveGame; });
+       
+        _prevMouseState = Mouse.GetState();
+        SelectedPauseSceneOption = PauseSceneOptions.NothingSelected;
+    }
+
+    public void Update()
+    {
+        var mouseState = Mouse.GetState();
+        
+        _continueButton.Update(mouseState, _prevMouseState);
+        _MainmenuButton.Update(mouseState, _prevMouseState);
+        _explanationButton.Update(mouseState, _prevMouseState);
+        _optionMenuButton.Update(mouseState, _prevMouseState);
+        _saveGameButton.Update(mouseState, _prevMouseState);
+
+        
+        // Nur aktualisieren, wenn sich der Zustand verändert hat
+        if (mouseState != _prevMouseState)
+        {
+            UpdateScene();
+            _prevMouseState = mouseState;
+        }
+    }
+   
+
+    public void UpdateScene()
+    {
+   
+
+        if (SelectedPauseSceneOption == PauseSceneOptions.Continue)
+        {
+            MainMenuChoice = MainMenuChoice.LOADGAME;
+        }
+        if (SelectedPauseSceneOption == PauseSceneOptions.ReturnToMainMenu)
+        {
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            _activeScene.activeScene = Scenes.MAINMENU;
+        }
+        if (SelectedPauseSceneOption == PauseSceneOptions.Explanation)
+        {
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            _activeScene.activeScene = Scenes.EXPLANATION;
+            Console.WriteLine("opened Explanation");
+
+        }
+        if (SelectedPauseSceneOption == PauseSceneOptions.OptionMenu)
+        {
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            _activeScene.activeScene = Scenes.OPTIONS;
+        }
+
+        if (SelectedPauseSceneOption == PauseSceneOptions.SaveGame)
+        {
+            //TODO: Save the game
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+        }
+
+        SelectedPauseSceneOption = PauseSceneOptions.NothingSelected;
+
+    }
+
+
+    
+    
+    // Drawing background and buttons
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        spriteBatch.Draw(_PauseSceneBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_PauseSceneTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        
+        _continueButton.Draw(spriteBatch);
+        _MainmenuButton.Draw(spriteBatch);
+        _explanationButton.Draw(spriteBatch);
+        _optionMenuButton.Draw(spriteBatch);
+        _saveGameButton.Draw(spriteBatch);
+
+        
+        string gameover = "GAME PAUSED";
+        // Find the center of the string
+        Vector2 fontOrigin = _font.MeasureString(gameover) / 2;
+        // Draw the string
+        spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
+        
+      
+    }
+    
+    
+}

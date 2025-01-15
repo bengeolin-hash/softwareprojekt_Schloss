@@ -4,8 +4,7 @@ using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 
-namespace Schloss.data;
-using Schloss.enums;
+namespace Schloss;
 
 
 using System.Text.Json.Serialization;
@@ -18,11 +17,13 @@ public class SavedData
     
     [JsonPropertyName("Player Health")] public int PlayerHealth { get; set; } = 100;
 
-    [JsonPropertyName("Current Weapon")] public WeaponType currentWeapon = WeaponType.Sword;
+    // Inventar
     
-    [JsonPropertyName("Current Potion")] public PotionType currentPotion = PotionType.None;
+    [JsonPropertyName("Current Weapon")] public WeaponType CurrentWeapon  { get; set; }= WeaponType.Sword;
     
-    [JsonPropertyName("Current Cast")] public CastType currentCast = CastType.None;
+    [JsonPropertyName("Current Potion")] public PotionType CurrentPotion  { get; set; }= PotionType.None;
+    
+    [JsonPropertyName("Current Cast")] public CastType CurrentCast  { get; set; } = CastType.None;
 
     // Zustand der Kisten in einer verschachtelten Struktur
     /*

@@ -4,9 +4,9 @@ using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input;
-using Schloss.enums;
 
-namespace Schloss.system;
+
+namespace Schloss;
 /*
  * Mit der Funktion HandleKeyInput() werden die Tastendrücke nur einmal regristiert wenn man eine Taste drückt und nicht
  * mehrere male
@@ -24,22 +24,26 @@ public class InputHandler
     private Trude _trude;
     ContentManager _content;
     private StatisticsScene _statisticsScene;
-    
+    private AchievementsScene _achievementsScene;
+
     private static bool _cooldown = false;
     private static double _cooldownTimer = 0;
 
     // 
     KeyboardState _currentKeyboardState;
+
     // create directory with key and mouse function assignemnts
-    Dictionary<Keys, Action> actions; 
+    Dictionary<Keys, Action> actions;
     private Dictionary<Keys, bool> keyStates = new();
     private Dictionary<Keys, bool> _prevKeyStates = new();
 
-    
+
     Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
 
 
-    public InputHandler(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene)
+    public InputHandler(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene,
+        Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene,
+        AchievementsScene achievementsScene)
     {
         _content = content;
         _graphics = graphics;
@@ -48,40 +52,43 @@ public class InputHandler
         _player = player;
         _trude = trude;
         _statisticsScene = statisticsScene;
-           actions = new Dictionary<Keys, Action>
+        _achievementsScene = achievementsScene;
+        actions = new Dictionary<Keys, Action>
         {
             { Keys.Z, ActionZ }, // Swich between Weapons anytime (demo use)
             { Keys.L, ActionL }, // -30 LP from player
             { Keys.T, ActionT }, // -75 LP from Trude
             { Keys.M, ActionM }, // Save
             { Keys.P, ActionP }, // Revive Trude
-            { Keys.U, ActionU }, // Toggle Trude?
+            { Keys.U, ActionU }, // Trude an oder ausschalten.
             { Keys.C, ActionC }, // Create 1 Ghost
             { Keys.B, ActionB }, // Save
-            { Keys.A, ActionA } // Save
-        
+            { Keys.A, ActionA }, // Save
         };
 
     }
+
     // Functions 
     protected void ActionA()
     {
         //
     }
+
     protected void ActionB()
     {
         //
     }
+
     protected void ActionC()
     {
         if (_inventory.CurrentCast.CastType == CastType.Ghost)
         {
             //ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
         }
-        
+
     }
 
-    protected void ActionU()
+protected void ActionU()
     {
         _trude.ToggleIfTrudeIsWherePlayerIs();
     }
@@ -171,7 +178,7 @@ public class InputHandler
         }
     }
 
-    protected void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
+    public void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
     {
         if (!keyStates.ContainsKey(key)) keyStates[key] = false;
 

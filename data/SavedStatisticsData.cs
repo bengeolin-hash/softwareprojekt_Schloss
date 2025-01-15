@@ -1,10 +1,10 @@
 using System.Text.Json.Serialization;
 
-namespace Schloss.data;
+namespace Schloss;
 
-public class SavedStatisticsData
+public class 
+    SavedStatisticsData
 {
-    
     [JsonPropertyName("Schaden gemacht")] public float DmgDone { get; set; } = 0; // DmgDone / Schaden gemacht
     [JsonPropertyName("Schaden erhalten")] public float DmgTaken { get; set; } = 0; // DmgTaken / Schaden erhalten
     [JsonPropertyName("Durchschnittliche Level-Zeit")] public float AverageLevelTime { get; set; } = 0; // AvarageLevelTime / Durchschnittliche Zeit in einer Ebene

@@ -9,7 +9,6 @@ using System.Diagnostics; // Für List
 using System.Linq; // Für .Avarage() und .Min() bei Listen
 using System.IO; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
-using Schloss.data;
 
 
 namespace Schloss;
@@ -64,7 +63,6 @@ INTEGER --------------------------
     LevelFinished = wird gesammelt
     KeysCollected = wird gesammelt
     EnemysKilled = wird gesammelt
-
  */
 
 public class StatisticsScene

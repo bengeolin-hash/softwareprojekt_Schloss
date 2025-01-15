@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 
-namespace Schloss.system;
+namespace Schloss;
 
 public class CollisonManager
 {

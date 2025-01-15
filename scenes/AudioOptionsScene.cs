@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
@@ -7,12 +6,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
-using Schloss;
 using Vector2 = System.Numerics.Vector2;
-using Schloss.system;
-using Schloss.data;
-
-
 
 namespace Schloss;
 
@@ -24,7 +18,7 @@ public class AudioOptionsScene
     private readonly Button _muteMusicButton;
     private readonly Vector2 _muteMusicButtonPosition;
     
-    private readonly Texture2D _buttonTexture;
+    private readonly Texture2D _audioTexture;
     private readonly SpriteFont _font;
     
     SavedOptionsData _optionsData;
@@ -33,34 +27,32 @@ public class AudioOptionsScene
     public bool IsAllSoundMuted = false;
     public bool IsMusicMuted = false;
     
-    private SliderView _volumeSlider;
-    private SliderView _musicSlider;
+    private readonly SliderView _volumeSlider;
+    private readonly SliderView _musicSlider;
     
-    ContentManager _content;
-
-    
+    private readonly ContentManager _content;
     
     public AudioOptionsScene(GraphicsDeviceManager _graphics, ContentManager content)
     {
-        _buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
         _font = content.Load<SpriteFont>("font");
+        _audioTexture = content.Load<Texture2D>("audioBanner");
 
         LoadOptions();
         
         _content = content;
         
         // Spiel Stummschalten
-        _muteSoundButtonPosition = new Vector2(100, 200);
-        _muteSoundButton = new Button("Alle Sounds stumm schalten", _buttonTexture, _muteSoundButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.2f, () =>
+        _muteSoundButtonPosition = new Vector2(70, 185);
+        _muteSoundButton = new Button("Alle Sounds stumm schalten", _audioTexture, _muteSoundButtonPosition,
+            new Vector2(_audioTexture.Width, _audioTexture.Height) * 1f, () =>
             {
                 MuteSound();
             });
         
         // Nur Musik stummschalten
-        _muteMusicButtonPosition = new Vector2(100, 300); 
-        _muteMusicButton = new Button("Musik stumm schalten", _buttonTexture, _muteMusicButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.2f, () =>
+        _muteMusicButtonPosition = new Vector2(70, 285); 
+        _muteMusicButton = new Button("Musik stumm schalten", _audioTexture, _muteMusicButtonPosition,
+            new Vector2(_audioTexture.Width, _audioTexture.Height) * 1f, () =>
             {
                 MuteMusic();
             });
@@ -109,18 +101,23 @@ public class AudioOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _muteSoundButton.Draw(spriteBatch);
+        //spriteBatch.Draw(_audioTexture, new Vector2(70, 185), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.DrawString(_font, $"Sounds\nstummschalten: {IsAllSoundMuted}", new Vector2(110, 210), Color.Black);
         
+        
         _muteMusicButton.Draw(spriteBatch);
+        //spriteBatch.Draw(_audioTexture, new Vector2(70, 285), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.DrawString(_font, $"Musik\nstummschalten: {IsMusicMuted}", new Vector2(110, 310), Color.Black);
         
         
-        _volumeSlider.Draw(spriteBatch);
+        spriteBatch.Draw(_audioTexture, new Vector2(330, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.DrawString(_font, $"In Game Audio Lautstärke: {_volumeSlider.SliderValue}", new Vector2(350, 180), Color.Black);
-
+        _volumeSlider.Draw(spriteBatch);
         
-        _musicSlider.Draw(spriteBatch);
+        
+        spriteBatch.Draw(_audioTexture, new Vector2(330, 260), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.DrawString(_font, $"Musik Audio Lautstärke: {_musicSlider.SliderValue}", new Vector2(350, 280), Color.Black);
+        _musicSlider.Draw(spriteBatch);
 
     }
 

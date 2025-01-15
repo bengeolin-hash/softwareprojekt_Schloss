@@ -7,7 +7,6 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Content;
 using Schloss;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
-using Schloss.data;
 
 // Creates a "Game Over" Menu that pops up when player lifepoints < 0.
 // Shows two Buttons: New Game and End Game 
@@ -23,15 +22,17 @@ public class GameOverScene
     private GraphicsDeviceManager _graphics;
     
     private Texture2D _GameOverBackgroundTexture;
+    private readonly Texture2D _GameoverTexture;
     private float _stretchBackgroundBy;
 
     private readonly Button _newGameButton;
     private readonly Vector2 _newGameButtonPosition;
+    private readonly Texture2D _newgameTexture;
     
-    private readonly Button _endGameButton;
-    private readonly Vector2 _endGameButtonPosition;
+    private readonly Button _MainmenuButton;
+    private readonly Vector2 _MainmenuButtonPosition;
+    private readonly Texture2D _MainmenuTexture;
     
-    private readonly Texture2D _buttonTexture;
     private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
@@ -39,13 +40,16 @@ public class GameOverScene
     SavedOptionsData _optionsData;
     private const string Path = "savedData.json";
 
-    public GameOverOptions SelectedGameOverOption; 
-    
+    public GameOverOptions SelectedGameOverOption;
+    private readonly GraphicsDevice _graphicsDevice;
+
     public GameOverScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
         _activeScene = activeScene;
         _font = content.Load<SpriteFont>("font");
+        _GameoverTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         
         // Hintergrundbild über gesamtes Fenster strecken
         _GameOverBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
@@ -62,21 +66,20 @@ public class GameOverScene
         }
 
 
-        _buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
-       
-
+        _newgameTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _MainmenuTexture = content.Load<Texture2D>("Hauptmenu");
         
         // neues Spiel Button
         _newGameButtonPosition = new Vector2(100, 100);
-        _newGameButton = new Button("MainMenuButton_NeuesSpiel", _buttonTexture, _newGameButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.23f, () =>
+        _newGameButton = new Button("MainMenuButton_NeuesSpiel", _newgameTexture, _newGameButtonPosition,
+            new Vector2(_newgameTexture.Width, _newgameTexture.Height) * 1f, () =>
             {
                 NewGame();
             });
-        // Spiel Beenden Button
-        _endGameButtonPosition = new Vector2(100, 200);
-        _endGameButton = new Button("MainMenuButton_SpielBeenden", _buttonTexture, _endGameButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.23f, () =>
+        //Hauptmenü Button
+        _MainmenuButtonPosition = new Vector2(500, 100);
+        _MainmenuButton = new Button("Hauptmenu", _MainmenuTexture, _MainmenuButtonPosition,
+            new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f, () =>
             {
                 ReturnToMainMenu();
             });
@@ -91,14 +94,31 @@ public class GameOverScene
         var mouseState = Mouse.GetState();
         
         _newGameButton.Update(mouseState, _prevMouseState);
-        _endGameButton.Update(mouseState, _prevMouseState);
-        
+        _MainmenuButton.Update(mouseState, _prevMouseState);
         
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
+            UpdateScene();
             _prevMouseState = mouseState;
         }
+    }
+
+    public void UpdateScene()
+    {
+        if (SelectedGameOverOption == GameOverOptions.NewGame)
+        {
+            MainMenuChoice = MainMenuChoice.NEWGAME;
+            SelectedGameOverOption = GameOverOptions.NothingSelected;
+        }
+
+        if (SelectedGameOverOption == GameOverOptions.ReturnToMainMenu)
+        {
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            SelectedGameOverOption = GameOverOptions.NothingSelected;
+            _activeScene.activeScene = Scenes.MAINMENU;
+        }
+        
     }
 
     // New game is started by deleting json and changing current scene to LEVEL
@@ -107,7 +127,7 @@ public class GameOverScene
         SelectedGameOverOption = GameOverOptions.NewGame;
     }
 
-    // Ending the game via changing Scene to EXIT
+    // Ending the game via changing Scene to Hauptmenü
     private void ReturnToMainMenu()
     {
         SelectedGameOverOption = GameOverOptions.ReturnToMainMenu;
@@ -116,15 +136,26 @@ public class GameOverScene
     // Drawing background and buttons
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_GameOverBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        _graphicsDevice.Clear(Color.Black);
+        
+        spriteBatch.Draw(_GameOverBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
         
         _newGameButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"neues Spiel", _newGameButtonPosition, Color.White);
+        _MainmenuButton.Draw(spriteBatch);
+        string gameover = "GAME OVER";
+        // Find the center of the string
+        Vector2 fontOrigin = _font.MeasureString(gameover) / 2;
+        // Draw the string
+        spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
         
-        _endGameButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Zuruck zum Hauptmenu", _endGameButtonPosition, Color.White);
+        /*_newGameButton.Draw(spriteBatch);
+        spriteBatch.DrawString(_font, $"Neues Spiel", _newGameButtonPosition, Color.Black);
         
-        
+        _MainmenuButton.Draw(spriteBatch);
+        spriteBatch.DrawString(_font, $"Zurück zum Hauptmenu", _MainmenuButtonPosition, Color.Black);
+        */
     }
     
     

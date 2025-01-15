@@ -9,9 +9,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
-using Schloss.system;
-using Schloss.data;
-using Schloss.enums;
+
 
 
 
@@ -34,6 +32,7 @@ namespace Schloss
     {
         public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
         
+        protected Game1 _game;
         protected Inventory _inventory;
         protected GraphicsDeviceManager _graphics;
         protected MainMenuScene _mainMenuScene;
@@ -47,7 +46,7 @@ namespace Schloss
         private Texture2D _lifelineTexture;
         private Texture2D _potionTexture;
         private Texture2D _castTexture;
-        private Texture2D _weaponTexture;
+        private Texture2D _itemBackgroundTexture;
         
         //
         public bool EnemysAreAllDead;
@@ -57,6 +56,10 @@ namespace Schloss
         protected Texture2D circleTexture;
         protected Texture2D fireExplosionTexture;        
         protected bool attacking = false;
+        private Random _kritRnd = new Random();
+        private int _kritCount = 0;
+        private int _dash = 0;
+        private int _lmx, _lmy; // last move x/y
         protected StatisticsScene _statistics;
 
 
@@ -76,6 +79,7 @@ namespace Schloss
         private const string PATH = "savedData.json";
         protected SavedData _savedData;
         private StatisticsScene _statisticsScene;
+        private AchievementsScene _achievementsScene;
 
         public ContentManager Content;
 
@@ -100,15 +104,17 @@ namespace Schloss
         public List<Ghost> ghostsInList;
 
         // base is the input handler
-        public InGameScene(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene) 
-            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+        public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene) 
+            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
         {
             Content = content;
+            _game = game;
             _graphics = graphics;
             _mainMenuScene = mainMenuScene;
             _world = new World(Vector2.Zero);
             _savedData = Load();
             _statisticsScene = statisticsScene;
+            _achievementsScene = achievementsScene;
 
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
@@ -143,7 +149,7 @@ namespace Schloss
             _lifelineTexture = Content.Load<Texture2D>("LifelineBackground");
             _potionTexture = Content.Load<Texture2D>("PotionBackground");
             _castTexture = Content.Load<Texture2D>("castBackground");
-            _weaponTexture = Content.Load<Texture2D>("weaponBackground");
+            _itemBackgroundTexture = Content.Load<Texture2D>("PotionBackground");
             
             // Random-Objekt:
             _random = new Random();
@@ -154,10 +160,13 @@ namespace Schloss
             // Loading Game Data
             _savedData = Load();
             _statisticsScene = statisticsScene;
+            
             if (_savedData != null)
+            {
                 player.lifePoints = _savedData.PlayerHealth;
+            }
 
-            Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
+            // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
             _activeExplosions = [];
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
@@ -171,12 +180,25 @@ namespace Schloss
         {
             _soundManager = soundManager;
             var keyboardState = Keyboard.GetState();
-            var mouseState = Mouse.GetState(); 
-            
+            var mouseState = Mouse.GetState();
+
             // PLAYER
-            _player.Update(gameTime);
-            MovePlayerIfPossible(keyboardState);
-            
+            if (_dash > 0)
+            {
+                _dash--;
+                _player.moveIfPossible(_lmx * 10, _lmy * 10, _world, _tileManager);   // actual dash: dash distance = _dash * 20
+                if (_dash == 0) { _player.vulnarable = true; _dash = -200; } // start cooldown for 200 frames
+            }
+            else
+            {
+                _player.Update(gameTime);
+                if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(_lmx=0, _lmy=-3, _world, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(_lmx=0, _lmy=3, _world, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(_lmx=-3, _lmy=0, _world, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(_lmx=3, _lmy=0, _world, _tileManager);
+                if (_dash < 0) _dash++; // cooldown
+            }
+
             // TRUDE
             _trude.Update(gameTime, _world);
             
@@ -191,15 +213,19 @@ namespace Schloss
             
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState); 
-            HandleKeyInput(keyboardState, Keys.T, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
-            HandleKeyInput(keyboardState, Keys.P, _trude.Revive);
+            HandleKeyInput(keyboardState, Keys.O, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
+            HandleKeyInput(keyboardState, Keys.Z, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
-            HandleKeyInput(keyboardState, Keys.T, () => { _player.lifePoints -= 30; });
+            HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
+            HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
+            HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
             HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
             HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
             HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
             HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
+            //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
            
@@ -208,16 +234,24 @@ namespace Schloss
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
+            if (_kritCount > 0) _kritCount--;
+            if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
+            
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemy.attackingThePlayer(_player.position) == true)
+                {
+                    enemy.attackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+                    if (enemy.attackingThePlayer(_player.position) && enemy.attackTimer <= 0f)
+                    {
+                        _player.lifePoints -= enemy._damage; // Damage the player
+                        enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
+                    }
+                }
+            }
         }
 
-        public void MovePlayerIfPossible(KeyboardState keyboardState)
-        {
-            if (keyboardState.IsKeyDown(Keys.W)) _player.moveIfPossible(0, -3, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.S)) _player.moveIfPossible(0, 3, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(-3, 0, _world, _tileManager);
-            if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(3, 0, _world, _tileManager);
-        }
-        
         public void UpdateAllExplosions(GameTime gameTime)
         {
             for (int i = _activeExplosions.Count - 1; i >= 0; i--)
@@ -238,13 +272,17 @@ namespace Schloss
 
             // Logic for attacking Trude specifically:
             var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
-            if (distanceToTrude <= _inventory.CurrentWeapon._range)
+            if (distanceToTrude <= _inventory.CurrentWeapon._range && !_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
             {
                 Console.WriteLine("Trude in Range of Weapon.");
                 // play correct sound
                 _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
                 if (_trude.lifePoints > 0)
                 {
+                    // krit?
+                    int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
+                    if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
+                    else _inventory.CurrentWeapon.krit = false;
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
                     // Statistik Schaden gemacht erhöhen:
                     // statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
@@ -265,6 +303,10 @@ namespace Schloss
                     _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
                     if (enemy.lifePoints > 0)
                     {
+                        // krit ???
+                        int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
+                        if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
+                        else _inventory.CurrentWeapon.krit = false;
                         enemy.lifePoints -= _inventory.CurrentWeapon._damage;
                         // Statistik Schaden gemacht erhöhen:
                         _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
@@ -284,6 +326,29 @@ namespace Schloss
                     }
                 }
             }
+        }
+
+        public void HandlePotionCasting()
+        {
+            var currentPotion = _inventory.CurrentPotion;
+
+            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+
+            if (currentPotion.PotionType == PotionType.Healing)
+            {
+                currentPotion.UseHealing(_player);
+                _inventory.RemovePotion(); // Potion nach einmaligem Nutzen entfernen.
+            }
+        }
+        
+        private void StartDashing()
+        {
+            if (_dash < 0) return;
+            _dash = 10;
+            _player.vulnarable = false;
         }
 
         public void CreateGhost()
@@ -387,12 +452,21 @@ namespace Schloss
             }
             
             if (_player.attacking == true)
-            {
-                spriteBatch.Draw(circleTexture,
-                    new(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight / 2f), null,
-                    new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
-                    1f, SpriteEffects.None, 0f);
-            }
+                if (_inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
+                {
+                    spriteBatch.Draw(circleTexture,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 50, _graphics.GraphicsDevice.Viewport.Height / 2f + 50), null,
+                        new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
+                        1f, SpriteEffects.None, 0f);
+                }
+                else
+                {
+                    spriteBatch.Draw(circleTexture,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 10, _graphics.GraphicsDevice.Viewport.Height / 2f + 30), null,
+                        new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
+                        1f, SpriteEffects.None, 0f);
+                }
+            
             
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
@@ -417,7 +491,7 @@ namespace Schloss
             if (_inventory.CurrentWeapon != null)
             {
                 _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, _inventory.CurrentWeapon.krit ? Color.Red : Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
             }
         }
         
@@ -431,16 +505,72 @@ namespace Schloss
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
             
             // Hintergrund Waffe
-            Vector2 weaponPosition = new Vector2(_graphics.PreferredBackBufferWidth - 140, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_weaponTexture, weaponPosition, Color.White);
+            Vector2 weaponSlotHudPosition = new Vector2(_graphics.GraphicsDevice.Viewport.Width - _itemBackgroundTexture.Width, _graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5); // Position des Banners
+            // Ursprung in der Mitte der Textur
+            Vector2 backgroundOrigin = new Vector2(
+                _itemBackgroundTexture.Width / 2f,
+                _itemBackgroundTexture.Height / 2f
+            );
+
+            // Position für das Zeichnen der Textur
+            Vector2 slotCenterPosition = new Vector2(
+                weaponSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                weaponSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+
+            // Zeichnen der Textur mit Ursprung in der Mitte
+            spriteBatch.Draw(
+                _itemBackgroundTexture,
+                slotCenterPosition,   // Position der Textur
+                null,                 // Vollständige Textur verwenden
+                Color.White,          // Standardfarbe
+                0f,                   // Keine Rotation
+                backgroundOrigin,     // Ursprung in der Mitte
+                1f,                   // Keine Skalierung
+                SpriteEffects.None,   // Keine Effekte
+                0f                    // Standard-Depth
+            );         
+            
             
             // Hintergrund Potion
-            Vector2 potionPosition = new Vector2(_graphics.PreferredBackBufferWidth / 2f - 30, _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_potionTexture, potionPosition, Color.White);
+            Vector2 potionSlotHudPosition = new Vector2((_graphics.GraphicsDevice.Viewport.Width - _itemBackgroundTexture.Width) / 2f, _graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5); // Position des Banners
+            
+            slotCenterPosition = new Vector2(
+                potionSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                potionSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            spriteBatch.Draw(
+                _itemBackgroundTexture,
+                slotCenterPosition,   // Position der Textur
+                null,                 // Vollständige Textur verwenden
+                Color.White,          // Standardfarbe
+                0f,                   // Keine Rotation
+                backgroundOrigin,     // Ursprung in der Mitte
+                1f,                   // Keine Skalierung
+                SpriteEffects.None,   // Keine Effekte
+                0f                    // Standard-Depth
+            );
             
             // Hintergrund Cast
-            Vector2 castPosition = new Vector2(20 , _graphics.PreferredBackBufferHeight + 20); // Position des Banners
-            spriteBatch.Draw(_castTexture, castPosition, Color.White);
+            Vector2 castSlotHudPosition = new Vector2(0 , _graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners
+            
+            slotCenterPosition = new Vector2(
+                castSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            spriteBatch.Draw(
+                _itemBackgroundTexture,
+                slotCenterPosition,   // Position der Textur
+                null,                 // Vollständige Textur verwenden
+                Color.White,          // Standardfarbe
+                0f,                   // Keine Rotation
+                backgroundOrigin,     // Ursprung in der Mitte
+                1f,                   // Keine Skalierung
+                SpriteEffects.None,   // Keine Effekte
+                0f                    // Standard-Depth
+            );            
             
             // Hintergrund Leben
             Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
@@ -456,47 +586,108 @@ namespace Schloss
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
             
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
-            Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.PreferredBackBufferWidth - 150, 0, 150, 20);
+            Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
             spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
-            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 5)}", new Vector2(_graphics.PreferredBackBufferWidth - 150, 0), Color.Black);
+            spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(_graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
             // Zeichne HUD-Elemente (Waffen, Schlüssel):
-            // Keys (oben rechts)
-            spriteBatch.Draw(_keysTexture,
-                new Vector2(650 , 10), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
-            // Cast (unten links)
-            spriteBatch.Draw(_inventory.CurrentCast.ItemTexture,
-                new Vector2(45, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
-            // Potion (unten Mitte)
-            spriteBatch.Draw(_inventory.CurrentPotion.ItemTexture,
-                new Vector2(_graphics.PreferredBackBufferWidth / 2f, _graphics.PreferredBackBufferHeight + 45), null, Color.White, 0f, Vector2.Zero,
-                new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
+            
+            // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
+            Vector2 itemOrigin = new Vector2(
+                _inventory.CurrentPotion.ItemTexture.Width / 2f,
+                _inventory.CurrentPotion.ItemTexture.Height / 2f
+            );
+            
+            // Berechnung des Zentrums des Slots
+            Vector2 slotCenter = new Vector2(
+                potionSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                potionSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            // Zeichnen der Waffe zentriert im Slot
+            spriteBatch.Draw(
+                _inventory.CurrentPotion.ItemTexture,
+                slotCenter,
+                null,
+                Color.White,
+                0f,
+                itemOrigin,
+                new Vector2(1.5f, 1.5f),
+                SpriteEffects.None,
+                0f
+            );
+            
+            // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
+            itemOrigin = new Vector2(
+                _inventory.CurrentCast.ItemTexture.Width / 2f,
+                _inventory.CurrentCast.ItemTexture.Height / 2f
+            );
+            
+            // Berechnung des Zentrums des Slots
+            slotCenter = new Vector2(
+                castSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+            );
+            
+            // Zeichnen der Waffe zentriert im Slot
+            spriteBatch.Draw(
+                _inventory.CurrentCast.ItemTexture,
+                slotCenter,              
+                null,             
+                Color.White,  
+                0f,    
+                itemOrigin,
+                new Vector2(1.5f, 1.5f),
+                SpriteEffects.None,
+                0f  
+            );
+            
             // Current Weapon
             if (_inventory.CurrentWeapon != null)
             {
-                Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
+                // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
+                itemOrigin = new Vector2(
+                    _inventory.CurrentWeapon.ItemTexture.Width / 2f,
+                    _inventory.CurrentWeapon.ItemTexture.Height / 2f
+                );
+            
+                // Berechnung des Zentrums des Slots
+                slotCenter = new Vector2(
+                    weaponSlotHudPosition.X + _itemBackgroundTexture.Width / 2f,
+                    weaponSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
+                );
 
-                // Das hier ist ein Text der anzeigt welchen Waffenslot man gerade ausgerüstet hat
-                spriteBatch.DrawString(font, _inventory._currentWeaponSlot.ToString(), new Vector2(
-                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 30, // 10px margin from the right
-                        _graphics.GraphicsDevice.Viewport.Height - textSize.Y - 25 // 10px margin from the bottom
-                    )
-                    , Color.Black);
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    new Vector2(_graphics.PreferredBackBufferWidth - 110, _graphics.PreferredBackBufferHeight + 45),
-                    null, Color.White, 0f, Vector2.Zero, new Vector2(1.5f, 1.5f), SpriteEffects.None, 0f);
-                // Anzahl der Schlüssel oben rechts hinmalen.
-                spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
-                        _graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
-                        30 + textSize.Y // 10px margin from the bottom
-                    )
-                    , Color.Black);
+                // Zeichnen der Waffe zentriert im Slot
+                spriteBatch.Draw(
+                    _inventory.CurrentWeapon.ItemTexture,
+                    slotCenter,            
+                    null,           
+                    Color.White,                  
+                    0f,                    
+                    itemOrigin,                   
+                    new Vector2(1.5f, 1.5f), 
+                    SpriteEffects.None,           
+                    0f                   
+                );
             }
+                
+            
+            
+            // Keys (oben rechts)
+            spriteBatch.Draw(_keysTexture,
+                new Vector2(_graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
+                new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
+            Vector2 textSize = font.MeasureString(_inventory._currentWeaponSlot.ToString());
+  
+            // Anzahl der Schlüssel oben rechts hinmalen.
+            spriteBatch.DrawString(font, _inventory.countOfCurrentKeys.ToString(), new Vector2(
+                    _graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
+                    30 + textSize.Y // 10px margin from the bottom
+                )
+                , Color.Black);
             
         }
 
@@ -507,9 +698,11 @@ namespace Schloss
             
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
-            _savedData.currentWeapon = _inventory.CurrentWeapon.WeaponType;
-            _savedData.currentPotion = _inventory.CurrentPotion.PotionType;
-            _savedData.currentCast = _inventory.CurrentCast.CastType;
+            
+            // Inventar Zeug soll gespeichert werden
+            _savedData.CurrentWeapon = _inventory.CurrentWeapon.WeaponType;
+            _savedData.CurrentPotion = _inventory.CurrentPotion.PotionType;
+            _savedData.CurrentCast = _inventory.CurrentCast.CastType;
             
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);

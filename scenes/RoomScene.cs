@@ -6,8 +6,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Schloss.system;
-using Schloss.enums;
 
 
 
@@ -26,6 +24,8 @@ namespace Schloss
         private Door _door;
         private Game1 _game;
         private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
+        private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
+
 
 
         private const int _scale = 5;
@@ -43,16 +43,20 @@ namespace Schloss
         private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
+
+        private StatisticsScene _statisticsScene;
+        private AchievementsScene _achievementsScene;
         
         public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game,
             MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude,
-            StatisticsScene statisticsScene)
-            : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene)
+            StatisticsScene statisticsScene, AchievementsScene achievementsScene)
+            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
         {
             _game = game;
             _content = content;
             _inventory = inventory;
-            _statistics = statisticsScene;
+            _statisticsScene = statisticsScene;
+            _achievementsScene = achievementsScene;
 
             EnemysAreAllDead = false;
             _allItems = new List<Item>();
@@ -80,6 +84,7 @@ namespace Schloss
                 }
                 type++;
             }
+            _allEnemyListsAreEnmty = false; // Die Liste der Enemies ist wieder gefüllt.
             {
                 int x, y = 0;
                 for (x = _left; x < _right; x += _background.Width * _scale) { }
@@ -119,10 +124,22 @@ namespace Schloss
             UpdateAllEnemies(gameTime);
             // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
             RemoveDeadEnemies();
-            
+            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
+            if (!_allEnemyListsAreEnmty)
+            {
+                foreach (var enemyList in _enemies)
+                {
+                    if (enemyList.Count > 0)
+                    {
+                        break; // Abbrechen, wenn eine Liste noch nicht leer ist.
+                    }
+                    _allEnemyListsAreEnmty = true;
+                    OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
+                }
+            }
+
             // KEYBOARD
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
-            HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); //erstmal nur HEaling
             HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
             HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
@@ -144,7 +161,7 @@ namespace Schloss
                 {
                     enemyList.Remove(enemy);
                     // Statistik Gegner getötet erhöhen:
-                    _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                    _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                 }
             }
 
@@ -166,7 +183,7 @@ namespace Schloss
                     {
                         enemy.lifePoints -= ghost.GetDamageValue();
                         // Statistik Schaden gemacht erhöhen:
-                        _statistics.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                        _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
                         if (enemy.lifePoints <= 0)
                         {
                             enemy.WillBeKilledNextUpdate = true;
@@ -178,6 +195,7 @@ namespace Schloss
         
         public void OpenChestAndSpillItems()
         {
+            Console.WriteLine($"Enemy List ist wie lang? {_enemies.Count}");
             _chest.OpenChest();
             _allItems.AddRange(_chest._itemsToDrop);
             _chest._itemsToDrop.Clear();
@@ -260,7 +278,7 @@ namespace Schloss
             _world.position = v + _door.position;
             Inizialize(door);
             _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory,
-                _statistics); // position and loot of chest as arguments
+                _statisticsScene); // position and loot of chest as arguments
             // add more if rooms differ in more
         }
 
@@ -303,7 +321,7 @@ namespace Schloss
                                 enemyList.Remove(enemy);
                                 _tileManager.Unregister(enemy);
                                 // Statistik Gegner getötet erhöhen:
-                                _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                             }
                         }
                     }
@@ -345,22 +363,7 @@ namespace Schloss
                 }
             }
         }
-
-        public void HandlePotionCasting()
-        {
-            var currentPotion = _inventory.CurrentPotion;
-
-            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
-            {
-                return; // No spell equipped or invalid spell
-            }
-
-            if (currentPotion.PotionType == PotionType.Healing)
-            {
-                currentPotion.UseHealing(_player);
-            }
-        }
-
+        
         protected override void ChangeScene()
         {
             // Trude wird erstmal im anderenRaum ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
@@ -405,7 +408,7 @@ namespace Schloss
             foreach (var item in _allItems)
             {
                 spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
-                    Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
             }
             
 

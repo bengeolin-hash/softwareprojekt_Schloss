@@ -2,7 +2,6 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Schloss.system;
 
 namespace Schloss;
 
@@ -22,7 +21,9 @@ public abstract class Entity : Collidable
     protected ContentManager Content;
     
     public int maxLifePoints = 100;
-    public int lifePoints = 20;
+    public int lifePoints { get { return _lifePoints; } set { if (vulnarable) _lifePoints = value; } }
+    private int _lifePoints = 20;
+    public bool vulnarable = true;
 
     private Vector2 _pos;
     public Vector2 position { get { return _pos; } protected set { _pos = value; } }

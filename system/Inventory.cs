@@ -13,10 +13,9 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
-using Schloss.data;
-using Schloss.enums;
 
-namespace Schloss.system;
+
+namespace Schloss;
 
 /*
  Dieses Inventar hält Informationen über die aktuell gehaltene Waffe, Trank und die Anzahl der gehaltenen Schlüssel.
@@ -79,13 +78,13 @@ public class Inventory
         _inventoryData = LoadInventory();
         
         // Weapon
-        CurrentWeapon = new Weapon(_inventoryData.currentWeapon, content, new(0, 0), ItemType.Weapon);
+        CurrentWeapon = new Weapon(_inventoryData.CurrentWeapon, content, new(0, 0), ItemType.Weapon);
         
         // Casts
-        CurrentCast = new Cast(_inventoryData.currentCast, content, new(0, 0), ItemType.Cast);
+        CurrentCast = new Cast(_inventoryData.CurrentCast, content, new(0, 0), ItemType.Cast);
         
         // Potion
-        CurrentPotion = new Potion(_inventoryData.currentPotion, content, new(0, 0), ItemType.Potion);
+        CurrentPotion = new Potion(_inventoryData.CurrentPotion, content, new(0, 0), ItemType.Potion);
         
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
         countOfCurrentKeys = _inventoryData.KeyCount;
@@ -128,6 +127,12 @@ public class Inventory
         }
     }
 
+    public void RemovePotion()
+    {
+        // Entfernt die Potion aus _inventoryData und aus CurrentPotion:
+        CurrentPotion = new Potion(PotionType.None, _content, System.Numerics.Vector2.Zero, ItemType.Potion);
+    }
+    
     SavedData LoadInventory()
     {
         if (File.Exists("savedData.json"))
@@ -138,7 +143,7 @@ public class Inventory
         else
         {
             Console.WriteLine($"No Save File: {"savedData.json"}");
-            return new SavedData();
+            return null;
         }
     }
 }

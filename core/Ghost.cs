@@ -36,7 +36,7 @@ public class Ghost : CollidingObject
     // Variablen für die Darstellung:
     private Texture2D _spriteSheetWalking;
     private Vector2 _originShift;
-    private const int _scaleGhost = 2; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
+    private float _scaleGhost = 2f; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     private bool _highlighted = false;
     private Color _currentColor = Color.White;
 
@@ -76,7 +76,7 @@ public class Ghost : CollidingObject
 
         // Bilder:
         _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
-        _originShift = new Vector2(_spriteSheetWalking.Width / 2f, _spriteSheetWalking.Height / 2f);
+        _originShift = new Vector2(_spriteSheetWalking.Width / 2, _spriteSheetWalking.Height / 2);
         
         // Weißes Pixel erstellen für Lebensbalken und Balken:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
@@ -126,6 +126,7 @@ public class Ghost : CollidingObject
                         _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
                     float distance = _direction.Length();
                     if (distance > 0) _direction.Normalize();
+                    _goLeft = _direction.X > 0;
                     // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
                     if (distance >= 5)
                     {
@@ -144,7 +145,7 @@ public class Ghost : CollidingObject
     {
         
         // Bereich für aktuellen Frame berechnen:
-        Rectangle sourceRectangle = new Rectangle(0, 0, 32, 32);
+        Rectangle sourceRectangle = new Rectangle(0, 0, _spriteSheetWalking.Width, _spriteSheetWalking.Height);
         
         switch (_ghostState)
         {

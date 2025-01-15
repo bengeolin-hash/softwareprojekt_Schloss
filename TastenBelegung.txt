@@ -1,5 +1,8 @@
 Tastenbelegung - Stand 11.12.24
 
+// Szenen
+P - Pause Menü
+R - Rätzel
 
 // Movement
 
@@ -30,7 +33,7 @@ D5
 //Trude
 U - Toggle Trude on, off
 T - Trudes Leben auf 0 setzen = K.O. --->(Konflikt mit der Truhe)
-P - Trudes Leben auf 500 setzen = nicht mehr K.O.
+Z - Trudes Leben auf 500 setzen = nicht mehr K.O.
 
 
 //Save and Load

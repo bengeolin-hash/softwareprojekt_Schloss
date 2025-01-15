@@ -2,7 +2,6 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Schloss.system;
 
 
 namespace Schloss;
@@ -15,7 +14,10 @@ public class Enemy : Entity
     public Texture2D _enemySpriteSheet;
     int _enemyType;
     int _speed;
-    int _damage;
+    public int _damage;
+    public int attackRange = 100;
+    public float attackCooldown;
+    public float attackTimer = 0f;
     private int framesPerX = 0;
     private int framesPerY = 0;
     public bool IsFrozen = false;
@@ -34,25 +36,33 @@ public class Enemy : Entity
                 SpriteSheet = content.Load<Texture2D>("enemySprites");
                 lifePoints = 100 * level;
                 _speed = 2;
-                _damage = 0;
+                attackRange = 100;
+                _damage = 9;
+                attackCooldown = 0.5f;
                 break;
             case 1:
                 SpriteSheet = content.Load<Texture2D>("enemyDoctor");
                 lifePoints = 50 * level;
+                attackRange = 100;
                 _speed = 3;
-                _damage = 0;
+                _damage = 12;
+                attackCooldown = 0.8f;
                 break;
             case 2:
                 SpriteSheet = content.Load<Texture2D>("enemyDemon");
                 lifePoints = 150 * level;
                 _speed = 2;
-                _damage = 0;
+                attackRange = 100;
+                _damage = 6;
+                attackCooldown = 0.25f;
                 break;
             case 3:
                 SpriteSheet = content.Load<Texture2D>("enemyTroll");
                 lifePoints = 250 * level;
                 _speed = 1;
-                _damage = 0;
+                attackRange = 100;
+                _damage = 80;
+                attackCooldown = 1.5f;
                 break;
         }
 
@@ -96,6 +106,16 @@ public class Enemy : Entity
         }
     }
 
+    public bool attackingThePlayer(Vector2 playerPosition)
+    {
+        if (MathUtils.GetDistance(playerPosition, position) < attackRange)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         int columns = SpriteSheet.Width / frameWidth;
@@ -124,6 +144,11 @@ public class Enemy : Entity
 
     public override Rectangle getWorldBBox(World world)
     {
-        return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
+        Rectangle r = new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
+        r.X += r.Width/10;
+        r.Y += r.Height/10;
+        r.Width -= r.Width/5;
+        r.Height -= r.Height/5;
+        return r;
     }
 }

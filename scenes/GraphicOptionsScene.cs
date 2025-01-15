@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Vector2 = System.Numerics.Vector2;
-using Schloss.data;
 
 namespace Schloss;
 
@@ -28,13 +27,13 @@ public class GraphicOptionsScene
         
         _font = content.Load<SpriteFont>("font");
 
-        var buttonTexture = content.Load<Texture2D>("temp_ButtonTexture");
+        var buttonTexture = content.Load<Texture2D>("audioBanner");
 
 
         // Vollbildschirm aktivieren
         _fullscreenButtonPosition = new Vector2(100, 100);
         _fullscreenButton = new Button("Vollbidschirm", buttonTexture, _fullscreenButtonPosition,
-            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.2f, () => { ChangeFullscreenState(); });
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.9f, () => { ChangeFullscreenState(); });
     }
 
     public void Update(MouseState mouseState, MouseState prevMouseState)
@@ -45,7 +44,7 @@ public class GraphicOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _fullscreenButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Vollbildschirm: {_graphics.IsFullScreen}", new Vector2(120, 120), Color.Black);
+        spriteBatch.DrawString(_font, $"Vollbildschirm: {_graphics.IsFullScreen}", new Vector2(130, 130), Color.Black);
     }
     
     private void ChangeFullscreenState()
