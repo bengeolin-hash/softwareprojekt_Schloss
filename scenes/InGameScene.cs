@@ -160,10 +160,13 @@ namespace Schloss
             // Loading Game Data
             _savedData = Load();
             _statisticsScene = statisticsScene;
+            
             if (_savedData != null)
+            {
                 player.lifePoints = _savedData.PlayerHealth;
+            }
 
-            Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
+            // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
             _activeExplosions = [];
             circleTexture = CreateCircle((int)100, Color.Red, graphics.GraphicsDevice);
@@ -233,6 +236,20 @@ namespace Schloss
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
+            
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemy.attackingThePlayer(_player.position) == true)
+                {
+                    enemy.attackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+                    if (enemy.attackingThePlayer(_player.position) && enemy.attackTimer <= 0f)
+                    {
+                        _player.lifePoints -= enemy._damage; // Damage the player
+                        enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
+                    }
+                }
+            }
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
@@ -681,9 +698,11 @@ namespace Schloss
             
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
-            _savedData.currentWeapon = _inventory.CurrentWeapon.WeaponType;
-            _savedData.currentPotion = _inventory.CurrentPotion.PotionType;
-            _savedData.currentCast = _inventory.CurrentCast.CastType;
+            
+            // Inventar Zeug soll gespeichert werden
+            _savedData.CurrentWeapon = _inventory.CurrentWeapon.WeaponType;
+            _savedData.CurrentPotion = _inventory.CurrentPotion.PotionType;
+            _savedData.CurrentCast = _inventory.CurrentCast.CastType;
             
             var serializedData = JsonSerializer.Serialize(_savedData);
             File.WriteAllText(PATH, serializedData);

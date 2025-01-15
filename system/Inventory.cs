@@ -76,16 +76,15 @@ public class Inventory
         _player = player;
 
         _inventoryData = LoadInventory();
-        Console.WriteLine(_inventoryData.currentCast);
         
         // Weapon
-        CurrentWeapon = new Weapon(_inventoryData.currentWeapon, content, new(0, 0), ItemType.Weapon);
+        CurrentWeapon = new Weapon(_inventoryData.CurrentWeapon, content, new(0, 0), ItemType.Weapon);
         
         // Casts
-        CurrentCast = new Cast(_inventoryData.currentCast, content, new(0, 0), ItemType.Cast);
+        CurrentCast = new Cast(_inventoryData.CurrentCast, content, new(0, 0), ItemType.Cast);
         
         // Potion
-        CurrentPotion = new Potion(_inventoryData.currentPotion, content, new(0, 0), ItemType.Potion);
+        CurrentPotion = new Potion(_inventoryData.CurrentPotion, content, new(0, 0), ItemType.Potion);
         
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
         countOfCurrentKeys = _inventoryData.KeyCount;
@@ -131,7 +130,6 @@ public class Inventory
     public void RemovePotion()
     {
         // Entfernt die Potion aus _inventoryData und aus CurrentPotion:
-        _inventoryData.currentPotion = PotionType.None;
         CurrentPotion = new Potion(PotionType.None, _content, System.Numerics.Vector2.Zero, ItemType.Potion);
     }
     
@@ -145,7 +143,7 @@ public class Inventory
         else
         {
             Console.WriteLine($"No Save File: {"savedData.json"}");
-            return new SavedData();
+            return null;
         }
     }
 }
