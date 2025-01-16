@@ -20,6 +20,7 @@ public class Weapon : Item
     
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
     private static float _cooldownTimer = 0f;
+    private bool _goLeft = false;
 
     public enum AttackSpeed
     {

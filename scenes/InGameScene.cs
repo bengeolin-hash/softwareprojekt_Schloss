@@ -61,7 +61,7 @@ namespace Schloss
         private int _dash = 0;
         private int _lmx, _lmy; // last move x/y
         protected StatisticsScene _statistics;
-
+        public bool Techdemo;
 
 
         // Wall-Textures
@@ -80,6 +80,7 @@ namespace Schloss
         protected SavedData _savedData;
         private StatisticsScene _statisticsScene;
         private AchievementsScene _achievementsScene;
+        private MainMenuScene _mainmenuScene;
 
         public ContentManager Content;
 
@@ -181,7 +182,7 @@ namespace Schloss
             _soundManager = soundManager;
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
-
+            
             // PLAYER
             if (_dash > 0)
             {
@@ -197,6 +198,17 @@ namespace Schloss
                 if (keyboardState.IsKeyDown(Keys.A)) _player.moveIfPossible(_lmx=-3, _lmy=0, _world, _tileManager);
                 if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(_lmx=3, _lmy=0, _world, _tileManager);
                 if (_dash < 0) _dash++; // cooldown
+            }
+            
+            if (MainMenuScene.Techdemo)
+            {
+                HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
+                HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
+                HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+            }
+            else
+            {
+                return;
             }
 
             // TRUDE
@@ -221,9 +233,6 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
             HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
-            HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
-            HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
-            HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
             HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
@@ -232,7 +241,7 @@ namespace Schloss
 
             // MOUSE
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 5f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
@@ -587,7 +596,7 @@ namespace Schloss
             
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
             Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
-            spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
+            spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.White);
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(_graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
@@ -690,8 +699,7 @@ namespace Schloss
                 , Color.Black);
             
         }
-
-
+        
         public void Save()
         {
             _savedData ??= new SavedData();

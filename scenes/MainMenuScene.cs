@@ -18,6 +18,8 @@ namespace Schloss;
 public class MainMenuScene
 {
     private GraphicsDeviceManager _graphics;
+    public static bool Techdemo;
+    private readonly SpriteFont _font;
 
     // Diese Variablen geben nach außen, was gedrückt wurde
     public MainMenuChoice MainMenuChoice;
@@ -40,6 +42,7 @@ public class MainMenuScene
     private readonly Texture2D _buttonTextureButtonOptionen;
     private readonly Texture2D _buttonTextureButtonControls;
     private readonly Texture2D _buttonTextureButtonSpielBeenden;
+    private readonly Texture2D _buttonTextureButtonTechDemo;
     
     private readonly Button _newGameButton;
     private readonly Vector2 _newGameButtonPosition;   
@@ -55,6 +58,8 @@ public class MainMenuScene
     private readonly Vector2 _controlsButtonPosition;   
     private readonly Button _exitButton;
     private readonly Vector2 _exitButtonPosition;
+    private readonly Button _techDemoButton;
+    private readonly Vector2 _techDemoButtonPosition;
     
     // Hitboxes der Buttons für den Mausklick
     private Rectangle _buttonHitboxButtonNeuesSpiel;
@@ -64,6 +69,7 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonOptionen;
     private Rectangle _buttonHitboxButtonControls;
     private Rectangle _buttonHitboxButtonSpielBeenden;
+    private Rectangle _buttonHitboxButtonTechDemo;
     
     private float _stretchBackgroundBy;
     private readonly ContentManager _content;
@@ -72,6 +78,7 @@ public class MainMenuScene
     {
         _graphics = graphics;
         _content = content;
+        _font = content.Load<SpriteFont>("font");
 
         _buttonTextureButtonNeuesSpiel = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         _buttonTextureButtonSpielLaden = content.Load<Texture2D>("MainMenuButton_SpielLaden");
@@ -80,7 +87,7 @@ public class MainMenuScene
         _buttonTextureButtonOptionen = content.Load<Texture2D>("MainMenuButton_Optionen");
         _buttonTextureButtonControls = content.Load<Texture2D>("MainMenuButton_Controls");
         _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
-
+        _buttonTextureButtonTechDemo = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         
         _mainMenuBackgroundTexture = _content.Load<Texture2D>("MainMenu_Background");
 
@@ -114,6 +121,16 @@ public class MainMenuScene
         _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
+        
+        _buttonHitboxButtonTechDemo = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2 - 250,
+            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        
+        _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
+        _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
+            new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
+            {
+                Techdemo = !Techdemo;
+            });
         
         _newGameButtonPosition = new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y);
         _newGameButton = new Button("Neues Spiel", _buttonTextureButtonNeuesSpiel, _newGameButtonPosition,
@@ -196,6 +213,7 @@ public class MainMenuScene
         _optionsButton.Update(mouse, _prevMouseState);
         _controlsButton.Update(mouse, _prevMouseState);
         _exitButton.Update(mouse, _prevMouseState);
+        _techDemoButton.Update(mouse, _prevMouseState);
         
         // Die einzelnen Buttons schalten um, welchen Enum State von MainMenuChoice gewählt wurde
         if (Mouse.GetState().LeftButton == ButtonState.Pressed)
@@ -251,6 +269,9 @@ public class MainMenuScene
             _optionsButton.Draw(spriteBatch);
             _controlsButton.Draw(spriteBatch);
             _exitButton.Draw(spriteBatch);
+            _techDemoButton.Draw(spriteBatch);
+            spriteBatch.DrawString(_font, $"TechDemo\n aktiviert: {Techdemo}", new Vector2(_buttonHitboxButtonTechDemo.X + 20, _buttonHitboxButtonTechDemo.Y + 15), Color.Black, 0f, Vector2.Zero,
+                0.6f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             /*spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,
                 new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y), null, Color.White, 0f,
                 Vector2.Zero, 1f, SpriteEffects.None, 0f);
@@ -274,8 +295,3 @@ public class MainMenuScene
                 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);*/
         }
     }
-
-public static class Content
-{
-}
-    
