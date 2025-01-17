@@ -11,7 +11,7 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Weapon.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/MainMenuScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/MainMenuScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,7 +142,8 @@
       <workItem from="1736322929612" duration="3465000" />
       <workItem from="1736868771028" duration="13763000" />
       <workItem from="1736960769705" duration="5204000" />
-      <workItem from="1737023175719" duration="7690000" />
+      <workItem from="1737023175719" duration="8253000" />
+      <workItem from="1737057539550" duration="908000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />

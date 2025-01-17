@@ -200,17 +200,6 @@ namespace Schloss
                 if (_dash < 0) _dash++; // cooldown
             }
             
-            if (MainMenuScene.Techdemo)
-            {
-                HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
-                HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
-                HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
-            }
-            else
-            {
-                return;
-            }
-
             // TRUDE
             _trude.Update(gameTime, _world);
             
@@ -259,6 +248,13 @@ namespace Schloss
                     }
                 }
             }
+            
+            if (MainMenuScene.Techdemo)
+            {
+                HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
+                HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
+                HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+            }
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
@@ -273,7 +269,7 @@ namespace Schloss
             }
         }
 
-        protected void Attacking()
+        public void Attacking()
         {
             _player.attacking = true;
 
@@ -499,8 +495,27 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
+                Vector2 currentWeaponPosition = _player.position;
                 _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, _inventory.CurrentWeapon.krit ? Color.Red : Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+
+                if (_player.goLeft)
+                {
+                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.position.X, _inventory.CurrentWeapon.position.Y + 10);
+                }
+                else // Wenn der Spieler nach rechts schaut
+                {
+                    currentWeaponPosition += _inventory.CurrentWeapon.position;
+                }
+                
+                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
+                    _player.position+_inventory.CurrentWeapon.position,
+                    null, 
+                    _inventory.CurrentWeapon.krit ? Color.Red : Color.White, 
+                    _inventory.CurrentWeapon.angle, 
+                    Vector2.Zero,
+                    new Vector2(2.0f, 2.0f), 
+                    _player.goLeft ? SpriteEffects.FlipHorizontally: SpriteEffects.None, 
+                    0.5f);
             }
         }
         

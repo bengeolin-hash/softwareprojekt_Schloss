@@ -143,7 +143,7 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
             HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 5f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
                         
             // CHEST            

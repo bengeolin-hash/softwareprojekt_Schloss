@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Vector2 = System.Numerics.Vector2;
+using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
@@ -20,7 +21,7 @@ public class Weapon : Item
     
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
     private static float _cooldownTimer = 0f;
-    private bool _goLeft = false;
+    private bool _goLeft;
 
     public enum AttackSpeed
     {
@@ -31,6 +32,7 @@ public class Weapon : Item
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
+        var mouseState = Mouse.GetState();
 
         switch (weaponType)
         {
@@ -73,8 +75,11 @@ public class Weapon : Item
 
         ItemTexture = GetWeaponTexture(content);
     }
-    
-    
+
+    public void UpdateDirection(bool goLeft)
+    {
+        _goLeft = goLeft;
+    }
 
     public Texture2D GetWeaponTexture(ContentManager content)
     {
@@ -126,8 +131,21 @@ public class Weapon : Item
             angle -= 0.05f;
 
         }
+        else if (attacking && angle < 1.0f && _goLeft)
+        {
+            angle -= 0.1f;
+            stillAttacking = true;
+        }
+        else if (!attacking && angle > 0f && _goLeft)
+        {
+            angle -= 0.1f;
 
-        position = new Vector2(48f+50*angle, 32f);
+        }
+        float offsetX = 50 * angle;
+        position = _goLeft 
+            ? new Vector2(20f - offsetX, 40f) // Bewegung nach links
+            : new Vector2(45f + offsetX, 45f); // Bewegung nach rechts
+        
         return stillAttacking;
     }
 
@@ -136,15 +154,14 @@ public class Weapon : Item
 
         bool stillAttacking = false;
         // change angle and return if still executing an attack
-        if (attacking && position.X < 120f)
+        if (attacking && (_goLeft ? position.X > 40f : position.X < 120f))
         {
-            position.X += 2f;
+            position.X += _goLeft ? -2f : 2f;
             stillAttacking = true;
         }
-        else if (!attacking && position.X > 80f)
+        else if (!attacking && (_goLeft ? position.X < 80f : position.X > 80f))
         {
-            position.X -= 1.5f;
-
+            position.X -= _goLeft ? 1.5f: -1.5f;
         }
         return stillAttacking;
     }
@@ -164,7 +181,10 @@ public class Weapon : Item
 
         }
 
-        position = new Vector2(48f + 80 * angle, 32f);
+        float offsetX = 80 * angle;
+        position = _goLeft 
+            ? new Vector2(48f - offsetX, 32f) // Bewegung nach links
+            : new Vector2(48f + offsetX, 32f); // Bewegung nach rechts
         return stillAttacking;
     }
 
@@ -173,14 +193,13 @@ public class Weapon : Item
         float speed = 0f;
         if (_attackSpeed is AttackSpeed.Fast)
         {
-            speed = (float)(0.05*Math.PI);
+            speed = (float)(0.05 * Math.PI);
         }
         bool stillAttacking = false;
         // change angle and return if still executing an attack
-        if (attacking && angle > 2*Math.PI)
+        if (attacking && angle > 2 * Math.PI)
         {
             angle = 0;
-
         }
         else if (attacking)
         {
