@@ -169,6 +169,8 @@ namespace Schloss
                 _enterLevel = 120;
                 CreateDoors();
                 
+                // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
+                _achievementsScene.StartInNewLevel();
                 // Statistik erhöhen Level durchgespielt:
                 _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:

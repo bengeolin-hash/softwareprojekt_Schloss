@@ -79,7 +79,7 @@ namespace Schloss
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
-            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
+            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene, _spriteBatch, new GameTime());
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
             _controlsScene = new Controls(Content, _graphics, _activeScene);
@@ -88,7 +88,7 @@ namespace Schloss
 
             _explanationScene = new ExplanationScene(Content, _graphics, _activeScene);
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
-            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
+            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene, _achievementsScene);
@@ -252,6 +252,10 @@ namespace Schloss
             // Trigger puzzles if the timer in room scene ends.
             if (_activeScene.activeScene == Scenes.ROOM && _countdownTime <= 0)
             {
+                // Achievement Lichtgeschwindigkeit jetzt nicht mehr in dieser Ebene möglich:
+                _achievementsScene.SetLichtgeschwZeitWarAbgelaufen();
+                
+                // Go To Puzzle Scene:
                 _activeScene.activeScene = Scenes.PUZZLE;
             }
             

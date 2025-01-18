@@ -217,7 +217,7 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.O, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
             HandleKeyInput(keyboardState, Keys.Z, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
-            HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
+            HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; _achievementsScene.SetUnantastbarDidGetDamage();});
             HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
@@ -245,6 +245,9 @@ namespace Schloss
                     {
                         _player.lifePoints -= enemy._damage; // Damage the player
                         enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
+                        
+                        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+                        _achievementsScene.SetUnantastbarDidGetDamage();
                     }
                 }
             }
