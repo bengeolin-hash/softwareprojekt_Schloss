@@ -62,6 +62,9 @@ public class AchievementsScene
     private bool _unantastbarDone; // Wenn eine neue Ebene betreten wird, während '_unantastbarDidGetDamage' = false ist. 
     
     private int _raetselCounter; // Wie viele Rätsel insgesamt schon gelöst wurden.
+    private int _raetselThreshholdI = 5;
+    private int _raetselThreshholdII = 10;
+    private int _raetselThreshholdIII = 15;
     private bool _raetselIDone; // Wenn >=5 Rätsel gelöst.
     private bool _raetselIIDone; // Wenn >=10 Rätsel gelöst.
     private bool _raetselIIIDone; // Wenn >=15 Rätsel gelöst.
@@ -210,6 +213,24 @@ public class AchievementsScene
         _unantastbarDidGetDamage = true;
     }
 
+    public void RaiseRaetselGeloest(int amount)
+    {
+        // Erhöht die Anzahl der gelösten Rätsel:
+        _raetselCounter += amount;
+        
+        // Rätselachievements checken und ggf. auslösen:
+        if (_raetselCounter >= _raetselThreshholdI)
+        {
+            RaiseAchievement(true, AchievementsType.raetselIDone);
+        } else if (_raetselCounter >= _raetselThreshholdII)
+        {
+            RaiseAchievement(true, AchievementsType.raetselIIDone);
+        } else if (_raetselCounter >= _raetselThreshholdIII)
+        {
+            RaiseAchievement(true, AchievementsType.raetselIIIDone);
+        }
+    }
+
     public void StartInNewLevel()
     {
         // Lichtgeschwindigkeit wird hier erreicht, wenn bis zu diesem Punkt '_lichtgeschwZeitWarAbgelaufen' nicht true war:
@@ -269,7 +290,14 @@ public class AchievementsScene
         }
 
         // Neuer Eintrag in Liste mit erreichten Achievements:
-        _achievementsToShowBannerList.Add($"{achievementsType}");
+        if (_achievementsToShowBannerList.Contains($"{achievementsType}"))
+        {
+            // skip
+        }
+        else
+        {
+            _achievementsToShowBannerList.Add($"{achievementsType}");
+        }
 
         // Debuginfo - welche Achievements müssen noch angezeigt werden:
         Console.WriteLine($"Achievement hinzugefuegt: {achievementsType}");

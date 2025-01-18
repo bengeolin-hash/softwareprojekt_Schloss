@@ -81,7 +81,7 @@ namespace Schloss
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
             _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene, _spriteBatch, new GameTime());
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
-            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
+            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, _achievementsScene, this);
             _controlsScene = new Controls(Content, _graphics, _activeScene);
             _pauseScene = new PauseScene(Content, _graphics, _activeScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
