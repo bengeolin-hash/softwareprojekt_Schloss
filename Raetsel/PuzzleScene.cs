@@ -66,7 +66,7 @@ public class PuzzleScene
         _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
         _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
-        _glowTexture.SetData(new[] { Color.Yellow });       // Create a yellow glow around the selected tiles.
+        _glowTexture.SetData(new[] { Color.BlueViolet });       // Create a yellow glow around the selected tiles.
         
         // Timer
         _timeRemaining = _maxTime;

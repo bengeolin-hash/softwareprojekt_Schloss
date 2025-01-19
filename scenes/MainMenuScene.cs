@@ -18,6 +18,8 @@ namespace Schloss;
 public class MainMenuScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
+
     public static bool Techdemo;
     private readonly SpriteFont _font;
 
@@ -77,6 +79,8 @@ public class MainMenuScene
     public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
+
         _content = content;
         _font = content.Load<SpriteFont>("font");
 
@@ -259,6 +263,8 @@ public class MainMenuScene
     
     public void Draw(SpriteBatch spriteBatch)
         {
+            // Hintergrund
+            _graphicsDevice.Clear(Color.Black);
             spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero,
                 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             

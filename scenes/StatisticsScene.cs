@@ -68,6 +68,8 @@ INTEGER --------------------------
 public class StatisticsScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
+
     
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
@@ -128,6 +130,8 @@ public class StatisticsScene
     public StatisticsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
+
         
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
@@ -298,6 +302,8 @@ public class StatisticsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        _graphicsDevice.Clear(Color.Black);
+
         // Hintergrundbild malen:
         spriteBatch.Draw(_StatisticsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         

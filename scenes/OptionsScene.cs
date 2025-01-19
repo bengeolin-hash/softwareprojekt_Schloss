@@ -20,6 +20,7 @@ namespace Schloss;
 public class OptionsScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
     
     private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
@@ -53,6 +54,7 @@ public class OptionsScene
     public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
 
         _currentView = OptionsSceneTypes.Graphics;
         _graphicsScene = new GraphicOptionsScene(_graphics, content);
@@ -155,6 +157,8 @@ public class OptionsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        // Hintergrund
+        _graphicsDevice.Clear(Color.Black);
         spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         graphicsTabButton.Draw(spriteBatch);

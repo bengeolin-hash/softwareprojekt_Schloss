@@ -9,6 +9,7 @@ namespace Schloss;
 public class Controls
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
     public MainMenuChoice MainMenuChoice;
     private ScenesClass _activeScene;
     public GameOverOptions SelectedGameOverOption;
@@ -38,6 +39,7 @@ public class Controls
     public Controls(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         _font = content.Load<SpriteFont>("font");
         _spaceBetweenTextLines = 10;
 
@@ -89,6 +91,7 @@ public class Controls
     public void Draw(SpriteBatch spriteBatch)
         {
             // Hintergrundbild malen:
+            _graphicsDevice.Clear(Color.Black);
             spriteBatch.Draw(_ControlsBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             
             // Hintergrund hinter dem Text malen:

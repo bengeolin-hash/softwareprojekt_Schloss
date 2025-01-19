@@ -31,6 +31,7 @@ namespace Schloss;
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -129,6 +130,7 @@ public class AchievementsScene
         _graphics = graphics;
         _spriteBatch = spriteBatch;
         _gameTime = gameTime;
+        _graphicsDevice=graphics.GraphicsDevice;
         
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
@@ -354,6 +356,8 @@ public class AchievementsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        _graphicsDevice.Clear(Color.Black);
+
         if (_achievementBannerRunTime <= _achievementBannerDuration)
         {
             // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
