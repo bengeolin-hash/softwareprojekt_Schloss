@@ -170,10 +170,11 @@ namespace Schloss
 
         public void UpdateAllEnemies(GameTime gameTime)
         {
+            Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
             foreach (var enemyList in _enemies)
             foreach (var enemy in enemyList)
             {
-                enemy.Update(gameTime, _world, _tileManager);
+                enemy.Update(gameTime, _world, _tileManager, r);
 
                 // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
                 foreach (var ghost in ghostsInList)

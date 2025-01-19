@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 
 
 namespace Schloss;
@@ -18,11 +19,11 @@ public class Enemy : Entity
     public int attackRange = 100;
     public float attackCooldown;
     public float attackTimer = 0f;
-    private int framesPerX = 0;
-    private int framesPerY = 0;
+    private int framesPerMove = 0;
     public bool IsFrozen = false;
     private float _freezeTimer = 0f;
     private int _lastMove = 0;
+    private List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
     public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level):
@@ -83,7 +84,7 @@ public class Enemy : Entity
         _freezeTimer = duration;
     }
 
-    public void Update(GameTime gameTime, World world, TileManager tileManager)
+    public void Update(GameTime gameTime, World world, TileManager tileManager, Rectangle roomRect)
     {
         if (IsFrozen)
         {
@@ -94,15 +95,30 @@ public class Enemy : Entity
             }
             return; // Skip normal updates if frozen
         }
-        
         base.Update(gameTime);
-        if (framesPerX-- < 0) {
-            if (position.X < 375 + world.position.X) moveIfPossible(_speed, 0, world, tileManager); else moveIfPossible(-_speed, 0, world, tileManager);
-            framesPerX = 2;
-        }
-        if (framesPerY-- < 0) {
-            if (position.Y < 215 + world.position.Y) moveIfPossible(0, _speed, world, tileManager); else moveIfPossible(0, -_speed, world, tileManager);
-            framesPerY = 2;
+        if (framesPerMove-- < 0)
+        {
+            framesPerMove = 2;
+            if (_path == null)
+            {              
+                if (position.X < 375 + world.position.X) moveIfPossible(_speed, 0, world, tileManager); else moveIfPossible(-_speed, 0, world, tileManager);
+                if (position.Y < 215 + world.position.Y) moveIfPossible(0, _speed, world, tileManager); else moveIfPossible(0, -_speed, world, tileManager);
+            }
+            else
+            {
+                if (_path.Count == 0) _path = new AStar(roomRect, getWorldBBox(world), tileManager, this).MakePath(new Vector2(375, 215), position);
+                if (_path == null) return;
+                if (_path.Count == 0) return;
+                Vector2 toMove = _path[0] - position;
+                Vector2 step = Vector2.Normalize(toMove) * _speed;
+                if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
+                {
+                    step = toMove;
+                    _path.RemoveAt(0);
+                }
+                moveIfPossible((int) step.X, (int) step.Y, world, tileManager);
+                // to do was wenn move not possible ? 
+            }
         }
     }
 
@@ -126,6 +142,44 @@ public class Enemy : Entity
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
         spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, Vector2.Zero,
                         scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+        // debug pathfinding
+        if (_path != null && _path.Count > 0)
+        {
+            Vector2 p = position;
+            foreach (Vector2 vec in _path)
+            {
+                DrawLine(spriteBatch, p, vec, worldPosition);
+                p = vec;
+            }
+        }
+    }
+
+    private Rectangle toRect(Vector2 a, Vector2 b)
+    {
+        //we need to figure out the top left and bottom right coordinates
+        //we need to account for the fact that a and b could be any two opposite points of a rectangle, not always coming into this method as topleft and bottomright already.
+        int smallestX = (int)Math.Min(a.X, b.X); //Smallest X
+        int smallestY = (int)Math.Min(a.Y, b.Y); //Smallest Y
+        int largestX = (int)Math.Max(a.X, b.X);  //Largest X
+        int largestY = (int)Math.Max(a.Y, b.Y);  //Largest Y
+
+        //calc the width and height
+        int width = largestX - smallestX;
+        int height = largestY - smallestY;
+
+        //assuming Y is small at the top of screen
+        return new Rectangle(smallestX, smallestY, width, height);
+    }
+
+    private void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to, Vector2 world)
+    {
+        Rectangle r2;
+        r2 = toRect(to, from);
+        if (r2.Width == 0) r2.Width = 5;
+        if (r2.Height == 0) r2.Height = 5;
+        r2.X -= (int) world.X;
+        r2.Y -= (int) world.Y;
+        spriteBatch.Draw(_pixel, r2, new Color(200, 200, 0, 128));
     }
 
     public override void moveBy(int dx, int dy, World world)
