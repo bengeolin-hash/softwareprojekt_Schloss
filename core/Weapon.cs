@@ -95,7 +95,7 @@ public class Weapon : Item
                 weaponRectangle = new Microsoft.Xna.Framework.Rectangle(288, 167, 16, 24);
                 break;
             case WeaponType.Dagger:
-                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(290, 5, 8, 19);
+                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(293, 10, 6, 13);
                 break;
             case WeaponType.Speer:
                 weaponRectangle = new Microsoft.Xna.Framework.Rectangle(309, 159, 6, 32);
