@@ -20,6 +20,8 @@ public class PauseScene
     public MainMenuChoice MainMenuChoice;
     private ScenesClass _activeScene;
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
+     
     
     private Texture2D _PauseSceneBackgroundTexture;
     private readonly Texture2D _PauseSceneTexture;
@@ -59,6 +61,7 @@ public class PauseScene
     public PauseScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice;
         _activeScene = activeScene;
         _font = content.Load<SpriteFont>("font");
         _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
@@ -187,23 +190,31 @@ public class PauseScene
     
     // Drawing background and buttons
     public void Draw(SpriteBatch spriteBatch)
+    
     {
-        spriteBatch.Draw(_PauseSceneBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-        spriteBatch.Draw(_PauseSceneTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+                
+        // BACKGROUND
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _PauseSceneBackgroundTexture.Width, _PauseSceneBackgroundTexture.Height);
+        // Zeichne das Bild
+        spriteBatch.Draw(_PauseSceneBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
         
+        // BUTTONS
         _continueButton.Draw(spriteBatch);
         _MainmenuButton.Draw(spriteBatch);
         _explanationButton.Draw(spriteBatch);
         _optionMenuButton.Draw(spriteBatch);
         _saveGameButton.Draw(spriteBatch);
 
-        
-        string gameover = "GAME PAUSED";
+        // TITLE   
+        spriteBatch.Draw(_PauseSceneTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        string title = "GAME PAUSED";
         // Find the center of the string
-        Vector2 fontOrigin = _font.MeasureString(gameover) / 2;
+        Vector2 fontOrigin = _font.MeasureString(title) / 2;
         // Draw the string
-        spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
+        spriteBatch.DrawString(_font, title, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
         
       
     }

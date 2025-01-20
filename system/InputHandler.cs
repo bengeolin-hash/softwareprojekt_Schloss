@@ -100,6 +100,8 @@ protected void ActionU()
     protected void ActionL()
     {
         _player.lifePoints -= 30;
+        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+        _achievementsScene.SetUnantastbarDidGetDamage();
     }
 
     protected void ActionT()

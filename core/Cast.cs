@@ -24,7 +24,7 @@ public class Cast : Item
         Fast, Slow, Medium
     }
 
-    public Cast(CastType castType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    public Cast(CastType castType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType, content)
     {
         CastType = castType;
         ItemType = ItemType.Cast;

@@ -54,6 +54,7 @@ public class ExplanationScene
         
         // Hintergrundbild über gesamtes Fenster strecken
         _ExplanationBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
+        
         if (_ExplanationBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
         {
             _stretchBackgroundBy = (float)_ExplanationBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;

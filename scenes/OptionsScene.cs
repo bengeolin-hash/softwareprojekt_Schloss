@@ -20,6 +20,7 @@ namespace Schloss;
 public class OptionsScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
     
     private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
@@ -53,6 +54,7 @@ public class OptionsScene
     public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
 
         _currentView = OptionsSceneTypes.Graphics;
         _graphicsScene = new GraphicOptionsScene(_graphics, content);
@@ -155,7 +157,17 @@ public class OptionsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        // Hintergrund
+        _graphicsDevice.Clear(Color.Black);
+        
+                
+        // BACKGROUND
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, optionsBackground.Width, optionsBackground.Height);
+        // Zeichne das Bild
+        spriteBatch.Draw(optionsBackground, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+        //spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         graphicsTabButton.Draw(spriteBatch);
         string graphics = "Grafik Einstellungen";
