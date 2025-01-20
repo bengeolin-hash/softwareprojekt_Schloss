@@ -13,7 +13,7 @@ public class Weapon : Item
 {
     public WeaponType WeaponType;
     public float angle = 0f;
-    public Vector2 position = new Vector2(0, 0);
+    public Vector2 Position = new Vector2(0, 0);
     private int __damage;
     public int _damage { get { if (krit) return __damage * 2; return __damage; } set { __damage = value; } }
     public int _range;
@@ -31,7 +31,7 @@ public class Weapon : Item
         Fast, Slow, Medium
     }
 
-    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType, content)
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
@@ -50,14 +50,14 @@ public class Weapon : Item
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
                 _cooldownTime = 5f;
-                position = new Vector2(48f, 32f);
+                Position = new Vector2(48f, 32f);
                 break;
             case WeaponType.Speer:
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 100;
                 _cooldownTime = 7f;
-                position = new Vector2(80f, 30f);
+                Position = new Vector2(80f, 30f);
                 angle = 0.9f;
                 break;
             case WeaponType.Dagger:
@@ -65,13 +65,13 @@ public class Weapon : Item
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
                 _cooldownTime = 2f;
-                position = new Vector2(25f, 25f); 
+                Position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
                 _damage = 3;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 100;
-                position = new Vector2(35f, 60f);
+                Position = new Vector2(35f, 60f);
                 angle = (float)(1.5*Math.PI);
                 break;
         }
@@ -173,11 +173,29 @@ public class Weapon : Item
 
         }
         float offsetX = 50 * angle;
-        position = _goLeft 
+        Position = _goLeft 
             ? new Vector2(20f - offsetX, 40f) // Bewegung nach links
             : new Vector2(45f + offsetX, 45f); // Bewegung nach rechts
         
         return stillAttacking;
+    }
+
+    public void Draw(SpriteBatch spriteBatch, Vector2? position = null, Vector2? ItemOrigin = null,Vector2? scale = null, float? rotation = null, bool effects = false)
+    {
+        spriteBatch.Draw(
+            spriteSheet,
+            position ?? Vector2.Zero, // Use Vector2.Zero if position is null
+            getWeaponRectangle(),
+            krit ? Color.Red : Color.White,
+            angle,
+            new Microsoft.Xna.Framework.Vector2(
+                getWeaponRectangle().Width / 2f,
+                getWeaponRectangle().Height / 2f
+            ),
+            new Vector2(3.0f, 3.0f),
+            effects ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+            0.5f
+        ); 
     }
 
     public bool AttackSpeer(bool attacking)
@@ -185,14 +203,14 @@ public class Weapon : Item
 
         bool stillAttacking = false;
         // change angle and return if still executing an attack
-        if (attacking && (_goLeft ? position.X > 40f : position.X < 120f))
+        if (attacking && (_goLeft ? Position.X > 40f : Position.X < 120f))
         {
-            position.X += _goLeft ? -2f : 2f;
+            Position.X += _goLeft ? -2f : 2f;
             stillAttacking = true;
         }
-        else if (!attacking && (_goLeft ? position.X < 80f : position.X > 80f))
+        else if (!attacking && (_goLeft ? Position.X < 80f : Position.X > 80f))
         {
-            position.X -= _goLeft ? 1.5f: -1.5f;
+            Position.X -= _goLeft ? 1.5f: -1.5f;
         }
         return stillAttacking;
     }
@@ -213,7 +231,7 @@ public class Weapon : Item
         }
 
         float offsetX = 80 * angle;
-        position = _goLeft 
+        Position = _goLeft 
             ? new Vector2(48f - offsetX, 32f) // Bewegung nach links
             : new Vector2(48f + offsetX, 32f); // Bewegung nach rechts
         return stillAttacking;

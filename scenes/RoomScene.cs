@@ -23,7 +23,6 @@ namespace Schloss
         private Chest _chest;
         private Door _door;
         private Game1 _game;
-        private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
 
 
@@ -403,13 +402,6 @@ namespace Schloss
 
             // Draw Chest and all Items it dropped
             _chest.Draw(spriteBatch, _world.position);
-
-            // Zeichne alle Items, die im Raum liegen
-            foreach (var item in _allItems)
-            {
-                spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
-                    Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
-            }
             
 
             // call draw of inGameSCene, draws player, inventory, etc.
