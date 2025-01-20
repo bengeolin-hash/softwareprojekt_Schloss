@@ -24,6 +24,7 @@ namespace Schloss
         private Door _door;
         private Game1 _game;
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
+        private List<Pillar> _pillars; // Liste aller Säule im Raum.
 
 
 
