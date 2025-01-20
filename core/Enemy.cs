@@ -23,6 +23,7 @@ public class Enemy : Entity
     public bool IsFrozen = false;
     private float _freezeTimer = 0f;
     private int _lastMove = 0;
+    private Vector2 _lwp = new Vector2();
     private List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
@@ -84,7 +85,7 @@ public class Enemy : Entity
         _freezeTimer = duration;
     }
 
-    public void Update(GameTime gameTime, World world, TileManager tileManager, Rectangle roomRect)
+    public void Update(GameTime gameTime, World world, Player player, TileManager tileManager, Rectangle roomRect)
     {
         if (IsFrozen)
         {
@@ -98,15 +99,24 @@ public class Enemy : Entity
         base.Update(gameTime);
         if (framesPerMove-- < 0)
         {
+            if ((_lwp - world.position).Length() > 25) _path = new List<Vector2>();
             framesPerMove = 2;
+            System.Diagnostics.Debug.Assert(player.position.X == 375 && player.position.Y == 215);
             if (_path == null)
-            {              
-                if (position.X < 375 + world.position.X) moveIfPossible(_speed, 0, world, tileManager); else moveIfPossible(-_speed, 0, world, tileManager);
-                if (position.Y < 215 + world.position.Y) moveIfPossible(0, _speed, world, tileManager); else moveIfPossible(0, -_speed, world, tileManager);
+            {
+                int dx = (position.X < player.position.X + world.position.X) ? _speed : -_speed;
+                int dy = (position.Y < player.position.Y + world.position.Y) ? _speed : -_speed;
+                bool possible = moveIfPossible(dx, dy, world, tileManager);
+                if (!possible) _path = new List<Vector2>();
             }
             else
             {
-                if (_path.Count == 0) _path = new AStar(roomRect, getWorldBBox(world), tileManager, this).MakePath(new Vector2(375, 215), position);
+                if (_path.Count == 0)
+                {
+                    _path = new AStar(roomRect, getRealWorldBbox(), tileManager, this, player)
+                    .MakePath(player.getWorldBBox(world).Location.ToVector2(), position);
+                    _lwp = world.position;
+                }
                 if (_path == null) return;
                 if (_path.Count == 0) return;
                 Vector2 toMove = _path[0] - position;
@@ -116,8 +126,8 @@ public class Enemy : Entity
                     step = toMove;
                     _path.RemoveAt(0);
                 }
-                moveIfPossible((int) step.X, (int) step.Y, world, tileManager);
-                // to do was wenn move not possible ? 
+                bool possible = moveIfPossible((int)step.X, (int)step.Y, world, tileManager);
+                if (!possible) _path = new List<Vector2>();
             }
         }
     }
@@ -175,8 +185,8 @@ public class Enemy : Entity
     {
         Rectangle r2;
         r2 = toRect(to, from);
-        if (r2.Width == 0) r2.Width = 5;
-        if (r2.Height == 0) r2.Height = 5;
+        if (r2.Width == 0) r2.Width = 2;
+        if (r2.Height == 0) r2.Height = 2;
         r2.X -= (int) world.X;
         r2.Y -= (int) world.Y;
         spriteBatch.Draw(_pixel, r2, new Color(200, 200, 0, 128));
@@ -205,4 +215,6 @@ public class Enemy : Entity
         r.Height -= r.Height/5;
         return r;
     }
+
+    private Rectangle getRealWorldBbox() { return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale); }
 }

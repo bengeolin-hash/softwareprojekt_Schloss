@@ -109,11 +109,12 @@ public class TileManager
         return true;
     }
 
-    public bool checkCollision(Rectangle r, Collidable myself)
+    public bool checkCollision(Rectangle r, Collidable myself, Collidable other = null)
     {
         foreach (Collidable collidable in GetCollidables(r))
         {
             if (collidable == myself) continue;
+            if (other != null && collidable == other) continue;
             Rectangle rme = r;
             Rectangle rother = collidable.currentBbox;
             if (rme.Intersects(rother))

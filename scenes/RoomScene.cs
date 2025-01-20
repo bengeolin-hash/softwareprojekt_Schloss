@@ -174,7 +174,7 @@ namespace Schloss
             foreach (var enemyList in _enemies)
             foreach (var enemy in enemyList)
             {
-                enemy.Update(gameTime, _world, _tileManager, r);
+                enemy.Update(gameTime, _world, _player, _tileManager, r);
 
                 // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
                 foreach (var ghost in ghostsInList)

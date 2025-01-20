@@ -26,25 +26,25 @@ public class AStar
     private Rectangle _roomRect, _patchRect;
     private int[,] _grid;
 
-    public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Enemy enemy)
+    public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Enemy enemy, Player player)
     {
         // inizialize grid
         _patchRect = patchRect;
         int leftOff = (patchRect.X - roomRect.X) / patchRect.Width;
-        int topOff = (patchRect.Y - roomRect.Y) / patchRect.Height;
-        _cols = leftOff + (roomRect.Right - patchRect.Right) / patchRect.Width;
-        _rows = topOff + (roomRect.Bottom - patchRect.Bottom) / patchRect.Height;
+        int topOff  = (patchRect.Y - roomRect.Y) / patchRect.Height;
+        _cols = 1 + leftOff + (roomRect.Right  - patchRect.Right)  / patchRect.Width;
+        _rows = 1 + topOff  + (roomRect.Bottom - patchRect.Bottom) / patchRect.Height;
         _startGrid.X = patchRect.X - leftOff * patchRect.Width;
-        _startGrid.Y = patchRect.Y - topOff * patchRect.Height;
+        _startGrid.Y = patchRect.Y - topOff  * patchRect.Height;
         // make grid    lieber bool?
         _grid = new int[_cols, _rows];
         for (int x = 0; x < _cols; x++)
         {
             for (int y = 0; y < _rows; y++)
             {
-                patchRect.X = (int) _startGrid.X + _cols * _patchRect.Width;
-                patchRect.Y = (int) _startGrid.Y + _rows * _patchRect.Height;
-                if (tileManager.checkCollision(patchRect, enemy)) _grid[x, y] = 1;
+                patchRect.X = (int) _startGrid.X + x * _patchRect.Width;
+                patchRect.Y = (int) _startGrid.Y + y * _patchRect.Height;
+                if (tileManager.checkCollision(patchRect, enemy, player)) _grid[x, y] = 1;
                 else _grid[x, y] = 0;
             }
         } 
@@ -63,8 +63,8 @@ public class AStar
         foreach (var point in path)
         {
             Vector2 vec = new Vector2();
-            vec.X = point.Item1 * _patchRect.Width;
-            vec.Y = point.Item2 * _patchRect.Height;
+            vec.X = _startGrid.X + point.Item1 * _patchRect.Width;
+            vec.Y = _startGrid.Y + point.Item2 * _patchRect.Height;
             vecPath.Add(vec);
         }
         return vecPath;

@@ -34,7 +34,7 @@ public abstract class Entity : Collidable
     protected int frameColumns;
     protected int frameRows;
 
-    private Texture2D _pixel;
+    protected Texture2D _pixel;
     
     
     public Entity(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, float frameRate)
@@ -70,12 +70,12 @@ public abstract class Entity : Collidable
         }
     }
 
-    public void moveIfPossible(int dx, int dy, World world, TileManager tileManager)
+    public bool moveIfPossible(int dx, int dy, World world, TileManager tileManager)
     {
         Rectangle r = getWorldBBox(world);
         Rectangle rNew = r; // value copy
         rNew.Offset(dx, dy);
-        if (tileManager.checkCollision(rNew, this)) return;
+        if (tileManager.checkCollision(rNew, this)) return false;
         if (tileManager.NeedRegister(r, rNew) || (dx == 0 && dy == 0))
         {
             tileManager.Unregister(this);
@@ -84,6 +84,7 @@ public abstract class Entity : Collidable
         }
         else moveBy(dx, dy, world);
         System.Diagnostics.Debug.Assert(currentBbox == rNew);
+        return true;
     }
 
     public abstract void moveBy(int dx, int dy, World world);
