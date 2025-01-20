@@ -516,7 +516,6 @@ namespace Schloss
             {
                 Vector2 currentWeaponPosition = _player.position;
                 _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
-                spriteBatch.Draw(spriteSheet,_player.position+_inventory.CurrentWeapon.position, weaponRectangle, _inventory.CurrentWeapon.krit ? Color.Red : Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(3.0f, 3.0f), SpriteEffects.None, 0f);
 
                 if (_player.goLeft)
                 {
@@ -527,13 +526,13 @@ namespace Schloss
                     currentWeaponPosition += _inventory.CurrentWeapon.position;
                 }
                 
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
+                spriteBatch.Draw(spriteSheet,
                     _player.position+_inventory.CurrentWeapon.position,
-                    null, 
+                    weaponRectangle, 
                     _inventory.CurrentWeapon.krit ? Color.Red : Color.White, 
                     _inventory.CurrentWeapon.angle, 
                     Vector2.Zero,
-                    new Vector2(2.0f, 2.0f), 
+                    new Vector2(3.0f, 3.0f), 
                     _player.goLeft ? SpriteEffects.FlipHorizontally: SpriteEffects.None, 
                     0.5f);
             }
