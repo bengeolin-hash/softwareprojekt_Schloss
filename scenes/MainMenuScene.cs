@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Media;
 // importiert um 'List'-Klasse nutzen zu können
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text.Json;
 using Microsoft.Xna.Framework.Content;
 using Rectangle = System.Drawing.Rectangle;
@@ -191,7 +192,8 @@ public class MainMenuScene
         Input();
         
         // Hintergrundbild über gesamtes Fenster strecken
-        if (_mainMenuBackgroundTexture.Width > _graphics.GraphicsDevice.Viewport.Width)
+        _stretchBackgroundBy = 1.0f;
+        if (_mainMenuBackgroundTexture.Width * _stretchBackgroundBy < _graphics.GraphicsDevice.Viewport.Width)
         {
             _stretchBackgroundBy = (float)_mainMenuBackgroundTexture.Width / _graphics.GraphicsDevice.Viewport.Width;
         }
@@ -204,6 +206,8 @@ public class MainMenuScene
             _stretchBackgroundBy = 1;
         }
     }
+
+
 
     private void Input()
     {
@@ -265,8 +269,17 @@ public class MainMenuScene
         {
             // Hintergrund
             _graphicsDevice.Clear(Color.Black);
-            spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero,
-                1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+
+// Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+            Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+            Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _mainMenuBackgroundTexture.Width, _mainMenuBackgroundTexture.Height);
+
+// Zeichne das Bild
+            spriteBatch.Draw(_mainMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+
+
+            
+            //spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             
             _newGameButton.Draw(spriteBatch);
             _loadGameButton.Draw(spriteBatch);

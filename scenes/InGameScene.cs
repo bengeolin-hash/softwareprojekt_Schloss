@@ -30,6 +30,7 @@ namespace Schloss
     
     public abstract class InGameScene : InputHandler
     {
+        
         public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
         
         protected Game1 _game;

@@ -137,25 +137,27 @@ public class GameOverScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _graphicsDevice.Clear(Color.Black);
-        
-        spriteBatch.Draw(_GameOverBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-        spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        
+                        
+        // BACKGROUND
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _GameOverBackgroundTexture.Width, _GameOverBackgroundTexture.Height);
+        // Zeichne das Bild
+        spriteBatch.Draw(_GameOverBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+
+        // BUTTONS
         _newGameButton.Draw(spriteBatch);
         _MainmenuButton.Draw(spriteBatch);
-        string gameover = "GAME OVER";
+        
+        // TILE
+        spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        string title = "GAME OVER";
         // Find the center of the string
-        Vector2 fontOrigin = _font.MeasureString(gameover) / 2;
+        Vector2 fontOrigin = _font.MeasureString(title) / 2;
         // Draw the string
-        spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
-        
-        /*_newGameButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Neues Spiel", _newGameButtonPosition, Color.Black);
-        
-        _MainmenuButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Zurück zum Hauptmenu", _MainmenuButtonPosition, Color.Black);
-        */
+        spriteBatch.DrawString(_font, title, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
+
     }
     
     

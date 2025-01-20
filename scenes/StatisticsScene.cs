@@ -304,9 +304,14 @@ public class StatisticsScene
     {
         _graphicsDevice.Clear(Color.Black);
 
-        // Hintergrundbild malen:
-        spriteBatch.Draw(_StatisticsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-        
+                
+        // BACKGROUND
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _StatisticsMenuBackgroundTexture.Width, _StatisticsMenuBackgroundTexture.Height);
+        // Zeichne das Bild
+        spriteBatch.Draw(_StatisticsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+
         // Hintergrund hinter dem Text malen:
         Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
