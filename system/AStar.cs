@@ -29,6 +29,8 @@ public class AStar
     public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Enemy enemy, Player player)
     {
         // inizialize grid
+        patchRect.Width /= 3;
+        patchRect.Height /= 3;
         _patchRect = patchRect;
         int leftOff = (patchRect.X - roomRect.X) / patchRect.Width;
         int topOff  = (patchRect.Y - roomRect.Y) / patchRect.Height;
