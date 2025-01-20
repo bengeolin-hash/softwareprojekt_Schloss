@@ -9,14 +9,9 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/AchievementsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/AchievementsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/ExplanationScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/ExplanationScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/GameOverScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/GameOverScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Weapon.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/MainMenuScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/MainMenuScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/PauseScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/PauseScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/StatisticsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/StatisticsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/Inventory.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,40 +19,17 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="autoShow" value="false" />
+    <option name="firstShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/AchievementsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/GameOverScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/GameOverScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/MainMenuScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/StatisticsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/StatisticsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/Inventory.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/Inventory.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/Inventory.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/Inventory.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/15/f0bd3dec/Vector2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
@@ -146,9 +118,6 @@
       <workItem from="1734420241801" duration="5053000" />
       <workItem from="1736322929612" duration="3465000" />
       <workItem from="1736868771028" duration="13763000" />
-      <workItem from="1736960769705" duration="5204000" />
-      <workItem from="1737023175719" duration="8253000" />
-      <workItem from="1737057539550" duration="908000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />
@@ -344,24 +313,5 @@
     <MESSAGE value="Die Schlüsselanzeige oben rechts wird jetzt ebenfalls richtig angezeigt&#10;&#10;#267" />
     <MESSAGE value="Items im Inventar werden jetzt richtig gespeichert und geladen&#10;&#10;#256" />
     <option name="LAST_COMMIT_MESSAGE" value="Items im Inventar werden jetzt richtig gespeichert und geladen&#10;&#10;#256" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/scenes/ExplanationScene.cs</url>
-          <line>49</line>
-          <properties documentPath="C:\Users\frank\OneDrive\Dokumente\academics\studium\uni\sopra01\scenes\ExplanationScene.cs" containingFunctionPresentation="Constructor 'ExplanationScene'">
-            <startOffsets>
-              <option value="1519" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1557" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

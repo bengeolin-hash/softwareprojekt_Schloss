@@ -105,6 +105,10 @@ namespace Schloss
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
+        // 
+        private Texture2D spriteSheet;
+        
+        
         // base is the input handler
         public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene) 
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
@@ -121,6 +125,8 @@ namespace Schloss
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
             font = Content.Load<SpriteFont>("font");
+            
+            spriteSheet = Content.Load<Texture2D>("allSprites");
             
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
@@ -489,18 +495,28 @@ namespace Schloss
             {
                 foreach (var item in _allItems)
                 {
-                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
+                    if (item.ItemType == ItemType.Weapon)
+                    {
+                        spriteBatch.Draw(spriteSheet,item.ItemPosition -_world.position, item.getWeaponRectangle(), Color.White);
+                    }
+                    else
+                    {
+                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
+                    }
                 }
             }
         }
         
         private void DrawInventory(SpriteBatch spriteBatch)
         {
+            Rectangle weaponRectangle = _inventory.CurrentWeapon.getWeaponRectangle();
+            
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
                 Vector2 currentWeaponPosition = _player.position;
                 _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
+                spriteBatch.Draw(spriteSheet,_player.position+_inventory.CurrentWeapon.position, weaponRectangle, _inventory.CurrentWeapon.krit ? Color.Red : Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(3.0f, 3.0f), SpriteEffects.None, 0f);
 
                 if (_player.goLeft)
                 {
@@ -678,8 +694,8 @@ namespace Schloss
             {
                 // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
                 itemOrigin = new Vector2(
-                    _inventory.CurrentWeapon.ItemTexture.Width / 2f,
-                    _inventory.CurrentWeapon.ItemTexture.Height / 2f
+                    _inventory.CurrentWeapon.getWeaponRectangle().Width / 2f,
+                    _inventory.CurrentWeapon.getWeaponRectangle().Height / 2f
                 );
             
                 // Berechnung des Zentrums des Slots
@@ -690,13 +706,13 @@ namespace Schloss
 
                 // Zeichnen der Waffe zentriert im Slot
                 spriteBatch.Draw(
-                    _inventory.CurrentWeapon.ItemTexture,
+                    spriteSheet,
                     slotCenter,            
-                    null,           
+                    _inventory.CurrentWeapon.getWeaponRectangle(),           
                     Color.White,                  
                     0f,                    
                     itemOrigin,                   
-                    new Vector2(1.5f, 1.5f), 
+                    new Vector2(2.5f, 2.5f), 
                     SpriteEffects.None,           
                     0f                   
                 );
@@ -718,7 +734,8 @@ namespace Schloss
                 , Color.Black);
             
         }
-        
+
+
         public void Save()
         {
             _savedData ??= new SavedData();

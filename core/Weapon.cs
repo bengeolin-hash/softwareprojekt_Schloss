@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Rectangle = System.Drawing.Rectangle;
 using Vector2 = System.Numerics.Vector2;
 using Microsoft.Xna.Framework.Input;
 
@@ -22,6 +23,8 @@ public class Weapon : Item
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
     private static float _cooldownTimer = 0f;
     private bool _goLeft;
+    
+    
 
     public enum AttackSpeed
     {
@@ -80,6 +83,34 @@ public class Weapon : Item
     {
         _goLeft = goLeft;
     }
+
+
+    public Microsoft.Xna.Framework.Rectangle getWeaponRectangle()
+    {
+        Microsoft.Xna.Framework.Rectangle weaponRectangle;
+            
+        switch (this.WeaponType)
+        {
+            case WeaponType.Axe:
+                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(288, 167, 16, 24);
+                break;
+            case WeaponType.Dagger:
+                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(290, 5, 8, 19);
+                break;
+            case WeaponType.Speer:
+                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(309, 159, 6, 32);
+                break;
+            case WeaponType.Sword:
+                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(291, 135, 10, 24);
+                break;
+            default:
+                weaponRectangle = new Microsoft.Xna.Framework.Rectangle(293, 156, 6, 30);
+                break;
+        }
+
+        return weaponRectangle;
+    }
+    
 
     public Texture2D GetWeaponTexture(ContentManager content)
     {
