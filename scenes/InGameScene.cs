@@ -50,6 +50,9 @@ namespace Schloss
         private Texture2D _itemBackgroundTexture;
         
         //
+        public bool levelFinished = false;
+        
+        //
         public bool EnemysAreAllDead;
         protected  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         protected List<Explosion> _activeExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
@@ -170,6 +173,7 @@ namespace Schloss
             if (_savedData != null)
             {
                 player.lifePoints = _savedData.PlayerHealth;
+                Globals.level = _savedData.Level;
             }
 
             // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
@@ -634,7 +638,7 @@ namespace Schloss
                 potionSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
-            // Zeichnen der Waffe zentriert im Slot
+            // Zeichnen des Trankes zentriert im Slot
             _inventory.CurrentPotion.Draw(spriteBatch, position: slotCenter.ToNumerics());
             
             // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
@@ -649,7 +653,7 @@ namespace Schloss
                 castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
-            // Zeichnen der Waffe zentriert im Slot
+            // Zeichnen des Zaubers zentriert im Slot
             spriteBatch.Draw(
                 _inventory.CurrentCast.ItemTexture,
                 slotCenter,              
@@ -702,10 +706,12 @@ namespace Schloss
 
         public void Save()
         {
+            Console.WriteLine($"Saved The Game at Level: {Globals.level}");
             _savedData ??= new SavedData();
             
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
+            _savedData.Level = Globals.level;
             
             // Inventar Zeug soll gespeichert werden
             _savedData.CurrentWeapon = _inventory.CurrentWeapon.WeaponType;
