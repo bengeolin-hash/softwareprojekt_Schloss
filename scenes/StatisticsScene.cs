@@ -307,7 +307,8 @@ public class StatisticsScene
                 
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle destinationRectangle =
+            ScenesClass.CalculateScreenRectangle((int)_StatisticsMenuBackgroundTexture.Width, (int)_StatisticsMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
         Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _StatisticsMenuBackgroundTexture.Width, _StatisticsMenuBackgroundTexture.Height);
         // Zeichne das Bild
         spriteBatch.Draw(_StatisticsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);

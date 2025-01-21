@@ -270,11 +270,12 @@ public class MainMenuScene
             // Hintergrund
             _graphicsDevice.Clear(Color.Black);
 
-// Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-            Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle =
+            ScenesClass.CalculateScreenRectangle((int)_mainMenuBackgroundTexture.Width, (int)_mainMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
             Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _mainMenuBackgroundTexture.Width, _mainMenuBackgroundTexture.Height);
 
-// Zeichne das Bild
+        // Zeichne das Bild
             spriteBatch.Draw(_mainMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
 
 
@@ -312,5 +313,6 @@ public class MainMenuScene
             spriteBatch.Draw(_buttonTextureButtonSpielBeenden,
                 new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y), null, Color.White,
                 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);*/
-        }
+        } 
+
     }

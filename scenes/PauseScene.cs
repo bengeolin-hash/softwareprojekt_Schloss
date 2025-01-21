@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework.Input;
 
 // importiert um 'List'-Klasse nutzen zu können
 using Microsoft.Xna.Framework.Content;
-using Schloss;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 // Creates a "Game Over" Menu that pops up when player lifepoints < 0.
@@ -195,7 +194,8 @@ public class PauseScene
                 
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle destinationRectangle =
+            ScenesClass.CalculateScreenRectangle((int)_PauseSceneBackgroundTexture.Width, (int)_PauseSceneBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
         Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _PauseSceneBackgroundTexture.Width, _PauseSceneBackgroundTexture.Height);
         // Zeichne das Bild
         spriteBatch.Draw(_PauseSceneBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
