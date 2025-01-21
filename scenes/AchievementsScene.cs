@@ -31,6 +31,8 @@ namespace Schloss;
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
+    private double _roomTime;
+    private int _currentLevel;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -124,9 +126,10 @@ public class AchievementsScene
     private SavedAchievementsData _achievementsData;
     private const string PATH = "savedAchievementsData.json";
 
-    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, SpriteBatch spriteBatch, GameTime gameTime)
+    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
     {
         _graphics = graphics;
+        _roomTime = countdownTime;
         _spriteBatch = spriteBatch;
         _gameTime = gameTime;
         
@@ -199,6 +202,26 @@ public class AchievementsScene
 
     }
 
+    public void SetCurrentLevel(int Level)
+    {
+        // Hier wird das aktuelle Level, in dem wir uns befinden, reingegeben.
+        // (Ich habe keine andere Lösung gefunden, als das hier reinzureichen.)
+        if (Level == 0)
+        {
+            _currentLevel = 1; // Aus einem unbekannten Grund steht dass Level bei 0, obwohl es mit 1 initialisiert wird.
+        } else {
+            _currentLevel = Level;
+        }
+    }
+
+    public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
+    {
+        if (_currentLevel == 0) _currentLevel = 1;
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {(_currentLevel * _roomTime / 2)}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
+        if ((_currentLevel * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+    }
+    
     public void SetLichtgeschwZeitWarAbgelaufen()
     {
         // Das Achievement 'Lichtgeschwindigkeit' kann jetzt nicht mehr erreicht werden:
