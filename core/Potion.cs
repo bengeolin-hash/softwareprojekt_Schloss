@@ -58,6 +58,9 @@ public class Potion : Item
 
         switch (this.PotionType)
         {
+            case PotionType.None:
+                potionRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, 0, 0);
+                break;
             default:
                 potionRectangle = new Microsoft.Xna.Framework.Rectangle(291, 339, 10, 11);
                 break;
