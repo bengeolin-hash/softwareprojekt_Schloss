@@ -13,7 +13,8 @@ namespace Schloss
 {
     public static class Globals
     {
-        public static int level = 1; 
+        public static int level = 1;
+        public static GameTime gameTime;
     }
     
     public class Game1 : Game
@@ -130,6 +131,7 @@ namespace Schloss
         {
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
+            Globals.gameTime = gameTime;
             
             // check if game is running
             if (!IsActive) return;

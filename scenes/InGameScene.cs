@@ -53,7 +53,7 @@ namespace Schloss
         public bool levelFinished = false;
         
         //
-        public bool EnemysAreAllDead;
+        public bool EnemysAreAllDead = false;
         protected  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         protected List<Explosion> _activeExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
         protected TileManager _tileManager;
@@ -289,7 +289,8 @@ namespace Schloss
 
             // Logic for attacking Trude specifically:
             var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
-            if (distanceToTrude <= _inventory.CurrentWeapon._range && !_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
+            if (distanceToTrude <= _inventory.CurrentWeapon._range && !_trude.CheckTrudeKO() &&
+                _trude.CheckIfTrudeIsInSameRoom())
             {
                 Console.WriteLine("Trude in Range of Weapon.");
                 // play correct sound
@@ -297,48 +298,81 @@ namespace Schloss
                 if (_trude.lifePoints > 0)
                 {
                     // krit?
-                    int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
-                    if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
+                    int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
+                    if (i > 8)
+                    {
+                        _inventory.CurrentWeapon.krit = true;
+                        _kritCount = 90;
+                    }
                     else _inventory.CurrentWeapon.krit = false;
+
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
                     // Statistik Schaden gemacht erhöhen:
                     // statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                 }
                 else
                 {
-                    _trude.lifePoints = 0;  // Trude auf K.O. setzen
+                    _trude.lifePoints = 0; // Trude auf K.O. setzen
                 }
             }
-            
-            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+
+            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+            bool allEmpty = _enemies.All(innerList => !innerList.Any());
+            if (allEmpty)
             {
-                // Logic for attacking the enemy
-                var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
-                if (distance <= _inventory.CurrentWeapon._range)
+                EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+            }
+
+            foreach (var enemyList in _enemies)
+            {
+                
+                
+                foreach (var enemy in new List<Enemy>(enemyList))
                 {
-                    // play correct sound
-                    _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
-                    if (enemy.lifePoints > 0)
+                    // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+                    foreach (var ghost in ghostsInList)
                     {
-                        // krit ???
-                        int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
-                        if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
-                        else _inventory.CurrentWeapon.krit = false;
-                        enemy.lifePoints -= _inventory.CurrentWeapon._damage;
-                        // Statistik Schaden gemacht erhöhen:
-                        _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
-                    }
-                    else
-                    {
-                        enemyList.Remove(enemy);
-                        _tileManager.Unregister(enemy);
-                        // Statistik Gegner getötet erhöhen:
-                        _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-                        if (_enemies.Count <= 0)
+                        float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
+                        if (distToGhost <= 30)
                         {
-                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
-                            // _chest.ChestOpened = true;
+                            enemy.lifePoints -= ghost.GetDamageValue();
+                            // Statistik Schaden gemacht erhöhen:
+                            _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                            if (enemy.lifePoints <= 0)
+                            {
+                                enemy.WillBeKilledNextUpdate = true;
+                            }
+                        }
+                    }
+                    
+                    // Logic for attacking the enemy
+                    var distanceToEnemy = MathUtils.GetDistance(enemy.position, _world.position + _player.position);
+                    if (distanceToEnemy <= _inventory.CurrentWeapon._range)
+                    {
+                        // play correct sound
+                        _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
+                        if (enemy.lifePoints > 0)
+                        {
+                            // krit ???
+                            int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
+                            if (i > 8)
+                            {
+                                _inventory.CurrentWeapon.krit = true;
+                                _kritCount = 90;
+                            }
+                            else _inventory.CurrentWeapon.krit = false;
+
+                            enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                            // Statistik Schaden gemacht erhöhen:
+                            _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage,
+                                StatisticsScene.StatisticType.DmgDone);
+                        }
+                        else
+                        {
+                            enemyList.Remove(enemy);
+                            _tileManager.Unregister(enemy);
+                            // Statistik Gegner getötet erhöhen:
+                            _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         }
                     }
                 }
