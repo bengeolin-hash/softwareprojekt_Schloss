@@ -160,7 +160,6 @@ public class Weapon : Item
         else if (!attacking && angle > 0f)
         {
             angle -= 0.10f;
-
         }
         else if (attacking && angle < 1.0f && _goLeft)
         {
@@ -170,7 +169,6 @@ public class Weapon : Item
         else if (!attacking && angle > 0f && _goLeft)
         {
             angle += 0.20f;
-
         }
         return stillAttacking;
     }

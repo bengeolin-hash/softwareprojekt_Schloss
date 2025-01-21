@@ -26,16 +26,15 @@ namespace Schloss
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
         private Pillar _pillar;
-
-
+        private static Random _random = new Random();
 
         private const int _scale = 5;
 
         // dimensions of floor
-        private int _top = 0;
-        private int _bot = 600; // will be adjusted in draw
-        private int _left = 0;
-        private int _right = 1000; // will be adjusted in draw
+        public static int _top = 0;
+        public static int _bot = 600; // will be adjusted in draw
+        public static int _left = 0;
+        public static int _right = 1000; // will be adjusted in draw
 
         // private TileManager _tileManager;
         ContentManager _content;
@@ -285,6 +284,13 @@ namespace Schloss
             _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory,
                 _statisticsScene); // position and loot of chest as arguments
             // add more if rooms differ in more
+        }
+
+        public static Vector2 GetRandomPosition()
+        {
+            int randomX = _random.Next(_left, _right);
+            int randomY = _random.Next(_top, _bot);
+            return new Vector2(randomX, randomY);
         }
 
         private static void OnTimedEvent(object source, ElapsedEventArgs e)
