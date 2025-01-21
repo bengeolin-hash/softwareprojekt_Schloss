@@ -7,7 +7,8 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
 using System.Linq; // Für .Avarage() und .Min() bei Listen
-using System.IO; // Fürs Speichern und Json
+using System.IO;
+using System.Runtime.CompilerServices; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
 
@@ -31,6 +32,8 @@ namespace Schloss;
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
+    private double _roomTime;
+    private int _currentLevel;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -124,9 +127,10 @@ public class AchievementsScene
     private SavedAchievementsData _achievementsData;
     private const string PATH = "savedAchievementsData.json";
 
-    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, SpriteBatch spriteBatch, GameTime gameTime)
+    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
     {
         _graphics = graphics;
+        _roomTime = countdownTime;
         _spriteBatch = spriteBatch;
         _gameTime = gameTime;
         
@@ -199,6 +203,13 @@ public class AchievementsScene
 
     }
 
+    public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
+    {
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
+        if ((Globals.level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+    }
+    
     public void SetLichtgeschwZeitWarAbgelaufen()
     {
         // Das Achievement 'Lichtgeschwindigkeit' kann jetzt nicht mehr erreicht werden:

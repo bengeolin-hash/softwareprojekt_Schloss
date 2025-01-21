@@ -86,7 +86,7 @@ namespace Schloss
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
-            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene, _spriteBatch, new GameTime());
+            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene, _countdownTime, _spriteBatch, new GameTime());
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
             _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, _achievementsScene, this);
             _controlsScene = new Controls(Content, _graphics, _activeScene);
