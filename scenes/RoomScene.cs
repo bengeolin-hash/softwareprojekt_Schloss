@@ -25,6 +25,7 @@ namespace Schloss
         private Game1 _game;
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
+        private Pillar _pillar;
 
 
 
@@ -63,7 +64,8 @@ namespace Schloss
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-
+            _pillar = new Pillar(content, new Vector2(200, 300), 200, 300);
+            
 
         }
 
@@ -99,6 +101,7 @@ namespace Schloss
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
+            _tileManager.Register(_pillar);
         }
 
         private void makeWall(TileManager tileManager, int left, int top, int width, int height)
@@ -164,10 +167,11 @@ namespace Schloss
                     _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                 }
             }
+            
 
         }
-
-
+        
+        
         public void UpdateAllEnemies(GameTime gameTime)
         {
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
@@ -414,6 +418,9 @@ namespace Schloss
             {
                 explosion.Draw(spriteBatch);
             }
+            
+            //Pillar
+            _pillar.Draw(spriteBatch);
 
         }
 
