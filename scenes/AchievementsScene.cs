@@ -7,7 +7,8 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
 using System.Linq; // Für .Avarage() und .Min() bei Listen
-using System.IO; // Fürs Speichern und Json
+using System.IO;
+using System.Runtime.CompilerServices; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
 
@@ -23,14 +24,16 @@ namespace Schloss;
     [eingebaut] (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
     [eingebaut] (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
     [         ] (6) Kampflustig                  Besiege alle Gegner auf einer Ebene.
-    [         ] (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
-    [         ] (8) Champion                     Sammle alle Achievements.
+    [eingebaut] (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
+    [eingebaut] (8) Champion                     Sammle alle Achievements.
 */
 
 
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
+    private double _roomTime;
+    private int _currentLevel;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -124,9 +127,10 @@ public class AchievementsScene
     private SavedAchievementsData _achievementsData;
     private const string PATH = "savedAchievementsData.json";
 
-    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, SpriteBatch spriteBatch, GameTime gameTime)
+    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
     {
         _graphics = graphics;
+        _roomTime = countdownTime;
         _spriteBatch = spriteBatch;
         _gameTime = gameTime;
         
@@ -199,6 +203,13 @@ public class AchievementsScene
 
     }
 
+    public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
+    {
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
+        if ((Globals.level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+    }
+    
     public void SetLichtgeschwZeitWarAbgelaufen()
     {
         // Das Achievement 'Lichtgeschwindigkeit' kann jetzt nicht mehr erreicht werden:
@@ -212,7 +223,7 @@ public class AchievementsScene
         // (Es ist Schaden erlitten worden.)
         _unantastbarDidGetDamage = true;
     }
-
+    
     public void RaiseRaetselGeloest(int amount)
     {
         // Erhöht die Anzahl der gelösten Rätsel:
@@ -231,6 +242,17 @@ public class AchievementsScene
         }
     }
 
+    public void CheckChampionDone()
+    {
+        // Hier prüfen wir, ob alle Achievements abgehakt sind und setzen dann auch das Achievement 'Champion' auf True:
+        foreach (var value in _boolAchievements)
+        {
+            if (value == false) return;
+        }
+        RaiseAchievement(true, AchievementsType.championDone);
+        _championDone = true;
+    }
+    
     public void StartInNewLevel()
     {
         // Lichtgeschwindigkeit wird hier erreicht, wenn bis zu diesem Punkt '_lichtgeschwZeitWarAbgelaufen' nicht true war:
@@ -299,6 +321,9 @@ public class AchievementsScene
             _achievementsToShowBannerList.Add($"{achievementsType}");
         }
 
+        // Prüfe, ob alle Achievements erledigt sind:
+        if(!_championDone) CheckChampionDone();
+        
         // Debuginfo - welche Achievements müssen noch angezeigt werden:
         Console.WriteLine($"Achievement hinzugefuegt: {achievementsType}");
         Console.Write("Achievements anzuzeigen: ");
@@ -350,6 +375,7 @@ public class AchievementsScene
         _achievementsData = new SavedAchievementsData();
         AchievementsToJsonSave();
         AchievementsToJsonLoad();
+        _championDone = false;
     }
     
     public void Draw(SpriteBatch spriteBatch)
