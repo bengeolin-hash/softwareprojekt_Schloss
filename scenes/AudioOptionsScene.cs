@@ -24,8 +24,8 @@ public class AudioOptionsScene
     SavedOptionsData _optionsData;
     private const string Path = "savedOptionsData.json";
     
-    public bool IsAllSoundMuted = false;
-    public bool IsMusicMuted = false;
+    public bool IsAllSoundMuted;
+    public bool IsMusicMuted;
     
     private readonly SliderView _volumeSlider;
     private readonly SliderView _musicSlider;
@@ -33,8 +33,6 @@ public class AudioOptionsScene
     private readonly ContentManager _content;
     private GraphicsDeviceManager _graphics;
     private readonly GraphicsDevice _graphicsDevice;
-
-    
     
     public AudioOptionsScene(GraphicsDeviceManager graphics, ContentManager content)
     {
@@ -78,6 +76,11 @@ public class AudioOptionsScene
         
         SoundEffect.MasterVolume = _optionsData.InGamevolume / 100;
         MediaPlayer.Volume = _optionsData.MusicVolume / 100;
+        
+        IsMusicMuted = _optionsData.MusicMuted;
+        IsAllSoundMuted = _optionsData.Muted;
+        _musicSlider.SliderValue = _optionsData.MusicVolume;
+        _volumeSlider.SliderValue = _optionsData.InGamevolume;
     }
     
     public void Update(MouseState mouseState, MouseState _prevMouseState)
