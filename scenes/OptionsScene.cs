@@ -163,11 +163,9 @@ public class OptionsScene
                 
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)optionsBackground.Width, (int)optionsBackground.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
         Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, optionsBackground.Width, optionsBackground.Height);
         // Zeichne das Bild
-        spriteBatch.Draw(optionsBackground, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+        spriteBatch.Draw(optionsBackground, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
         //spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         graphicsTabButton.Draw(spriteBatch);

@@ -372,12 +372,10 @@ public class AchievementsScene
         
         // Hintergrundbild malen:
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_achievementsMenuBackgroundTexture.Width, (int)_achievementsMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
-        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _achievementsMenuBackgroundTexture.Width, _achievementsMenuBackgroundTexture.Height);
+  Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _achievementsMenuBackgroundTexture.Width, _achievementsMenuBackgroundTexture.Height);
 
 // Zeichne das Bild
-        spriteBatch.Draw(_achievementsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.White);
+        spriteBatch.Draw(_achievementsMenuBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.White);
         //spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:

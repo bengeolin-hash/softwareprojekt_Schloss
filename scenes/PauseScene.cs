@@ -191,14 +191,12 @@ public class PauseScene
     public void Draw(SpriteBatch spriteBatch)
     
     {
-                
+        _graphicsDevice.Clear(Color.Black);
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_PauseSceneBackgroundTexture.Width, (int)_PauseSceneBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
-        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _PauseSceneBackgroundTexture.Width, _PauseSceneBackgroundTexture.Height);
+       Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _PauseSceneBackgroundTexture.Width, _PauseSceneBackgroundTexture.Height);
         // Zeichne das Bild
-        spriteBatch.Draw(_PauseSceneBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+        spriteBatch.Draw(_PauseSceneBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
         
         // BUTTONS
         _continueButton.Draw(spriteBatch);

@@ -34,32 +34,5 @@ public class ScenesClass
     {
         this.activeScene = activeScene;
     }
-    public static Microsoft.Xna.Framework.Rectangle CalculateScreenRectangle(int imageWidth, int imageHeight, int screenWidth, int screenHeight)
-    {
-
-
-        // Zielrechteck berechnen, um das Bild proportional zu skalieren
-        Microsoft.Xna.Framework.Rectangle destinationRectangle;
-        float imageAspectRatio = imageWidth / (float)imageHeight;
-        float screenAspectRatio = screenWidth / (float)screenHeight;
-
-        if (imageAspectRatio > screenAspectRatio)
-        {
-            // Bild ist breiter als 4:3 -> Breite anpassen, Höhe zentrieren
-            int width = screenWidth;
-            int height = (int)(screenWidth / imageAspectRatio);
-            int offsetY = (screenHeight - height) / 2;
-            destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, offsetY, width, height);
-        }
-        else
-        {
-            // Bild ist höher als 4:3 -> Höhe anpassen, Breite zentrieren
-            int height = screenHeight;
-            int width = (int)(screenHeight * imageAspectRatio);
-            int offsetX = (screenWidth - width) / 2;
-            destinationRectangle = new Microsoft.Xna.Framework.Rectangle(offsetX, 0, width, height);
-        }
-
-        return destinationRectangle;    
-    }
+    
 }

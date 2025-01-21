@@ -307,11 +307,9 @@ public class StatisticsScene
                 
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_StatisticsMenuBackgroundTexture.Width, (int)_StatisticsMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
         Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _StatisticsMenuBackgroundTexture.Width, _StatisticsMenuBackgroundTexture.Height);
         // Zeichne das Bild
-        spriteBatch.Draw(_StatisticsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+        spriteBatch.Draw(_StatisticsMenuBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
 
         // Hintergrund hinter dem Text malen:
         Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);

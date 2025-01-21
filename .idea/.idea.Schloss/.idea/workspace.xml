@@ -9,10 +9,17 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Waffen aus Truhen werden jetzt auch mit der Textur aus dem Spritesheet gezeichnet #292">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Potion.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Potion.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Weapon.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Button.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Button.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/AchievementsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/AchievementsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/GameOverScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/GameOverScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/GraphicOptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/GraphicOptionsScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/MainMenuScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/MainMenuScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/PauseScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/PauseScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/Scenes.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/Scenes.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/StatisticsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/StatisticsScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,7 +27,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="firstShow" value="false" />
+    <option name="autoShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />

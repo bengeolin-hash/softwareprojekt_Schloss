@@ -271,12 +271,10 @@ public class MainMenuScene
             _graphicsDevice.Clear(Color.Black);
 
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_mainMenuBackgroundTexture.Width, (int)_mainMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
             Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _mainMenuBackgroundTexture.Width, _mainMenuBackgroundTexture.Height);
 
         // Zeichne das Bild
-            spriteBatch.Draw(_mainMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+            spriteBatch.Draw(_mainMenuBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
 
 
             
