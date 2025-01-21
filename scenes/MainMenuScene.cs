@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Media;
 // importiert um 'List'-Klasse nutzen zu können
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text.Json;
 using Microsoft.Xna.Framework.Content;
 using Rectangle = System.Drawing.Rectangle;
@@ -18,6 +19,10 @@ namespace Schloss;
 public class MainMenuScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
+
+    public static bool Techdemo;
+    private readonly SpriteFont _font;
 
     // Diese Variablen geben nach außen, was gedrückt wurde
     public MainMenuChoice MainMenuChoice;
@@ -40,6 +45,7 @@ public class MainMenuScene
     private readonly Texture2D _buttonTextureButtonOptionen;
     private readonly Texture2D _buttonTextureButtonControls;
     private readonly Texture2D _buttonTextureButtonSpielBeenden;
+    private readonly Texture2D _buttonTextureButtonTechDemo;
     
     private readonly Button _newGameButton;
     private readonly Vector2 _newGameButtonPosition;   
@@ -55,6 +61,8 @@ public class MainMenuScene
     private readonly Vector2 _controlsButtonPosition;   
     private readonly Button _exitButton;
     private readonly Vector2 _exitButtonPosition;
+    private readonly Button _techDemoButton;
+    private readonly Vector2 _techDemoButtonPosition;
     
     // Hitboxes der Buttons für den Mausklick
     private Rectangle _buttonHitboxButtonNeuesSpiel;
@@ -64,6 +72,7 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonOptionen;
     private Rectangle _buttonHitboxButtonControls;
     private Rectangle _buttonHitboxButtonSpielBeenden;
+    private Rectangle _buttonHitboxButtonTechDemo;
     
     private float _stretchBackgroundBy;
     private readonly ContentManager _content;
@@ -71,7 +80,10 @@ public class MainMenuScene
     public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
+
         _content = content;
+        _font = content.Load<SpriteFont>("font");
 
         _buttonTextureButtonNeuesSpiel = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         _buttonTextureButtonSpielLaden = content.Load<Texture2D>("MainMenuButton_SpielLaden");
@@ -80,7 +92,7 @@ public class MainMenuScene
         _buttonTextureButtonOptionen = content.Load<Texture2D>("MainMenuButton_Optionen");
         _buttonTextureButtonControls = content.Load<Texture2D>("MainMenuButton_Controls");
         _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
-
+        _buttonTextureButtonTechDemo = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         
         _mainMenuBackgroundTexture = _content.Load<Texture2D>("MainMenu_Background");
 
@@ -114,6 +126,16 @@ public class MainMenuScene
         _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
+        
+        _buttonHitboxButtonTechDemo = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2 - 250,
+            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        
+        _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
+        _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
+            new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
+            {
+                Techdemo = !Techdemo;
+            });
         
         _newGameButtonPosition = new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y);
         _newGameButton = new Button("Neues Spiel", _buttonTextureButtonNeuesSpiel, _newGameButtonPosition,
@@ -170,7 +192,8 @@ public class MainMenuScene
         Input();
         
         // Hintergrundbild über gesamtes Fenster strecken
-        if (_mainMenuBackgroundTexture.Width > _graphics.GraphicsDevice.Viewport.Width)
+        _stretchBackgroundBy = 1.0f;
+        if (_mainMenuBackgroundTexture.Width * _stretchBackgroundBy < _graphics.GraphicsDevice.Viewport.Width)
         {
             _stretchBackgroundBy = (float)_mainMenuBackgroundTexture.Width / _graphics.GraphicsDevice.Viewport.Width;
         }
@@ -184,6 +207,8 @@ public class MainMenuScene
         }
     }
 
+
+
     private void Input()
     {
         MouseState mouse = Mouse.GetState();
@@ -196,6 +221,7 @@ public class MainMenuScene
         _optionsButton.Update(mouse, _prevMouseState);
         _controlsButton.Update(mouse, _prevMouseState);
         _exitButton.Update(mouse, _prevMouseState);
+        _techDemoButton.Update(mouse, _prevMouseState);
         
         // Die einzelnen Buttons schalten um, welchen Enum State von MainMenuChoice gewählt wurde
         if (Mouse.GetState().LeftButton == ButtonState.Pressed)
@@ -241,8 +267,20 @@ public class MainMenuScene
     
     public void Draw(SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero,
-                1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+            // Hintergrund
+            _graphicsDevice.Clear(Color.Black);
+
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle =
+            ScenesClass.CalculateScreenRectangle((int)_mainMenuBackgroundTexture.Width, (int)_mainMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
+            Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _mainMenuBackgroundTexture.Width, _mainMenuBackgroundTexture.Height);
+
+        // Zeichne das Bild
+            spriteBatch.Draw(_mainMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+
+
+            
+            //spriteBatch.Draw(_mainMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             
             _newGameButton.Draw(spriteBatch);
             _loadGameButton.Draw(spriteBatch);
@@ -251,6 +289,9 @@ public class MainMenuScene
             _optionsButton.Draw(spriteBatch);
             _controlsButton.Draw(spriteBatch);
             _exitButton.Draw(spriteBatch);
+            _techDemoButton.Draw(spriteBatch);
+            spriteBatch.DrawString(_font, $"TechDemo\n aktiviert: {Techdemo}", new Vector2(_buttonHitboxButtonTechDemo.X + 20, _buttonHitboxButtonTechDemo.Y + 15), Color.Black, 0f, Vector2.Zero,
+                1.5f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             /*spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,
                 new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y), null, Color.White, 0f,
                 Vector2.Zero, 1f, SpriteEffects.None, 0f);
@@ -272,10 +313,6 @@ public class MainMenuScene
             spriteBatch.Draw(_buttonTextureButtonSpielBeenden,
                 new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y), null, Color.White,
                 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);*/
-        }
-    }
+        } 
 
-public static class Content
-{
-}
-    
+    }

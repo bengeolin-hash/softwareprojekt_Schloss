@@ -9,6 +9,7 @@ namespace Schloss;
 public class Controls
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
     public MainMenuChoice MainMenuChoice;
     private ScenesClass _activeScene;
     public GameOverOptions SelectedGameOverOption;
@@ -38,6 +39,7 @@ public class Controls
     public Controls(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         _font = content.Load<SpriteFont>("font");
         _spaceBetweenTextLines = 10;
 
@@ -89,8 +91,15 @@ public class Controls
     public void Draw(SpriteBatch spriteBatch)
         {
             // Hintergrundbild malen:
-            spriteBatch.Draw(_ControlsBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-            
+            _graphicsDevice.Clear(Color.Black);
+                
+            // BACKGROUND
+            // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+            Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
+            Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _ControlsBackgroundTexture.Width, _ControlsBackgroundTexture.Height);
+            // Zeichne das Bild
+            spriteBatch.Draw(_ControlsBackgroundTexture, destinationRectangle, sourceRectangle, Color.White);
+
             // Hintergrund hinter dem Text malen:
             Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
             spriteBatch.Draw(_whitePixel, textBackground, Color.White);

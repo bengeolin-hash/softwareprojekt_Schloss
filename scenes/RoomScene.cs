@@ -23,8 +23,9 @@ namespace Schloss
         private Chest _chest;
         private Door _door;
         private Game1 _game;
-        private List<Item> _allItems; // In dieser Liste sind alle Items, die im Raum liegen.
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
+        private List<Pillar> _pillars; // Liste aller Säule im Raum.
+        private Pillar _pillar;
 
 
 
@@ -58,12 +59,12 @@ namespace Schloss
             _statisticsScene = statisticsScene;
             _achievementsScene = achievementsScene;
 
-            EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-
+            _pillar = new Pillar(content, new Vector2(200, 300), 200, 300);
+            
 
         }
 
@@ -99,6 +100,7 @@ namespace Schloss
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
+            _tileManager.Register(_pillar);
         }
 
         private void makeWall(TileManager tileManager, int left, int top, int width, int height)
@@ -114,36 +116,25 @@ namespace Schloss
             var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
             Rectangle bBox = _player.getWorldBBox(_world);
-            
-            // PLAYER
-            if (!_player.isAlive()) _game.GameOver(); 
-            
-            
-            // ENEMIES
-            // Update Enemies:
-            UpdateAllEnemies(gameTime);
-            // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
-            RemoveDeadEnemies();
-            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
-            if (!_allEnemyListsAreEnmty)
+
+            foreach (var enemyList in _enemies) foreach (var enemy in enemyList)
             {
-                foreach (var enemyList in _enemies)
-                {
-                    if (enemyList.Count > 0)
-                    {
-                        break; // Abbrechen, wenn eine Liste noch nicht leer ist.
-                    }
-                    _allEnemyListsAreEnmty = true;
-                    OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
-                }
+                Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
+                enemy.Update(Globals.gameTime, _world, _player, _tileManager, r);
+            }
+            
+            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
+            if (EnemysAreAllDead){
+                OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
             }
 
             // KEYBOARD
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
             HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
             HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
+            
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 5f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
                         
             // CHEST            
@@ -164,43 +155,18 @@ namespace Schloss
                     _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                 }
             }
+            
 
         }
-
-
-        public void UpdateAllEnemies(GameTime gameTime)
-        {
-            foreach (var enemyList in _enemies)
-            foreach (var enemy in enemyList)
-            {
-                enemy.Update(gameTime, _world, _tileManager);
-
-                // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
-                foreach (var ghost in ghostsInList)
-                {
-                    float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
-                    if (distToGhost <= 30)
-                    {
-                        enemy.lifePoints -= ghost.GetDamageValue();
-                        // Statistik Schaden gemacht erhöhen:
-                        _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
-                        if (enemy.lifePoints <= 0)
-                        {
-                            enemy.WillBeKilledNextUpdate = true;
-                        }
-                    }
-                }
-            }
-        }
+        
         
         public void OpenChestAndSpillItems()
         {
-            Console.WriteLine($"Enemy List ist wie lang? {_enemies.Count}");
             _chest.OpenChest();
             _allItems.AddRange(_chest._itemsToDrop);
             _chest._itemsToDrop.Clear();
         }
-           public void  PickUpItemsAroundChest()
+        public void  PickUpItemsAroundChest()
         {
             foreach (var item in _allItems.ToList())
             {
@@ -403,13 +369,6 @@ namespace Schloss
 
             // Draw Chest and all Items it dropped
             _chest.Draw(spriteBatch, _world.position);
-
-            // Zeichne alle Items, die im Raum liegen
-            foreach (var item in _allItems)
-            {
-                spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
-                    Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
-            }
             
 
             // call draw of inGameSCene, draws player, inventory, etc.
@@ -420,6 +379,9 @@ namespace Schloss
             {
                 explosion.Draw(spriteBatch);
             }
+            
+            //Pillar
+            _pillar.Draw(spriteBatch);
 
         }
 

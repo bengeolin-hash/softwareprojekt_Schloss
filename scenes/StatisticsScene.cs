@@ -68,6 +68,8 @@ INTEGER --------------------------
 public class StatisticsScene
 {
     private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
+
     
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
@@ -128,6 +130,8 @@ public class StatisticsScene
     public StatisticsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
+
         
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
@@ -298,9 +302,17 @@ public class StatisticsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        // Hintergrundbild malen:
-        spriteBatch.Draw(_StatisticsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-        
+        _graphicsDevice.Clear(Color.Black);
+
+                
+        // BACKGROUND
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle destinationRectangle =
+            ScenesClass.CalculateScreenRectangle((int)_StatisticsMenuBackgroundTexture.Width, (int)_StatisticsMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _StatisticsMenuBackgroundTexture.Width, _StatisticsMenuBackgroundTexture.Height);
+        // Zeichne das Bild
+        spriteBatch.Draw(_StatisticsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+
         // Hintergrund hinter dem Text malen:
         Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);

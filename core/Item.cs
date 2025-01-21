@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 // using Vector2 = System.Numerics.Vector2; // DAS HIER BRAUCHEN WIR NICHT! Sollten Microsoft.Xna.Framework nutzen
 
@@ -10,15 +11,14 @@ public class Item
     public Texture2D ItemTexture;
     public Vector2 ItemPosition;
     public bool PickedUp = false;
+    protected Texture2D spriteSheet;
 
-    public Item(Vector2 itemPosition, ItemType itemType)
+
+    public Item(Vector2 itemPosition, ItemType itemType, ContentManager content)
     {
         ItemPosition = itemPosition;
         ItemType = itemType;
-    }
-
-    public void Draw()
-    {
         
+        spriteSheet = content.Load<Texture2D>("allSprites");
     }
 }

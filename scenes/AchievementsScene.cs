@@ -7,7 +7,8 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
 using System.Linq; // Für .Avarage() und .Min() bei Listen
-using System.IO; // Fürs Speichern und Json
+using System.IO;
+using System.Runtime.CompilerServices; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
 
@@ -17,37 +18,34 @@ namespace Schloss;
 /*
     Achievements aus GDD:
     
-    (1) Lichtgeschwindigkeit         Schließe eine Ebene ab, bevor der Timer abgelaufen ist.
-    (2) Unantastbar                  Sammle alle Schlüssel auf einer Ebene, ohne von einem Gegner getroffen zu werden.
-    (3) Raetselmeister I             Löse 5 Mini-Rätsel erfolgreich.
-    (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
-    (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
-    (6) Kampflustig                  Besiege alle Gegner auf einer Ebene.
-    (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
-    (8) Champion                     Sammle alle Achievements.
-
-    Variablen benötigt / müssen gespeichert werden:
-    private bool _lichtgeschwDone; // Ob bereits eine Ebene abgeschlossen wurde, ohne einmal zu wenig Zeit gehabt zu haben.
-    private bool _unantastbarDidGetDamage; // Wird auf false gesetzt, sobald einmal Schaden erlitten wurde.
-    private bool _unantastbarDone; // Wenn eine neue Ebene betreten wird, während '_unantastbarDidGetDamage' = false ist. 
-    private int _raetselCounter; // Wie viele Rätsel insgesamt schon gelöst wurden.
-    private bool _raetselIDone; // Wenn >=5 Rätsel gelöst.
-    private bool _raetselIIDone; // Wenn >=10 Rätsel gelöst.
-    private bool _raetselIIIDone; // Wenn >=15 Rätsel gelöst.
-    private bool _kampflustigTrudeKilledOneEnemy; // Wenn Trude während einer Ebene mindestens einen Gegener erledigt hat.
-    private bool _kampflustigDone; // Wenn beim Wechel in die nächste Ebene '_kampflustigTrudeKilledOneEnemy' immer noch FALSE ist.
-    private float _timeOfAllRoomsCombined; // Anzahl Türen * Zeit pro Tür
-    private bool _geschwindigkeitIstAllesDone; // Wenn eine Ebene in der Hälfte von '_timeOfAllRoomsCombined' erledigt wurde, beim Verlassen der Ebene.
-    private bool _championDone; // Wenn alle anderen Achievements auf TRUE sind.
- */
+    [eingebaut] (1) Lichtgeschwindigkeit         Schließe eine Ebene ab, bevor der Timer abgelaufen ist.
+    [eingebaut] (2) Unantastbar                  Sammle alle Schlüssel auf einer Ebene, ohne von einem Gegner getroffen zu werden.
+    [eingebaut] (3) Raetselmeister I             Löse 5 Mini-Rätsel erfolgreich.
+    [eingebaut] (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
+    [eingebaut] (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
+    [         ] (6) Kampflustig                  Besiege alle Gegner auf einer Ebene.
+    [eingebaut] (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
+    [eingebaut] (8) Champion                     Sammle alle Achievements.
+*/
 
 
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
+    private double _roomTime;
+    private int _currentLevel;
+    private SpriteBatch _spriteBatch;
+    
+    // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
+    private GameTime _gameTime;
+    private Vector2 _achievementBannerPosition;
+    private Texture2D _achievementBannerTexture;
+    private double _achievementBannerDuration = 3.0f;
+    private double _achievementBannerRunTime = 0.0f;
+    private List<string> _achievementsToShowBannerList;
     
     // Background Variablen:
-    private Texture2D _AchievementsMenuBackgroundTexture;
+    private Texture2D _achievementsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
     
     // Reset-Button erstellen:
@@ -61,16 +59,25 @@ public class AchievementsScene
 
     // Achievements Variablen:
     private bool _lichtgeschwDone; // Ob bereits eine Ebene abgeschlossen wurde, ohne einmal zu wenig Zeit gehabt zu haben.
+    private bool _lichtgeschwZeitWarAbgelaufen; // True, wenn bereits einmal die Zeit abgelaufen ist - dann kann '_LichtgeschwDone' nicht mehr ausgelöst werden.
+
     private bool _unantastbarDidGetDamage; // Wird auf false gesetzt, sobald einmal Schaden erlitten wurde.
     private bool _unantastbarDone; // Wenn eine neue Ebene betreten wird, während '_unantastbarDidGetDamage' = false ist. 
+    
     private int _raetselCounter; // Wie viele Rätsel insgesamt schon gelöst wurden.
-    private bool _raetselIDone; // Wenn >=5 Rätsel gelöst.
-    private bool _raetselIIDone; // Wenn >=10 Rätsel gelöst.
-    private bool _raetselIIIDone; // Wenn >=15 Rätsel gelöst.
+    private int _raetselThreshholdI = 5;
+    private int _raetselThreshholdII = 10;
+    private int _raetselThreshholdIII = 15;
+    private bool _raetselIDone; // Wenn >=ThreshholdI Rätsel gelöst.
+    private bool _raetselIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
+    private bool _raetselIIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
+    
     private bool _kampflustigTrudeKilledOneEnemy; // Wenn Trude während einer Ebene mindestens einen Gegener erledigt hat.
     private bool _kampflustigDone; // Wenn beim Wechel in die nächste Ebene '_kampflustigTrudeKilledOneEnemy' immer noch FALSE ist.
+    
     private float _timeOfAllRoomsCombined; // Anzahl Türen * Zeit pro Tür
     private bool _geschwindigkeitIstAllesDone; // Wenn eine Ebene in der Hälfte von '_timeOfAllRoomsCombined' erledigt wurde, beim Verlassen der Ebene.
+    
     private bool _championDone; // Wenn alle anderen Achievements auf TRUE sind.
 
     // Achievement-bool-Variablen Liste:
@@ -119,10 +126,13 @@ public class AchievementsScene
     // Variablen für das Speichern und Laden:
     private SavedAchievementsData _achievementsData;
     private const string PATH = "savedAchievementsData.json";
-    
-    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+
+    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
     {
         _graphics = graphics;
+        _roomTime = countdownTime;
+        _spriteBatch = spriteBatch;
+        _gameTime = gameTime;
         
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
@@ -132,13 +142,13 @@ public class AchievementsScene
         _boolAchievements = new List<bool> {false, false, false, false, false, false, false, false};
         
         // Hintergrundbild über gesamtes Fenster strecken
-        _AchievementsMenuBackgroundTexture = content.Load<Texture2D>("AchievementsMenu_Background");
-        if (_AchievementsMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        _achievementsMenuBackgroundTexture = content.Load<Texture2D>("AchievementsMenu_Background");
+        if (_achievementsMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = (float)_AchievementsMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_AchievementsMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+            _stretchBackgroundBy = (float)_achievementsMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
+        } else if (_achievementsMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_AchievementsMenuBackgroundTexture.Width;
+            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_achievementsMenuBackgroundTexture.Width;
         }
         else
         {
@@ -151,6 +161,11 @@ public class AchievementsScene
         
         // Daten aus der Json-Datei laden, die die Achievements gespeichert hat:
         _achievementsData = AchievementsToJsonLoad();
+        
+        // Achievement-Banner anlegen:
+        _achievementBannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _achievementBannerPosition = new Vector2(50, 50);
+        _achievementsToShowBannerList = new List<string>();
         
         // Reset Button anlegen:
         _resetButtonTexture = content.Load<Texture2D>("ResetAchievements");
@@ -187,48 +202,136 @@ public class AchievementsScene
         }
 
     }
+
+    public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
+    {
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
+        if ((Globals.level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+    }
+    
+    public void SetLichtgeschwZeitWarAbgelaufen()
+    {
+        // Das Achievement 'Lichtgeschwindigkeit' kann jetzt nicht mehr erreicht werden:
+        // (Die Zeit in eine, Raum ist einmal abgelaufen.)
+        _lichtgeschwZeitWarAbgelaufen = true;
+    }
+
+    public void SetUnantastbarDidGetDamage()
+    {
+        // Das Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+        // (Es ist Schaden erlitten worden.)
+        _unantastbarDidGetDamage = true;
+    }
+    
+    public void RaiseRaetselGeloest(int amount)
+    {
+        // Erhöht die Anzahl der gelösten Rätsel:
+        _raetselCounter += amount;
+        
+        // Rätselachievements checken und ggf. auslösen:
+        if (_raetselCounter >= _raetselThreshholdI)
+        {
+            RaiseAchievement(true, AchievementsType.raetselIDone);
+        } else if (_raetselCounter >= _raetselThreshholdII)
+        {
+            RaiseAchievement(true, AchievementsType.raetselIIDone);
+        } else if (_raetselCounter >= _raetselThreshholdIII)
+        {
+            RaiseAchievement(true, AchievementsType.raetselIIIDone);
+        }
+    }
+
+    public void CheckChampionDone()
+    {
+        // Hier prüfen wir, ob alle Achievements abgehakt sind und setzen dann auch das Achievement 'Champion' auf True:
+        foreach (var value in _boolAchievements)
+        {
+            if (value == false) return;
+        }
+        RaiseAchievement(true, AchievementsType.championDone);
+        _championDone = true;
+    }
+    
+    public void StartInNewLevel()
+    {
+        // Lichtgeschwindigkeit wird hier erreicht, wenn bis zu diesem Punkt '_lichtgeschwZeitWarAbgelaufen' nicht true war:
+        if (!_lichtgeschwZeitWarAbgelaufen)
+        {
+            RaiseAchievement(true, AchievementsType.lichtgeschwDone);
+        }
+        
+        // Unantastbar wird hier erreicht, wenn bis zu diesem Punkt '_unantastbarDidGetDamage' nicht true war:
+        if (!_unantastbarDidGetDamage)
+        {
+            RaiseAchievement(true, AchievementsType.unantastbarDone);
+        }
+        
+        // Hier setzen wir alle bools und Zähler wieder zurück, die pro Level laufen:
+        // (Diese Funktion sollte aufgerufen werden, wenn wir in ein neues Level starten.)
+        _lichtgeschwZeitWarAbgelaufen = false;
+        _unantastbarDidGetDamage = false;
+    }
     
     public void RaiseAchievement(bool state, AchievementsType achievementsType)
     {
-        // _boolAchievements = [_dmgDone, _dmgTaken, _avarageLevelTime, _fastestLevelTime]
-
-        // Hier für float.
-        // Den entsprechenden Wert erhöhen:
         switch (achievementsType)
         {
             case AchievementsType.lichtgeschwDone:
-                _boolAchievements[0] = true;
+                _boolAchievements[0] = state;
                 _achievementsData.Lichtgeschwindigkeit = _boolAchievements[0];
                 break;
             case AchievementsType.unantastbarDone:
-                _boolAchievements[1] = true;
+                _boolAchievements[1] = state;
                 _achievementsData.Unantastbar = _boolAchievements[1];
                 break;
             case AchievementsType.raetselIDone:
-                _boolAchievements[2] = true;
+                _boolAchievements[2] = state;
                 _achievementsData.RaeselmeisterI = _boolAchievements[2];
                 break;
             case AchievementsType.raetselIIDone:
-                _boolAchievements[3] = true;
+                _boolAchievements[3] = state;
                 _achievementsData.RaeselmeisterII = _boolAchievements[3];
                 break;
             case AchievementsType.raetselIIIDone:
-                _boolAchievements[4] = true;
+                _boolAchievements[4] = state;
                 _achievementsData.RaeselmeisterIII = _boolAchievements[4];
                 break;
             case AchievementsType.kampflustigDone:
-                _boolAchievements[5] = true;
+                _boolAchievements[5] = state;
                 _achievementsData.Kampflustig = _boolAchievements[5];
                 break;
             case AchievementsType.geschwindigkeitIstAllesDone:
-                _boolAchievements[6] = true;
+                _boolAchievements[6] = state;
                 _achievementsData.GescheindigkeitIstAlles = _boolAchievements[6];
                 break;
             case AchievementsType.championDone:
-                _boolAchievements[7] = true;
+                _boolAchievements[7] = state;
                 _achievementsData.Champion = _boolAchievements[7];
                 break;
         }
+
+        // Neuer Eintrag in Liste mit erreichten Achievements:
+        if (_achievementsToShowBannerList.Contains($"{achievementsType}"))
+        {
+            // skip
+        }
+        else
+        {
+            _achievementsToShowBannerList.Add($"{achievementsType}");
+        }
+
+        // Prüfe, ob alle Achievements erledigt sind:
+        if(!_championDone) CheckChampionDone();
+        
+        // Debuginfo - welche Achievements müssen noch angezeigt werden:
+        Console.WriteLine($"Achievement hinzugefuegt: {achievementsType}");
+        Console.Write("Achievements anzuzeigen: ");
+        foreach (var str in _achievementsToShowBannerList)
+        {
+            Console.Write($"{str} ");
+        }
+        Console.WriteLine("-");
         
         // Aktuelle Achievements speichern:
         AchievementsToJsonSave();
@@ -272,24 +375,58 @@ public class AchievementsScene
         _achievementsData = new SavedAchievementsData();
         AchievementsToJsonSave();
         AchievementsToJsonLoad();
+        _championDone = false;
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        /*
+        if (_achievementBannerRunTime <= _achievementBannerDuration)
+        {
+            // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
+            spriteBatch.Draw(_achievementBannerTexture, _achievementBannerPosition, null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, ($"Achievement erledigt"), new Vector2((int)_achievementBannerPosition.X + _paddingInside, (int)_achievementBannerPosition.Y + _paddingInside), Color.Black);
+            _achievementBannerRunTime += _gameTime.ElapsedGameTime.TotalSeconds;
+        }
+        else
+        {
+            _achievementBannerRunTime = 0.0f;
+        }
+        */
+        
         // Hintergrundbild malen:
-        spriteBatch.Draw(_AchievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:
         Rectangle textBackground = new Rectangle((int)_positionOfAchievementsDrawBox.X, (int)_positionOfAchievementsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
-        // Werte aus der Float-Liste alle malen:
+        // Werte aus der Achievement-Liste alle malen:
         string textToWrite = "";
         int index = 0;
         int linesPrintedCounter = 0;
         foreach (var value in _boolAchievements)
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            var LineText = ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}");
+            var FontHeight = (int)(_font.MeasureString("A")).Y;
+            var FontWidth = (int)(_font.MeasureString(LineText)).X;
+            // Wenn Achievement erreicht: Grüner Text.
+            if (value)
+            {
+                Vector2 PositionOfLine = new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside,
+                    (int)_positionOfAchievementsDrawBox.Y + _paddingInside +
+                    linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 25, 0);
+                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green);
+                // Kleines Kästchen in grün dazu malen:
+                Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y,
+                    FontHeight, FontHeight);
+                spriteBatch.Draw(_whitePixel, Checkbox, Color.Green);
+            }
+            else // Sonst schwarzer Text.
+            {
+                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            }
             index += 1;
             linesPrintedCounter += 1;
         }

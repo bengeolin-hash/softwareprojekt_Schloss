@@ -105,17 +105,7 @@ public class Inventory
             countOfCurrentKeys = 0;
         }
         
-        
-
-        
         // TODO: The Anzahl der Schlüssel aus dem Speicher laden
-    }
-
-    public void Update()
-    {
-        // TODO: Switch current Weapon
-        // TODO: Pick up Weapon
-        // TODO: Remove Weapon from inventory
     }
 
     public void SwitchWeapon(int slot)

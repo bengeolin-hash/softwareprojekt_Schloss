@@ -15,14 +15,15 @@ namespace Schloss
         private Texture2D _backgroundTexture;
         private StatisticsScene _statisticsScene;
         private AchievementsScene _achievementsScene;
-        private List<Door> _doorList;
+        public List<Door> _doorList;
         private Gate _gate;
-        private int _level;
         private ContentManager _content;
         private Inventory _inventory;
         private int _enterLevel;
         private TileManager _tileManager;
         private Game1 _game;
+
+
 
         // just for demonstration purposes
         private Color[] _floorColors;
@@ -32,7 +33,6 @@ namespace Schloss
         {
             _statisticsScene = statisticsScene;
             _achievementsScene = achievementsScene;
-            _level = 1;     // game difficulty for enemy, chest, trude, num doors, graphics
             _content = content;
             _inventory = inventory;
             _game = game;
@@ -71,7 +71,7 @@ namespace Schloss
         private void CreateDoors()
         {
             _doorList = new List<Door>();
-            int x_offset = 750 / _level / 2;
+            int x_offset = 750 / Globals.level / 2;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -98,13 +98,13 @@ namespace Schloss
             chestPos[2] = new Vector2(850, 80);
             chestPos[3] = new Vector2(50, 500);
 
-            for (int i = 0; i < _level; i++)
+            for (int i = 0; i < Globals.level; i++)
             {
-                Door door = new Door(_content, new Vector2(750 / _level * i + x_offset, -200));
+                Door door = new Door(_content, new Vector2(750 / Globals.level * i + x_offset, -200));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                door.level = _level;
+                door.level = Globals.level;
                 _doorList.Add(door);
             }
         }
@@ -164,16 +164,23 @@ namespace Schloss
             if (isColliding && _doorList.Count <= _inventory.countOfCurrentKeys)
             {
                 _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
-                _level++;
+                
                 _inventory.countOfCurrentKeys = 0;
                 _enterLevel = 120;
                 CreateDoors();
                 
+                // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
+                _achievementsScene.StartInNewLevel();
+                // Check 'Geschwindigkeit ist alles' Achievement:
+                _achievementsScene.CheckGeschwindigkeitAfterLevelDone(base.secondsPerLevel);
                 // Statistik erhöhen Level durchgespielt:
                 _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:
                 _statisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
                 base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
+                
+                levelFinished = true;
+                Save();
             }
             
         }
@@ -225,7 +232,7 @@ namespace Schloss
                 for (int y = 0; y < _graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
                 {
                     spriteBatch.Draw(_backgroundTexture, new Vector2(x - _world.position.X, y - _world.position.Y),
-                        _floorColors[_level % 4]);
+                        _floorColors[Globals.level % 4]);
                 }
             }
         }

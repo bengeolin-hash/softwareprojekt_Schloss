@@ -32,6 +32,7 @@ public class Trude : CollidingObject
     private GraphicsDeviceManager _graphics;
     private Player _player;
     private StatisticsScene _statisticsScene;
+    private AchievementsScene _achievementsScene;
     private ContentManager _content;
 
     // Variablen für Trudes generelles Handling:
@@ -124,12 +125,13 @@ public class Trude : CollidingObject
     protected int frameColumns;
     protected int frameRows;
     
-    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, Player player, StatisticsScene statisticsScene)
+    public Trude(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, Player player, StatisticsScene statisticsScene, AchievementsScene achievementsScene)
     {
         _content = content;
         _graphics = graphics;
         _player = player;
         _statisticsScene = statisticsScene;
+        _achievementsScene = achievementsScene;
         
         this.frameColumns = frameColumns;
         this.frameRows = frameRows;
@@ -413,6 +415,8 @@ public class Trude : CollidingObject
                         _distanceToPlayer = dire.Length();
                         // Schaden an Player anrichten, wenn Player zu nah
                         if (_distanceToPlayer < _attackRadiusMax) _player.lifePoints -= _attackDamage;
+                        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+                        _achievementsScene.SetUnantastbarDidGetDamage();
                         // Statistics Schaden erlitten erhöhen:
                         _statisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
                         _attackRadiusCurrent = 1;
@@ -586,6 +590,8 @@ public class Trude : CollidingObject
                         projectile.IsActive = false;
                         // Statistics Schaden erlitten erhöhen:
                         _statisticsScene.RaiseStatistic(_projectileDamage, StatisticsScene.StatisticType.DmgTaken);
+                        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+                        _achievementsScene.SetUnantastbarDidGetDamage();
                     }
                 }
             }

@@ -24,15 +24,17 @@ public class AudioOptionsScene
     SavedOptionsData _optionsData;
     private const string Path = "savedOptionsData.json";
     
-    public bool IsAllSoundMuted = false;
-    public bool IsMusicMuted = false;
+    public bool IsAllSoundMuted;
+    public bool IsMusicMuted;
     
     private readonly SliderView _volumeSlider;
     private readonly SliderView _musicSlider;
     
     private readonly ContentManager _content;
+    private GraphicsDeviceManager _graphics;
+    private readonly GraphicsDevice _graphicsDevice;
     
-    public AudioOptionsScene(GraphicsDeviceManager _graphics, ContentManager content)
+    public AudioOptionsScene(GraphicsDeviceManager graphics, ContentManager content)
     {
         _font = content.Load<SpriteFont>("font");
         _audioTexture = content.Load<Texture2D>("audioBanner");
@@ -40,6 +42,9 @@ public class AudioOptionsScene
         LoadOptions();
         
         _content = content;
+        _graphics = graphics;
+        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
+
         
         // Spiel Stummschalten
         _muteSoundButtonPosition = new Vector2(70, 185);
@@ -71,6 +76,11 @@ public class AudioOptionsScene
         
         SoundEffect.MasterVolume = _optionsData.InGamevolume / 100;
         MediaPlayer.Volume = _optionsData.MusicVolume / 100;
+        
+        IsMusicMuted = _optionsData.MusicMuted;
+        IsAllSoundMuted = _optionsData.Muted;
+        _musicSlider.SliderValue = _optionsData.MusicVolume;
+        _volumeSlider.SliderValue = _optionsData.InGamevolume;
     }
     
     public void Update(MouseState mouseState, MouseState _prevMouseState)
@@ -99,7 +109,10 @@ public class AudioOptionsScene
     }
 
     public void Draw(SpriteBatch spriteBatch)
+    
     {
+        _graphicsDevice.Clear(Color.Black);
+
         _muteSoundButton.Draw(spriteBatch);
         //spriteBatch.Draw(_audioTexture, new Vector2(70, 185), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.DrawString(_font, $"Sounds\nstummschalten: {IsAllSoundMuted}", new Vector2(110, 210), Color.Black);

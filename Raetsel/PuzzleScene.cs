@@ -13,7 +13,8 @@ public class PuzzleScene
 {
     private readonly GraphicsDeviceManager _graphics;
     private readonly ContentManager _content;
-    private readonly StatisticsScene _statistics;
+    private readonly StatisticsScene _statisticsScene;
+    private readonly AchievementsScene _achievementsScene;
     private readonly Game1 _game;
     private readonly ScenesClass _activeScene = null;
     
@@ -50,11 +51,12 @@ public class PuzzleScene
     private const float _maxTime = 45f;
     private readonly SpriteFont _font;
     
-    public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, StatisticsScene statistics, Game1 game)
+    public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, StatisticsScene statistics, AchievementsScene achievementsScene, Game1 game)
     {
         _content = content;
         _graphics = graphics;
-        _statistics = statistics;
+        _statisticsScene = statistics;
+        _achievementsScene = achievementsScene;
         _game = game;
         _activeScene = activeScene;
         
@@ -64,7 +66,7 @@ public class PuzzleScene
         _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
         _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
-        _glowTexture.SetData(new[] { Color.Yellow });       // Create a yellow glow around the selected tiles.
+        _glowTexture.SetData(new[] { Color.BlueViolet });       // Create a yellow glow around the selected tiles.
         
         // Timer
         _timeRemaining = _maxTime;
@@ -273,8 +275,10 @@ public class PuzzleScene
         if (Check())
         {
             PuzzleIsSolved = true;
-            // update statistics
-            _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.RaetselDone);
+            // Statistiken erhöhen:
+            _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.RaetselDone);
+            // Achievements erhöhen:
+            _achievementsScene.RaiseRaetselGeloest(1);
             Console.Write("You have finished the puzzle successfully");
         }
     }

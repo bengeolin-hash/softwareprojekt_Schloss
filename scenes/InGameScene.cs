@@ -30,6 +30,7 @@ namespace Schloss
     
     public abstract class InGameScene : InputHandler
     {
+        
         public double secondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
         
         protected Game1 _game;
@@ -49,7 +50,10 @@ namespace Schloss
         private Texture2D _itemBackgroundTexture;
         
         //
-        public bool EnemysAreAllDead;
+        public bool levelFinished = false;
+        
+        //
+        public bool EnemysAreAllDead = false;
         protected  List<List<Enemy>> _enemies; // list of lists of all enemy objects
         protected List<Explosion> _activeExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
         protected TileManager _tileManager;
@@ -61,7 +65,7 @@ namespace Schloss
         private int _dash = 0;
         private int _lmx, _lmy; // last move x/y
         protected StatisticsScene _statistics;
-
+        public bool Techdemo;
 
 
         // Wall-Textures
@@ -80,6 +84,7 @@ namespace Schloss
         protected SavedData _savedData;
         private StatisticsScene _statisticsScene;
         private AchievementsScene _achievementsScene;
+        private MainMenuScene _mainmenuScene;
 
         public ContentManager Content;
 
@@ -90,7 +95,7 @@ namespace Schloss
         protected World _world;
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
-        protected List<Weapon> _allItems;
+        protected List<Item> _allItems;
         private int _minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
@@ -103,6 +108,9 @@ namespace Schloss
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
+        // 
+        
+        
         // base is the input handler
         public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene) 
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
@@ -119,6 +127,7 @@ namespace Schloss
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
             font = Content.Load<SpriteFont>("font");
+            
             
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
@@ -164,6 +173,7 @@ namespace Schloss
             if (_savedData != null)
             {
                 player.lifePoints = _savedData.PlayerHealth;
+                Globals.level = _savedData.Level;
             }
 
             // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
@@ -181,7 +191,7 @@ namespace Schloss
             _soundManager = soundManager;
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
-
+            
             // PLAYER
             if (_dash > 0)
             {
@@ -198,7 +208,7 @@ namespace Schloss
                 if (keyboardState.IsKeyDown(Keys.D)) _player.moveIfPossible(_lmx=3, _lmy=0, _world, _tileManager);
                 if (_dash < 0) _dash++; // cooldown
             }
-
+            
             // TRUDE
             _trude.Update(gameTime, _world);
             
@@ -216,14 +226,11 @@ namespace Schloss
             HandleKeyInput(keyboardState, Keys.O, _trude.ToggleIfTrudeIsWherePlayerIs);//Toggle?
             HandleKeyInput(keyboardState, Keys.Z, _trude.Revive);
             HandleKeyInput(keyboardState, Keys.T, () => { _trude.lifePoints -= 75; });
-            HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; });
+            HandleKeyInput(keyboardState, Keys.L, () => { _player.lifePoints -= 30; _achievementsScene.SetUnantastbarDidGetDamage();});
             HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
             HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
             HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
             HandleKeyInput(keyboardState, Keys.M, () => Save());                       // Spiel speichern
-            HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
-            HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
-            HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
             HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
@@ -232,7 +239,7 @@ namespace Schloss
 
             // MOUSE
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 0.3f, gameTime);
+            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 5f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) _inventory.CurrentWeapon.krit = false;
@@ -247,8 +254,18 @@ namespace Schloss
                     {
                         _player.lifePoints -= enemy._damage; // Damage the player
                         enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
+                        
+                        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+                        _achievementsScene.SetUnantastbarDidGetDamage();
                     }
                 }
+            }
+            
+            if (MainMenuScene.Techdemo)
+            {
+                HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
+                HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
+                HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
             }
         }
 
@@ -264,7 +281,7 @@ namespace Schloss
             }
         }
 
-        protected void Attacking()
+        public void Attacking()
         {
             _player.attacking = true;
 
@@ -272,7 +289,8 @@ namespace Schloss
 
             // Logic for attacking Trude specifically:
             var distanceToTrude = MathUtils.GetDistance(_trude.GetPosition(), _world.position + _player.position);
-            if (distanceToTrude <= _inventory.CurrentWeapon._range && !_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
+            if (distanceToTrude <= _inventory.CurrentWeapon._range && !_trude.CheckTrudeKO() &&
+                _trude.CheckIfTrudeIsInSameRoom())
             {
                 Console.WriteLine("Trude in Range of Weapon.");
                 // play correct sound
@@ -280,48 +298,81 @@ namespace Schloss
                 if (_trude.lifePoints > 0)
                 {
                     // krit?
-                    int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
-                    if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
+                    int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
+                    if (i > 8)
+                    {
+                        _inventory.CurrentWeapon.krit = true;
+                        _kritCount = 90;
+                    }
                     else _inventory.CurrentWeapon.krit = false;
+
                     _trude.lifePoints -= _inventory.CurrentWeapon._damage;
                     // Statistik Schaden gemacht erhöhen:
                     // statistics.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                 }
                 else
                 {
-                    _trude.lifePoints = 0;  // Trude auf K.O. setzen
+                    _trude.lifePoints = 0; // Trude auf K.O. setzen
                 }
             }
-            
-            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
+
+            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+            bool allEmpty = _enemies.All(innerList => !innerList.Any());
+            if (allEmpty)
             {
-                // Logic for attacking the enemy
-                var distance = MathUtils.GetDistance(enemy.position, _world.position +_player.position);
-                if (distance <= _inventory.CurrentWeapon._range)
+                EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+            }
+
+            foreach (var enemyList in _enemies)
+            {
+                
+                
+                foreach (var enemy in new List<Enemy>(enemyList))
                 {
-                    // play correct sound
-                    _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
-                    if (enemy.lifePoints > 0)
+                    // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+                    foreach (var ghost in ghostsInList)
                     {
-                        // krit ???
-                        int i = _kritRnd.Next(1, 10);  // creates a number between 1 and 10
-                        if (i > 8) { _inventory.CurrentWeapon.krit = true; _kritCount = 90; }
-                        else _inventory.CurrentWeapon.krit = false;
-                        enemy.lifePoints -= _inventory.CurrentWeapon._damage;
-                        // Statistik Schaden gemacht erhöhen:
-                        _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
-                    }
-                    else
-                    {
-                        enemyList.Remove(enemy);
-                        _tileManager.Unregister(enemy);
-                        // Statistik Gegner getötet erhöhen:
-                        _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                        // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-                        if (_enemies.Count <= 0)
+                        float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
+                        if (distToGhost <= 30)
                         {
-                            EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
-                            // _chest.ChestOpened = true;
+                            enemy.lifePoints -= ghost.GetDamageValue();
+                            // Statistik Schaden gemacht erhöhen:
+                            _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+                            if (enemy.lifePoints <= 0)
+                            {
+                                enemy.WillBeKilledNextUpdate = true;
+                            }
+                        }
+                    }
+                    
+                    // Logic for attacking the enemy
+                    var distanceToEnemy = MathUtils.GetDistance(enemy.position, _world.position + _player.position);
+                    if (distanceToEnemy <= _inventory.CurrentWeapon._range)
+                    {
+                        // play correct sound
+                        _soundManager.PlaySound(_soundManager._weaponSoundEffects[_inventory.CurrentWeapon.WeaponType]);
+                        if (enemy.lifePoints > 0)
+                        {
+                            // krit ???
+                            int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
+                            if (i > 8)
+                            {
+                                _inventory.CurrentWeapon.krit = true;
+                                _kritCount = 90;
+                            }
+                            else _inventory.CurrentWeapon.krit = false;
+
+                            enemy.lifePoints -= _inventory.CurrentWeapon._damage;
+                            // Statistik Schaden gemacht erhöhen:
+                            _statisticsScene.RaiseStatistic(_inventory.CurrentWeapon._damage,
+                                StatisticsScene.StatisticType.DmgDone);
+                        }
+                        else
+                        {
+                            enemyList.Remove(enemy);
+                            _tileManager.Unregister(enemy);
+                            // Statistik Gegner getötet erhöhen:
+                            _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         }
                     }
                 }
@@ -424,7 +475,6 @@ namespace Schloss
                 foreach (var item in _allItems.ToList())
                 {
                     var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - _player.position);
-                    Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
                  
                     if (distance <= _minimumDistanceToPickUpItem)
                     {
@@ -451,18 +501,19 @@ namespace Schloss
                 }
             }
             
+            // Der rote Kreis der die Richtung anpasst
             if (_player.attacking == true)
                 if (_inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 50, _graphics.GraphicsDevice.Viewport.Height / 2f + 50), null,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f, _graphics.GraphicsDevice.Viewport.Height / 2f), null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
                 else
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 10, _graphics.GraphicsDevice.Viewport.Height / 2f + 30), null,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f, _graphics.GraphicsDevice.Viewport.Height / 2f), null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
@@ -478,9 +529,18 @@ namespace Schloss
             // Zeichne alle Items
             if (_allItems != null)
             {
+                // Zeichne alle Items, die im Raum liegen
                 foreach (var item in _allItems)
                 {
-                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
+                    if (item is Weapon weapon)
+                    {
+                        weapon.Draw(spriteBatch, position: (item.ItemPosition - _world.position).ToNumerics());
+                    }
+                    else
+                    {
+                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
+                            Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
+                    }
                 }
             }
         }
@@ -490,8 +550,19 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (_inventory.CurrentWeapon != null)
             {
+                Vector2 currentWeaponPosition = _player.position;
                 _player.attacking = _inventory.CurrentWeapon.Attack(_player.attacking);   // change weapon properties according to attack stage
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,_player.position+_inventory.CurrentWeapon.position, null, _inventory.CurrentWeapon.krit ? Color.Red : Color.White, _inventory.CurrentWeapon.angle, Vector2.Zero, new Vector2(2.0f, 2.0f), SpriteEffects.None, 0f);
+
+                if (_player.goLeft)
+                {
+                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.Position.X + 58, _inventory.CurrentWeapon.Position.Y + 25);
+                }
+                else // Wenn der Spieler nach rechts schaut
+                {
+                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.Position.X + 110, _inventory.CurrentWeapon.Position.Y + 25);;
+                }
+                
+                _inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), scale: new Vector2(3.0f, 3.0f).ToNumerics(), rotation: _inventory.CurrentWeapon.angle, effects: _player.goLeft);
             }
         }
         
@@ -587,19 +658,13 @@ namespace Schloss
             
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
             Rectangle backgroundLevelTimer = new Rectangle((int)_graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
-            spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.Yellow);
+            spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.White);
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(_graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
 
             // Lebensbalken Text Player
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
-            // Zeichne HUD-Elemente (Waffen, Schlüssel):
-            
-            // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
-            Vector2 itemOrigin = new Vector2(
-                _inventory.CurrentPotion.ItemTexture.Width / 2f,
-                _inventory.CurrentPotion.ItemTexture.Height / 2f
-            );
+            // Zeichne HUD-Elemente (Items & Schlüssel):
             
             // Berechnung des Zentrums des Slots
             Vector2 slotCenter = new Vector2(
@@ -607,21 +672,11 @@ namespace Schloss
                 potionSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
-            // Zeichnen der Waffe zentriert im Slot
-            spriteBatch.Draw(
-                _inventory.CurrentPotion.ItemTexture,
-                slotCenter,
-                null,
-                Color.White,
-                0f,
-                itemOrigin,
-                new Vector2(1.5f, 1.5f),
-                SpriteEffects.None,
-                0f
-            );
+            // Zeichnen des Trankes zentriert im Slot
+            _inventory.CurrentPotion.Draw(spriteBatch, position: slotCenter.ToNumerics());
             
             // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
-            itemOrigin = new Vector2(
+            var itemOrigin = new Vector2(
                 _inventory.CurrentCast.ItemTexture.Width / 2f,
                 _inventory.CurrentCast.ItemTexture.Height / 2f
             );
@@ -632,7 +687,7 @@ namespace Schloss
                 castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
-            // Zeichnen der Waffe zentriert im Slot
+            // Zeichnen des Zaubers zentriert im Slot
             spriteBatch.Draw(
                 _inventory.CurrentCast.ItemTexture,
                 slotCenter,              
@@ -650,8 +705,8 @@ namespace Schloss
             {
                 // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
                 itemOrigin = new Vector2(
-                    _inventory.CurrentWeapon.ItemTexture.Width / 2f,
-                    _inventory.CurrentWeapon.ItemTexture.Height / 2f
+                    _inventory.CurrentWeapon.getWeaponRectangle().Width / 2f,
+                    _inventory.CurrentWeapon.getWeaponRectangle().Height / 2f
                 );
             
                 // Berechnung des Zentrums des Slots
@@ -661,17 +716,8 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                spriteBatch.Draw(
-                    _inventory.CurrentWeapon.ItemTexture,
-                    slotCenter,            
-                    null,           
-                    Color.White,                  
-                    0f,                    
-                    itemOrigin,                   
-                    new Vector2(1.5f, 1.5f), 
-                    SpriteEffects.None,           
-                    0f                   
-                );
+                var hudWeapon = new Weapon(_inventory.CurrentWeapon.WeaponType, Content, slotCenter.ToNumerics(), ItemType.Weapon);
+                hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
             
@@ -694,10 +740,12 @@ namespace Schloss
 
         public void Save()
         {
+            Console.WriteLine($"Saved The Game at Level: {Globals.level}");
             _savedData ??= new SavedData();
             
             _savedData.PlayerHealth = _player.lifePoints;
             _savedData.KeyCount = _inventory.countOfCurrentKeys;
+            _savedData.Level = Globals.level;
             
             // Inventar Zeug soll gespeichert werden
             _savedData.CurrentWeapon = _inventory.CurrentWeapon.WeaponType;

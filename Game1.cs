@@ -11,6 +11,12 @@ using System.Timers;
 
 namespace Schloss
 {
+    public static class Globals
+    {
+        public static int level = 1;
+        public static GameTime gameTime;
+    }
+    
     public class Game1 : Game
     {
         private readonly GraphicsDeviceManager _graphics;
@@ -35,6 +41,7 @@ namespace Schloss
         private PuzzleScene _puzzleScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
+        private ExplanationScene _explanationScene; 
         private readonly SoundManager _soundManager;
         private static Timer _aTimer;
         private static double _countdownTime = 60;
@@ -48,6 +55,7 @@ namespace Schloss
 
         private bool _allSoundMuted;
         private bool _musicMuted;
+        
 
         // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
@@ -78,15 +86,16 @@ namespace Schloss
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
             _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
-            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene);
+            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene, _countdownTime, _spriteBatch, new GameTime());
             _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
-            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, this);
+            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, _achievementsScene, this);
             _controlsScene = new Controls(Content, _graphics, _activeScene);
             _pauseScene = new PauseScene(Content, _graphics, _activeScene);
             _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
 
+            _explanationScene = new ExplanationScene(Content, _graphics, _activeScene);
             // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
-            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene);
+            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
             _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
             _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
             _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene, _achievementsScene);
@@ -122,6 +131,7 @@ namespace Schloss
         {
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
+            Globals.gameTime = gameTime;
             
             // check if game is running
             if (!IsActive) return;
@@ -157,12 +167,15 @@ namespace Schloss
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
                 _inGameScene.Reset();
+                Console.WriteLine("Reset");
                 // _player = new Player(Content, _graphics);
                 _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene, _achievementsScene);
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 _activeScene.activeScene = Scenes.LEVEL;
+                _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
+
             }
 
             if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
@@ -171,7 +184,8 @@ namespace Schloss
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                
+                _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
+
                 
                 _activeScene.activeScene = Scenes.LEVEL;
             }
@@ -210,6 +224,9 @@ namespace Schloss
                 case Scenes.STATISTICS:
                     _statisticsScene.Update();
                     break;
+                case Scenes.EXPLANATION:
+                    _explanationScene.Update();
+                    break;
                 case Scenes.OPTIONS:
                     _optionsScene.Update();
                     LoadOptions();
@@ -220,6 +237,14 @@ namespace Schloss
                     _pauseScene.Update();
                     break;
                 case Scenes.LEVEL:
+                    if (_inGameScene.levelFinished)
+                    {
+                        Globals.level++;
+                        _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene, _achievementsScene);
+                        _inGameScene = _levelScene;
+                    }
+                    _inGameScene.Update(gameTime, _soundManager);
+                    break;
                 case Scenes.ROOM:
                     _inGameScene.Update(gameTime, _soundManager);
                     break;
@@ -247,6 +272,10 @@ namespace Schloss
             // Trigger puzzles if the timer in room scene ends.
             if (_activeScene.activeScene == Scenes.ROOM && _countdownTime <= 0)
             {
+                // Achievement Lichtgeschwindigkeit jetzt nicht mehr in dieser Ebene möglich:
+                _achievementsScene.SetLichtgeschwZeitWarAbgelaufen();
+                
+                // Go To Puzzle Scene:
                 _activeScene.activeScene = Scenes.PUZZLE;
             }
             
@@ -322,6 +351,9 @@ namespace Schloss
                 case Scenes.OPTIONS:
                     _optionsScene.Draw(_spriteBatch);
                     break;
+                case Scenes.EXPLANATION:
+                    _explanationScene.Draw(_spriteBatch);
+                    break;
                 case Scenes.PAUSE:
                     _pauseScene.Draw(_spriteBatch);
                     break;
@@ -387,6 +419,7 @@ namespace Schloss
             }
             if (_activeScene.activeScene == Scenes.LEVEL)
             {
+                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
                 _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
@@ -423,5 +456,6 @@ namespace Schloss
         {
             _activeScene.activeScene = Scenes.PAUSE;
         }
+
     }
 }
