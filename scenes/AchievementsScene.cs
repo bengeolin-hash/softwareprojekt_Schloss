@@ -19,9 +19,9 @@ namespace Schloss;
     
     [eingebaut] (1) Lichtgeschwindigkeit         Schließe eine Ebene ab, bevor der Timer abgelaufen ist.
     [eingebaut] (2) Unantastbar                  Sammle alle Schlüssel auf einer Ebene, ohne von einem Gegner getroffen zu werden.
-    [         ] (3) Raetselmeister I             Löse 5 Mini-Rätsel erfolgreich.
-    [         ] (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
-    [         ] (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
+    [eingebaut] (3) Raetselmeister I             Löse 5 Mini-Rätsel erfolgreich.
+    [eingebaut] (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
+    [eingebaut] (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
     [         ] (6) Kampflustig                  Besiege alle Gegner auf einer Ebene.
     [         ] (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
     [         ] (8) Champion                     Sammle alle Achievements.
@@ -31,7 +31,6 @@ namespace Schloss;
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
-    private readonly GraphicsDevice _graphicsDevice;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -66,9 +65,9 @@ public class AchievementsScene
     private int _raetselThreshholdI = 5;
     private int _raetselThreshholdII = 10;
     private int _raetselThreshholdIII = 15;
-    private bool _raetselIDone; // Wenn >=5 Rätsel gelöst.
-    private bool _raetselIIDone; // Wenn >=10 Rätsel gelöst.
-    private bool _raetselIIIDone; // Wenn >=15 Rätsel gelöst.
+    private bool _raetselIDone; // Wenn >=ThreshholdI Rätsel gelöst.
+    private bool _raetselIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
+    private bool _raetselIIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
     
     private bool _kampflustigTrudeKilledOneEnemy; // Wenn Trude während einer Ebene mindestens einen Gegener erledigt hat.
     private bool _kampflustigDone; // Wenn beim Wechel in die nächste Ebene '_kampflustigTrudeKilledOneEnemy' immer noch FALSE ist.
@@ -130,7 +129,6 @@ public class AchievementsScene
         _graphics = graphics;
         _spriteBatch = spriteBatch;
         _gameTime = gameTime;
-        _graphicsDevice=graphics.GraphicsDevice;
         
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
@@ -356,8 +354,7 @@ public class AchievementsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        _graphicsDevice.Clear(Color.Black);
-
+        /*
         if (_achievementBannerRunTime <= _achievementBannerDuration)
         {
             // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
@@ -369,28 +366,41 @@ public class AchievementsScene
         {
             _achievementBannerRunTime = 0.0f;
         }
+        */
         
         // Hintergrundbild malen:
-        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_achievementsMenuBackgroundTexture.Width, (int)_achievementsMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
-        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _achievementsMenuBackgroundTexture.Width, _achievementsMenuBackgroundTexture.Height);
-
-// Zeichne das Bild
-        spriteBatch.Draw(_achievementsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.White);
-        //spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:
         Rectangle textBackground = new Rectangle((int)_positionOfAchievementsDrawBox.X, (int)_positionOfAchievementsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
-        // Werte aus der Float-Liste alle malen:
+        // Werte aus der Achievement-Liste alle malen:
         string textToWrite = "";
         int index = 0;
         int linesPrintedCounter = 0;
         foreach (var value in _boolAchievements)
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            var LineText = ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}");
+            var FontHeight = (int)(_font.MeasureString("A")).Y;
+            var FontWidth = (int)(_font.MeasureString(LineText)).X;
+            // Wenn Achievement erreicht: Grüner Text.
+            if (value)
+            {
+                Vector2 PositionOfLine = new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside,
+                    (int)_positionOfAchievementsDrawBox.Y + _paddingInside +
+                    linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 25, 0);
+                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green);
+                // Kleines Kästchen in grün dazu malen:
+                Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y,
+                    FontHeight, FontHeight);
+                spriteBatch.Draw(_whitePixel, Checkbox, Color.Green);
+            }
+            else // Sonst schwarzer Text.
+            {
+                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            }
             index += 1;
             linesPrintedCounter += 1;
         }
