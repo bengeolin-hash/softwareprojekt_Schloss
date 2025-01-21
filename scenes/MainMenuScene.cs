@@ -291,7 +291,7 @@ public class MainMenuScene
             _exitButton.Draw(spriteBatch);
             _techDemoButton.Draw(spriteBatch);
             spriteBatch.DrawString(_font, $"TechDemo\n aktiviert: {Techdemo}", new Vector2(_buttonHitboxButtonTechDemo.X + 20, _buttonHitboxButtonTechDemo.Y + 15), Color.Black, 0f, Vector2.Zero,
-                0.6f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+                1.5f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             /*spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,
                 new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y), null, Color.White, 0f,
                 Vector2.Zero, 1f, SpriteEffects.None, 0f);

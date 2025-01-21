@@ -517,11 +517,11 @@ namespace Schloss
 
                 if (_player.goLeft)
                 {
-                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.Position.X, _inventory.CurrentWeapon.Position.Y + 10);
+                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.Position.X + 58, _inventory.CurrentWeapon.Position.Y + 25);
                 }
                 else // Wenn der Spieler nach rechts schaut
                 {
-                    currentWeaponPosition += _inventory.CurrentWeapon.Position;
+                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.Position.X + 110, _inventory.CurrentWeapon.Position.Y + 25);;
                 }
                 
                 _inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), scale: new Vector2(3.0f, 3.0f).ToNumerics(), rotation: _inventory.CurrentWeapon.angle, effects: _player.goLeft);

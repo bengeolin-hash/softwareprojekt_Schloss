@@ -154,29 +154,24 @@ public class Weapon : Item
         // change angle and return if still executing an attack
         if (attacking && angle < 1.0f)
         {
-            angle += 0.05f;
+            angle += 0.10f;
             stillAttacking = true;
         }
         else if (!attacking && angle > 0f)
         {
-            angle -= 0.05f;
+            angle -= 0.10f;
 
         }
         else if (attacking && angle < 1.0f && _goLeft)
         {
-            angle -= 0.1f;
+            angle += 0.20f;
             stillAttacking = true;
         }
         else if (!attacking && angle > 0f && _goLeft)
         {
-            angle -= 0.1f;
+            angle += 0.20f;
 
         }
-        float offsetX = 50 * angle;
-        Position = _goLeft 
-            ? new Vector2(20f - offsetX, 40f) // Bewegung nach links
-            : new Vector2(45f + offsetX, 45f); // Bewegung nach rechts
-        
         return stillAttacking;
     }
 
