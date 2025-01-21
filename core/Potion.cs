@@ -1,8 +1,9 @@
 ﻿using System;
-using System.Numerics;
 using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Vector2 = System.Numerics.Vector2;
 
 namespace Schloss;
 
@@ -19,7 +20,7 @@ public class Potion : Item
         Fast, Slow, Medium
     }
 
-    public Potion(PotionType potionType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    public Potion(PotionType potionType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType, content)
     {
         PotionType = potionType;
         ItemType = ItemType.Potion;
@@ -51,6 +52,40 @@ public class Potion : Item
         }
     }
 
+    public Microsoft.Xna.Framework.Rectangle getPotionRectangle()
+    {
+        Microsoft.Xna.Framework.Rectangle potionRectangle;
+
+        switch (this.PotionType)
+        {
+            default:
+                potionRectangle = new Microsoft.Xna.Framework.Rectangle(291, 339, 10, 11);
+                break;
+        }
+        
+        return potionRectangle;
+    }
+
+
+    public void Draw(SpriteBatch spriteBatch, Vector2? position = null, Vector2? ItemOrigin = null,
+        Vector2? scale = null, float? rotation = null, bool effects = false)
+    {
+        spriteBatch.Draw(
+            spriteSheet,
+            position ?? Vector2.Zero, // Use Vector2.Zero if position is null
+            getPotionRectangle(),
+            Color.White,
+            angle,
+            new Microsoft.Xna.Framework.Vector2(
+                getPotionRectangle().Width / 2f,
+                getPotionRectangle().Height / 2f
+            ),
+            new Vector2(3.0f, 3.0f),
+            effects ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+            0.5f
+        );
+    }
+    
     // Adds a set number of life.Points 
     public void UseHealing(Player player)
     {

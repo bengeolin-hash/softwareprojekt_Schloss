@@ -92,7 +92,7 @@ namespace Schloss
         protected World _world;
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
-        protected List<Weapon> _allItems;
+        protected List<Item> _allItems;
         private int _minimumDistanceToPickUpItem = 50;
         
         CollisonManager _collisonManager;
@@ -105,6 +105,9 @@ namespace Schloss
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
+        // 
+        
+        
         // base is the input handler
         public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene) 
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
@@ -121,6 +124,7 @@ namespace Schloss
             // Initialisierung von Content und Assets
             _keysTexture = Content.Load<Texture2D>("keys");
             font = Content.Load<SpriteFont>("font");
+            
             
             // Wall-Sprites
             _down = content.Load<Texture2D>("WallSprites/down");
@@ -433,7 +437,6 @@ namespace Schloss
                 foreach (var item in _allItems.ToList())
                 {
                     var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - _player.position);
-                    Console.WriteLine($"Distance to Item '{item.WeaponType}': {distance}");
                  
                     if (distance <= _minimumDistanceToPickUpItem)
                     {
@@ -460,18 +463,19 @@ namespace Schloss
                 }
             }
             
+            // Der rote Kreis der die Richtung anpasst
             if (_player.attacking == true)
                 if (_inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 50, _graphics.GraphicsDevice.Viewport.Height / 2f + 50), null,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f, _graphics.GraphicsDevice.Viewport.Height / 2f), null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
                 else
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.GraphicsDevice.Viewport.Width / 2f + 10, _graphics.GraphicsDevice.Viewport.Height / 2f + 30), null,
+                        new(_graphics.GraphicsDevice.Viewport.Width / 2f, _graphics.GraphicsDevice.Viewport.Height / 2f), null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
@@ -487,9 +491,18 @@ namespace Schloss
             // Zeichne alle Items
             if (_allItems != null)
             {
+                // Zeichne alle Items, die im Raum liegen
                 foreach (var item in _allItems)
                 {
-                    spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, Color.White);
+                    if (item is Weapon weapon)
+                    {
+                        weapon.Draw(spriteBatch, position: (item.ItemPosition - _world.position).ToNumerics());
+                    }
+                    else
+                    {
+                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
+                            Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
+                    }
                 }
             }
         }
@@ -504,22 +517,14 @@ namespace Schloss
 
                 if (_player.goLeft)
                 {
-                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.position.X, _inventory.CurrentWeapon.position.Y + 10);
+                    currentWeaponPosition += new Vector2(-_inventory.CurrentWeapon.Position.X, _inventory.CurrentWeapon.Position.Y + 10);
                 }
                 else // Wenn der Spieler nach rechts schaut
                 {
-                    currentWeaponPosition += _inventory.CurrentWeapon.position;
+                    currentWeaponPosition += _inventory.CurrentWeapon.Position;
                 }
                 
-                spriteBatch.Draw(_inventory.CurrentWeapon.ItemTexture,
-                    _player.position+_inventory.CurrentWeapon.position,
-                    null, 
-                    _inventory.CurrentWeapon.krit ? Color.Red : Color.White, 
-                    _inventory.CurrentWeapon.angle, 
-                    Vector2.Zero,
-                    new Vector2(2.0f, 2.0f), 
-                    _player.goLeft ? SpriteEffects.FlipHorizontally: SpriteEffects.None, 
-                    0.5f);
+                _inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), scale: new Vector2(3.0f, 3.0f).ToNumerics(), rotation: _inventory.CurrentWeapon.angle, effects: _player.goLeft);
             }
         }
         
@@ -621,13 +626,7 @@ namespace Schloss
             // Lebensbalken Text Player
             spriteBatch.DrawString(Content.Load<SpriteFont>("Font"), $"{_player.lifePoints}/{_player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
-            // Zeichne HUD-Elemente (Waffen, Schlüssel):
-            
-            // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
-            Vector2 itemOrigin = new Vector2(
-                _inventory.CurrentPotion.ItemTexture.Width / 2f,
-                _inventory.CurrentPotion.ItemTexture.Height / 2f
-            );
+            // Zeichne HUD-Elemente (Items & Schlüssel):
             
             // Berechnung des Zentrums des Slots
             Vector2 slotCenter = new Vector2(
@@ -636,20 +635,10 @@ namespace Schloss
             );
             
             // Zeichnen der Waffe zentriert im Slot
-            spriteBatch.Draw(
-                _inventory.CurrentPotion.ItemTexture,
-                slotCenter,
-                null,
-                Color.White,
-                0f,
-                itemOrigin,
-                new Vector2(1.5f, 1.5f),
-                SpriteEffects.None,
-                0f
-            );
+            _inventory.CurrentPotion.Draw(spriteBatch, position: slotCenter.ToNumerics());
             
             // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
-            itemOrigin = new Vector2(
+            var itemOrigin = new Vector2(
                 _inventory.CurrentCast.ItemTexture.Width / 2f,
                 _inventory.CurrentCast.ItemTexture.Height / 2f
             );
@@ -678,8 +667,8 @@ namespace Schloss
             {
                 // Berechnung des Ursprungs des Textures (Mittelpunkt der Waffe für Zentrierung)
                 itemOrigin = new Vector2(
-                    _inventory.CurrentWeapon.ItemTexture.Width / 2f,
-                    _inventory.CurrentWeapon.ItemTexture.Height / 2f
+                    _inventory.CurrentWeapon.getWeaponRectangle().Width / 2f,
+                    _inventory.CurrentWeapon.getWeaponRectangle().Height / 2f
                 );
             
                 // Berechnung des Zentrums des Slots
@@ -689,17 +678,8 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                spriteBatch.Draw(
-                    _inventory.CurrentWeapon.ItemTexture,
-                    slotCenter,            
-                    null,           
-                    Color.White,                  
-                    0f,                    
-                    itemOrigin,                   
-                    new Vector2(1.5f, 1.5f), 
-                    SpriteEffects.None,           
-                    0f                   
-                );
+                var hudWeapon = new Weapon(_inventory.CurrentWeapon.WeaponType, Content, slotCenter.ToNumerics(), ItemType.Weapon);
+                hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
             
@@ -718,7 +698,8 @@ namespace Schloss
                 , Color.Black);
             
         }
-        
+
+
         public void Save()
         {
             _savedData ??= new SavedData();
