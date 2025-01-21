@@ -58,7 +58,6 @@ namespace Schloss
             _statisticsScene = statisticsScene;
             _achievementsScene = achievementsScene;
 
-            EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background = content.Load<Texture2D>("backgroundTile");
@@ -116,34 +115,23 @@ namespace Schloss
             var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
             Rectangle bBox = _player.getWorldBBox(_world);
-            
-            // PLAYER
-            if (!_player.isAlive()) _game.GameOver(); 
-            
-            
-            // ENEMIES
-            // Update Enemies:
-            UpdateAllEnemies(gameTime);
-            // Remove all Enemies that are marked as 'WillBeKilledNextUpdate':
-            RemoveDeadEnemies();
-            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
-            if (!_allEnemyListsAreEnmty)
+
+            foreach (var enemyList in _enemies) foreach (var enemy in enemyList)
             {
-                foreach (var enemyList in _enemies)
-                {
-                    if (enemyList.Count > 0)
-                    {
-                        break; // Abbrechen, wenn eine Liste noch nicht leer ist.
-                    }
-                    _allEnemyListsAreEnmty = true;
-                    OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
-                }
+                Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
+                enemy.Update(Globals.gameTime, _world, _player, _tileManager, r);
+            }
+            
+            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
+            if (EnemysAreAllDead){
+                OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
             }
 
             // KEYBOARD
             HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
             HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
             HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
+            
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
             HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 5f, gameTime);
             if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
@@ -171,40 +159,13 @@ namespace Schloss
         }
         
         
-        public void UpdateAllEnemies(GameTime gameTime)
-        {
-            Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
-            foreach (var enemyList in _enemies)
-            foreach (var enemy in enemyList)
-            {
-                enemy.Update(gameTime, _world, _player, _tileManager, r);
-
-                // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
-                foreach (var ghost in ghostsInList)
-                {
-                    float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
-                    if (distToGhost <= 30)
-                    {
-                        enemy.lifePoints -= ghost.GetDamageValue();
-                        // Statistik Schaden gemacht erhöhen:
-                        _statisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
-                        if (enemy.lifePoints <= 0)
-                        {
-                            enemy.WillBeKilledNextUpdate = true;
-                        }
-                    }
-                }
-            }
-        }
-        
         public void OpenChestAndSpillItems()
         {
-            Console.WriteLine($"Enemy List ist wie lang? {_enemies.Count}");
             _chest.OpenChest();
             _allItems.AddRange(_chest._itemsToDrop);
             _chest._itemsToDrop.Clear();
         }
-           public void  PickUpItemsAroundChest()
+        public void  PickUpItemsAroundChest()
         {
             foreach (var item in _allItems.ToList())
             {

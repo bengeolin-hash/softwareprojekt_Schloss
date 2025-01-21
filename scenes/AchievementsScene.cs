@@ -7,7 +7,8 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Diagnostics; // Für List
 using System.Linq; // Für .Avarage() und .Min() bei Listen
-using System.IO; // Fürs Speichern und Json
+using System.IO;
+using System.Runtime.CompilerServices; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
 
 
@@ -19,19 +20,20 @@ namespace Schloss;
     
     [eingebaut] (1) Lichtgeschwindigkeit         Schließe eine Ebene ab, bevor der Timer abgelaufen ist.
     [eingebaut] (2) Unantastbar                  Sammle alle Schlüssel auf einer Ebene, ohne von einem Gegner getroffen zu werden.
-    [         ] (3) Raetselmeister I             Löse 5 Mini-Rätsel erfolgreich.
-    [         ] (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
-    [         ] (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
+    [eingebaut] (3) Raetselmeister I             Löse 5 Mini-Rätsel erfolgreich.
+    [eingebaut] (4) Raetselmeister II            Löse 10 Mini-Rätsel erfolgreich.
+    [eingebaut] (5) Raetselmeister III           Löse 15 Mini-Rätsel erfolgreich.
     [         ] (6) Kampflustig                  Besiege alle Gegner auf einer Ebene.
-    [         ] (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
-    [         ] (8) Champion                     Sammle alle Achievements.
+    [eingebaut] (7) Geschwindigkeit ist alles    Beende eine Ebene in der Hälfte der gegebenen Zeit.
+    [eingebaut] (8) Champion                     Sammle alle Achievements.
 */
 
 
 public class AchievementsScene
 {
     private GraphicsDeviceManager _graphics;
-    private readonly GraphicsDevice _graphicsDevice;
+    private double _roomTime;
+    private int _currentLevel;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -66,9 +68,9 @@ public class AchievementsScene
     private int _raetselThreshholdI = 5;
     private int _raetselThreshholdII = 10;
     private int _raetselThreshholdIII = 15;
-    private bool _raetselIDone; // Wenn >=5 Rätsel gelöst.
-    private bool _raetselIIDone; // Wenn >=10 Rätsel gelöst.
-    private bool _raetselIIIDone; // Wenn >=15 Rätsel gelöst.
+    private bool _raetselIDone; // Wenn >=ThreshholdI Rätsel gelöst.
+    private bool _raetselIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
+    private bool _raetselIIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
     
     private bool _kampflustigTrudeKilledOneEnemy; // Wenn Trude während einer Ebene mindestens einen Gegener erledigt hat.
     private bool _kampflustigDone; // Wenn beim Wechel in die nächste Ebene '_kampflustigTrudeKilledOneEnemy' immer noch FALSE ist.
@@ -125,12 +127,12 @@ public class AchievementsScene
     private SavedAchievementsData _achievementsData;
     private const string PATH = "savedAchievementsData.json";
 
-    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, SpriteBatch spriteBatch, GameTime gameTime)
+    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
     {
         _graphics = graphics;
+        _roomTime = countdownTime;
         _spriteBatch = spriteBatch;
         _gameTime = gameTime;
-        _graphicsDevice=graphics.GraphicsDevice;
         
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
@@ -201,6 +203,13 @@ public class AchievementsScene
 
     }
 
+    public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
+    {
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
+        if ((Globals.level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+    }
+    
     public void SetLichtgeschwZeitWarAbgelaufen()
     {
         // Das Achievement 'Lichtgeschwindigkeit' kann jetzt nicht mehr erreicht werden:
@@ -214,7 +223,7 @@ public class AchievementsScene
         // (Es ist Schaden erlitten worden.)
         _unantastbarDidGetDamage = true;
     }
-
+    
     public void RaiseRaetselGeloest(int amount)
     {
         // Erhöht die Anzahl der gelösten Rätsel:
@@ -233,6 +242,17 @@ public class AchievementsScene
         }
     }
 
+    public void CheckChampionDone()
+    {
+        // Hier prüfen wir, ob alle Achievements abgehakt sind und setzen dann auch das Achievement 'Champion' auf True:
+        foreach (var value in _boolAchievements)
+        {
+            if (value == false) return;
+        }
+        RaiseAchievement(true, AchievementsType.championDone);
+        _championDone = true;
+    }
+    
     public void StartInNewLevel()
     {
         // Lichtgeschwindigkeit wird hier erreicht, wenn bis zu diesem Punkt '_lichtgeschwZeitWarAbgelaufen' nicht true war:
@@ -301,6 +321,9 @@ public class AchievementsScene
             _achievementsToShowBannerList.Add($"{achievementsType}");
         }
 
+        // Prüfe, ob alle Achievements erledigt sind:
+        if(!_championDone) CheckChampionDone();
+        
         // Debuginfo - welche Achievements müssen noch angezeigt werden:
         Console.WriteLine($"Achievement hinzugefuegt: {achievementsType}");
         Console.Write("Achievements anzuzeigen: ");
@@ -352,12 +375,12 @@ public class AchievementsScene
         _achievementsData = new SavedAchievementsData();
         AchievementsToJsonSave();
         AchievementsToJsonLoad();
+        _championDone = false;
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        _graphicsDevice.Clear(Color.Black);
-
+        /*
         if (_achievementBannerRunTime <= _achievementBannerDuration)
         {
             // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
@@ -369,28 +392,41 @@ public class AchievementsScene
         {
             _achievementBannerRunTime = 0.0f;
         }
+        */
         
         // Hintergrundbild malen:
-        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_achievementsMenuBackgroundTexture.Width, (int)_achievementsMenuBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
-        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _achievementsMenuBackgroundTexture.Width, _achievementsMenuBackgroundTexture.Height);
-
-// Zeichne das Bild
-        spriteBatch.Draw(_achievementsMenuBackgroundTexture, destinationRectangle, sourceRectangle, Color.White);
-        //spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:
         Rectangle textBackground = new Rectangle((int)_positionOfAchievementsDrawBox.X, (int)_positionOfAchievementsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
-        // Werte aus der Float-Liste alle malen:
+        // Werte aus der Achievement-Liste alle malen:
         string textToWrite = "";
         int index = 0;
         int linesPrintedCounter = 0;
         foreach (var value in _boolAchievements)
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            var LineText = ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}");
+            var FontHeight = (int)(_font.MeasureString("A")).Y;
+            var FontWidth = (int)(_font.MeasureString(LineText)).X;
+            // Wenn Achievement erreicht: Grüner Text.
+            if (value)
+            {
+                Vector2 PositionOfLine = new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside,
+                    (int)_positionOfAchievementsDrawBox.Y + _paddingInside +
+                    linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 25, 0);
+                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green);
+                // Kleines Kästchen in grün dazu malen:
+                Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y,
+                    FontHeight, FontHeight);
+                spriteBatch.Draw(_whitePixel, Checkbox, Color.Green);
+            }
+            else // Sonst schwarzer Text.
+            {
+                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            }
             index += 1;
             linesPrintedCounter += 1;
         }

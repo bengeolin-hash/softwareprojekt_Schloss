@@ -39,19 +39,20 @@ public class SliderView
     
     private void LoadContent()
     {
-        // Erstelle Slider-Leiste (300x20, Grau)
+        // Create the slider bar (300x20, gray)
         _sliderBarTexture = CreateTexture(200, 20, Color.Gray);
 
-        // Erstelle Slider-Griff (20x40, Rot)
+        // Create the slider handle (20x40, red)
         _sliderHandleTexture = CreateTexture(20, 20, Color.Red);
 
-        // Setze die Position der Slider-Komponenten
-        _sliderBarRect = new Rectangle((int)SliderPosition.X, (int)SliderPosition.Y, 200, 20); // x, y, Breite, Höhe
-        _sliderHandleRect = new Rectangle((int)(SliderPosition.X + 150), (int)SliderPosition.Y, 20, 20); // x, y, Breite, Höhe
-
-        // Setze Grenzen des Handles
+        // Set the positions of the slider components
+        _sliderBarRect = new Rectangle((int)SliderPosition.X, (int)SliderPosition.Y, 200, 20); // x, y, width, height
         _minSliderX = (int)SliderPosition.X;
-        _maxSliderX = (int)SliderPosition.X + _sliderBarRect.Width - _sliderHandleRect.Width;
+        _maxSliderX = _minSliderX + _sliderBarRect.Width - _sliderHandleRect.Width;
+
+        // Calculate the handle's initial X position based on the initial slider value
+        int initialHandleX = _minSliderX + (int)((SliderValue / 100f) * (_maxSliderX - _minSliderX));
+        _sliderHandleRect = new Rectangle(initialHandleX, (int)SliderPosition.Y, 20, 20); // x, y, width, height
     }
     
     private Texture2D CreateTexture(int width, int height, Color color)
