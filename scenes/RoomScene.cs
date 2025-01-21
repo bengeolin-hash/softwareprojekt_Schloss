@@ -64,7 +64,7 @@ namespace Schloss
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-            _pillar = new Pillar(content, new Vector2(200, 300), 200, 300);
+            _pillar = new Pillar(content, new Vector2(200, 300), 200, 300, _world);
             
 
         }
@@ -72,6 +72,7 @@ namespace Schloss
         private void Inizialize(Door door)
         {
             _tileManager = new TileManager(100);
+            _tileManager.Register(_pillar);
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
             _enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
@@ -80,7 +81,7 @@ namespace Schloss
                 _enemies.Add(new List<Enemy>());
                 for (int i = 0; i < x; i++)
                 {
-                    Enemy enemy = new Enemy(_content, _graphics, r, type, door.level);
+                    Enemy enemy = new Enemy(_content, _graphics, r, type, door.level, _tileManager);
                     enemy.moveIfPossible(0, 0, _world, _tileManager);
                     _enemies[type].Add(enemy);
                 }
@@ -101,7 +102,6 @@ namespace Schloss
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
-            _tileManager.Register(_pillar);
         }
 
         private void makeWall(TileManager tileManager, int left, int top, int width, int height)
