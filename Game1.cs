@@ -174,6 +174,7 @@ namespace Schloss
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 _activeScene.activeScene = Scenes.LEVEL;
+                _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
 
             }
 
@@ -183,7 +184,8 @@ namespace Schloss
                 _inGameScene = _levelScene;
                 _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
                 _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                
+                _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
+
                 
                 _activeScene.activeScene = Scenes.LEVEL;
             }
