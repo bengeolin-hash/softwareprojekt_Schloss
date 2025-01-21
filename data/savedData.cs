@@ -24,12 +24,4 @@ public class SavedData
     [JsonPropertyName("Current Potion")] public PotionType CurrentPotion  { get; set; }= PotionType.None;
     
     [JsonPropertyName("Current Cast")] public CastType CurrentCast  { get; set; } = CastType.None;
-
-    // Zustand der Kisten in einer verschachtelten Struktur
-    /*
-     * Level-ID (z. B. “Level1”) -> Raum-ID (z. B. “Room1”) -> Kisten-ID (z. B. “Chest1”) -> Zustand (true für geöffnet, false für geschlossen).
-     */
-    [JsonPropertyName("Chest States")]
-    public Dictionary<int, Dictionary<int, Dictionary<int, bool>>> ChestStates { get; set; } =
-        new Dictionary<int, Dictionary<int, Dictionary<int, bool>>>();
 }
