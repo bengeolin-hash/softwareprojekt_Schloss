@@ -171,6 +171,8 @@ namespace Schloss
                 
                 // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
                 _achievementsScene.StartInNewLevel();
+                // Check 'Geschwindigkeit ist alles' Achievement:
+                _achievementsScene.CheckGeschwindigkeitAfterLevelDone(base.secondsPerLevel);
                 // Statistik erhöhen Level durchgespielt:
                 _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:
