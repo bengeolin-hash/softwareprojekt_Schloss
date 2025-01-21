@@ -27,6 +27,8 @@ namespace Schloss
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
         private Pillar _pillar;
         private static Random _random = new Random();
+        private int _numberOfPillars = 4;
+        
 
         private const int _scale = 5;
 
@@ -58,11 +60,38 @@ namespace Schloss
             _statisticsScene = statisticsScene;
             _achievementsScene = achievementsScene;
 
+            EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-            _pillar = new Pillar(content, new Vector2(200, 300), 200, 300, _world);
+            _pillars = new List<Pillar>();
+
+            for (int i = 0; i < _numberOfPillars; i++)
+            {
+                // make sure the new pillars are being created at unique locations.
+                bool locationIsUnique;
+                do
+                {
+                    _pillar = new Pillar(content, new Vector2(0, 0), _world);
+                    //_pillar.InitializeRange(_top, _bot, _left, _right);
+                    _pillar.RandomizePosition();
+
+                    locationIsUnique = true;
+
+                    foreach (var existingPillar in _pillars)
+                    {
+                        if (existingPillar._position == _pillar._position)
+                        {
+                            locationIsUnique = false;
+                            break;
+                        }
+                    }
+                }
+                while(!locationIsUnique);
+                
+                _pillars.Add(_pillar);
+            }
             
 
         }
@@ -100,6 +129,12 @@ namespace Schloss
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
+
+            foreach (var pillar in _pillars)
+            {
+                _tileManager.Register(pillar);                
+            }
+
         }
 
         private void makeWall(TileManager tileManager, int left, int top, int width, int height)
@@ -386,8 +421,11 @@ namespace Schloss
                 explosion.Draw(spriteBatch);
             }
             
-            //Pillar
-            _pillar.Draw(spriteBatch);
+            // Draw Pillar
+            foreach (var pillar in _pillars)
+            {
+                pillar.Draw(spriteBatch);
+            }
 
         }
 

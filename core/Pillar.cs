@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
 
 namespace Schloss;
@@ -8,40 +9,64 @@ namespace Schloss;
 public class Pillar: Collidable
 {
     private Texture2D _texture;
-    private Texture2D _pixel;
     public Vector2 _position;
     private Random _random;
     private World _world;
-    private const int _scale = 5;
     
-    // The range in which the pillars will be created
-    private int _rangeWidth;     
-    private int _rangeHeight;
     private TileManager _tileManager;
     protected GraphicsDeviceManager _graphics;
+    private int _scale = 4;
     
-    public Pillar(ContentManager content, Vector2 position, int rangeWidth,
-                  int rangeHeight, World world)
+    // range parameters
+    private int _top;
+    private int _bottom;
+    private int _left;
+    private int _right;
+    
+    public Pillar(ContentManager content, Vector2 position, World world)
     {
         _texture = content.Load<Texture2D>("Pillar");
-        _position = position - world.position;
-        _rangeWidth = rangeWidth;
-        _rangeHeight = rangeHeight;
-        _random = new Random();
         _world = world;
+        _position = position - _world.position;
+        _random = new Random();
         currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
+    }
 
+    public void InitializeRange(int top, int bottom, int left, int right)
+    {
+        _top = top;
+        _bottom = bottom;
+        _left = left;
+        _right = right;
     }
 
     public void RandomizePosition()
     {
-        int x = _random.Next(0, _rangeWidth - _texture.Width);
-        int y = _random.Next(0, _rangeHeight - _texture.Height);
-        _position = new Vector2(x, y);
+        // list of possible pillar locations
+        var locations = new List<Vector2>
+        {
+            new Vector2(150, 150),
+            new Vector2(500, 400),
+            new Vector2(400, 150),
+            new Vector2(750, 400)
+        };
+        
+        // randomly choose a pillar location from the list.
+        int index = _random.Next(locations.Count);
+        _position = locations[index];
+        
+        /*
+        int x = _random.Next(_left, (_right - _left) - _texture.Width);
+        int y = _random.Next(_top, (_bottom - _top) - _texture.Height);
+        _position = new Vector2(x, y);*/
+        
+        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_texture, _position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
+    
+    
 }
