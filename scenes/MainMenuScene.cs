@@ -18,7 +18,6 @@ namespace Schloss;
 
 public class MainMenuScene
 {
-    public static bool Techdemo;
     private readonly SpriteFont _font;
 
     // Diese Variablen geben nach außen, was gedrückt wurde
@@ -199,7 +198,7 @@ public class MainMenuScene
             new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
             {
                 Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
-                Techdemo = !Techdemo;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.TECHDEMO;
             });
         ScreenManager.ScreenWasAdjusted();
     }
@@ -285,8 +284,6 @@ public class MainMenuScene
             _controlsButton.Draw(spriteBatch);
             _exitButton.Draw(spriteBatch);
             _techDemoButton.Draw(spriteBatch);
-            spriteBatch.DrawString(_font, $"TechDemo\n aktiviert: {Techdemo}", new Vector2(_buttonHitboxButtonTechDemo.X + 20, _buttonHitboxButtonTechDemo.Y + 15), Color.Black, 0f, Vector2.Zero,
-                1.5f * _stretchBackgroundBy, SpriteEffects.None, 0f);
             /*spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,
                 new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y), null, Color.White, 0f,
                 Vector2.Zero, 1f, SpriteEffects.None, 0f);

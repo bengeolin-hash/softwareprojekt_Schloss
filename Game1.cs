@@ -33,6 +33,8 @@ namespace Schloss
         
         public static ContentManager Content;
         
+        public static SpriteBatch SpriteBatch;
+        
         // Optionen
         public static SoundManager SoundManager;
         
@@ -46,6 +48,7 @@ namespace Schloss
         public static MainMenuScene MainMenuScene;
         public static AchievementsScene AchievementsScene;
         public static StatisticsScene StatisticsScene;
+        public static TechDemoScene TechDemoScene;
         
         public static Scenes LastActiveScene;
         
@@ -197,7 +200,6 @@ namespace Schloss
             
             Globals.SoundManager = new SoundManager();
             Globals.Graphics.IsFullScreen = Globals.IsFullScreen;
-            
         }
 
         protected override void Initialize()
@@ -220,6 +222,7 @@ namespace Schloss
             Globals.MainMenuScene = new MainMenuScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             Globals.AchievementsScene = new AchievementsScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene, _countdownTime, _spriteBatch, new GameTime());
             Globals.StatisticsScene = new StatisticsScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
+            Globals.TechDemoScene = new TechDemoScene(this);
             _puzzleScene = new PuzzleScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene, Globals.StatisticsScene, Globals.AchievementsScene, this);
             _controlsScene = new Controls(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _pauseScene = new PauseScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
@@ -253,6 +256,8 @@ namespace Schloss
             
             Globals.LoadInGameData();
             Globals.LoadAchievements();
+            Globals.SpriteBatch = _spriteBatch;
+
         } 
         protected override void UnloadContent()
         {
@@ -384,6 +389,9 @@ namespace Schloss
                 case Scenes.CONTROLS:
                     _controlsScene.Update();
                     break;
+                case Scenes.TECHDEMO:
+                    Globals.TechDemoScene.Update();
+                    break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
@@ -480,6 +488,9 @@ namespace Schloss
                     break;
                 case Scenes.PUZZLE:
                     _puzzleScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.TECHDEMO:
+                    Globals.TechDemoScene.Draw();
                     break;
                 case Scenes.CONTROLS:
                     _controlsScene.Draw(_spriteBatch);

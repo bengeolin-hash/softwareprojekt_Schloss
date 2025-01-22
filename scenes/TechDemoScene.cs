@@ -1,0 +1,167 @@
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+
+namespace Schloss;
+
+public class TechDemoScene : InGameScene
+{
+
+    private Texture2D _backgroundTexture;
+    private Floor _floor;
+    private Color[] _floorColors;
+
+    // Variablen für den Geist:
+    public List<Ghost> _allGhosts;
+    private int _numberOfGhosts = 10000; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
+
+    
+    public TechDemoScene(Game1 game) : base(game)
+    {
+        _backgroundTexture = Globals.Content.Load<Texture2D>("background");
+        _floor = new Floor(10, _backgroundTexture);
+        _floorColors = new Color[4];
+        _floorColors[0] = Color.Aqua;
+        _floorColors[1] = Color.White;
+        _floorColors[2] = Color.BlanchedAlmond;
+        _floorColors[3] = Color.Firebrick;
+        _allGhosts = [];
+    }
+
+    public override void Update()
+    {
+        var keyboardState = Keyboard.GetState();
+        var mouseState = Mouse.GetState();
+        base.Update();
+        
+        UpdateAllGhosts();
+        HighlightGhosts(mouseState);
+        
+        CalculateFPS();
+
+        Globals.Input.HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
+        Globals.Input.HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
+        Globals.Input.HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+        
+    }
+
+
+    public void CreateGhost()
+    {
+        if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
+        {
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
+        }
+    }
+
+    private void MarkAllGhosts()
+    {
+        foreach (var ghost in _allGhosts)
+        {
+            ghost.Mark();
+        }
+    }
+    
+    public void CreateOneThousandGhosts()
+    {
+        // Erstelle 1000 zufällige positionierte Geister:
+        for (int i = 0; i < _numberOfGhosts; i++)
+        {
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
+        }
+    }
+    
+    public void HighlightGhosts(MouseState mouseState)
+    {
+        // Prüfe alle Geister, ob sie angeklickt wurden...
+        if (mouseState.LeftButton == ButtonState.Pressed)
+        {
+            foreach (var ghost in _allGhosts)
+            {
+                ghost.CheckMouseAndHighlight(Globals.World);
+            }
+        }
+    }
+
+    public void UpdateAllGhosts()
+    {
+        foreach (var ghost in _allGhosts)
+        {
+            ghost.Update(Globals.GameTime, Globals.World);
+        }
+    }
+    
+    public void CheckForEnemysInGhostReach()
+    {
+        // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
+        // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
+        // TODO: Hier noch mit HashMap abfragen!
+        foreach (var ghost in _allGhosts)
+        {
+            float distToGhost = MathUtils.GetDistance(Globals.Trude.GetPosition(), ghost.GhostsPositon());
+            if (distToGhost <= 80)
+            {
+                Globals.Trude.lifePoints -= ghost.GetDamageValue();
+                // Statistik Schaden gemacht erhöhen:
+                Globals.StatisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
+            }
+        }
+    }
+    
+    
+    // ------------------------------------
+    // -------------DRAW--------------------
+    // ------------------------------------
+    
+
+    public void Draw()
+    {
+        DrawFloor();
+        DrawGhosts();
+        base.Draw(Globals.SpriteBatch);
+    }
+
+    private void DrawGhosts()
+    {
+        if (_allGhosts != null)
+        {
+            foreach (var ghost in _allGhosts)
+            {
+                ghost.Draw(Globals.GameTime, Globals.SpriteBatch, Globals.World.position);
+            }
+        }
+    }
+    
+    private void DrawFloor()
+    {
+        // Berechne sichtbare Tiles
+        int startX = (int)(Globals.World.position.X / _floor.tileSize) - _floor.viewDistance;
+        int endX = (int)(Globals.World.position.X / _floor.tileSize) + _floor.viewDistance;
+        int startY = (int)(Globals.World.position.Y / _floor.tileSize) - _floor.viewDistance;
+        int endY = (int)(Globals.World.position.Y / _floor.tileSize) + _floor.viewDistance;
+
+        var tileColor = Color.Green;
+
+        // Zeichne sichtbare Tiles
+        for (int x = startX; x <= endX; x++)
+        {
+            for (int y = startY; y <= endY; y++)
+            {
+                Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.position.X,
+                    y * _floor.tileSize - Globals.World.position.Y);
+                Globals.SpriteBatch.Draw(_floor.tile, tilePosition, tileColor);
+            }
+        }
+
+        // Zeichne grauen Boden
+        for (int x = 0; x < Globals.Graphics.PreferredBackBufferWidth; x += _backgroundTexture.Width)
+        {
+            for (int y = 0; y < Globals.Graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
+            {
+                Globals.SpriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.position.X, y - Globals.World.position.Y),
+                    _floorColors[Globals.Level % 4]);
+            }
+        }
+    }
+}

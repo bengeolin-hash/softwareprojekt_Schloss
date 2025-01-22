@@ -17,6 +17,8 @@ namespace Schloss
         private Gate _gate;
         private int _enterLevel;
         private TileManager _tileManager;
+        
+        Texture2D spriteSheet;
 
         // just for demonstration purposes
         private Color[] _floorColors;
@@ -29,6 +31,7 @@ namespace Schloss
             
             
             _backgroundTexture = Globals.Content.Load<Texture2D>("background");
+            spriteSheet = Globals.Content.Load<Texture2D>("allSprites");
             _floor = new Floor(10, _backgroundTexture);
             _gate = new Gate(Globals.Content, new Vector2(350, 500), 4, 1);
             _floorColors = new Color[4];
@@ -56,8 +59,14 @@ namespace Schloss
             
             // BASE-FUNCTION
             base.Update();
+
         }
 
+        void CreateWall(SpriteBatch spriteBatch)
+        {
+            Rectangle wallTextureRect = new Rectangle(100, 100, 128, 128);
+            spriteBatch.Draw(spriteSheet, new Vector2(200, 200) - Globals.World.position, wallTextureRect, Color.White);
+        }
 
         private void CreateDoors()
         {
@@ -91,7 +100,7 @@ namespace Schloss
 
             for (int i = 0; i < Globals.Level; i++)
             {
-                Door door = new Door(new Vector2(750 / Globals.Level * i + x_offset, -200));
+                Door door = new Door(new Vector2(750f / Globals.Level * i + x_offset, -200));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
@@ -183,6 +192,7 @@ namespace Schloss
 
         public override void Draw(SpriteBatch spriteBatch)
         {
+            CreateWall(spriteBatch);
             // Zeichne den Boden
             DrawFloor(spriteBatch);
             // Zeichne die Türen

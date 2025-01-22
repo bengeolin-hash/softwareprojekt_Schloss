@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Xml.Schema;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
@@ -82,10 +83,12 @@ namespace Schloss
         // Für Lebensanzeige
         Texture2D whitePixel;
 
-        private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+        protected Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
         
-        // Variablen für den Geist:
-        public List<Ghost> ghostsInList;
+        private int _frameCount = 0;
+        private double _elapsedTime = 0.0;
+        private int _fps = 0;
+
 
         // base is the input handler
         public InGameScene(Game1 game) 
@@ -126,9 +129,6 @@ namespace Schloss
             // Random-Objekt:
             _random = new Random();
             
-            // Geisterliste initialisieren:
-            ghostsInList = new List<Ghost>(1);
-            
             // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
             _activeExplosions = [];
@@ -163,16 +163,14 @@ namespace Schloss
             }
             
             // TRUDE
-            Globals.Trude.Update();
+            if (Globals.CurrentlyActiveScene.activeScene != Scenes.TECHDEMO)
+            {
+                Globals.Trude.Update();
+            }
+            
             
             // EXPLOSIONS
             UpdateAllExplosions();
-            
-            // GHOSTS
-            HighlightGhosts(mouseState);
-            UpdateAllGhosts(Globals.GameTime);
-            // TODO: Hier noch mit HashMap abfragen!
-            CheckForEnemysInGhostReach();
             
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState); 
@@ -213,15 +211,8 @@ namespace Schloss
                     }
                 }
             }
-            
-            if (MainMenuScene.Techdemo)
-            {
-                Globals.Input.HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
-                Globals.Input.HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
-                Globals.Input.HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
-            }
-            
  
+            CalculateFPS();
         }
 
         public void UpdateAllExplosions()
@@ -278,29 +269,9 @@ namespace Schloss
                 EnemysAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
             }
 
-            foreach (var enemyList in _enemies)
+            foreach (var enemyList in _enemies) foreach (var enemy in new List<Enemy>(enemyList))
             {
-                
-                
-                foreach (var enemy in new List<Enemy>(enemyList))
-                {
-                    // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
-                    foreach (var ghost in ghostsInList)
-                    {
-                        float distToGhost = MathUtils.GetDistance(enemy.position, ghost.GhostsPositon());
-                        if (distToGhost <= 30)
-                        {
-                            enemy.lifePoints -= ghost.GetDamageValue();
-                            // Statistik Schaden gemacht erhöhen:
-                            Globals.StatisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
-                            if (enemy.lifePoints <= 0)
-                            {
-                                enemy.WillBeKilledNextUpdate = true;
-                            }
-                        }
-                    }
-                    
-                    // Logic for attacking the enemy
+                // Logic for attacking the enemy
                     var distanceToEnemy = MathUtils.GetDistance(enemy.position, Globals.World.position + Globals.Player.position);
                     if (distanceToEnemy <= Globals.Inventory.CurrentWeapon._range)
                     {
@@ -330,7 +301,6 @@ namespace Schloss
                             Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         }
                     }
-                }
             }
         }
 
@@ -356,72 +326,8 @@ namespace Schloss
             _dash = 10;
             Globals.Player.vulnarable = false;
         }
-
-        public void CreateGhost()
-        {
-            if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
-            {
-                ghostsInList.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
-            }
-        }
-
-        private void MarkAllGhosts()
-        {
-            foreach (var ghost in ghostsInList)
-            {
-                ghost.Mark();
-            }
-        }
-
-        public void CreateOneThousandGhosts()
-        {
-            int numberOfGhosts = 50; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
-            // Erstelle 1000 zufällige positionierte Geister:
-            for (int i = 0; i < numberOfGhosts; i++)
-            {
-                ghostsInList.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
-            }
-        }
-
-        public void HighlightGhosts(MouseState mouseState)
-        {
-            
-            if (mouseState.LeftButton == ButtonState.Pressed)
-            {
-                Globals.Player.attacking = true;
-                
-                // Prüfe alle Geister, ob sie angeklickt wurden...
-                foreach (var ghost in ghostsInList)
-                {
-                    ghost.CheckMouseAndHighlight(Globals.World);
-                }
-            }
-        }
-
-        public void UpdateAllGhosts(GameTime gameTime)
-        {
-            foreach (var ghost in ghostsInList)
-            {
-                ghost.Update(gameTime, Globals.World);
-            }
-        }
+        
         // TODO: Hier noch mit HashMap abfragen!
-        public void CheckForEnemysInGhostReach()
-        {
-            // Prüfe, ob Trude einen Geist berührt und macht dann dementsprechend Schaden:
-            // Enemy erleidet Schaden, wenn Geist ihm zu nahe kommt:
-            // TODO: Hier noch mit HashMap abfragen!
-            foreach (var ghost in ghostsInList)
-            {
-                float distToGhost = MathUtils.GetDistance(Globals.Trude.GetPosition(), ghost.GhostsPositon());
-                if (distToGhost <= 80)
-                {
-                    Globals.Trude.lifePoints -= ghost.GetDamageValue();
-                    // Statistik Schaden gemacht erhöhen:
-                    Globals.StatisticsScene.RaiseStatistic(ghost.GetDamageValue(), StatisticsScene.StatisticType.DmgDone);
-                }
-            }
-        }
         
         protected void PickUpItem()
         {
@@ -448,13 +354,8 @@ namespace Schloss
             // Zeichne gemeinsame Inhalte
             Globals.Player.Draw(spriteBatch, Globals.World.position);
             Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
-            if (ghostsInList != null)
-            {
-                foreach (var ghost in ghostsInList)
-                {
-                    ghost.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
-                }
-            }
+            Globals.SpriteBatch.DrawString(font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
+
             
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
@@ -611,11 +512,15 @@ namespace Schloss
             Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
             spriteBatch.Draw(whitePixel, lifeBarRect, Color.Green);
             
+            
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
-            Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
-            spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.White);
-            spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
-
+            if (Globals.CurrentlyActiveScene.activeScene != Scenes.TECHDEMO)
+            {
+                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
+                spriteBatch.Draw(whitePixel, backgroundLevelTimer, Color.White);
+                spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(secondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+            }
+            
             // Lebensbalken Text Player
             spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("Font"), $"{Globals.Player.lifePoints}/{Globals.Player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
 
@@ -725,5 +630,21 @@ namespace Schloss
             return texture;
         }
         
+        public void CalculateFPS()
+        {
+        
+            // Update elapsed time
+            _elapsedTime += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            _frameCount++;
+
+            // Update FPS every second
+            if (_elapsedTime >= 1.0)
+            {
+                _fps = _frameCount;
+                _frameCount = 0;
+                _elapsedTime -= 1.0;
+            }
+        }
+
     }
 }

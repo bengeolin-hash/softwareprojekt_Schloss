@@ -336,12 +336,6 @@ namespace Schloss
                         }
                     }
                 }
-
-                // ------- Logic Ghost Cast -------------------
-                if (currentCast.CastType == CastType.Ghost)
-                {
-                    CreateGhost();
-                }
             }
 
         }
