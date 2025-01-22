@@ -148,17 +148,6 @@ public class AchievementsScene
         
         // Hintergrundbild über gesamtes Fenster strecken
         _achievementsMenuBackgroundTexture = content.Load<Texture2D>("AchievementsMenu_Background");
-        if (_achievementsMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_achievementsMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_achievementsMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_achievementsMenuBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
 
         // Weißes Pixel erstellen für den Hintergrund hinter den Achievements:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
@@ -172,18 +161,32 @@ public class AchievementsScene
         _achievementBannerPosition = new Vector2(50, 50);
         _achievementsToShowBannerList = new List<string>();
         
-        // Reset Button anlegen:
+        // Reset Button :
         _resetButtonTexture = content.Load<Texture2D>("ResetAchievements");
-        _resetButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, _graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
+
+        // Back to Main Menu Button anlegen:
+        _mainMenuButtonTexture = content.Load<Texture2D>("ZumHauptmenu");
+UpdateButtons();
+        _prevMouseState = Mouse.GetState();
+    }
+
+    public void UpdateButtons()
+    {
+        Vector2 lowerRightCorner = new Vector2(ScreenManager.currentScreen.X+ ScreenManager.currentScreen.Width, ScreenManager.currentScreen.Y + ScreenManager.currentScreen.Height);
+
+        float scale = ScreenManager.scaleFactor;
+        
+        
+        
+        // Buttons
+        _resetButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - 3*ScreenManager.buttonSize.Y );
         _resetButton = new Button("ResetAchievements", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
                 ResetAllAchievements(); // Reset json-Data.
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
-        // Back to Main Menu Button anlegen:
-        _mainMenuButtonTexture = content.Load<Texture2D>("ZumHauptmenu");
-        _mainMenuButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _mainMenuButtonTexture.Width - 5, 5);
+        _mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
         _mainMenuButton = new Button("ZumHauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
             {
@@ -193,21 +196,24 @@ public class AchievementsScene
                 _activeScene.activeScene = Scenes.MAINMENU;
                 
             });
-        _prevMouseState = Mouse.GetState();
+        ScreenManager.ScreenWasAdjusted();
+
     }
     public void Update()
     {
-        // Abfragen, ob der Reset-Button gedrückt wurde:
+        // Abfragen, ob einer der Buttons gedrückt wurde:
         var mouseState = Mouse.GetState();
         _resetButton.Update(mouseState, _prevMouseState);
-        // Abfragen, ob der MainMenu-Button gedrückt wurde:
         _mainMenuButton.Update(mouseState, _prevMouseState);
 
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
-            
             _prevMouseState = mouseState;
+        }
+        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        {
+            UpdateButtons();
         }
 
     }
@@ -413,7 +419,7 @@ public class AchievementsScene
         //spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:
-        Rectangle textBackground = new Rectangle((int)_positionOfAchievementsDrawBox.X, (int)_positionOfAchievementsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
+        Rectangle textBackground = new Rectangle((int)(_positionOfAchievementsDrawBox.X*ScreenManager.scaleFactor), (int)(_positionOfAchievementsDrawBox.Y*ScreenManager.scaleFactor), ScreenManager.currentScreen.Width / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
         // Werte aus der Achievement-Liste alle malen:

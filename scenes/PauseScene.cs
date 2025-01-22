@@ -159,6 +159,12 @@ public class PauseScene
         }
 
         SelectedPauseSceneOption = PauseSceneOptions.NothingSelected;
+        
+        //screen anpassen, falls dieser v´mit der maus gezogen wurde
+        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        {
+            UpdateButtons();
+        }
 
     }
 
@@ -199,25 +205,25 @@ public class PauseScene
         // Positionierung der Buttons
         _buttonSize.X = ScreenManager.buttonSize.X;
         _buttonSize.Y = ScreenManager.buttonSize.Y;
-        _gapBetweenButtons = ScreenManager.gapBetweenButtons;
+        _gapBetweenButtons = (int)(ScreenManager.gapBetweenButtons*2);
         _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2;
         _positionOfFirstButton.Y = ScreenManager.currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
 
         _continueButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X), (int)(_buttonSize.Y));
+            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
         _MainmenuButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 1 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
+            (int)_positionOfFirstButton.Y + 1 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
+            (int)(_buttonSize.Y*scale));
         _explanationButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 2 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
+            (int)_positionOfFirstButton.Y + 2 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
+            (int)(_buttonSize.Y*scale));
         _optionMenuButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 3 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
+            (int)_positionOfFirstButton.Y + 3 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
+            (int)(_buttonSize.Y*scale));
         _saveGameButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
+            (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
+            (int)(_buttonSize.Y*scale));
 // continue Button
         _continueButtonPosition = new Vector2(_continueButtonHittbox.X, _continueButtonHittbox.Y);
         _continueButton = new Button("Hauptmenu", _continueTexture, _continueButtonPosition,
@@ -259,10 +265,6 @@ public class PauseScene
        
     }
 
-    private void ScaleButtons()
-    {
-// not needed, when all Buttons have same size
-        
-    }
+
     
 }
