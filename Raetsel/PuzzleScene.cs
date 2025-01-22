@@ -16,11 +16,10 @@ public class PuzzleScene
     private readonly StatisticsScene _statisticsScene;
     private readonly AchievementsScene _achievementsScene;
     private readonly Game1 _game;
-    private readonly ScenesClass _activeScene = null;
     
     private readonly Texture2D _puzzleBackgroundTexture;
     private readonly Texture2D _bannerTexture;
-    private float _scaling = 2;
+    private readonly float _scaling = 2;
 
     private readonly List<TileId> _validTileIds;
     private readonly List<PuzzleTile> _exampleTiles = new List<PuzzleTile>();
@@ -35,6 +34,7 @@ public class PuzzleScene
     private readonly int _screenWidth;
     private readonly int _screenHeight;
     private const float Padding = 10f;
+    private const float TileDistance = 100;
 
     // Input Handling
     private int _selectedTileIndex;
@@ -58,7 +58,6 @@ public class PuzzleScene
         _statisticsScene = statistics;
         _achievementsScene = achievementsScene;
         _game = game;
-        _activeScene = activeScene;
         
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
         _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
@@ -78,7 +77,7 @@ public class PuzzleScene
         
         // position of both rows on the  y-axis
         _exampleTilePosition = _screenHeight / _scaling;
-        _playerTilePosition = _screenHeight / _scaling + 100;
+        _playerTilePosition = _screenHeight / _scaling + TileDistance;
         
         //_exampleTilePosition = 300f;
         //_playerTilePosition = 350f;
@@ -195,19 +194,19 @@ public class PuzzleScene
         Vector2 bannerPosition = new Vector2(325, 10);
         spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
         
-        if (_timeRemaining > 0 && PuzzleIsSolved == false)
+        if (_timeRemaining > 0 && !PuzzleIsSolved)
         {
             string timerText = ($"Timer: {Math.Ceiling(_timeRemaining)} Sekunden");
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
 
         }
-        else if (PuzzleIsSolved == true)
+        else if (PuzzleIsSolved)
         {
             string timerText = ($"Puzzle is solved!");
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
 
         }
-        else if (_isGameOver == true)
+        else if (_isGameOver)
         {
             string timerText = ($"Game over!");     // the spacing doesn't look right.
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
