@@ -110,13 +110,13 @@ public class PuzzleScene
     
     
     // Overhead for the GetPuzzlePosition, to avoid a long list of parameters
-    public static void GetTilePosition(PuzzleTile tile, int index, float padding, float positionYAxis)
+    public void GetTilePosition(PuzzleTile tile, int index, float padding, float positionYAxis)
     {
         GetTilePosition(tile, index, padding, positionYAxis, _numberOfTilesInPuzzle, _screenWidth, _screenHeight);
     }
     
    
-    public static void GetTilePosition(PuzzleTile tile, int index, float padding, float positionYAxis, int numberOfTiles, int screenWidth, int screenHeight)
+    public void GetTilePosition(PuzzleTile tile, int index, float padding, float positionYAxis, int numberOfTiles, int screenWidth, int screenHeight)
     {
         // Calculate the total space available for tiles (excluding padding)
         float totalPadding = padding * (numberOfTiles + 1);
