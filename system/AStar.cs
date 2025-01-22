@@ -29,15 +29,15 @@ public class AStar
     public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Enemy enemy, Player player)
     {
         // inizialize grid
-        patchRect.Width /= 3;
-        patchRect.Height /= 3;
-        _patchRect = patchRect;
-        int leftOff = (patchRect.X - roomRect.X) / patchRect.Width;
-        int topOff  = (patchRect.Y - roomRect.Y) / patchRect.Height;
-        _cols = 1 + leftOff + (roomRect.Right  - patchRect.Right)  / patchRect.Width;
-        _rows = 1 + topOff  + (roomRect.Bottom - patchRect.Bottom) / patchRect.Height;
-        _startGrid.X = patchRect.X - leftOff * patchRect.Width;
-        _startGrid.Y = patchRect.Y - topOff  * patchRect.Height;
+        _patchRect = patchRect; // _ is der kleinere. (für genauere Wege)
+        _patchRect.Width /= 3;
+        _patchRect.Height /= 3;
+        int leftOff = (_patchRect.X - roomRect.X) / _patchRect.Width;
+        int topOff  = (_patchRect.Y - roomRect.Y) / _patchRect.Height;
+        _cols = 1 + leftOff + (roomRect.Right  - _patchRect.Right)  / _patchRect.Width;
+        _rows = 1 + topOff  + (roomRect.Bottom - _patchRect.Bottom) / _patchRect.Height;
+        _startGrid.X = _patchRect.X - leftOff * _patchRect.Width;
+        _startGrid.Y = _patchRect.Y - topOff  * _patchRect.Height;
         // make grid    lieber bool?
         _grid = new int[_cols, _rows];
         for (int x = 0; x < _cols; x++)
@@ -57,8 +57,20 @@ public class AStar
         (int, int) startPoint, endPoint;
         startPoint.Item1 = (int) (startPos.X - _startGrid.X) / _patchRect.Width;
         startPoint.Item2 = (int) (startPos.Y - _startGrid.Y) / _patchRect.Height;
-        endPoint.Item1 = (int) (endPos.X - _startGrid.X) / _patchRect.Width;
-        endPoint.Item2 = (int) (endPos.Y - _startGrid.Y) / _patchRect.Height;
+        endPoint.Item1 = (int) Math.Round((endPos.X - _startGrid.X) / _patchRect.Width);
+        if (endPoint.Item1 < 0) endPoint.Item1 = 0;
+        if (endPoint.Item1 >= _cols) endPoint.Item1 = _cols - 1;
+        endPoint.Item2 = (int) Math.Round((endPos.Y - _startGrid.Y) / _patchRect.Height);
+        if (endPoint.Item2 < 0) endPoint.Item2 = 0;
+        if (endPoint.Item2 >= _rows) endPoint.Item2 = _rows - 1;
+        if (_grid[endPoint.Item1, endPoint.Item2] == 1)
+        {
+            if      (endPoint.Item1 > 0         && _grid[endPoint.Item1 - 1, endPoint.Item2] == 0) endPoint.Item1 -= 1;
+            else if (endPoint.Item1 < _cols - 1 && _grid[endPoint.Item1 + 1, endPoint.Item2] == 0) endPoint.Item1 += 1;
+            else if (endPoint.Item2 > 0         && _grid[endPoint.Item1, endPoint.Item2 - 1] == 0) endPoint.Item2 -= 1;
+            else if (endPoint.Item2 < _rows - 1 && _grid[endPoint.Item1, endPoint.Item2 + 1] == 0) endPoint.Item2 += 1;
+
+        }
         var path = FindPath(_grid, startPoint, endPoint);
         if (path == null) return null;
         List<Vector2> vecPath = new List<Vector2>();

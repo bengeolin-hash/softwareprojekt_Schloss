@@ -26,16 +26,17 @@ namespace Schloss
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
         private Pillar _pillar;
-
-
+        private static Random _random = new Random();
+        private int _numberOfPillars = 4;
+        
 
         private const int _scale = 5;
 
         // dimensions of floor
-        private int _top = 0;
-        private int _bot = 600; // will be adjusted in draw
-        private int _left = 0;
-        private int _right = 1000; // will be adjusted in draw
+        public static int _top = 0;
+        public static int _bot = 600; // will be adjusted in draw
+        public static int _left = 0;
+        public static int _right = 1000; // will be adjusted in draw
 
         // private TileManager _tileManager;
         ContentManager _content;
@@ -59,11 +60,38 @@ namespace Schloss
             _statisticsScene = statisticsScene;
             _achievementsScene = achievementsScene;
 
+            EnemysAreAllDead = false;
             _allItems = new List<Item>();
             _door = new Door(content, new Vector2(375, -19 * _scale));
             _background = content.Load<Texture2D>("backgroundTile");
             _soundManager = new SoundManager(content);
-            _pillar = new Pillar(content, new Vector2(200, 300), 200, 300);
+            _pillars = new List<Pillar>();
+
+            for (int i = 0; i < _numberOfPillars; i++)
+            {
+                // make sure the new pillars are being created at unique locations.
+                bool locationIsUnique;
+                do
+                {
+                    _pillar = new Pillar(content, new Vector2(0, 0), _world);
+                    //_pillar.InitializeRange(_top, _bot, _left, _right);
+                    _pillar.RandomizePosition();
+
+                    locationIsUnique = true;
+
+                    foreach (var existingPillar in _pillars)
+                    {
+                        if (existingPillar._position == _pillar._position)
+                        {
+                            locationIsUnique = false;
+                            break;
+                        }
+                    }
+                }
+                while(!locationIsUnique);
+                
+                _pillars.Add(_pillar);
+            }
             
 
         }
@@ -71,6 +99,7 @@ namespace Schloss
         private void Inizialize(Door door)
         {
             _tileManager = new TileManager(100);
+            _tileManager.Register(_pillar);
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
             _enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
@@ -79,7 +108,7 @@ namespace Schloss
                 _enemies.Add(new List<Enemy>());
                 for (int i = 0; i < x; i++)
                 {
-                    Enemy enemy = new Enemy(_content, _graphics, r, type, door.level);
+                    Enemy enemy = new Enemy(_content, _graphics, r, type, door.level, _tileManager);
                     enemy.moveIfPossible(0, 0, _world, _tileManager);
                     _enemies[type].Add(enemy);
                 }
@@ -100,7 +129,12 @@ namespace Schloss
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
             _player.moveIfPossible(0, 0, _world, _tileManager);
-            _tileManager.Register(_pillar);
+
+            foreach (var pillar in _pillars)
+            {
+                _tileManager.Register(pillar);                
+            }
+
         }
 
         private void makeWall(TileManager tileManager, int left, int top, int width, int height)
@@ -248,6 +282,13 @@ namespace Schloss
             // add more if rooms differ in more
         }
 
+        public static Vector2 GetRandomPosition()
+        {
+            int randomX = _random.Next(_left, _right);
+            int randomY = _random.Next(_top, _bot);
+            return new Vector2(randomX, randomY);
+        }
+
         private static void OnTimedEvent(object source, ElapsedEventArgs e)
         {
             Console.WriteLine("Zeit ist abgelaufen");
@@ -380,8 +421,11 @@ namespace Schloss
                 explosion.Draw(spriteBatch);
             }
             
-            //Pillar
-            _pillar.Draw(spriteBatch);
+            // Draw Pillar
+            foreach (var pillar in _pillars)
+            {
+                pillar.Draw(spriteBatch);
+            }
 
         }
 

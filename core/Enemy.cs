@@ -27,7 +27,7 @@ public class Enemy : Entity
     private List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
-    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level):
+    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level, TileManager tileManager):
         base( 4, 1, content, graphics, 0.2f)
     {
         Type = EntityType.Enemy;
@@ -73,9 +73,16 @@ public class Enemy : Entity
         Random rnd = new Random();
         roomArea.Width -= frameWidth * scale;
         roomArea.Height -= frameHeight * scale;
-        int x = rnd.Next(roomArea.X, roomArea.Width / 2);
-        if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
-        int y = rnd.Next(roomArea.Y, roomArea.Height);
+        int i = 0, x = 0, y = 0;
+        while (i < 100)
+        {
+            x = rnd.Next(roomArea.X, roomArea.Width / 2);
+            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
+            y = rnd.Next(roomArea.Y, roomArea.Height);
+            if (!tileManager.checkCollision(new Rectangle(x, y, frameWidth * scale, frameHeight * scale),this))
+                break;
+            i++;
+        }
         position = new Vector2(x, y);
     }
 
