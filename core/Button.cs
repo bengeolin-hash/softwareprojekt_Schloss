@@ -9,17 +9,20 @@ public class Button
 {
     public string Label { get; }
     public Texture2D Texture { get; }
-    public Rectangle Hitbox { get; }
+    public Rectangle Hitbox { get; set; }
     public Action OnClick { get; }
 
-    private Color _defaultColor = Color.White;       // Standardfarbe
-    private Color _hoverColor = Color.LightGray;     // Farbe beim Hover
-    private Color _disabledColor = Color.DarkGray;   // Farbe für deaktivierten Button
+    public float scale { get; set; }
+
+    private Color _defaultColor = Color.White; // Standardfarbe
+    private Color _hoverColor = Color.LightGray; // Farbe beim Hover
+    private Color _disabledColor = Color.DarkGray; // Farbe für deaktivierten Button
+
     private Color _currentColor;
 
     private bool _isHovered;
     private bool _isEnabled;
-    
+
     /// <param name="label">Text oder Beschreibung des Buttons (optional).</param>
     /// <param name="texture">Textur des Buttons.</param>
     /// <param name="position">Position des Buttons (linke obere Ecke).</param>
@@ -33,6 +36,7 @@ public class Button
         OnClick = onClick;
         _isEnabled = true; // Standardmäßig aktiviert
         _currentColor = _defaultColor;
+        scale = texture.Height / size.Y;
     }
 
     /// <summary>
@@ -60,10 +64,22 @@ public class Button
         _currentColor = _isHovered ? _hoverColor : _defaultColor;
 
         // Mausklick verarbeiten
-        if (_isHovered && mouseState.LeftButton == ButtonState.Pressed && previousMouseState.LeftButton == ButtonState.Released)
+        if (_isHovered && mouseState.LeftButton == ButtonState.Pressed &&
+            previousMouseState.LeftButton == ButtonState.Released)
         {
             OnClick?.Invoke();
         }
+    }
+
+    private void calcHitbox()
+    {
+        Rectangle screen = ScreenManager.currentScreen;
+        int x = Hitbox.X + screen.X;
+        int y = Hitbox.Y + screen.Y;
+        int w = Hitbox.Width; // * screen.Width/10;
+        int h = Hitbox.Height; // * screen.Height/10;
+        Hitbox = new Rectangle(x, y, w, h);
+
     }
 
     /// <summary>
@@ -71,7 +87,22 @@ public class Button
     /// </summary>
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(Texture, Hitbox, _currentColor);
-        // TEXT MALEN -> auf Größe des Buttons angepasst
+
+        spriteBatch.Draw(Texture,
+            Hitbox,
+            _currentColor);
+/*
+ *         spriteBatch.Draw(
+            Texture, // The texture to draw
+            Hitbox, // The position and size of the drawing on the screen
+            null, // No source rectangle, draw the entire texture
+            _currentColor, // The color of the sprite
+            0f, // Rotation (in radians)
+            Vector2.Zero, // Origin of rotation (center of the texture)
+            scale, // Scaling factor
+            SpriteEffects.None, // Sprite effects (e.g., flipping)
+            0f // Layer depth (drawing order)
+        );}
+ */
     }
 }

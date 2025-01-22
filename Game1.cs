@@ -9,16 +9,20 @@ using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Timers;
 
+
 namespace Schloss
 {
     public static class Globals
     {
         public static int level = 1;
         public static GameTime gameTime;
+        public static Rectangle currentScreen;
+
     }
     
     public class Game1 : Game
     {
+
         private readonly GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
@@ -60,6 +64,7 @@ namespace Schloss
         // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
         {
+            
             //chest = chest;
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
@@ -76,10 +81,17 @@ namespace Schloss
         }
 
         protected override void Initialize()
+        
         {
-            // Spieler anlegen:
+          
+            // PLAYER
             _player = new Player(Content, _graphics);
             
+            // SCREEN
+            this.Window.AllowUserResizing = true;
+            ScreenManager.Update(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            this.Window.ClientSizeChanged += (s, e) => ScreenManager.Update(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+
             // Inventory anlegen
             _inventory = new Inventory(Content, _player);
 
@@ -127,8 +139,8 @@ namespace Schloss
             base.UnloadContent();
         }
 
-        protected override void Update(GameTime gameTime)
-        {
+        protected override void Update(GameTime gameTime){
+
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
             Globals.gameTime = gameTime;

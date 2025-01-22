@@ -48,7 +48,7 @@ public class GraphicOptionsScene
     }
     
     private void ChangeFullscreenState()
-    {
+    {  
         _optionsData ??= new SavedOptionsData();
 
         _optionsData.FullScreen = _graphics.IsFullScreen switch

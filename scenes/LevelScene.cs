@@ -36,7 +36,8 @@ namespace Schloss
             _content = content;
             _inventory = inventory;
             _game = game;
-
+            
+            
             _backgroundTexture = content.Load<Texture2D>("background");
             _floor = new Floor(10, _backgroundTexture);
             _gate = new Gate(content, new Vector2(350, 500), 4, 1);

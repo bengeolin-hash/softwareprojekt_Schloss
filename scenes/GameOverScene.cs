@@ -140,11 +140,9 @@ public class GameOverScene
                         
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle destinationRectangle =
-            ScenesClass.CalculateScreenRectangle((int)_GameOverBackgroundTexture.Width, (int)_GameOverBackgroundTexture.Height, (int) _graphicsDevice.Viewport.Width, (int) _graphicsDevice.Viewport.Height);
         Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _GameOverBackgroundTexture.Width, _GameOverBackgroundTexture.Height);
         // Zeichne das Bild
-        spriteBatch.Draw(_GameOverBackgroundTexture, destinationRectangle, sourceRectangle, Color.WhiteSmoke);
+        spriteBatch.Draw(_GameOverBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
 
         // BUTTONS
         _newGameButton.Draw(spriteBatch);

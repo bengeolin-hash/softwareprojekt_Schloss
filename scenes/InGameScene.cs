@@ -51,7 +51,6 @@ namespace Schloss
         
         //
         public bool levelFinished = false;
-        
         //
         public bool EnemysAreAllDead = false;
         protected  List<List<Enemy>> _enemies; // list of lists of all enemy objects
@@ -108,9 +107,6 @@ namespace Schloss
         // Variablen für den Geist:
         public List<Ghost> ghostsInList;
 
-        // 
-        
-        
         // base is the input handler
         public InGameScene(Game1 game, ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene, AchievementsScene achievementsScene) 
             : base(content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
@@ -193,6 +189,7 @@ namespace Schloss
             var mouseState = Mouse.GetState();
             
             // PLAYER
+            
             if (_dash > 0)
             {
                 _dash--;
@@ -267,6 +264,8 @@ namespace Schloss
                 HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
                 HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
             }
+            
+ 
         }
 
         public void UpdateAllExplosions(GameTime gameTime)
@@ -506,14 +505,14 @@ namespace Schloss
                 if (_inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.GraphicsDevice.Viewport.Width / 2f, _graphics.GraphicsDevice.Viewport.Height / 2f), null,
+                        ScreenManager.currentCenter, null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
                 else
                 {
                     spriteBatch.Draw(circleTexture,
-                        new(_graphics.GraphicsDevice.Viewport.Width / 2f, _graphics.GraphicsDevice.Viewport.Height / 2f), null,
+                        ScreenManager.currentCenter, null,
                         new Color(255, 255, 255, 40), 0f, new Vector2(circleTexture.Width / 2f, circleTexture.Height / 2f),
                         1f, SpriteEffects.None, 0f);
                 }
