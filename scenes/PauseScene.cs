@@ -126,7 +126,8 @@ public class PauseScene
 
         if (SelectedPauseSceneOption == PauseSceneOptions.Continue)
         {
-            MainMenuChoice = MainMenuChoice.LOADGAME;
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.ReturnToMainMenu)
         {

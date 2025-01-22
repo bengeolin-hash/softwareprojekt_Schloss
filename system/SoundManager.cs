@@ -13,12 +13,10 @@ public class SoundManager
 {
     public readonly Dictionary<string, SoundEffectInstance> _environmentSoundEffects;
     public readonly Dictionary<WeaponType, SoundEffectInstance> _weaponSoundEffects;
-    private static Song _backgroundMusic;
+    public static Song _backgroundMusic;
 
     public SoundManager()
     {
-
-        _backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");
         _environmentSoundEffects = new Dictionary<string, SoundEffectInstance>
         {
             { "door", Globals.Content.Load<SoundEffect>("Sounds/door").CreateInstance() },
@@ -32,21 +30,19 @@ public class SoundManager
             { WeaponType.Speer, Globals.Content.Load<SoundEffect>("Sounds/speer").CreateInstance() },
             { WeaponType.Axe, Globals.Content.Load<SoundEffect>("Sounds/speer").CreateInstance() }
         };
-
     }
 
     public void Update()
     {
         foreach (var sound in _weaponSoundEffects)
         {
-            sound.Value.Volume = Globals.InGameSoundVolume / 100f;
+            sound.Value.Volume = Math.Min(Globals.SavedOptionsData.InGamevolume / 100f, 2.5f / 100f);
         }
 
         foreach (var sound in _environmentSoundEffects)
         {
-            sound.Value.Volume = Globals.InGameSoundVolume / 100f;
+            sound.Value.Volume = Math.Min(Globals.SavedOptionsData.InGamevolume / 100f, 2.5f / 100f);
         }
 
-        MediaPlayer.Volume = Globals.SavedOptionsData.MusicVolume / 100f;
-    }
+        MediaPlayer.Volume = Math.Min(Globals.SavedOptionsData.MusicVolume / 100f, 2.5f / 100f);    }
 }

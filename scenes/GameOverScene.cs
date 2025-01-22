@@ -18,7 +18,6 @@ public class GameOverScene
 {
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
-    private ScenesClass _activeScene;
     
     private Texture2D _GameOverBackgroundTexture;
     private readonly Texture2D _GameoverTexture;
@@ -111,7 +110,7 @@ public class GameOverScene
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             SelectedGameOverOption = GameOverOptions.NothingSelected;
-            _activeScene.activeScene = Scenes.MAINMENU;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
         }
         
     }

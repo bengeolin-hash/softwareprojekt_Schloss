@@ -180,7 +180,7 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, Keys.Z, Globals.Trude.Revive);
             Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 75; });
             Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.lifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
-            Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
+            // Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
             Globals.Input.HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, () => Globals.SaveInGameData());                       // Spiel speichern

@@ -47,6 +47,8 @@ namespace Schloss
         public static AchievementsScene AchievementsScene;
         public static StatisticsScene StatisticsScene;
         
+        public static Scenes LastActiveScene;
+        
         // Trude
         public static Trude Trude;
 
@@ -235,6 +237,9 @@ namespace Schloss
             _inGameScene = _levelScene;
 
             
+            Song backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");
+            MediaPlayer.Play(backgroundMusic);
+
             base.Initialize();
         }
 
@@ -270,15 +275,26 @@ namespace Schloss
             // Sonst kehren wir ins Hauptmenü zurück.
             Globals.Input.HandleKeyInput(Keyboard.GetState(), Keys.Escape, () =>
             {
-                switch (Globals.CurrentlyActiveScene.activeScene)
+                if (Globals.LastActiveScene == Scenes.MAINMENU &&
+                    Globals.CurrentlyActiveScene.activeScene != Scenes.LEVEL && Globals.CurrentlyActiveScene.activeScene != Scenes.PAUSE)
                 {
-                    case Scenes.EXIT:
-                        Exit();
-                        break;
-                    default:
-                        Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
-                        break;
+                    Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
                 }
+                else
+                {
+                    switch (Globals.CurrentlyActiveScene.activeScene)
+                    {
+                        case Scenes.PAUSE:
+                            Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
+                            _pauseScene.SelectedPauseSceneOption = PauseSceneOptions.Continue;
+                            break;
+                        default:
+                            Pause();
+                            break;
+                    }
+                }
+                
+                
             });
 
             if (_isTimerRunning)

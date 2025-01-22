@@ -146,6 +146,7 @@ public class MainMenuScene
                 MainMenuChoice =
                     MainMenuChoice
                         .NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             });
         _loadGameButtonPosition = new Vector2(_buttonHitboxButtonSpielLaden.X, _buttonHitboxButtonSpielLaden.Y);
@@ -155,42 +156,49 @@ public class MainMenuScene
                 MainMenuChoice =
                     MainMenuChoice
                         .LOADGAME; // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             });
         _achievementsButtonPosition = new Vector2(_buttonHitboxButtonAchievements.X, _buttonHitboxButtonAchievements.Y);
         _achievementsButton = new Button("Achievements", _buttonTextureButtonAchievements, _achievementsButtonPosition,
             new Vector2(_buttonTextureButtonAchievements.Width, _buttonTextureButtonAchievements.Height) * 1f, () =>
             {
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ACHIEVEMENTS;
             });
         _statisticsButtonPosition = new Vector2(_buttonHitboxButtonStatistiken.X, _buttonHitboxButtonStatistiken.Y);
         _statisticsButton = new Button("Statistiken", _buttonTextureButtonStatistiken, _statisticsButtonPosition,
             new Vector2(_buttonTextureButtonStatistiken.Width, _buttonTextureButtonStatistiken.Height) * 1f, () =>
             {
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.STATISTICS;
             });
         _optionsButtonPosition = new Vector2(_buttonHitboxButtonOptionen.X, _buttonHitboxButtonOptionen.Y);
         _optionsButton = new Button("Optionen", _buttonTextureButtonOptionen, _optionsButtonPosition,
             new Vector2(_buttonTextureButtonOptionen.Width, _buttonTextureButtonOptionen.Height) * 1f, () =>
             {
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             });
         _controlsButtonPosition = new Vector2(_buttonHitboxButtonControls.X, _buttonHitboxButtonControls.Y);
         _controlsButton = new Button("Controls", _buttonTextureButtonControls, _controlsButtonPosition,
             new Vector2(_buttonTextureButtonControls.Width, _buttonTextureButtonControls.Height) * 1f, () =>
             {
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.CONTROLS;
             });
         _exitButtonPosition = new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y);
         _exitButton = new Button("Exit", _buttonTextureButtonSpielBeenden, _exitButtonPosition,
             new Vector2(_buttonTextureButtonSpielBeenden.Width, _buttonTextureButtonSpielBeenden.Height) * 1f, () =>
             {
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.EXIT;
             });
         _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
         _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
             new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
             {
+                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Techdemo = !Techdemo;
             });
         ScreenManager.ScreenWasAdjusted();
