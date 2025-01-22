@@ -100,9 +100,9 @@ public class MainMenuScene
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
         // Positionierung der Buttons
-        _buttonSize.X = 200;
-        _buttonSize.Y = 65;
-        _gapBetweenButtons = 10;
+        _buttonSize.X = ScreenManager.buttonSize.X;
+        _buttonSize.Y = ScreenManager.buttonSize.Y;
+        _gapBetweenButtons = ScreenManager.gapBetweenButtons;
         _positionOfFirstButton.X = _graphics.GraphicsDevice.Viewport.Width / 2;
         _positionOfFirstButton.Y = _gapBetweenButtons;
 
@@ -126,9 +126,9 @@ public class MainMenuScene
         _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
-        
-        _buttonHitboxButtonTechDemo = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2 - 250,
-            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _buttonHitboxButtonTechDemo = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
+            (int)_positionOfFirstButton.Y + 7 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
+            (int)(_buttonSize.Y));
         
         _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
         _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,

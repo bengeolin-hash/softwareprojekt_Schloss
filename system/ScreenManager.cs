@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
 using Microsoft.Xna.Framework;
 
 namespace Schloss;
@@ -10,22 +11,26 @@ namespace Schloss;
 public class ScreenManager
 
 {
-    public static Rectangle currentScreen = new Rectangle(0, 0, 400,300);
-    public static Vector2 menuHeadingPosition = new Vector2(195, 10);
-    public static int buttonSize = 10;
+    public static Rectangle currentScreen = new Rectangle(0, 0, 800,480);
+    public static Vector2 currentCenter = new Vector2(400, 240);
+    public static Vector2 referenceResolution = new Vector2(800, 480); // Ursprüngliche Auflösung
+    public static Vector2 scaleFactor = Vector2.One; // Skalierungsfaktor
+    public static Vector2 buttonSize = new Vector2(150, 50);
+    public static int gapBetweenButtons = 10;
+    public static Vector2 menuHeadingPosition = new Vector2(395, 10);
     
 
     public static void  Update(int screenWidth, int screenHeight)
     {
         // CURRENT SCREEN
-        int wantedRatio = 4/ 3;
-        int givenRatio = (screenWidth / screenHeight);
-        
+        float wantedRatio = 5f / 3f; // Ensure floating-point division
+        float givenRatio = (float)screenWidth / screenHeight; // Cast to float for proper ratio comparison
+
         if (wantedRatio > givenRatio)
         {
             // Bild ist breiter als ratio -> Breite anpassen, Höhe zentrieren
             int height = (int)(screenWidth / wantedRatio);
-            currentScreen  = new Microsoft.Xna.Framework.Rectangle(0, (screenHeight - height) / 2, screenWidth, height);
+            currentScreen = new Microsoft.Xna.Framework.Rectangle(0, (screenHeight - height) / 2, screenWidth, height);
         }
         else
         {
@@ -33,17 +38,23 @@ public class ScreenManager
             int width = (int)(screenHeight * wantedRatio);
             currentScreen = new Microsoft.Xna.Framework.Rectangle((screenWidth - width) / 2, 0, width, screenHeight);
         }
+
+        currentCenter = new Vector2(currentScreen.X + currentScreen.Width / 2f, currentScreen.Y + currentScreen.Height / 2f);
+        Console.WriteLine($"chenged current center to {currentCenter}");
+        scaleFactor = new Vector2(
+            screenWidth / referenceResolution.X,
+            screenHeight / referenceResolution.Y
+        );
         // WORLD
         // BUTTONS
         // size
         
         // menu heading
-        menuHeadingPosition.X = currentScreen.X / 2 - buttonSize;
-        menuHeadingPosition.Y = buttonSize;
+        menuHeadingPosition.X = currentScreen.X / 2 - buttonSize.X;
+        menuHeadingPosition.Y = currentScreen.Y + buttonSize.Y / 2;
         // other positions
         
 
     }
     
-
 }
