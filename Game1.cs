@@ -8,37 +8,121 @@ using Microsoft.Xna.Framework.Media;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
 using System.Timers;
+using Microsoft.Xna.Framework.Content;
 
 
 namespace Schloss
 {
     public static class Globals
     {
-        public static int level = 1;
-        public static GameTime gameTime;
-        public static Rectangle currentScreen;
+        public static int Level = 1;
+        public static GameTime GameTime;
+        public static Rectangle CurrentScreen;
+        public static SavedOptionsData SavedOptionsData;
+        public static SavedData SavedInGameData;
 
+        public static Inventory Inventory;
+        public static Player Player;
+        
+        public static InputHandler Input;
+        public static GraphicsDeviceManager Graphics;
+
+        
+        public static ContentManager Content;
+        
+        // Menüs
+        public static MainMenuScene MainMenuScene;
+        public static AchievementsScene AchievementsScene;
+        public static StatisticsScene StatisticsScene;
+        
+        // Trude
+        public static Trude Trude;
+
+        // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind
+        public static void SaveInGameData()
+        {
+            SavedInGameData ??= new SavedData();
+            
+            SavedInGameData.PlayerHealth = Player.lifePoints;
+            SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
+            SavedInGameData.Level = Level;
+            
+            // Inventar Zeug soll gespeichert werden
+            SavedInGameData.CurrentWeapon = Inventory.CurrentWeapon.WeaponType;
+            SavedInGameData.CurrentPotion = Inventory.CurrentPotion.PotionType;
+            SavedInGameData.CurrentCast = Inventory.CurrentCast.CastType;
+            
+            var serializedData = JsonSerializer.Serialize(SavedInGameData);
+            File.WriteAllText("savedData.json", serializedData);
+        }
+        
+        public static void LoadInGameData()
+        {
+            if (File.Exists("savedData.json"))
+            {
+                var fileContents = File.ReadAllText("savedData.json");
+                SavedInGameData = JsonSerializer.Deserialize<SavedData>(fileContents);
+                
+                Player.lifePoints = SavedInGameData.PlayerHealth;
+                Level = SavedInGameData.Level;
+                
+                // Inventar wird geladen
+                Inventory.countOfCurrentKeys = SavedInGameData.KeyCount;
+                Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon);
+                Inventory.CurrentCast = new Cast(SavedInGameData.CurrentCast, new(0,0), ItemType.Cast);
+                Inventory.CurrentPotion = new Potion(SavedInGameData.CurrentPotion, new(0,0), ItemType.Potion);
+                
+            }
+            else
+            {
+                SavedInGameData = new SavedData();
+            }
+        }
+
+        public static void ResetInGameData()
+        {
+            SavedInGameData = new SavedData();
+            var serializedData = JsonSerializer.Serialize(SavedInGameData);
+            File.WriteAllText("savedData.json", serializedData);
+        }
+
+        // Die Daten die für die Spieleinstellungen (z. B. Lautstäre, Fullscreen) zuständig sind
+        public static void SaveOptionData()
+        {
+            
+        }
+        
+        public static void LoadOptionsData()
+        {
+            
+        }
+
+        public static void ResetOptionsData()
+        {
+            
+        }
+
+        // Die Daten die für die Achievements zuständig sind
+        public static void SaveAchievements()
+        {
+            
+        }
+        public static void LoadAchievements()
+        {
+            
+        }
     }
     
     public class Game1 : Game
     {
 
-        private readonly GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-
-        private Player _player;
-        private Trude _trude;
-        private Inventory _inventory;
+        
         public List<Chest> chest;
         
-        InputHandler _input;
-
         private ScenesClass _activeScene;
         private LevelScene _levelScene;
         private RoomScene _roomScene;
-        private MainMenuScene _mainMenuScene;
-        private AchievementsScene _achievementsScene;
-        private StatisticsScene _statisticsScene;
         private OptionsScene _optionsScene;
         private GameOverScene _gameOverScene;
         private InGameScene _inGameScene;   // pointer to either roomScene or levelScene
@@ -66,26 +150,26 @@ namespace Schloss
         {
             
             //chest = chest;
-            _graphics = new GraphicsDeviceManager(this);
-            Content.RootDirectory = "Content";
+            Globals.Graphics = new GraphicsDeviceManager(this);
+            Globals.Content = Content;
+            Globals.Content.RootDirectory = "Content";
             IsMouseVisible = true;
             
             LoadOptions();
             _soundManager = new SoundManager(Content);
             _allSoundMuted = _optionsData.Muted;
             _musicMuted = _optionsData.MusicMuted;
-            _graphics.IsFullScreen = _optionsData.FullScreen;
+            Globals.Graphics.IsFullScreen = _optionsData.FullScreen;
             _soundManager.InGameMuted = _musicMuted;
 
             _soundManager.PlayBackgroundMusic();
         }
 
         protected override void Initialize()
-        
         {
           
             // PLAYER
-            _player = new Player(Content, _graphics);
+            Globals.Player = new Player();
             
             // SCREEN
             this.Window.AllowUserResizing = true;
@@ -93,36 +177,33 @@ namespace Schloss
             this.Window.ClientSizeChanged += (s, e) => ScreenManager.Update(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
 
             // Inventory anlegen
-            _inventory = new Inventory(Content, _player);
+            Globals.Inventory = new Inventory();
+            Globals.Input = new InputHandler();
 
             // Szenen initialisieren
             _activeScene = new ScenesClass(Scenes.MAINMENU);
-            _mainMenuScene = new MainMenuScene(Content, _graphics, _activeScene);
-            _achievementsScene = new AchievementsScene(Content, _graphics, _activeScene, _countdownTime, _spriteBatch, new GameTime());
-            _statisticsScene = new StatisticsScene(Content, _graphics, _activeScene);
-            _puzzleScene = new PuzzleScene(Content, _graphics, _activeScene, _statisticsScene, _achievementsScene, this);
-            _controlsScene = new Controls(Content, _graphics, _activeScene);
-            _pauseScene = new PauseScene(Content, _graphics, _activeScene);
-            _gameOverScene = new GameOverScene(Content, _graphics, _activeScene);
+            Globals.MainMenuScene = new MainMenuScene(Content, Globals.Graphics, _activeScene);
+            Globals.AchievementsScene = new AchievementsScene(Content, Globals.Graphics, _activeScene, _countdownTime, _spriteBatch, new GameTime());
+            Globals.StatisticsScene = new StatisticsScene(Content, Globals.Graphics, _activeScene);
+            _puzzleScene = new PuzzleScene(Content, Globals.Graphics, _activeScene, Globals.StatisticsScene, Globals.AchievementsScene, this);
+            _controlsScene = new Controls(Content, Globals.Graphics, _activeScene);
+            _pauseScene = new PauseScene(Content, Globals.Graphics, _activeScene);
+            _gameOverScene = new GameOverScene(Content, Globals.Graphics, _activeScene);
 
-            _explanationScene = new ExplanationScene(Content, _graphics, _activeScene);
-            // Trude anlegen. Muss hier nach dem Initialisieren von _statisticsScene geschehen, damit _statisticsScene reingegeben werden kann:
-            _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
-            _optionsScene = new OptionsScene(Content, _graphics, _activeScene);
-            _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
-            _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene, _achievementsScene);
+            _explanationScene = new ExplanationScene(Content, Globals.Graphics, _activeScene);
+            // Trude anlegen. Muss hier nach dem Initialisieren von Globals.StatisticsScene geschehen, damit Globals.StatisticsScene reingegeben werden kann:
+            Globals.Trude = new Trude(4, 1, Content, Globals.Graphics, Globals.Player, Globals.StatisticsScene, Globals.AchievementsScene);
+            _optionsScene = new OptionsScene(Content, Globals.Graphics, _activeScene);
+            _roomScene = new RoomScene(this);
+            _levelScene = new LevelScene( this, 4);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             _activeScene.activeScene = Scenes.MAINMENU;
             _inGameScene = _levelScene;
-            
-            _input = new InputHandler(Content, _graphics, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
 
             
             base.Initialize();
         }
-        
-        
 
         protected override void LoadContent()
         {
@@ -131,6 +212,10 @@ namespace Schloss
             _aTimer = new Timer(60f); // 60 Sekunden Timer
             _aTimer.Start();
             _bannerTexture = Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+            
+            Globals.LoadInGameData();
+            Globals.LoadAchievements();
+            Globals.LoadOptionsData();
         } 
         protected override void UnloadContent()
         {
@@ -143,7 +228,7 @@ namespace Schloss
 
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
-            Globals.gameTime = gameTime;
+            Globals.GameTime = gameTime;
             
             // check if game is running
             if (!IsActive) return;
@@ -151,7 +236,7 @@ namespace Schloss
             
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
-            _input.HandleKeyInput(Keyboard.GetState(), Keys.Escape, () =>
+            Globals.Input.HandleKeyInput(Keyboard.GetState(), Keys.Escape, () =>
             {
                 switch (_activeScene.activeScene)
                 {
@@ -176,33 +261,32 @@ namespace Schloss
             }
             
 
-            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
+            if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
-                _inGameScene.Reset();
-                Console.WriteLine("Reset");
-                // _player = new Player(Content, _graphics);
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene, _achievementsScene);
+                Globals.ResetInGameData();
+                Globals.LoadInGameData();
+                _levelScene = new LevelScene( this, 3);
                 _inGameScene = _levelScene;
-                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
-                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                _roomScene = new RoomScene(this);
+                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 _activeScene.activeScene = Scenes.LEVEL;
-                _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
+                Globals.Trude = new Trude(4, 1, Content, Globals.Graphics, Globals.Player, Globals.StatisticsScene, Globals.AchievementsScene);
 
             }
 
-            if (_mainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
+            if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
-                _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 3, _statisticsScene, _achievementsScene);
+                _levelScene = new LevelScene(this,3);
                 _inGameScene = _levelScene;
-                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
-                _mainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                _trude = new Trude(4, 1, Content, _graphics, _player, _statisticsScene, _achievementsScene);
+                _roomScene = new RoomScene(this);
+                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                Globals.Trude = new Trude(4, 1, Content, Globals.Graphics, Globals.Player, Globals.StatisticsScene, Globals.AchievementsScene);
 
                 
                 _activeScene.activeScene = Scenes.LEVEL;
             }
             
-            if (!_player.isAlive() && _activeScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            if (!Globals.Player.isAlive() && _activeScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
                 _activeScene.activeScene = Scenes.GAMEOVER;
             }
@@ -228,13 +312,13 @@ namespace Schloss
             switch (_activeScene.activeScene)
             {
                 case Scenes.MAINMENU:
-                    _mainMenuScene.Update();
+                    Globals.MainMenuScene.Update();
                     break;
                 case Scenes.ACHIEVEMENTS:
-                    _achievementsScene.Update();
+                    Globals.AchievementsScene.Update();
                     break;
                 case Scenes.STATISTICS:
-                    _statisticsScene.Update();
+                    Globals.StatisticsScene.Update();
                     break;
                 case Scenes.EXPLANATION:
                     _explanationScene.Update();
@@ -251,8 +335,8 @@ namespace Schloss
                 case Scenes.LEVEL:
                     if (_inGameScene.levelFinished)
                     {
-                        Globals.level++;
-                        _levelScene = new LevelScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, 4, _statisticsScene, _achievementsScene);
+                        Globals.Level++;
+                        _levelScene = new LevelScene(this, 3);
                         _inGameScene = _levelScene;
                     }
                     _inGameScene.Update(gameTime, _soundManager);
@@ -285,7 +369,7 @@ namespace Schloss
             if (_activeScene.activeScene == Scenes.ROOM && _countdownTime <= 0)
             {
                 // Achievement Lichtgeschwindigkeit jetzt nicht mehr in dieser Ebene möglich:
-                _achievementsScene.SetLichtgeschwZeitWarAbgelaufen();
+                Globals.AchievementsScene.SetLichtgeschwZeitWarAbgelaufen();
                 
                 // Go To Puzzle Scene:
                 _activeScene.activeScene = Scenes.PUZZLE;
@@ -352,13 +436,13 @@ namespace Schloss
             switch (_activeScene.activeScene)
             {
                 case Scenes.MAINMENU:
-                    _mainMenuScene.Draw(_spriteBatch);
+                    Globals.MainMenuScene.Draw(_spriteBatch);
                     break;
                 case Scenes.ACHIEVEMENTS:
-                    _achievementsScene.Draw(_spriteBatch);
+                    Globals.AchievementsScene.Draw(_spriteBatch);
                     break;
                 case Scenes.STATISTICS:
-                    _statisticsScene.Draw(_spriteBatch);
+                    Globals.StatisticsScene.Draw(_spriteBatch);
                     break;
                 case Scenes.OPTIONS:
                     _optionsScene.Draw(_spriteBatch);
@@ -428,7 +512,7 @@ namespace Schloss
             }
             if (_activeScene.activeScene == Scenes.LEVEL)
             {
-                _roomScene = new RoomScene(Content, _graphics, this, _mainMenuScene, _inventory, _player, _trude, _statisticsScene, _achievementsScene);
+                _roomScene = new RoomScene(this);
                 _roomScene.AdjustRoom(_levelScene, door);
                 _activeScene.activeScene = Scenes.ROOM;
                 _inGameScene = _roomScene;
@@ -444,7 +528,7 @@ namespace Schloss
                 ResetTimer();
             }
 
-            _inGameScene.Save();
+            Globals.SaveInGameData();
         }
 
         public void GameOver()

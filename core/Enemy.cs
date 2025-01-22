@@ -1,6 +1,5 @@
 using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 
@@ -27,15 +26,15 @@ public class Enemy : Entity
     private List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
-    public Enemy(ContentManager content,  GraphicsDeviceManager graphics, Rectangle roomArea, int enemyType, int level, TileManager tileManager):
-        base( 4, 1, content, graphics, 0.2f)
+    public Enemy(Rectangle roomArea, int enemyType, int level, TileManager tileManager):
+        base( 4, 1, 0.2f)
     {
         Type = EntityType.Enemy;
         _enemyType = enemyType;
         switch (_enemyType)
         {
             case 0:
-                SpriteSheet = content.Load<Texture2D>("enemySprites");
+                SpriteSheet = Globals.Content.Load<Texture2D>("enemySprites");
                 lifePoints = 100 * level;
                 _speed = 2;
                 attackRange = 100;
@@ -43,7 +42,7 @@ public class Enemy : Entity
                 attackCooldown = 0.5f;
                 break;
             case 1:
-                SpriteSheet = content.Load<Texture2D>("enemyDoctor");
+                SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
                 lifePoints = 50 * level;
                 attackRange = 100;
                 _speed = 3;
@@ -51,7 +50,7 @@ public class Enemy : Entity
                 attackCooldown = 0.5f;
                 break;
             case 2:
-                SpriteSheet = content.Load<Texture2D>("enemyDemon");
+                SpriteSheet = Globals.Content.Load<Texture2D>("enemyDemon");
                 lifePoints = 150 * level;
                 _speed = 2;
                 attackRange = 100;
@@ -59,7 +58,7 @@ public class Enemy : Entity
                 attackCooldown = 0.25f;
                 break;
             case 3:
-                SpriteSheet = content.Load<Texture2D>("enemyTroll");
+                SpriteSheet = Globals.Content.Load<Texture2D>("enemyTroll");
                 lifePoints = 250 * level;
                 _speed = 1;
                 attackRange = 100;

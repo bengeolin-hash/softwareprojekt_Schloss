@@ -39,32 +39,22 @@ namespace Schloss
         public static int _right = 1000; // will be adjusted in draw
 
         // private TileManager _tileManager;
-        ContentManager _content;
 
 
         private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
-
-        private StatisticsScene _statisticsScene;
-        private AchievementsScene _achievementsScene;
         
-        public RoomScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game,
-            MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude,
-            StatisticsScene statisticsScene, AchievementsScene achievementsScene)
-            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
+        public RoomScene(Game1 game)
+            : base(game)
         {
             _game = game;
-            _content = content;
-            _inventory = inventory;
-            _statisticsScene = statisticsScene;
-            _achievementsScene = achievementsScene;
 
             EnemysAreAllDead = false;
             _allItems = new List<Item>();
-            _door = new Door(content, new Vector2(375, -19 * _scale));
-            _background = content.Load<Texture2D>("backgroundTile");
-            _soundManager = new SoundManager(content);
+            _door = new Door(new Vector2(375, -19 * _scale));
+            _background = Globals.Content.Load<Texture2D>("backgroundTile");
+            _soundManager = new SoundManager(Globals.Content);
             _pillars = new List<Pillar>();
 
             for (int i = 0; i < _numberOfPillars; i++)
@@ -73,7 +63,7 @@ namespace Schloss
                 bool locationIsUnique;
                 do
                 {
-                    _pillar = new Pillar(content, new Vector2(0, 0), _world);
+                    _pillar = new Pillar(Globals.Content, new Vector2(0, 0), _world);
                     //_pillar.InitializeRange(_top, _bot, _left, _right);
                     _pillar.RandomizePosition();
 
@@ -108,7 +98,7 @@ namespace Schloss
                 _enemies.Add(new List<Enemy>());
                 for (int i = 0; i < x; i++)
                 {
-                    Enemy enemy = new Enemy(_content, _graphics, r, type, door.level, _tileManager);
+                    Enemy enemy = new Enemy( r, type, door.level, _tileManager);
                     enemy.moveIfPossible(0, 0, _world, _tileManager);
                     _enemies[type].Add(enemy);
                 }
@@ -128,7 +118,7 @@ namespace Schloss
             makeWall(_tileManager, 375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
-            _player.moveIfPossible(0, 0, _world, _tileManager);
+            Globals.Player.moveIfPossible(0, 0, _world, _tileManager);
 
             foreach (var pillar in _pillars)
             {
@@ -149,12 +139,12 @@ namespace Schloss
         {
             var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
-            Rectangle bBox = _player.getWorldBBox(_world);
+            Rectangle bBox = Globals.Player.getWorldBBox(_world);
 
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList)
             {
                 Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
-                enemy.Update(Globals.gameTime, _world, _player, _tileManager, r);
+                enemy.Update(Globals.GameTime, _world, Globals.Player, _tileManager, r);
             }
             
             // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
@@ -163,13 +153,13 @@ namespace Schloss
             }
 
             // KEYBOARD
-            HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
-            HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
-            HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
+            Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
+            Globals.Input.HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
+            Globals.Input.HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
             
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            HandleMouseInputWithRepeat(mouseState, MouseButton.Left, Attacking, 5f, gameTime);
-            if (mouseState.LeftButton == ButtonState.Released) _player.attacking = false;
+            Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f, gameTime);
+            if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
                         
             // CHEST            
             // _chest.Update(_world.position);
@@ -186,7 +176,7 @@ namespace Schloss
                 {
                     enemyList.Remove(enemy);
                     // Statistik Gegner getötet erhöhen:
-                    _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                    Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                 }
             }
             
@@ -204,41 +194,41 @@ namespace Schloss
         {
             foreach (var item in _allItems.ToList())
             {
-                if (MathUtils.GetDistance(_world.position + _player.position, item.ItemPosition) < 50)
+                if (MathUtils.GetDistance(_world.position + Globals.Player.position, item.ItemPosition) < 50)
                 {
                     _allItems.Remove(item);
 
                     if (item is Weapon weapon)
                     {
-                        if (_inventory.CurrentWeapon.WeaponType != WeaponType.None)
+                        if (Globals.Inventory.CurrentWeapon.WeaponType != WeaponType.None)
                         {
-                            _inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
-                            _allItems.Add(_inventory.CurrentWeapon);
+                            Globals.Inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
+                            _allItems.Add(Globals.Inventory.CurrentWeapon);
                         }
 
-                        _inventory.PickUpItem(weapon: weapon);
+                        Globals.Inventory.PickUpItem(weapon: weapon);
                     }
 
                     if (item is Cast cast)
                     {
-                        if (_inventory.CurrentCast.CastType != CastType.None)
+                        if (Globals.Inventory.CurrentCast.CastType != CastType.None)
                         {
-                            _inventory.CurrentCast.ItemPosition = cast.ItemPosition;
-                            _allItems.Add(_inventory.CurrentCast);
+                            Globals.Inventory.CurrentCast.ItemPosition = cast.ItemPosition;
+                            _allItems.Add(Globals.Inventory.CurrentCast);
                         }
 
-                        _inventory.PickUpItem(cast: cast);
+                        Globals.Inventory.PickUpItem(cast: cast);
                     }
 
                     if (item is Potion potion)
                     {
-                        if (_inventory.CurrentPotion.PotionType != PotionType.None)
+                        if (Globals.Inventory.CurrentPotion.PotionType != PotionType.None)
                         {
-                            _inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
-                            _allItems.Add(_inventory.CurrentPotion);
+                            Globals.Inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
+                            _allItems.Add(Globals.Inventory.CurrentPotion);
                         }
 
-                        _inventory.PickUpItem(potion: potion);
+                        Globals.Inventory.PickUpItem(potion: potion);
                     }
                 }
             }
@@ -277,8 +267,8 @@ namespace Schloss
             Vector2 v = levelScene.GetDoorPosition(door);
             _world.position = v + _door.position;
             Inizialize(door);
-            _chest = new Chest(_content, door.chestPosition, door.chestLoot, _inventory,
-                _statisticsScene); // position and loot of chest as arguments
+            _chest = new Chest(Globals.Content, door.chestPosition, door.chestLoot, Globals.Inventory,
+                Globals.StatisticsScene); // position and loot of chest as arguments
             // add more if rooms differ in more
         }
 
@@ -297,8 +287,8 @@ namespace Schloss
         // Spell Casting Logic
         public void HandleSpellCasting()
         {
-            var currentCast = _inventory.CurrentCast;
-            var enemiesInRange = this.GetEnemiesInRange(_player.position, currentCast._range);
+            var currentCast = Globals.Inventory.CurrentCast;
+            var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, currentCast._range);
 
             if (currentCast.CastType == CastType.None)
             {
@@ -311,7 +301,7 @@ namespace Schloss
                 // --------- Logic Fire Cast --------------
                 if (currentCast.CastType == CastType.Fire)
                 {
-                    _activeExplosions.Add(new Explosion(fireExplosionTexture, _player.position, 96, 96, 32, 150f,
+                    _activeExplosions.Add(new Explosion(fireExplosionTexture, Globals.Player.position, 96, 96, 32, 150f,
                         1.5f));
                     foreach (var enemyList in _enemies)
                     foreach (var enemy in new List<Enemy>(enemyList))
@@ -328,7 +318,7 @@ namespace Schloss
                                 enemyList.Remove(enemy);
                                 _tileManager.Unregister(enemy);
                                 // Statistik Gegner getötet erhöhen:
-                                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                                Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                             }
                         }
                     }
@@ -360,7 +350,7 @@ namespace Schloss
         // For Demo purpose only, remove after the switching between the Casts has been implemented.
         protected void DemoIceCast()
         {
-            var enemiesInRange = this.GetEnemiesInRange(_player.position, 200); // range is the CastType.Ice --> _range
+            var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, 200); // range is the CastType.Ice --> _range
             foreach (var enemyList in _enemies)
             foreach (var enemy in new List<Enemy>(enemyList))
             {
@@ -374,9 +364,9 @@ namespace Schloss
         protected override void ChangeScene()
         {
             // Trude wird erstmal im anderenRaum ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
-            if (_trude.CheckTrudeKO() && _trude.CheckIfTrudeIsInSameRoom())
+            if (Globals.Trude.CheckTrudeKO() && Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
-                _trude.ToggleIfTrudeIsWherePlayerIs();
+                Globals.Trude.ToggleIfTrudeIsWherePlayerIs();
             }
 
             /* check if player and door overlap for this we need to do:
@@ -385,7 +375,7 @@ namespace Schloss
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = _door.getBoundingBox();
-            Rectangle pr = _player.getWorldBBox(_world);
+            Rectangle pr = Globals.Player.getWorldBBox(_world);
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {

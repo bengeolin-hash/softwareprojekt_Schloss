@@ -20,7 +20,7 @@ public class Potion : Item
         Fast, Slow, Medium
     }
 
-    public Potion(PotionType potionType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType, content)
+    public Potion(PotionType potionType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
         PotionType = potionType;
         ItemType = ItemType.Potion;
@@ -38,17 +38,17 @@ public class Potion : Item
                 break;
         }
 
-        ItemTexture = GetPotionTexture(content);
+        ItemTexture = GetPotionTexture();
     }
 
-    public Texture2D GetPotionTexture(ContentManager content)
+    public Texture2D GetPotionTexture()
     {
         switch (PotionType)
         {
             case PotionType.Healing:
-                return content.Load<Texture2D>("potionHealing");
+                return Globals.Content.Load<Texture2D>("potionHealing");
             default:
-                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+                return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 

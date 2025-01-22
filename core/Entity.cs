@@ -17,8 +17,6 @@ public abstract class Entity : Collidable
     protected int totalFrames;            // gesamtzahl der Frames im Sprite Sheet
     public bool goLeft = false;           // flip sprite if true
     protected const int scale = 5;        // skalierung
-
-    protected ContentManager Content;
     
     public int maxLifePoints = 100;
     public int lifePoints { get { return _lifePoints; } set { if (vulnarable) _lifePoints = value; } }
@@ -28,7 +26,6 @@ public abstract class Entity : Collidable
     private Vector2 _pos;
     public Vector2 position { get { return _pos; } protected set { _pos = value; } }
     
-    protected GraphicsDeviceManager _graphics;
     protected const int RectangleSize = 50;
 
     protected int frameColumns;
@@ -37,15 +34,13 @@ public abstract class Entity : Collidable
     protected Texture2D _pixel;
     
     
-    public Entity(int frameColumns, int frameRows, ContentManager content, GraphicsDeviceManager graphics, float frameRate)
+    public Entity(int frameColumns, int frameRows, float frameRate)
     {
         this.frameColumns = frameColumns;
         this.frameRows = frameRows;
         this.frameRate = frameRate;
 
-        Content = content;
-        _graphics = graphics;
-        _pixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
     }
 

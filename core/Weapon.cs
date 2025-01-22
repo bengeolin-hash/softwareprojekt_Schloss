@@ -31,7 +31,7 @@ public class Weapon : Item
         Fast, Slow, Medium
     }
 
-    public Weapon(WeaponType weaponType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType, content)
+    public Weapon(WeaponType weaponType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
@@ -76,7 +76,7 @@ public class Weapon : Item
                 break;
         }
 
-        ItemTexture = GetWeaponTexture(content);
+        ItemTexture = GetWeaponTexture();
     }
 
     public void UpdateDirection(bool goLeft)
@@ -112,20 +112,20 @@ public class Weapon : Item
     }
     
 
-    public Texture2D GetWeaponTexture(ContentManager content)
+    public Texture2D GetWeaponTexture()
     {
         switch (WeaponType)
         {
             case WeaponType.Dagger:
-                return content.Load<Texture2D>("weaponDagger");
+                return Globals.Content.Load<Texture2D>("weaponDagger");
             case WeaponType.Speer:
-                return content.Load<Texture2D>("weaponSpeer");
+                return Globals.Content.Load<Texture2D>("weaponSpeer");
             case WeaponType.Axe:
-                return content.Load<Texture2D>("weaponAxe");
+                return Globals.Content.Load<Texture2D>("weaponAxe");
             case WeaponType.Sword:
-                return content.Load<Texture2D>("weaponSword");
+                return Globals.Content.Load<Texture2D>("weaponSword");
             default:
-                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+                return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
 

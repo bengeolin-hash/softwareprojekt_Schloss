@@ -17,14 +17,7 @@ namespace Schloss;
 public class InputHandler
 {
     // Obejcts needed in the functions, given by the current scene (level or room)
-    private GraphicsDeviceManager _graphics;
-    private MainMenuScene _mainMenuScene;
-    private Inventory _inventory;
-    private Player _player;
     private Trude _trude;
-    ContentManager _content;
-    private StatisticsScene _statisticsScene;
-    private AchievementsScene _achievementsScene;
 
     private static bool _cooldown = false;
     private static double _cooldownTimer = 0;
@@ -41,18 +34,8 @@ public class InputHandler
     Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
 
 
-    public InputHandler(ContentManager content, GraphicsDeviceManager graphics, MainMenuScene mainMenuScene,
-        Inventory inventory, Player player, Trude trude, StatisticsScene statisticsScene,
-        AchievementsScene achievementsScene)
+    public InputHandler()
     {
-        _content = content;
-        _graphics = graphics;
-        _mainMenuScene = mainMenuScene;
-        _inventory = inventory;
-        _player = player;
-        _trude = trude;
-        _statisticsScene = statisticsScene;
-        _achievementsScene = achievementsScene;
         actions = new Dictionary<Keys, Action>
         {
             { Keys.Z, ActionZ }, // Swich between Weapons anytime (demo use)
@@ -81,9 +64,9 @@ public class InputHandler
 
     protected void ActionC()
     {
-        if (_inventory.CurrentCast.CastType == CastType.Ghost)
+        if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
         {
-            //ghostsInList.Add(new Ghost(Content, _graphics, _player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
+            //ghostsInList.Add(new Ghost(Content, _graphics, Globals.Player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
         }
 
     }
@@ -99,9 +82,9 @@ protected void ActionU()
     }
     protected void ActionL()
     {
-        _player.lifePoints -= 30;
+        Globals.Player.lifePoints -= 30;
         // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
-        _achievementsScene.SetUnantastbarDidGetDamage();
+        Globals.AchievementsScene.SetUnantastbarDidGetDamage();
     }
 
     protected void ActionT()
@@ -116,34 +99,34 @@ protected void ActionU()
 
     protected void ActionZ()
     {
-        if (_inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
+        if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Sword)
         {
             Console.WriteLine("Sword switched to Dagger");
-            _inventory.CurrentWeapon = new Weapon(WeaponType.Dagger, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Dagger,
+                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
         }
-        else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
+        else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
         {
             Console.WriteLine("Dagger switched to Axe");
-            _inventory.CurrentWeapon = new Weapon(WeaponType.Axe, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Axe,
+                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
         }
-        else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
+        else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
         {
             Console.WriteLine("Axe switched to Speer");
-            _inventory.CurrentWeapon = new Weapon(WeaponType.Speer, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Speer,
+                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
         }
-        else if (_inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
+        else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
         {
             Console.WriteLine("Speer switched to Sword");
-            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Sword,
+                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
         }            
         else
         {
-            _inventory.CurrentWeapon = new Weapon(WeaponType.Sword, _content,
-                new System.Numerics.Vector2(_player.position.X, _player.position.Y), ItemType.Weapon);
+            Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Sword,
+                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
         }
     }
 

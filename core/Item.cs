@@ -14,11 +14,11 @@ public class Item
     protected Texture2D spriteSheet;
 
 
-    public Item(Vector2 itemPosition, ItemType itemType, ContentManager content)
+    public Item(Vector2 itemPosition, ItemType itemType)
     {
         ItemPosition = itemPosition;
         ItemType = itemType;
         
-        spriteSheet = content.Load<Texture2D>("allSprites");
+        spriteSheet = Globals.Content.Load<Texture2D>("allSprites");
     }
 }

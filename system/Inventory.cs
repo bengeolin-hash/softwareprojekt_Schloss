@@ -60,53 +60,9 @@ public class Inventory
 
     
     // Intern:
-    private Player _player;
     private int _weaponSlots = 1; // Man kann ingesamt 1 Waffen haben
     private int _castSlots = 1; // Man kann ingesamt 1 Casts haben
     private int _potionSlots = 2; // Man kann ingesamt 2 Potions haben
-    private ContentManager _content;
-    
-    // Saving
-    private SavedData _inventoryData;
-    
-
-    public Inventory(ContentManager content, Player player)
-    {
-        _content = content;
-        _player = player;
-
-        _inventoryData = LoadInventory();
-        
-        if (_inventoryData != null)
-        {
-            // Weapon
-            CurrentWeapon = new Weapon(_inventoryData.CurrentWeapon, content, new(0, 0), ItemType.Weapon);
-        
-            // Casts
-            CurrentCast = new Cast(_inventoryData.CurrentCast, content, new(0, 0), ItemType.Cast);
-        
-            // Potion
-            CurrentPotion = new Potion(_inventoryData.CurrentPotion, content, new(0, 0), ItemType.Potion);
-            
-            countOfCurrentKeys = _inventoryData.KeyCount;
-
-        }
-        else
-        {
-            // Weapon
-            CurrentWeapon = new Weapon(WeaponType.Sword, content, new(0, 0), ItemType.Weapon);
-        
-            // Casts
-            CurrentCast = new Cast(CastType.None, content, new(0, 0), ItemType.Cast);
-        
-            // Potion
-            CurrentPotion = new Potion(PotionType.None, content, new(0, 0), ItemType.Potion);
-
-            countOfCurrentKeys = 0;
-        }
-        
-        // TODO: The Anzahl der Schlüssel aus dem Speicher laden
-    }
 
     public void SwitchWeapon(int slot)
     {
@@ -141,20 +97,6 @@ public class Inventory
     public void RemovePotion()
     {
         // Entfernt die Potion aus _inventoryData und aus CurrentPotion:
-        CurrentPotion = new Potion(PotionType.None, _content, System.Numerics.Vector2.Zero, ItemType.Potion);
-    }
-    
-    SavedData LoadInventory()
-    {
-        if (File.Exists("savedData.json"))
-        {
-            var fileContents = File.ReadAllText("savedData.json");
-            return JsonSerializer.Deserialize<SavedData>(fileContents);
-        }
-        else
-        {
-            Console.WriteLine($"No Save File: {"savedData.json"}");
-            return null;
-        }
+        CurrentPotion = new Potion(PotionType.None, System.Numerics.Vector2.Zero, ItemType.Potion);
     }
 }

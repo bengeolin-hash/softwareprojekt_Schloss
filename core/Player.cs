@@ -10,15 +10,15 @@ namespace Schloss
     {
         public bool attacking = false;
         public bool walking = false;
-        public Player(ContentManager content, GraphicsDeviceManager graphics)
-            : base(4, 1, content, graphics, 0.1f)
+        public Player()
+            : base(4, 1, 0.1f)
         {
             Type = EntityType.Player;
-            SpriteSheet = Content.Load<Texture2D>("playerSprites");
+            SpriteSheet = Globals.Content.Load<Texture2D>("playerSprites");
 
             // Set the player's initial position to the center of the screen
-            position = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
-                _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2);
+            position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
+                Globals.Graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2);
 
             Initialize();
         }

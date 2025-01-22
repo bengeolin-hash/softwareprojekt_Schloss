@@ -220,9 +220,9 @@ UpdateButtons();
 
     public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
     {
-        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.Level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
         // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
-        if ((Globals.level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+        if ((Globals.Level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
     }
     
     public void SetLichtgeschwZeitWarAbgelaufen()

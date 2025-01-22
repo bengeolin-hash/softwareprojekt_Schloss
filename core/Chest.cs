@@ -74,7 +74,7 @@ public class Chest
                 break;
         }
         
-        _itemsToDrop.Add(new Weapon(weaponTypeToDrop, _content, new System.Numerics.Vector2(chestposition.X + 64, chestposition.Y), ItemType.Weapon));
+        _itemsToDrop.Add(new Weapon(weaponTypeToDrop, new System.Numerics.Vector2(chestposition.X + 64, chestposition.Y), ItemType.Weapon));
 
         // Potion
         randomNumber = random.Next(1, 1);
@@ -88,7 +88,7 @@ public class Chest
                 break;
         }
         
-        _itemsToDrop.Add(new Potion(potionTypeToDrop, _content,
+        _itemsToDrop.Add(new Potion(potionTypeToDrop,
             new System.Numerics.Vector2(chestposition.X + 64, chestposition.Y + 64), ItemType.Potion));
         
         // Cast
@@ -109,7 +109,7 @@ public class Chest
                 break;
         }
         
-        _itemsToDrop.Add(new Cast(castTypeToDrop, _content,
+        _itemsToDrop.Add(new Cast(castTypeToDrop,
             new System.Numerics.Vector2(chestposition.X, chestposition.Y + 64), ItemType.Cast));
     }
     

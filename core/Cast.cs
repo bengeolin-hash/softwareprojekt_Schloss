@@ -24,7 +24,7 @@ public class Cast : Item
         Fast, Slow, Medium
     }
 
-    public Cast(CastType castType, ContentManager content, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType, content)
+    public Cast(CastType castType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
         CastType = castType;
         ItemType = ItemType.Cast;
@@ -57,21 +57,21 @@ public class Cast : Item
                 break;
         }
 
-        ItemTexture = GetCastTexture(content);
+        ItemTexture = GetCastTexture();
     }
 
-    public Texture2D GetCastTexture(ContentManager content)
+    public Texture2D GetCastTexture()
     {
         switch (CastType)
         {
             case CastType.Fire:
-                return content.Load<Texture2D>("Projektil");
+                return Globals.Content.Load<Texture2D>("Projektil");
             case CastType.Ice:
-                return content.Load<Texture2D>("castIce");
+                return Globals.Content.Load<Texture2D>("castIce");
             case CastType.Ghost:
-                return content.Load<Texture2D>("castGhost");
+                return Globals.Content.Load<Texture2D>("castGhost");
             default:
-                return content.Load<Texture2D>("emptyWeaponDrink_placeholder");
+                return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
     }
     
