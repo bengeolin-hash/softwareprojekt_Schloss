@@ -67,10 +67,6 @@ INTEGER --------------------------
 
 public class StatisticsScene
 {
-    private GraphicsDeviceManager _graphics;
-    private readonly GraphicsDevice _graphicsDevice;
-
-    
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
@@ -129,10 +125,6 @@ public class StatisticsScene
     
     public StatisticsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
-        _graphics = graphics;
-        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
-
-        
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
         _spaceBetweenTextLines = 10;
@@ -144,12 +136,12 @@ public class StatisticsScene
         
         // Hintergrundbild über gesamtes Fenster strecken
         _StatisticsMenuBackgroundTexture = content.Load<Texture2D>("StatisticsMenu_Background");
-        if (_StatisticsMenuBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        if (_StatisticsMenuBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = (float)_StatisticsMenuBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_StatisticsMenuBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+            _stretchBackgroundBy = (float)_StatisticsMenuBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
+        } else if (_StatisticsMenuBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_StatisticsMenuBackgroundTexture.Width;
+            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_StatisticsMenuBackgroundTexture.Width;
         }
         else
         {
@@ -157,7 +149,7 @@ public class StatisticsScene
         }
 
         // Weißes Pixel erstellen für den Hintergrund hinter den Statistiken:
-        _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
         
         // Daten aus der Json-Datei laden, die die Statistiken gespeichert hat:
@@ -165,7 +157,7 @@ public class StatisticsScene
         
         // Reset Button anlegen:
         _resetButtonTexture = content.Load<Texture2D>("ResetStatistics");
-        _resetButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, _graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
+        _resetButtonPosition = new Vector2(Globals.Graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, Globals.Graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
         _resetButton = new Button("ResetStatistics", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
@@ -302,7 +294,7 @@ public class StatisticsScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        _graphicsDevice.Clear(Color.Black);
+        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
 
                 
         // BACKGROUND
@@ -312,7 +304,7 @@ public class StatisticsScene
         spriteBatch.Draw(_StatisticsMenuBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
 
         // Hintergrund hinter dem Text malen:
-        Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
+        Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, Globals.Graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
         spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
         // Werte aus der Float-Liste alle malen:

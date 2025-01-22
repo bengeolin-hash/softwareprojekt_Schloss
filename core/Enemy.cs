@@ -91,37 +91,37 @@ public class Enemy : Entity
         _freezeTimer = duration;
     }
 
-    public void Update(GameTime gameTime, World world, Player player, TileManager tileManager, Rectangle roomRect)
+    public void Update(TileManager tileManager, Rectangle roomRect)
     {
         if (IsFrozen)
         {
-            _freezeTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            _freezeTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
             if (_freezeTimer <= 0)
             {
                 IsFrozen = false; // Unfreeze after timer ends
             }
             return; // Skip normal updates if frozen
         }
-        base.Update(gameTime);
+        base.Update();
         if (framesPerMove-- < 0)
         {
-            if ((_lwp - world.position).Length() > 25) _path = new List<Vector2>();
+            if ((_lwp - Globals.World.position).Length() > 25) _path = new List<Vector2>();
             framesPerMove = 2;
-            System.Diagnostics.Debug.Assert(player.position.X == 375 && player.position.Y == 215);
+            System.Diagnostics.Debug.Assert(Globals.Player.position.X == 375 && Globals.Player.position.Y == 215);
             if (_path == null)
             {
-                int dx = (position.X < player.position.X + world.position.X) ? _speed : -_speed;
-                int dy = (position.Y < player.position.Y + world.position.Y) ? _speed : -_speed;
-                bool possible = moveIfPossible(dx, dy, world, tileManager);
+                int dx = (position.X < Globals.Player.position.X + Globals.World.position.X) ? _speed : -_speed;
+                int dy = (position.Y < Globals.Player.position.Y + Globals.World.position.Y) ? _speed : -_speed;
+                bool possible = moveIfPossible(dx, dy, Globals.World, tileManager);
                 if (!possible) _path = new List<Vector2>();
             }
             else
             {
                 if (_path.Count == 0)
                 {
-                    _path = new AStar(roomRect, getRealWorldBbox(), tileManager, this, player)
-                    .MakePath(player.getWorldBBox(world).Location.ToVector2(), position);
-                    _lwp = world.position;
+                    _path = new AStar(roomRect, getRealWorldBbox(), tileManager, this, Globals.Player)
+                    .MakePath(Globals.Player.getWorldBBox().Location.ToVector2(), position);
+                    _lwp = Globals.World.position;
                 }
                 if (_path == null) return;
                 if (_path.Count == 0) return;
@@ -132,7 +132,7 @@ public class Enemy : Entity
                     step = toMove;
                     _path.RemoveAt(0);
                 }
-                bool possible = moveIfPossible((int)step.X, (int)step.Y, world, tileManager);
+                bool possible = moveIfPossible((int)step.X, (int)step.Y, Globals.World, tileManager);
                 if (!possible) _path = new List<Vector2>();
             }
         }
@@ -164,7 +164,7 @@ public class Enemy : Entity
             Vector2 p = position;
             foreach (Vector2 vec in _path)
             {
-                DrawLine(spriteBatch, p, vec, worldPosition);
+                DrawLine(spriteBatch, p, vec);
                 p = vec;
             }
         }
@@ -187,18 +187,18 @@ public class Enemy : Entity
         return new Rectangle(smallestX, smallestY, width, height);
     }
 
-    private void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to, Vector2 world)
+    private void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
     {
         Rectangle r2;
         r2 = toRect(to, from);
         if (r2.Width == 0) r2.Width = 2;
         if (r2.Height == 0) r2.Height = 2;
-        r2.X -= (int) world.X;
-        r2.Y -= (int) world.Y;
+        r2.X -= (int) Globals.World.position.X;
+        r2.Y -= (int) Globals.World.position.Y;
         spriteBatch.Draw(_pixel, r2, new Color(200, 200, 0, 128));
     }
 
-    public override void moveBy(int dx, int dy, World world)
+    public override void moveBy(int dx, int dy)
     {
         Vector2 p = position;
         p.X += dx;
@@ -209,10 +209,10 @@ public class Enemy : Entity
             goLeft = dx < 0 && _lastMove < 0;
             _lastMove = dx;
         }
-        currentBbox = getWorldBBox(world);
+        currentBbox = getWorldBBox();
     }
 
-    public override Rectangle getWorldBBox(World world)
+    public override Rectangle getWorldBBox()
     {
         Rectangle r = new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
         r.X += r.Width/10;

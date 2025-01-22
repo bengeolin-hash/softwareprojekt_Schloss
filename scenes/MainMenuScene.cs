@@ -18,22 +18,17 @@ namespace Schloss;
 
 public class MainMenuScene
 {
-    private GraphicsDeviceManager _graphics;
-    private readonly GraphicsDevice _graphicsDevice;
-
     public static bool Techdemo;
     private readonly SpriteFont _font;
 
     // Diese Variablen geben nach außen, was gedrückt wurde
     public MainMenuChoice MainMenuChoice;
-    private ScenesClass _activeScene;
 
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
     private Vector2 _positionOfFirstButton;
     private int _gapBetweenButtons;
     private MouseState _prevMouseState;
-    public GraphicsDevice GraphicsDevice { get; set; }
 
     private  Texture2D _mainMenuBackgroundTexture;
     
@@ -79,9 +74,6 @@ public class MainMenuScene
 
     public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
-        _graphics = graphics;
-        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
-
         _content = content;
         _font = content.Load<SpriteFont>("font");
 
@@ -96,7 +88,7 @@ public class MainMenuScene
         
         _mainMenuBackgroundTexture = _content.Load<Texture2D>("MainMenu_Background");
 
-        _activeScene = activeScene;
+        Globals.CurrentlyActiveScene = activeScene;
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
         UpdateButtons();
@@ -154,7 +146,7 @@ public class MainMenuScene
                 MainMenuChoice =
                     MainMenuChoice
                         .NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
-                _activeScene.activeScene = Scenes.LEVEL;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             });
         _loadGameButtonPosition = new Vector2(_buttonHitboxButtonSpielLaden.X, _buttonHitboxButtonSpielLaden.Y);
         _loadGameButton = new Button("Spiel laden", _buttonTextureButtonSpielLaden, _loadGameButtonPosition,
@@ -163,37 +155,37 @@ public class MainMenuScene
                 MainMenuChoice =
                     MainMenuChoice
                         .LOADGAME; // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
-                _activeScene.activeScene = Scenes.LEVEL;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             });
         _achievementsButtonPosition = new Vector2(_buttonHitboxButtonAchievements.X, _buttonHitboxButtonAchievements.Y);
         _achievementsButton = new Button("Achievements", _buttonTextureButtonAchievements, _achievementsButtonPosition,
             new Vector2(_buttonTextureButtonAchievements.Width, _buttonTextureButtonAchievements.Height) * 1f, () =>
             {
-                _activeScene.activeScene = Scenes.ACHIEVEMENTS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.ACHIEVEMENTS;
             });
         _statisticsButtonPosition = new Vector2(_buttonHitboxButtonStatistiken.X, _buttonHitboxButtonStatistiken.Y);
         _statisticsButton = new Button("Statistiken", _buttonTextureButtonStatistiken, _statisticsButtonPosition,
             new Vector2(_buttonTextureButtonStatistiken.Width, _buttonTextureButtonStatistiken.Height) * 1f, () =>
             {
-                _activeScene.activeScene = Scenes.STATISTICS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.STATISTICS;
             });
         _optionsButtonPosition = new Vector2(_buttonHitboxButtonOptionen.X, _buttonHitboxButtonOptionen.Y);
         _optionsButton = new Button("Optionen", _buttonTextureButtonOptionen, _optionsButtonPosition,
             new Vector2(_buttonTextureButtonOptionen.Width, _buttonTextureButtonOptionen.Height) * 1f, () =>
             {
-                _activeScene.activeScene = Scenes.OPTIONS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             });
         _controlsButtonPosition = new Vector2(_buttonHitboxButtonControls.X, _buttonHitboxButtonControls.Y);
         _controlsButton = new Button("Controls", _buttonTextureButtonControls, _controlsButtonPosition,
             new Vector2(_buttonTextureButtonControls.Width, _buttonTextureButtonControls.Height) * 1f, () =>
             {
-                _activeScene.activeScene = Scenes.CONTROLS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.CONTROLS;
             });
         _exitButtonPosition = new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y);
         _exitButton = new Button("Exit", _buttonTextureButtonSpielBeenden, _exitButtonPosition,
             new Vector2(_buttonTextureButtonSpielBeenden.Width, _buttonTextureButtonSpielBeenden.Height) * 1f, () =>
             {
-                _activeScene.activeScene = Scenes.EXIT;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.EXIT;
             });
         _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
         _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
@@ -228,7 +220,7 @@ public class MainMenuScene
                 MainMenuChoice =
                     MainMenuChoice
                         .NEWGAME; // Wenn im MainMenuChoice 'NEWGAME' ausgewählt ist, wird die Json-Datei resettet
-                _activeScene.activeScene = Scenes.LEVEL;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Console.WriteLine($"Button 'Neues Spiel' pressed: {MainMenuChoice.ToString()}");
             }
             else if (_buttonHitboxButtonSpielLaden.Contains(mousePosition.X, mousePosition.Y))
@@ -236,28 +228,28 @@ public class MainMenuScene
                 MainMenuChoice =
                     MainMenuChoice
                         .LOADGAME; // // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
-                _activeScene.activeScene = Scenes.LEVEL;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Console.WriteLine($"Button 'Spiel Laden' pressed: {MainMenuChoice.ToString()}");
             }
             else if (_buttonHitboxButtonAchievements.Contains(mousePosition.X, mousePosition.Y))
             {
-                _activeScene.activeScene = Scenes.ACHIEVEMENTS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.ACHIEVEMENTS;
             }
             else if (_buttonHitboxButtonStatistiken.Contains(mousePosition.X, mousePosition.Y))
             {
-                _activeScene.activeScene = Scenes.STATISTICS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.STATISTICS;
             }
             else if (_buttonHitboxButtonOptionen.Contains(mousePosition.X, mousePosition.Y))
             {
-                _activeScene.activeScene = Scenes.OPTIONS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             }
             else if (_buttonHitboxButtonControls.Contains(mousePosition.X, mousePosition.Y))
             {
-                _activeScene.activeScene = Scenes.CONTROLS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.CONTROLS;
             }
             else if (_buttonHitboxButtonSpielBeenden.Contains(mousePosition.X, mousePosition.Y))
             {
-                _activeScene.activeScene = Scenes.EXIT; // Diese Scene führt dazu, dass das Spiel geschlossen wird
+                Globals.CurrentlyActiveScene.activeScene = Scenes.EXIT; // Diese Scene führt dazu, dass das Spiel geschlossen wird
             }
         }
     }
@@ -265,7 +257,7 @@ public class MainMenuScene
     public void Draw(SpriteBatch spriteBatch)
         {
             // Hintergrund
-            _graphicsDevice.Clear(Color.Black);
+            Globals.Graphics.GraphicsDevice.Clear(Color.Black);
 
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
             Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _mainMenuBackgroundTexture.Width, _mainMenuBackgroundTexture.Height);

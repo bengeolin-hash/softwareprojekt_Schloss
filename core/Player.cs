@@ -35,17 +35,17 @@ namespace Schloss
                              scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 
-        public override void moveBy(int dx, int dy, World world)
+        public override void moveBy(int dx, int dy)
         {
-            world.position.X += dx;
-            world.position.Y += dy;
+            Globals.World.position.X += dx;
+            Globals.World.position.Y += dy;
             if (dx != 0) goLeft = dx < 0;
-            currentBbox = getWorldBBox(world);
+            currentBbox = getWorldBBox();
         }
 
-        public override Rectangle getWorldBBox(World world)
+        public override Rectangle getWorldBBox()
         {
-            Rectangle r = new Rectangle((int)(position.X + world.position.X), (int)(position.Y + world.position.Y), frameWidth * scale, frameHeight * scale);
+            Rectangle r = new Rectangle((int)(position.X + Globals.World.position.X), (int)(position.Y + Globals.World.position.Y), frameWidth * scale, frameHeight * scale);
             r.Y += 6 * scale; // Helmfeder weg
             r.Height -= 7 * scale;
             return r;

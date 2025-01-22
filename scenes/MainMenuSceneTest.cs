@@ -8,7 +8,6 @@ namespace Schloss;
 
 public class MainMenuSceneTest
 {
-    private GraphicsDeviceManager _graphics;
     private List<Button> _buttons;
     private Texture2D _backgroundTexture;
     private float _stretchBackgroundBy;
@@ -16,23 +15,20 @@ public class MainMenuSceneTest
     private MouseState _previousMouseState;
 
     public MainMenuChoice MainMenuChoice;
-    private ScenesClass _activeScene;
 
-    public MainMenuSceneTest(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+    public MainMenuSceneTest(ContentManager content)
     {
-        _graphics = graphics;
-        _activeScene = activeScene;
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
         // Hintergrundtextur laden
         _backgroundTexture = content.Load<Texture2D>("MainMenu_Background");
-        _stretchBackgroundBy = _backgroundTexture.Width > _graphics.PreferredBackBufferWidth
-            ? (float)_backgroundTexture.Width / _graphics.PreferredBackBufferWidth
-            : (float)_graphics.PreferredBackBufferWidth / _backgroundTexture.Width;
+        _stretchBackgroundBy = _backgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth
+            ? (float)_backgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth
+            : (float)Globals.Graphics.PreferredBackBufferWidth / _backgroundTexture.Width;
 
         // Button-Größe und Position
         var buttonSize = new Vector2(300, 60);
-        var positionOfFirstButton = new Vector2(_graphics.PreferredBackBufferWidth / 2 - buttonSize.X / 2, 100);
+        var positionOfFirstButton = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2 - buttonSize.X / 2, 100);
         var gapBetweenButtons = 10;
 
         // Buttons initialisieren
@@ -41,28 +37,28 @@ public class MainMenuSceneTest
             new Button("Neues Spiel", content.Load<Texture2D>("MainMenuButton_NeuesSpiel"), positionOfFirstButton, buttonSize, () =>
             {
                 MainMenuChoice = MainMenuChoice.NEWGAME;
-                _activeScene.activeScene = Scenes.LEVEL;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             }),
             new Button("Spiel Laden", content.Load<Texture2D>("MainMenuButton_SpielLaden"), positionOfFirstButton + new Vector2(0, (buttonSize.Y + gapBetweenButtons) * 1), buttonSize, () =>
             {
                 MainMenuChoice = MainMenuChoice.LOADGAME;
-                _activeScene.activeScene = Scenes.LEVEL;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             }),
             new Button("Achievements", content.Load<Texture2D>("MainMenuButton_Achievements"), positionOfFirstButton + new Vector2(0, (buttonSize.Y + gapBetweenButtons) * 2), buttonSize, () =>
             {
-                _activeScene.activeScene = Scenes.ACHIEVEMENTS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.ACHIEVEMENTS;
             }),
             new Button("Statistiken", content.Load<Texture2D>("MainMenuButton_Statistiken"), positionOfFirstButton + new Vector2(0, (buttonSize.Y + gapBetweenButtons) * 3), buttonSize, () =>
             {
-                _activeScene.activeScene = Scenes.STATISTICS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.STATISTICS;
             }),
             new Button("Optionen", content.Load<Texture2D>("MainMenuButton_Optionen"), positionOfFirstButton + new Vector2(0, (buttonSize.Y + gapBetweenButtons) * 4), buttonSize, () =>
             {
-                _activeScene.activeScene = Scenes.OPTIONS;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             }),
             new Button("Spiel Beenden", content.Load<Texture2D>("MainMenuButton_SpielBeenden"), positionOfFirstButton + new Vector2(0, (buttonSize.Y + gapBetweenButtons) * 5), buttonSize, () =>
             {
-                _activeScene.activeScene = Scenes.EXIT;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.EXIT;
             })
         };
 

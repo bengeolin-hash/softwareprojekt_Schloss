@@ -16,9 +16,6 @@ namespace Schloss;
 // Spiel speichern
 public class InputHandler
 {
-    // Obejcts needed in the functions, given by the current scene (level or room)
-    private Trude _trude;
-
     private static bool _cooldown = false;
     private static double _cooldownTimer = 0;
 
@@ -73,12 +70,12 @@ public class InputHandler
 
 protected void ActionU()
     {
-        _trude.ToggleIfTrudeIsWherePlayerIs();
+        Globals.Trude.ToggleIfTrudeIsWherePlayerIs();
     }
     
     protected void ActionP()
     {
-        _trude.Revive();
+        Globals.Trude.Revive();
     }
     protected void ActionL()
     {
@@ -89,7 +86,7 @@ protected void ActionU()
 
     protected void ActionT()
     {
-        _trude.SetLifepoints(-75);
+        Globals.Trude.SetLifepoints(-75);
     }
         
     protected void ActionM()
@@ -211,7 +208,7 @@ protected void ActionU()
 
     Dictionary<MouseButton, float> mouseButtonTimers = new Dictionary<MouseButton, float>();
 
-    public void HandleMouseInputWithRepeat(MouseState mouseState, MouseButton button, Action action, float repeatInterval, GameTime gameTime)
+    public void HandleMouseInputWithRepeat(MouseState mouseState, MouseButton button, Action action, float repeatInterval)
     {
         if (!mouseButtonStates.ContainsKey(button)) mouseButtonStates[button] = false;
         if (!mouseButtonTimers.ContainsKey(button)) mouseButtonTimers[button] = 0f;
@@ -228,7 +225,7 @@ protected void ActionU()
             else
             {
                 mouseButtonStates[button] = true;
-                mouseButtonTimers[button] += (float)gameTime.ElapsedGameTime.TotalSeconds;
+                mouseButtonTimers[button] += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
                 if (mouseButtonTimers[button] >= repeatInterval) // Aktion bei Intervall auslösen
                 {
                     mouseButtonTimers[button] -= repeatInterval; // Timer anpassen

@@ -14,8 +14,6 @@ public class Chest
 {
     public Vector2 chestposition;
     
-    private Inventory _inventory;
-    private StatisticsScene _statistics;
     public List<Item> _itemsToDrop; // Hier sammeln wir die Items, die aus der Truhe kommen
     private Texture2D _chestTextureClosed;
     private Texture2D _chestTextureOpened;
@@ -26,8 +24,6 @@ public class Chest
     public Chest(ContentManager content, Vector2 chestposition, Vector4 items, Inventory inventory, StatisticsScene statisticsScene)
     {
         _content = content;
-        _inventory = inventory;
-        _statistics = statisticsScene;
         _itemsToDrop = new List<Item>(4);
         this.chestposition = chestposition;
         
@@ -49,8 +45,8 @@ public class Chest
         ChestOpened = true;
         
         // Schlüssel auswerfen, bzw. anrechnen
-        _inventory.countOfCurrentKeys += 1;
-        _statistics.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
+        Globals.Inventory.countOfCurrentKeys += 1;
+        Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
             
         // Waffe
         Random random = new Random();

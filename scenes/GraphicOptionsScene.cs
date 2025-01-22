@@ -1,7 +1,6 @@
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Vector2 = System.Numerics.Vector2;
@@ -14,20 +13,12 @@ public class GraphicOptionsScene
     private readonly Vector2 _fullscreenButtonPosition;
 
     private readonly SpriteFont _font;
-
-
-    private SavedOptionsData _optionsData;
-    private const string Path = "savedOptionsData.json";
-
-    private readonly GraphicsDeviceManager _graphics;
-
-    public GraphicOptionsScene(GraphicsDeviceManager graphics, ContentManager content)
+    public GraphicOptionsScene()
     {
-        _graphics = graphics;
         
-        _font = content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("font");
 
-        var buttonTexture = content.Load<Texture2D>("audioBanner");
+        var buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
 
 
         // Vollbildschirm aktivieren
@@ -44,24 +35,12 @@ public class GraphicOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _fullscreenButton.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Vollbildschirm: {_graphics.IsFullScreen}", new Vector2(130, 130), Color.Black);
+        spriteBatch.DrawString(_font, $"Vollbildschirm: {Globals.IsFullScreen}", new Vector2(130, 130), Color.Black);
     }
     
     private void ChangeFullscreenState()
     {  
-        _optionsData ??= new SavedOptionsData();
-
-        _optionsData.FullScreen = _graphics.IsFullScreen switch
-        {
-            true => false,
-            false => true
-        };
-        
-        _graphics.IsFullScreen = _optionsData.FullScreen;
-        _graphics.ApplyChanges();
-            
-        var serializedData = JsonSerializer.Serialize(_optionsData);
-        File.WriteAllText(Path, serializedData); 
+        Globals.IsFullScreen = !Globals.IsFullScreen;
     }
 
 }

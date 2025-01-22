@@ -19,7 +19,6 @@ public class GameOverScene
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
     private ScenesClass _activeScene;
-    private GraphicsDeviceManager _graphics;
     
     private Texture2D _GameOverBackgroundTexture;
     private readonly Texture2D _GameoverTexture;
@@ -41,24 +40,20 @@ public class GameOverScene
     private const string Path = "savedData.json";
 
     public GameOverOptions SelectedGameOverOption;
-    private readonly GraphicsDevice _graphicsDevice;
 
-    public GameOverScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+    public GameOverScene()
     {
-        _graphics = graphics;
-        _activeScene = activeScene;
-        _font = content.Load<SpriteFont>("font");
-        _GameoverTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
+        _font = Globals.Content.Load<SpriteFont>("font");
+        _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         
         // Hintergrundbild über gesamtes Fenster strecken
-        _GameOverBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
-        if (_GameOverBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
+        if (_GameOverBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_GameOverBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+            _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
+        } else if (_GameOverBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_GameOverBackgroundTexture.Width;
+            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_GameOverBackgroundTexture.Width;
         }
         else
         {
@@ -66,8 +61,8 @@ public class GameOverScene
         }
 
 
-        _newgameTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
-        _MainmenuTexture = content.Load<Texture2D>("Hauptmenu");
+        _newgameTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _MainmenuTexture = Globals.Content.Load<Texture2D>("Hauptmenu");
         
         // neues Spiel Button
         _newGameButtonPosition = new Vector2(100, 100);
@@ -136,7 +131,7 @@ public class GameOverScene
     // Drawing background and buttons
     public void Draw(SpriteBatch spriteBatch)
     {
-        _graphicsDevice.Clear(Color.Black);
+        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
                         
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)

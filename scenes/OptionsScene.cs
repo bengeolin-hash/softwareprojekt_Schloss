@@ -19,9 +19,6 @@ namespace Schloss;
 
 public class OptionsScene
 {
-    private GraphicsDeviceManager _graphics;
-    private readonly GraphicsDevice _graphicsDevice;
-    
     private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
 
@@ -30,7 +27,7 @@ public class OptionsScene
     private readonly SpriteFont _font;
     
     private OptionsSceneTypes _currentView; 
-    private GraphicOptionsScene _graphicsScene;
+    private GraphicOptionsScene _graphicOptionsScene;
     private AudioOptionsScene _audioScene;
     
     public bool IsAllSoundMuted { get; set; }
@@ -51,27 +48,24 @@ public class OptionsScene
     private Vector2 fontPositionOptionsreseten;
 
 
-    public OptionsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+    public OptionsScene()
     {
-        _graphics = graphics;
-        _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
-
         _currentView = OptionsSceneTypes.Graphics;
-        _graphicsScene = new GraphicOptionsScene(_graphics, content);
-        _audioScene = new AudioOptionsScene(_graphics, content);
+        _audioScene = new AudioOptionsScene();
+        _graphicOptionsScene = new GraphicOptionsScene();
         
-        _buttonTexture = content.Load<Texture2D>("audioBanner");
-        _font = content.Load<SpriteFont>("font");
+        _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
+        _font = Globals.Content.Load<SpriteFont>("font");
 
 
         // Hintergrundbild über gesamtes Fenster strecken
-        optionsBackground = content.Load<Texture2D>("optionsBackground");
-        if (optionsBackground.Width > _graphics.PreferredBackBufferWidth)
+        optionsBackground = Globals.Content.Load<Texture2D>("optionsBackground");
+        if (optionsBackground.Width > Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = (float)optionsBackground.Width / _graphics.PreferredBackBufferWidth;
-        } else if (optionsBackground.Width < _graphics.PreferredBackBufferWidth)
+            _stretchBackgroundBy = (float)optionsBackground.Width / Globals.Graphics.PreferredBackBufferWidth;
+        } else if (optionsBackground.Width < Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)optionsBackground.Width;
+            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)optionsBackground.Width;
         }
         else
         {
@@ -102,20 +96,11 @@ public class OptionsScene
         _resetOptionsButton = new Button("Standard Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
-                ResetOptions();
+                Globals.ResetOptionsData();
             });
 
         _prevMouseState = Mouse.GetState();
-
-        if (_optionsData != null)
-        {
-            IsAllSoundMuted = _optionsData.Muted;
-            IsMusicMuted = _optionsData.MusicMuted;
-        }
-        else
-        {
-            _optionsData = new SavedOptionsData();
-        }
+        
     }
 
     public void Update()
@@ -128,12 +113,10 @@ public class OptionsScene
         switch (_currentView)
         {
             case OptionsSceneTypes.Graphics:
-                _graphicsScene.Update(mouseState, _prevMouseState);
+                _graphicOptionsScene.Update(mouseState, _prevMouseState);
                 break;
             case OptionsSceneTypes.Audio:
                 _audioScene.Update(mouseState, _prevMouseState);
-                IsMusicMuted = _audioScene.IsMusicMuted;
-                IsAllSoundMuted = _audioScene.IsAllSoundMuted;
                 break;
         }
         
@@ -146,19 +129,11 @@ public class OptionsScene
             _prevMouseState = mouseState;
         }
     }
-
-    private void ResetOptions()
-    {
-        _optionsData = new SavedOptionsData();
-        var serializedData = JsonSerializer.Serialize(_optionsData);
-        File.WriteAllText(Path, serializedData); 
-    }
-
     
     public void Draw(SpriteBatch spriteBatch)
     {
         // Hintergrund
-        _graphicsDevice.Clear(Color.Black);
+        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
         
                 
         // BACKGROUND
@@ -181,7 +156,7 @@ public class OptionsScene
         switch (_currentView)
         {
             case OptionsSceneTypes.Graphics:
-                _graphicsScene.Draw(spriteBatch);
+                _graphicOptionsScene.Draw(spriteBatch);
                 break;
             case OptionsSceneTypes.Audio:
                 _audioScene.Draw(spriteBatch);

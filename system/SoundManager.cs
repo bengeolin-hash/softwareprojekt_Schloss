@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Media;
@@ -10,106 +11,42 @@ namespace Schloss;
 
 public class SoundManager
 {
-    private ContentManager _content;
-    private Dictionary<string, SoundEffect> _soundEffects;
-    public bool InGameMuted;
-    public Dictionary<WeaponType,SoundEffect> _weaponSoundEffects;
-    public Dictionary<string,SoundEffect> _environmentSoundEffects;
-    private static Song _backgroundMusic; 
+    public readonly Dictionary<string, SoundEffectInstance> _environmentSoundEffects;
+    public readonly Dictionary<WeaponType, SoundEffectInstance> _weaponSoundEffects;
+    private static Song _backgroundMusic;
 
-    public SoundManager(ContentManager content)
+    public SoundManager()
     {
-        _content = content;
-        
-        _soundEffects = new Dictionary<string, SoundEffect>
+
+        _backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");
+        _environmentSoundEffects = new Dictionary<string, SoundEffectInstance>
         {
-            { "door", _content.Load<SoundEffect>("Sounds/door") },
-            { "sword", _content.Load<SoundEffect>("Sounds/sword") },
-            { "dagger", _content.Load<SoundEffect>("Sounds/dagger") },
-            { "speer", _content.Load<SoundEffect>("Sounds/speer") },
-            { "ice", _content.Load<SoundEffect>("Sounds/ice") },
-            { "fire", _content.Load<SoundEffect>("Sounds/fire") },
-            { "shot", _content.Load<SoundEffect>("Sounds/shot1") }
+            { "door", Globals.Content.Load<SoundEffect>("Sounds/door").CreateInstance() },
+            { "steps", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
         };
-        
-        _backgroundMusic = _content.Load<Song>("backgroundMusic");
-        _environmentSoundEffects = new Dictionary<string, SoundEffect>
+
+        _weaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>
         {
-            { "door", _content.Load<SoundEffect>("Sounds/door") },
-            { "steps", _content.Load<SoundEffect>("Sounds/footstep_normal") },
+            { WeaponType.Sword, Globals.Content.Load<SoundEffect>("Sounds/sword").CreateInstance() },
+            { WeaponType.Dagger, Globals.Content.Load<SoundEffect>("Sounds/dagger").CreateInstance() },
+            { WeaponType.Speer, Globals.Content.Load<SoundEffect>("Sounds/speer").CreateInstance() },
+            { WeaponType.Axe, Globals.Content.Load<SoundEffect>("Sounds/speer").CreateInstance() }
         };
-        
-        _weaponSoundEffects = new Dictionary<WeaponType, SoundEffect>
-        {
-            { WeaponType.Sword, _content.Load<SoundEffect>("Sounds/sword") },
-            { WeaponType.Dagger, _content.Load<SoundEffect>("Sounds/dagger") },
-            { WeaponType.Speer, _content.Load<SoundEffect>("Sounds/speer") },
-            { WeaponType.Axe, _content.Load<SoundEffect>("Sounds/speer") }
-        };
+
     }
 
-    public void PlayBackgroundMusic()
+    public void Update()
     {
-        MediaPlayer.IsRepeating = true;
-        if (!InGameMuted)
-            MediaPlayer.Play(_backgroundMusic);
-        else
+        foreach (var sound in _weaponSoundEffects)
         {
-            MediaPlayer.Stop();
+            sound.Value.Volume = Globals.InGameSoundVolume / 100f;
         }
-    }
 
-    public bool checkIfBackgroundMusicIsMuted()
-    {
-        return InGameMuted;
-    }
-    
-    public void PlaySound(SoundEffect sound)
-    {
-        // var sound = GetSound(name);
-        if (InGameMuted == false)
+        foreach (var sound in _environmentSoundEffects)
         {
-            sound.Play();
-            Console.WriteLine(InGameMuted);
+            sound.Value.Volume = Globals.InGameSoundVolume / 100f;
         }
+
+        MediaPlayer.Volume = Globals.SavedOptionsData.MusicVolume / 100f;
     }
-    
-/*
-    public void WeaponAttack(WeaponType weaponType)
-    {
-        switch (weaponType)
-        {
-            case WeaponType.None:
-                break;
-            case WeaponType.Sword:
-                PlaySound("sword");
-                break;
-            case WeaponType.Speer:
-                PlaySound("speer");
-                break;
-            case WeaponType.Dagger:
-                PlaySound("dagger");
-                break;
-            case WeaponType.Axe:
-                PlaySound("dagger");
-                break;
-        }
-    }
-    public void CastAttack(CastType castType)
-    {
-        switch (castType)
-        {
-            case CastType.None:
-                break;
-            case CastType.Fire:
-                PlaySound("fire");
-                break;
-            case CastType.Ice:
-                PlaySound("ice");
-                break;
-            case CastType.Ghost:
-                //PlaySound("ghost");
-                break;
-        }
-    } */
 }

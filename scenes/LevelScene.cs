@@ -13,17 +13,10 @@ namespace Schloss
     {
         private Floor _floor;
         private Texture2D _backgroundTexture;
-        private StatisticsScene _statisticsScene;
-        private AchievementsScene _achievementsScene;
         public List<Door> _doorList;
         private Gate _gate;
-        private ContentManager _content;
-        private Inventory _inventory;
         private int _enterLevel;
         private TileManager _tileManager;
-        private Game1 _game;
-
-
 
         // just for demonstration purposes
         private Color[] _floorColors;
@@ -47,7 +40,7 @@ namespace Schloss
             AdjustLevel();
         }
 
-        public override void Update(GameTime gameTime, SoundManager soundManager)
+        public override void Update()
         {
             var keyboardState = Keyboard.GetState();
             
@@ -55,14 +48,14 @@ namespace Schloss
             if (!Globals.Player.isAlive()) _game.GameOver();
             
             // LEVEL
-            _gate.Update(gameTime, _enterLevel);
+            _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
             
             // KEYBOARD
             Globals.Input.HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
             
             // BASE-FUNCTION
-            base.Update(gameTime, soundManager);
+            base.Update();
         }
 
 
@@ -109,7 +102,7 @@ namespace Schloss
 
     public Vector2 GetDoorPosition(Door door)
         {
-            return _world.position - door.position;
+            return Globals.World.position - door.position;
         }
 
         protected override void ChangeScene()
@@ -136,11 +129,11 @@ namespace Schloss
                     * 3: for this copy of r is needed to be modified without changing the original
                     */
                     Rectangle r = door.getBoundingBox();
-                    Rectangle pr = Globals.Player.getWorldBBox(_world);
+                    Rectangle pr = Globals.Player.getWorldBBox();
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
-                        _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                        Globals.SoundManager._environmentSoundEffects["door"].Play();
                         _game.ChangeScene(door);
                         break;
                     }
@@ -155,26 +148,26 @@ namespace Schloss
         private void LevelUp()
         {
             Rectangle r = _gate.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                           r.Y - (int)_world.position.Y, r.Width, r.Height);
+            Rectangle re = new Rectangle(r.X - (int)Globals.World.position.X,
+                           r.Y - (int)Globals.World.position.Y, r.Width, r.Height);
             Rectangle pr = Globals.Player.getBoundingBox();
             bool isColliding = re.Contains(pr.Center);
-            if (isColliding && _doorList.Count <= _inventory.countOfCurrentKeys)
+            if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
-                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
-                _inventory.countOfCurrentKeys = 0;
+                Globals.Inventory.countOfCurrentKeys = 0;
                 _enterLevel = 120;
                 CreateDoors();
                 
                 // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
-                _achievementsScene.StartInNewLevel();
+                Globals.AchievementsScene.StartInNewLevel();
                 // Check 'Geschwindigkeit ist alles' Achievement:
-                _achievementsScene.CheckGeschwindigkeitAfterLevelDone(base.secondsPerLevel);
+                Globals.AchievementsScene.CheckGeschwindigkeitAfterLevelDone(base.secondsPerLevel);
                 // Statistik erhöhen Level durchgespielt:
-                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
+                Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:
-                _statisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
+                Globals.StatisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
                 base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
                 
                 levelFinished = true;
@@ -188,28 +181,28 @@ namespace Schloss
             _tileManager = new TileManager(100);
         }
 
-        public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+        public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Boden
             DrawFloor(spriteBatch);
             // Zeichne die Türen
             foreach (var door in _doorList)
             {
-                door.Draw(spriteBatch, _world.position);
+                door.Draw(spriteBatch, Globals.World.position);
             }
-            if (_enterLevel < 60) _gate.Draw(spriteBatch, _world.position);
+            if (_enterLevel < 60) _gate.Draw(spriteBatch, Globals.World.position);
             // call draw of inGameSCene, draws player, inventory, etc.
-            base.Draw(gameTime, spriteBatch);
-            if (_enterLevel >= 60) _gate.Draw(spriteBatch, _world.position);
+            base.Draw(spriteBatch);
+            if (_enterLevel >= 60) _gate.Draw(spriteBatch, Globals.World.position);
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)
         {
             // Berechne sichtbare Tiles
-            int startX = (int)(_world.position.X / _floor.tileSize) - _floor.viewDistance;
-            int endX = (int)(_world.position.X / _floor.tileSize) + _floor.viewDistance;
-            int startY = (int)(_world.position.Y / _floor.tileSize) - _floor.viewDistance;
-            int endY = (int)(_world.position.Y / _floor.tileSize) + _floor.viewDistance;
+            int startX = (int)(Globals.World.position.X / _floor.tileSize) - _floor.viewDistance;
+            int endX = (int)(Globals.World.position.X / _floor.tileSize) + _floor.viewDistance;
+            int startY = (int)(Globals.World.position.Y / _floor.tileSize) - _floor.viewDistance;
+            int endY = (int)(Globals.World.position.Y / _floor.tileSize) + _floor.viewDistance;
 
             Color tileColor = Color.Green;
 
@@ -218,8 +211,8 @@ namespace Schloss
             {
                 for (int y = startY; y <= endY; y++)
                 {
-                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - _world.position.X,
-                        y * _floor.tileSize - _world.position.Y);
+                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.position.X,
+                        y * _floor.tileSize - Globals.World.position.Y);
                     spriteBatch.Draw(_floor.tile, tilePosition, tileColor);
                 }
             }
@@ -229,7 +222,7 @@ namespace Schloss
             {
                 for (int y = 0; y < Globals.Graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
                 {
-                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - _world.position.X, y - _world.position.Y),
+                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.position.X, y - Globals.World.position.Y),
                         _floorColors[Globals.Level % 4]);
                 }
             }

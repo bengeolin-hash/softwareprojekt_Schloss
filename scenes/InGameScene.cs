@@ -36,7 +36,6 @@ namespace Schloss
         protected Game1 _game;
         protected Texture2D _keysTexture;
         private SpriteFont font;
-        public SoundManager _soundManager;
         private Texture2D _lifelineTexture;
         private Texture2D _itemBackgroundTexture;
         
@@ -73,8 +72,6 @@ namespace Schloss
         private Song swordHit;
         private Song gunShot;
         private Song collision;
-
-        protected World _world;
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Item> _allItems;
@@ -94,7 +91,7 @@ namespace Schloss
         public InGameScene(Game1 game) 
         {
             _game = game;
-            _world = new World(Vector2.Zero);
+            Globals.World = new World(Vector2.Zero);
 
             // Initialisierung von Globals.Content und Assets
             _keysTexture = Globals.Content.Load<Texture2D>("keys");
@@ -142,9 +139,8 @@ namespace Schloss
             _enemies = [];
         }
 
-        public virtual void Update(GameTime gameTime, SoundManager soundManager)
+        public virtual void Update()
         {
-            _soundManager = soundManager;
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
             
@@ -153,28 +149,28 @@ namespace Schloss
             if (_dash > 0)
             {
                 _dash--;
-                Globals.Player.moveIfPossible(_lmx * 10, _lmy * 10, _world, _tileManager);   // actual dash: dash distance = _dash * 20
+                Globals.Player.moveIfPossible(_lmx * 10, _lmy * 10, Globals.World, _tileManager);   // actual dash: dash distance = _dash * 20
                 if (_dash == 0) { Globals.Player.vulnarable = true; _dash = -200; } // start cooldown for 200 frames
             }
             else
             {
-                Globals.Player.Update(gameTime);
-                if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, _world, _tileManager);
-                if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, _world, _tileManager);
-                if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, _world, _tileManager);
-                if (keyboardState.IsKeyDown(Keys.D)) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, _world, _tileManager);
+                Globals.Player.Update();
+                if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, _tileManager);
+                if (keyboardState.IsKeyDown(Keys.D)) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, _tileManager);
                 if (_dash < 0) _dash++; // cooldown
             }
             
             // TRUDE
-            Globals.Trude.Update(gameTime, _world);
+            Globals.Trude.Update();
             
             // EXPLOSIONS
-            UpdateAllExplosions(gameTime);
+            UpdateAllExplosions();
             
             // GHOSTS
             HighlightGhosts(mouseState);
-            UpdateAllGhosts(gameTime);
+            UpdateAllGhosts(Globals.GameTime);
             // TODO: Hier noch mit HashMap abfragen!
             CheckForEnemysInGhostReach();
             
@@ -196,7 +192,7 @@ namespace Schloss
 
             // MOUSE
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f, gameTime);
+            Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f);
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) Globals.Inventory.CurrentWeapon.krit = false;
@@ -205,7 +201,7 @@ namespace Schloss
             {
                 if (enemy.attackingThePlayer(Globals.Player.position) == true)
                 {
-                    enemy.attackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                    enemy.attackTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
 
                     if (enemy.attackingThePlayer(Globals.Player.position) && enemy.attackTimer <= 0f)
                     {
@@ -228,11 +224,11 @@ namespace Schloss
  
         }
 
-        public void UpdateAllExplosions(GameTime gameTime)
+        public void UpdateAllExplosions()
         {
             for (int i = _activeExplosions.Count - 1; i >= 0; i--)
             {
-                _activeExplosions[i].Update(gameTime);
+                _activeExplosions[i].Update();
                 if (_activeExplosions[i].IsFinished)
                 {
                     _activeExplosions.RemoveAt(i);
@@ -247,13 +243,13 @@ namespace Schloss
             Globals.Inventory.CurrentWeapon.Attack(Globals.Player.attacking);
 
             // Logic for attacking Trude specifically:
-            var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), _world.position + Globals.Player.position);
+            var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.position + Globals.Player.position);
             if (distanceToTrude <= Globals.Inventory.CurrentWeapon._range && !Globals.Trude.CheckTrudeKO() &&
                 Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
                 Console.WriteLine("Trude in Range of Weapon.");
                 // play correct sound
-                _soundManager.PlaySound(_soundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType]);
+                Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                 if (Globals.Trude.lifePoints > 0)
                 {
                     // krit?
@@ -305,11 +301,11 @@ namespace Schloss
                     }
                     
                     // Logic for attacking the enemy
-                    var distanceToEnemy = MathUtils.GetDistance(enemy.position, _world.position + Globals.Player.position);
+                    var distanceToEnemy = MathUtils.GetDistance(enemy.position, Globals.World.position + Globals.Player.position);
                     if (distanceToEnemy <= Globals.Inventory.CurrentWeapon._range)
                     {
                         // play correct sound
-                        _soundManager.PlaySound(_soundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType]);
+                        Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                         if (enemy.lifePoints > 0)
                         {
                             // krit ???
@@ -365,7 +361,7 @@ namespace Schloss
         {
             if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
             {
-                ghostsInList.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
+                ghostsInList.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
             }
         }
 
@@ -397,7 +393,7 @@ namespace Schloss
                 // Prüfe alle Geister, ob sie angeklickt wurden...
                 foreach (var ghost in ghostsInList)
                 {
-                    ghost.CheckMouseAndHighlight(_world);
+                    ghost.CheckMouseAndHighlight(Globals.World);
                 }
             }
         }
@@ -406,7 +402,7 @@ namespace Schloss
         {
             foreach (var ghost in ghostsInList)
             {
-                ghost.Update(gameTime, _world);
+                ghost.Update(gameTime, Globals.World);
             }
         }
         // TODO: Hier noch mit HashMap abfragen!
@@ -433,7 +429,7 @@ namespace Schloss
             {
                 foreach (var item in _allItems.ToList())
                 {
-                    var distance = MathUtils.GetDistance(_world.position, item.ItemPosition - Globals.Player.position);
+                    var distance = MathUtils.GetDistance(Globals.World.position, item.ItemPosition - Globals.Player.position);
                  
                     if (distance <= _minimumDistanceToPickUpItem)
                     {
@@ -447,16 +443,16 @@ namespace Schloss
 
         protected virtual void ChangeScene() {}
 
-        public virtual void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+        public virtual void Draw(SpriteBatch spriteBatch)
         {   
             // Zeichne gemeinsame Inhalte
-            Globals.Player.Draw(spriteBatch, _world.position);
-            Globals.Trude.Draw(gameTime, spriteBatch, _world.position);
+            Globals.Player.Draw(spriteBatch, Globals.World.position);
+            Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
             if (ghostsInList != null)
             {
                 foreach (var ghost in ghostsInList)
                 {
-                    ghost.Draw(gameTime, spriteBatch, _world.position);
+                    ghost.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
                 }
             }
             
@@ -493,11 +489,11 @@ namespace Schloss
                 {
                     if (item is Weapon weapon)
                     {
-                        weapon.Draw(spriteBatch, position: (item.ItemPosition - _world.position).ToNumerics());
+                        weapon.Draw(spriteBatch, position: (item.ItemPosition - Globals.World.position).ToNumerics());
                     }
                     else
                     {
-                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - _world.position, null, Color.White, 0f,
+                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.position, null, Color.White, 0f,
                             Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
                     }
                 }

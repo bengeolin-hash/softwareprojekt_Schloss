@@ -51,10 +51,10 @@ public abstract class Entity : Collidable
         totalFrames = frameColumns * frameRows;
     }
     
-    public void Update(GameTime gameTime)
+    public void Update()
     {
         // Zeit f�r das n�chste Frame-Update berechnen
-        timeCounter += gameTime.ElapsedGameTime.TotalSeconds;
+        timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;
         if (timeCounter > frameRate)
         {
             currentFrame++;             // n�chster Frame
@@ -67,24 +67,24 @@ public abstract class Entity : Collidable
 
     public bool moveIfPossible(int dx, int dy, World world, TileManager tileManager)
     {
-        Rectangle r = getWorldBBox(world);
+        Rectangle r = getWorldBBox();
         Rectangle rNew = r; // value copy
         rNew.Offset(dx, dy);
         if (tileManager.checkCollision(rNew, this)) return false;
         if (tileManager.NeedRegister(r, rNew) || (dx == 0 && dy == 0))
         {
             tileManager.Unregister(this);
-            moveBy(dx, dy, world);
+            moveBy(dx, dy);
             tileManager.Register(this);
         }
-        else moveBy(dx, dy, world);
+        else moveBy(dx, dy);
         System.Diagnostics.Debug.Assert(currentBbox == rNew);
         return true;
     }
 
-    public abstract void moveBy(int dx, int dy, World world);
+    public abstract void moveBy(int dx, int dy);
 
-    public abstract Rectangle getWorldBBox(World world);
+    public abstract Rectangle getWorldBBox();
 
     public Rectangle getBoundingBox()
     {

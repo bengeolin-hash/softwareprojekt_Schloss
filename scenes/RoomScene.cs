@@ -54,7 +54,6 @@ namespace Schloss
             _allItems = new List<Item>();
             _door = new Door(new Vector2(375, -19 * _scale));
             _background = Globals.Content.Load<Texture2D>("backgroundTile");
-            _soundManager = new SoundManager(Globals.Content);
             _pillars = new List<Pillar>();
 
             for (int i = 0; i < _numberOfPillars; i++)
@@ -63,7 +62,7 @@ namespace Schloss
                 bool locationIsUnique;
                 do
                 {
-                    _pillar = new Pillar(Globals.Content, new Vector2(0, 0), _world);
+                    _pillar = new Pillar(Globals.Content, new Vector2(0, 0), Globals.World);
                     //_pillar.InitializeRange(_top, _bot, _left, _right);
                     _pillar.RandomizePosition();
 
@@ -99,7 +98,7 @@ namespace Schloss
                 for (int i = 0; i < x; i++)
                 {
                     Enemy enemy = new Enemy( r, type, door.level, _tileManager);
-                    enemy.moveIfPossible(0, 0, _world, _tileManager);
+                    enemy.moveIfPossible(0, 0, Globals.World, _tileManager);
                     _enemies[type].Add(enemy);
                 }
                 type++;
@@ -118,7 +117,7 @@ namespace Schloss
             makeWall(_tileManager, 375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
             makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(_tileManager, _left, _bot    , _right - _left, 1);
-            Globals.Player.moveIfPossible(0, 0, _world, _tileManager);
+            Globals.Player.moveIfPossible(0, 0, Globals.World, _tileManager);
 
             foreach (var pillar in _pillars)
             {
@@ -135,16 +134,16 @@ namespace Schloss
             tileManager.Register(w);
         }
 
-        public override void Update(GameTime gameTime, SoundManager soundManager)
+        public override void Update()
         {
             var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
-            Rectangle bBox = Globals.Player.getWorldBBox(_world);
+            Rectangle bBox = Globals.Player.getWorldBBox();
 
             foreach (var enemyList in _enemies) foreach (var enemy in enemyList)
             {
                 Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
-                enemy.Update(Globals.GameTime, _world, Globals.Player, _tileManager, r);
+                enemy.Update();
             }
             
             // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
@@ -158,14 +157,14 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
             
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f, gameTime);
+            Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f);
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
                         
             // CHEST            
-            // _chest.Update(_world.position);
+            // _chest.Update(Globals.World.position);
             
             // BASE-FUNCTION
-            base.Update(gameTime, soundManager);
+            base.Update();
         }
         public void RemoveDeadEnemies()
         {
@@ -194,7 +193,7 @@ namespace Schloss
         {
             foreach (var item in _allItems.ToList())
             {
-                if (MathUtils.GetDistance(_world.position + Globals.Player.position, item.ItemPosition) < 50)
+                if (MathUtils.GetDistance(Globals.World.position + Globals.Player.position, item.ItemPosition) < 50)
                 {
                     _allItems.Remove(item);
 
@@ -247,7 +246,7 @@ namespace Schloss
             foreach (var enemyList in _enemies)
             foreach (var enemy in enemyList)
             {
-                float distance = MathUtils.GetDistance(enemy.position, playerPosition + _world.position);
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition + Globals.World.position);
                 if (distance <= range)
                 {
                     enemiesInRange.Add(enemy);
@@ -265,7 +264,7 @@ namespace Schloss
         public void AdjustRoom(LevelScene levelScene, Door door)
         {
             Vector2 v = levelScene.GetDoorPosition(door);
-            _world.position = v + _door.position;
+            Globals.World.position = v + _door.position;
             Inizialize(door);
             _chest = new Chest(Globals.Content, door.chestPosition, door.chestLoot, Globals.Inventory,
                 Globals.StatisticsScene); // position and loot of chest as arguments
@@ -375,35 +374,35 @@ namespace Schloss
              * 3: for this copy of r is needed to be modified without changing the original
              */
             Rectangle r = _door.getBoundingBox();
-            Rectangle pr = Globals.Player.getWorldBBox(_world);
+            Rectangle pr = Globals.Player.getWorldBBox();
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
-                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                Globals.SoundManager._environmentSoundEffects["door"].Play();
                 _game.ChangeScene(_door);
                 savedCountdownTime = countdownTime; // Speichert den aktuellen Timer-Stand
             }
         }
 
-        public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+        public override void Draw(SpriteBatch spriteBatch)
         {
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
-            _door.Draw(spriteBatch, _world.position);
+            _door.Draw(spriteBatch, Globals.World.position);
 
             // draw Enemies
             foreach (var enemyList in _enemies)
             foreach (var enemy in enemyList)
             {
-                enemy.Draw(spriteBatch, _world.position);
+                enemy.Draw(spriteBatch, Globals.World.position);
             }
 
             // Draw Chest and all Items it dropped
-            _chest.Draw(spriteBatch, _world.position);
+            _chest.Draw(spriteBatch, Globals.World.position);
             
 
             // call draw of inGameSCene, draws player, inventory, etc.
-            base.Draw(gameTime, spriteBatch);
+            base.Draw(spriteBatch);
 
             // Draw Explosions
             foreach (var explosion in _activeExplosions)
@@ -423,7 +422,7 @@ namespace Schloss
         private void DrawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
         {
             spriteBatch.Draw(piece,
-                new Vector2(x, y) - _world.position,
+                new Vector2(x, y) - Globals.World.position,
                 null,
                 Color.White,
                 0f,

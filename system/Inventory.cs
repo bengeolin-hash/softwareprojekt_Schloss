@@ -48,9 +48,6 @@ public class Inventory
 {
     // Von außen erreichbar:
     public int countOfCurrentKeys;
-    public List<Weapon> WeaponsInTheInventory;
-    public List <Cast> CastsInTheInventory;
-    public List <Potion> PotionsInTheInventory;
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
@@ -63,21 +60,7 @@ public class Inventory
     private int _weaponSlots = 1; // Man kann ingesamt 1 Waffen haben
     private int _castSlots = 1; // Man kann ingesamt 1 Casts haben
     private int _potionSlots = 2; // Man kann ingesamt 2 Potions haben
-
-    public void SwitchWeapon(int slot)
-    {
-        if (slot > _weaponSlots) return;
-        _currentWeaponSlot = slot;
-        CurrentWeapon = WeaponsInTheInventory[slot];
-    }
-
-    public void SwitchCast(int slot)
-    {
-        if (slot > _castSlots) return;
-        _currentWeaponSlot = slot;
-        CurrentCast = CastsInTheInventory[slot];
-    }
-
+    
     public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
     {
         if (weapon != null)

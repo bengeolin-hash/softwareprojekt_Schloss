@@ -35,11 +35,11 @@ public class Explosion
         _isFinished = false;
     }
 
-    public void Update(GameTime gameTime)
+    public void Update()
     {
         if (_isFinished) return;
 
-        _elapsedTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _elapsedTime += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
 
         // Update the current frame
         if (_elapsedTime >= _frameDuration)
