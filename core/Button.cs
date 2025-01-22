@@ -88,21 +88,25 @@ public class Button
     public void Draw(SpriteBatch spriteBatch)
     {
 
-        spriteBatch.Draw(Texture,
-            Hitbox,
-            _currentColor);
-/*
- *         spriteBatch.Draw(
-            Texture, // The texture to draw
-            Hitbox, // The position and size of the drawing on the screen
-            null, // No source rectangle, draw the entire texture
-            _currentColor, // The color of the sprite
-            0f, // Rotation (in radians)
-            Vector2.Zero, // Origin of rotation (center of the texture)
-            scale, // Scaling factor
-            SpriteEffects.None, // Sprite effects (e.g., flipping)
-            0f // Layer depth (drawing order)
-        );}
- */
+        float scale = ScreenManager.scaleFactor;
+
+        // Create a scaled destination rectangle
+        Rectangle scaledHitbox = new Rectangle(
+            Hitbox.X,
+            Hitbox.Y,
+            (int)(Hitbox.Width * scale),
+            (int)(Hitbox.Height * scale)
+        );
+
+        spriteBatch.Draw(
+            Texture,
+            scaledHitbox,  // Use the scaled destination rectangle
+            null,          // No source rectangle, draw the entire texture
+            _currentColor,  // Tint color
+            0f,             // No rotation
+            Vector2.Zero,   // Origin at the top-left corner
+            SpriteEffects.None, // No sprite effects
+            0f              // Layer depth
+        );
     }
 }

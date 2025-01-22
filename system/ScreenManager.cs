@@ -18,7 +18,7 @@ public class ScreenManager
     public static float scaleFactor = 1f; // Skalierungsfaktor
     public static Vector2 buttonSizeBase = new Vector2(150, 50);
     public static Vector2 buttonSize = new Vector2(150, 50);
-    public static int gapBetweenButtons = 10;
+    public static int gapBetweenButtons = 8;
     public static Vector2 menuHeadingPosition = new Vector2(395, 10);
     
 
@@ -42,10 +42,9 @@ public class ScreenManager
             currentScreen = new Microsoft.Xna.Framework.Rectangle((screenWidth - width) / 2, 0, width, screenHeight);
         }
         currentCenter = new Vector2(currentScreen.X + currentScreen.Width / 2f, currentScreen.Y + currentScreen.Height / 2f);
-        Console.WriteLine($"chenged current center to {currentCenter}");
         scaleFactor = (float)currentScreen.Width / 800f;
+        Console.WriteLine($"scale factor: {scaleFactor}");
         buttonSize = buttonSizeBase * scaleFactor;
-
         gapBetweenButtons = (int)(buttonSize.Y / 4);
 
         // WORLD

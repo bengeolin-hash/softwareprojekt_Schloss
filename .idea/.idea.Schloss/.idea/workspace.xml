@@ -11,7 +11,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/Button.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Button.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/MainMenuScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/MainMenuScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/PauseScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/PauseScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/system/ScreenManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/ScreenManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
