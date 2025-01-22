@@ -16,11 +16,12 @@ namespace Schloss
     {
         public static int level = 1;
         public static GameTime gameTime;
+        public static Rectangle currentScreen;
+
     }
     
     public class Game1 : Game
     {
-        public Rectangle currentScreen;
 
         private readonly GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;

@@ -9,7 +9,7 @@ public class Button
 {
     public string Label { get; }
     public Texture2D Texture { get; }
-    public Rectangle Hitbox { get; }
+    public Rectangle Hitbox { get; set; }
     public Action OnClick { get; }
 
     private Color _defaultColor = Color.White;       // Standardfarbe
@@ -66,12 +66,22 @@ public class Button
         }
     }
 
+    private void calcHitbox()
+    {
+        Rectangle screen = ScreenManager.currentScreen;
+        int x = Hitbox.X + screen.X;
+        int y = Hitbox.Y + screen.Y;
+        int w = Hitbox.Width;// * screen.Width/10;
+        int h = Hitbox.Height;// * screen.Height/10;
+        Hitbox = new Rectangle(x, y, w, h);
+        
+    }
+
     /// <summary>
     /// Zeichnet den Button auf den Bildschirm.
     /// </summary>
     public void Draw(SpriteBatch spriteBatch)
     {
-        
         spriteBatch.Draw(Texture, Hitbox, _currentColor);
         // TEXT MALEN -> auf Größe des Buttons angepasst
     }

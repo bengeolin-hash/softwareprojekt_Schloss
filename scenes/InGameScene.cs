@@ -51,7 +51,6 @@ namespace Schloss
         
         //
         public bool levelFinished = false;
-        
         //
         public bool EnemysAreAllDead = false;
         protected  List<List<Enemy>> _enemies; // list of lists of all enemy objects
@@ -268,6 +267,8 @@ namespace Schloss
                 HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
                 HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
             }
+            
+ 
         }
 
         public void UpdateAllExplosions(GameTime gameTime)

@@ -124,6 +124,8 @@ public class PauseScene
             new Vector2(_saveGameTexture.Width, _saveGameTexture.Height) * 1f,
             () => { SelectedPauseSceneOption = PauseSceneOptions.SaveGame; });
        
+        
+        
         _prevMouseState = Mouse.GetState();
         SelectedPauseSceneOption = PauseSceneOptions.NothingSelected;
     }
@@ -207,7 +209,7 @@ public class PauseScene
 
         // TITLE   
         spriteBatch.Draw(_PauseSceneTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        //spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
         string title = "GAME PAUSED";
         // Find the center of the string
         Vector2 fontOrigin = _font.MeasureString(title) / 2;

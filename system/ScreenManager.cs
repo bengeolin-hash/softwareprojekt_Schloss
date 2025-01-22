@@ -33,9 +33,10 @@ public class ScreenManager
             int width = (int)(screenHeight * wantedRatio);
             currentScreen = new Microsoft.Xna.Framework.Rectangle((screenWidth - width) / 2, 0, width, screenHeight);
         }
-        
+        // WORLD
         // BUTTONS
         // size
+        
         // menu heading
         menuHeadingPosition.X = currentScreen.X / 2 - buttonSize;
         menuHeadingPosition.Y = buttonSize;
