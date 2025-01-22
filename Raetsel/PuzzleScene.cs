@@ -206,7 +206,7 @@ public class PuzzleScene
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);
 
         }
-        else if (_isGameOver == true)
+        else if (_isGameOver)
         {
             string timerText = ($"Game over!");     // the spacing doesn't look right.
             spriteBatch.DrawString(_font, timerText, new Vector2(360, 30), Color.Black);

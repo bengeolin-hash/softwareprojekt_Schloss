@@ -8,14 +8,13 @@ namespace Schloss;
 
 public class Pillar: Collidable
 {
-    private Texture2D _texture;
+    private readonly Texture2D _texture;
     public Vector2 _position;
     private Random _random;
     private World _world;
     
-    private TileManager _tileManager;
     protected GraphicsDeviceManager _graphics;
-    private int _scale = 4;
+    private readonly int _scale = 4;
     
     // range parameters
     private int _top;
@@ -54,11 +53,6 @@ public class Pillar: Collidable
         // randomly choose a pillar location from the list.
         int index = _random.Next(locations.Count);
         _position = locations[index];
-        
-        /*
-        int x = _random.Next(_left, (_right - _left) - _texture.Width);
-        int y = _random.Next(_top, (_bottom - _top) - _texture.Height);
-        _position = new Vector2(x, y);*/
         
         currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }

@@ -45,7 +45,7 @@ namespace Schloss
         private readonly SoundManager _soundManager;
         private static Timer _aTimer;
         private static double _countdownTime = 60;
-        private double _bonusTime = 0;
+        private double _bonusTime;
         private bool _isTimerRunning = true;
         private SpriteFont _font;
         private Texture2D _bannerTexture;
@@ -335,7 +335,7 @@ namespace Schloss
 
             _spriteBatch.Begin(SpriteSortMode.Deferred,
                 BlendState.AlphaBlend,
-                SamplerState.PointWrap, null, null);
+                SamplerState.PointWrap);
             
             switch (_activeScene.activeScene)
             {
@@ -386,9 +386,6 @@ namespace Schloss
                 }
                 else
                 {
-                    // trigger puzzle if the timer runs out
-                    //_activeScene.activeScene = Scenes.PUZZLE;
-                    
                     Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
                     _spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
                     string timerText = ($"Zeit ist abgelaufen!");
@@ -436,14 +433,6 @@ namespace Schloss
             }
 
             _inGameScene.Save();
-            /*else if (_activeScene.activeScene == Scenes.PUZZLE)
-            {
-                _levelScene.AdjustLevel();
-                _activeScene.activeScene = Scenes.LEVEL;
-                _inGameScene = _levelScene;
-                bonusTime += countdownTime;
-                ResetTimer();
-            }*/
         }
 
         public void GameOver()
