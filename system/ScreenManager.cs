@@ -11,10 +11,12 @@ namespace Schloss;
 public class ScreenManager
 
 {
+    public static Rectangle prevScreen = new Rectangle(0, 0, 800,480);
     public static Rectangle currentScreen = new Rectangle(0, 0, 800,480);
     public static Vector2 currentCenter = new Vector2(400, 240);
     public static Vector2 referenceResolution = new Vector2(800, 480); // Ursprüngliche Auflösung
-    public static Vector2 scaleFactor = Vector2.One; // Skalierungsfaktor
+    public static float scaleFactor = 1f; // Skalierungsfaktor
+    public static Vector2 buttonSizeBase = new Vector2(150, 50);
     public static Vector2 buttonSize = new Vector2(150, 50);
     public static int gapBetweenButtons = 10;
     public static Vector2 menuHeadingPosition = new Vector2(395, 10);
@@ -23,6 +25,7 @@ public class ScreenManager
     public static void  Update(int screenWidth, int screenHeight)
     {
         // CURRENT SCREEN
+        prevScreen = currentScreen;
         float wantedRatio = 5f / 3f; // Ensure floating-point division
         float givenRatio = (float)screenWidth / screenHeight; // Cast to float for proper ratio comparison
 
@@ -38,13 +41,13 @@ public class ScreenManager
             int width = (int)(screenHeight * wantedRatio);
             currentScreen = new Microsoft.Xna.Framework.Rectangle((screenWidth - width) / 2, 0, width, screenHeight);
         }
-
         currentCenter = new Vector2(currentScreen.X + currentScreen.Width / 2f, currentScreen.Y + currentScreen.Height / 2f);
         Console.WriteLine($"chenged current center to {currentCenter}");
-        scaleFactor = new Vector2(
-            screenWidth / referenceResolution.X,
-            screenHeight / referenceResolution.Y
-        );
+        scaleFactor = (float)currentScreen.Width / 800f;
+        buttonSize = buttonSizeBase * scaleFactor;
+
+        gapBetweenButtons = (int)(buttonSize.Y / 4);
+
         // WORLD
         // BUTTONS
         // size
@@ -55,6 +58,11 @@ public class ScreenManager
         // other positions
         
 
+    }
+
+    public static void ScreenWasAdjusted()
+    {
+        prevScreen = currentScreen;
     }
     
 }

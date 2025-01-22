@@ -47,22 +47,22 @@ public class MainMenuScene
     private readonly Texture2D _buttonTextureButtonSpielBeenden;
     private readonly Texture2D _buttonTextureButtonTechDemo;
     
-    private readonly Button _newGameButton;
-    private readonly Vector2 _newGameButtonPosition;   
-    private readonly Button _loadGameButton;
-    private readonly Vector2 _loadGameButtonPosition;   
-    private readonly Button _achievementsButton;
-    private readonly Vector2 _achievementsButtonPosition;   
-    private readonly Button _statisticsButton;
-    private readonly Vector2 _statisticsButtonPosition;   
-    private readonly Button _optionsButton;
-    private readonly Vector2 _optionsButtonPosition;   
-    private readonly Button _controlsButton;
-    private readonly Vector2 _controlsButtonPosition;   
-    private readonly Button _exitButton;
-    private readonly Vector2 _exitButtonPosition;
-    private readonly Button _techDemoButton;
-    private readonly Vector2 _techDemoButtonPosition;
+    private Button _newGameButton;
+    private Vector2 _newGameButtonPosition;   
+    private Button _loadGameButton;
+    private Vector2 _loadGameButtonPosition;   
+   private Button _achievementsButton;
+    private Vector2 _achievementsButtonPosition;   
+    private Button _statisticsButton;
+    private Vector2 _statisticsButtonPosition;   
+    private Button _optionsButton;
+    private Vector2 _optionsButtonPosition;   
+    private Button _controlsButton;
+    private Vector2 _controlsButtonPosition;   
+    private Button _exitButton;
+    private Vector2 _exitButtonPosition;
+    private Button _techDemoButton;
+    private Vector2 _techDemoButtonPosition;
     
     // Hitboxes der Buttons für den Mausklick
     private Rectangle _buttonHitboxButtonNeuesSpiel;
@@ -99,13 +99,30 @@ public class MainMenuScene
         _activeScene = activeScene;
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
+        UpdateButtons();
+    }
+
+    public void Update()
+    {
+        Input();
+
+        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        {
+            UpdateButtons();
+        }
+    }
+
+    private void UpdateButtons()
+    {
+        Console.WriteLine("Positioning buttons");
         // Positionierung der Buttons
         _buttonSize.X = ScreenManager.buttonSize.X;
         _buttonSize.Y = ScreenManager.buttonSize.Y;
         _gapBetweenButtons = ScreenManager.gapBetweenButtons;
-        _positionOfFirstButton.X = _graphics.GraphicsDevice.Viewport.Width / 2;
-        _positionOfFirstButton.Y = _gapBetweenButtons;
-
+        _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2;
+        _positionOfFirstButton.Y = ScreenManager.currentScreen.Y + _gapBetweenButtons;
+        float scale = ScreenManager.scaleFactor;
+        
         _buttonHitboxButtonNeuesSpiel = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y, (int)(_buttonSize.X), (int)(_buttonSize.Y));
         _buttonHitboxButtonSpielLaden = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
@@ -130,12 +147,6 @@ public class MainMenuScene
             (int)_positionOfFirstButton.Y + 7 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
             (int)(_buttonSize.Y));
         
-        _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
-        _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
-            new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
-            {
-                Techdemo = !Techdemo;
-            });
         
         _newGameButtonPosition = new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y);
         _newGameButton = new Button("Neues Spiel", _buttonTextureButtonNeuesSpiel, _newGameButtonPosition,
@@ -185,26 +196,13 @@ public class MainMenuScene
             {
                 _activeScene.activeScene = Scenes.EXIT;
             });
-    }
-
-    public void Update()
-    {
-        Input();
-        
-        // Hintergrundbild über gesamtes Fenster strecken
-        _stretchBackgroundBy = 1.0f;
-        if (_mainMenuBackgroundTexture.Width * _stretchBackgroundBy < _graphics.GraphicsDevice.Viewport.Width)
-        {
-            _stretchBackgroundBy = (float)_mainMenuBackgroundTexture.Width / _graphics.GraphicsDevice.Viewport.Width;
-        }
-        else if (_mainMenuBackgroundTexture.Width < _graphics.GraphicsDevice.Viewport.Width)
-        {
-            _stretchBackgroundBy = _graphics.GraphicsDevice.Viewport.Width / (float)_mainMenuBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
+        _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
+        _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
+            new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
+            {
+                Techdemo = !Techdemo;
+            });
+        ScreenManager.ScreenWasAdjusted();
     }
 
 
