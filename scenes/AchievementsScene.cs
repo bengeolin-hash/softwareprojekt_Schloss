@@ -35,6 +35,8 @@ public class AchievementsScene
     private GraphicsDevice _graphicsDevice;
     private double _roomTime;
     private int _currentLevel;
+    private ScenesClass _activeScene;
+    public MainMenuChoice MainMenuChoice;
     private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
@@ -131,6 +133,7 @@ public class AchievementsScene
     public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
     {
         _graphics = graphics;
+        _activeScene = activeScene;
         _graphicsDevice = _graphics.GraphicsDevice;
         _roomTime = countdownTime;
         _spriteBatch = spriteBatch;
@@ -186,6 +189,9 @@ public class AchievementsScene
             {
                 // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
                 Console.WriteLine("Back to Home Button pressed!");
+                MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                _activeScene.activeScene = Scenes.MAINMENU;
+                
             });
         _prevMouseState = Mouse.GetState();
     }
@@ -200,6 +206,7 @@ public class AchievementsScene
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
+            
             _prevMouseState = mouseState;
         }
 

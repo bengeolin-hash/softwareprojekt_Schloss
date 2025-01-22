@@ -140,8 +140,6 @@ namespace Schloss
         }
 
         protected override void Update(GameTime gameTime){
-            Console.WriteLine($"SCREEN DIMENSIONS: {_graphics.GraphicsDevice.Viewport.Width} x {_graphics.GraphicsDevice.Viewport.Height}");
-            Console.WriteLine($"SCREEN           : {ScreenManager.currentScreen.Width} x {ScreenManager.currentScreen.Height}");
 
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
             _inGameScene.secondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
