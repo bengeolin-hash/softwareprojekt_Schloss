@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.ComponentModel;
 using Microsoft.Xna.Framework.Content;
 
 namespace Schloss;
@@ -10,8 +9,8 @@ public class Statue
 {
     private Vector2 _position;
     private Texture2D _texture;
-    public Rectangle bbox;
-    private int _scale;
+    public Rectangle Bbox;
+    private int _scale = 2;
     private Random _random;
     private World _world;
     private ContentManager _content;
@@ -37,7 +36,7 @@ public class Statue
         _random = new Random();
         
         // Hitbox
-        bbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        Bbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }
 
     public void LoadTexture()
@@ -52,6 +51,8 @@ public class Statue
                 break;
         }
     }
+    
+    // Make sure this is initialized with the wall coordinates, before generating Statues.
     public void InitializeRange(int top, int bottom, int left, int right)
     {
         _top = top;
@@ -67,6 +68,11 @@ public class Statue
         _position = new Vector2(x, y);
     }
 
+    public void Generate()
+    {
+        
+    }
+    
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_texture, _position, Color.White);
