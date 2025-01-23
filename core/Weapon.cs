@@ -171,7 +171,7 @@ public class Weapon : Item
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
             GetWeaponRectangle(),
             krit ? Color.Red : Color.White,
-            angle,
+            effects ? (-rotation ?? 0f) : (rotation ?? 0f),
             getWeaponOrigin(),
             scale ?? new Microsoft.Xna.Framework.Vector2(3, 3),
             effects ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
