@@ -59,7 +59,7 @@ public class Trude : CollidingObject
     private double _frameRate = 0.5; // Sekunden pro Frame
     private int _totalFrames; // Gesamtzahl der Frames im Sprite Sheet
     private bool _goLeft = false; // Flip sprite if true
-    private const int _scaleTrude = 10; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
+    private const int _scaleTrude = 5; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     
     // Variablen für Trudes ATTACK (Angriff 1, der auflädt und dann Schaden macht):
     private float _attackRadiusCurrent = 1;
