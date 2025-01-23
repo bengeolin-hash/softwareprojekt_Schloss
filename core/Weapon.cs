@@ -35,7 +35,6 @@ public class Weapon : Item
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
-        var mouseState = Mouse.GetState();
 
         switch (weaponType)
         {
@@ -75,17 +74,9 @@ public class Weapon : Item
                 angle = (float)(1.5*Math.PI);
                 break;
         }
-
-        ItemTexture = GetWeaponTexture();
     }
 
-    public void UpdateDirection(bool goLeft)
-    {
-        _goLeft = goLeft;
-    }
-
-
-    public Microsoft.Xna.Framework.Rectangle getWeaponRectangle()
+    public Microsoft.Xna.Framework.Rectangle GetWeaponRectangle()
     {
         Microsoft.Xna.Framework.Rectangle weaponRectangle;
             
@@ -111,24 +102,6 @@ public class Weapon : Item
         return weaponRectangle;
     }
     
-
-    public Texture2D GetWeaponTexture()
-    {
-        switch (WeaponType)
-        {
-            case WeaponType.Dagger:
-                return Globals.Content.Load<Texture2D>("weaponDagger");
-            case WeaponType.Speer:
-                return Globals.Content.Load<Texture2D>("weaponSpeer");
-            case WeaponType.Axe:
-                return Globals.Content.Load<Texture2D>("weaponAxe");
-            case WeaponType.Sword:
-                return Globals.Content.Load<Texture2D>("weaponSword");
-            default:
-                return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
-        }
-    }
-
     public bool Attack(bool attacking)
     {
         switch (WeaponType)
@@ -173,19 +146,34 @@ public class Weapon : Item
         return stillAttacking;
     }
 
-    public void Draw(SpriteBatch spriteBatch, Vector2? position = null, Vector2? ItemOrigin = null,Vector2? scale = null, float? rotation = null, bool effects = false)
+    Vector2 getWeaponOrigin()
     {
+        switch (WeaponType)
+        {
+            case WeaponType.Axe:
+                return new Vector2(GetWeaponRectangle().Width / 2f, GetWeaponRectangle().Height - 5);
+                break;
+            default:
+                return new Vector2(
+                    GetWeaponRectangle().Width / 2f,
+                    GetWeaponRectangle().Height / 2f
+                );
+                break;
+        }
+    }
+    
+    public void Draw(SpriteBatch spriteBatch, Vector2? position = null, float? rotation = null, Vector2? scale = null, bool effects = false)
+    {
+        
+        
         spriteBatch.Draw(
             spriteSheet,
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
-            getWeaponRectangle(),
+            GetWeaponRectangle(),
             krit ? Color.Red : Color.White,
             angle,
-            new Microsoft.Xna.Framework.Vector2(
-                getWeaponRectangle().Width / 2f,
-                getWeaponRectangle().Height / 2f
-            ),
-            new Vector2(3.0f, 3.0f),
+            getWeaponOrigin(),
+            scale ?? new Microsoft.Xna.Framework.Vector2(3, 3),
             effects ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
             0.5f
         ); 
