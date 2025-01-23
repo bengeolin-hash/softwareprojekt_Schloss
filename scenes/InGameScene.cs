@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Timers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -31,7 +30,7 @@ namespace Schloss
         public double SecondsPerLevel = 0; // Zähler für die Zeit, die in einem Level verbracht wird
         
         private readonly Texture2D _keysTexture;
-        protected readonly SpriteFont _font;
+        protected readonly SpriteFont Font;
         private readonly Texture2D _lifelineTexture;
         private readonly Texture2D _itemBackgroundTexture;
         
@@ -41,7 +40,6 @@ namespace Schloss
         protected bool EnemiesAreAllDead = false;
         protected  List<List<Enemy>> Enemies; // list of lists of all enemy objects
         protected readonly List<Explosion> ActiveExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
-        protected TileManager TileManager;
         private readonly Texture2D _circleTexture;
         protected readonly Texture2D FireExplosionTexture;
         private readonly Random _kritRnd = new Random();
@@ -82,10 +80,8 @@ namespace Schloss
         private int _fps = 0;
         
         // Level Time und Bonuszeit Variablen
-        private static Timer _aTimer;
-        protected double _bonusTime;
-        private bool _isTimerRunning = true;
-        protected Texture2D _bannerTexture;
+        protected double BonusTime;
+        protected readonly Texture2D BannerTexture;
 
 
 
@@ -96,14 +92,13 @@ namespace Schloss
             Globals.World = new World(Vector2.Zero);
 
             _keysTexture = Globals.Content.Load<Texture2D>("keys");
-            _bannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+            BannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
 
-            _font = Globals.Content.Load<SpriteFont>("font");
+            Font = Globals.Content.Load<SpriteFont>("font");
 
-            if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)
+            if (this is TechDemoScene)
             {
                 Globals.Trude = null;
-                Console.WriteLine(Globals.CurrentlyActiveScene.activeScene);
             }
             else
             {
@@ -131,7 +126,7 @@ namespace Schloss
             AllItems = [];       
             // Weißes Pixel erstellen
             _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
-            _whitePixel.SetData(new[] { Color.White });
+            _whitePixel.SetData([Color.White]);
             _lifelineTexture = Globals.Content.Load<Texture2D>("LifelineBackground");
             _itemBackgroundTexture = Globals.Content.Load<Texture2D>("PotionBackground");
             
@@ -144,7 +139,6 @@ namespace Schloss
             _circleTexture = CreateCircle((int)100, Color.Red, Globals.Graphics.GraphicsDevice);
             FireExplosionTexture = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
             
-            TileManager = new TileManager(100);
             Enemies = [];
         }
 
@@ -154,20 +148,26 @@ namespace Schloss
             var mouseState = Mouse.GetState();
             
             // PLAYER
+            if (Globals.Player.lifePoints <= 0)
+            {
+                Globals.Player.lifePoints = 0;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
+                return;
+            }
             
             if (_dash > 0)
             {
                 _dash--;
-                Globals.Player.moveIfPossible(_lmx * 10, _lmy * 10, Globals.World, TileManager);   // actual dash: dash distance = _dash * 20
+                Globals.Player.moveIfPossible(_lmx * 10, _lmy * 10, Globals.World, Globals.TileManager);   // actual dash: dash distance = _dash * 20
                 if (_dash == 0) { Globals.Player.vulnarable = true; _dash = -200; } // start cooldown for 200 frames
             }
             else
             {
                 Globals.Player.Update();
-                if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, TileManager);
-                if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, TileManager);
-                if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, TileManager);
-                if (keyboardState.IsKeyDown(Keys.D)) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, TileManager);
+                if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(Keys.D)) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, Globals.TileManager);
                 if (_dash < 0) _dash++; // cooldown
             }
             
@@ -182,7 +182,8 @@ namespace Schloss
             UpdateAllExplosions();
             
             // KEYBOARD
-            //CheckAllKeyboardInputs(keyboardState); 
+            //CheckAllKeyboardInputs(keyboardState);
+
             if (Globals.Trude != null)
             {
                 Globals.Input.HandleKeyInput(keyboardState, Keys.O, Globals.Trude.ToggleIfTrudeIsWherePlayerIs); //Toggle?
@@ -192,10 +193,11 @@ namespace Schloss
 
             Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.lifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
             // Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
-            Globals.Input.HandleKeyInput(keyboardState, Keys.Space, () => ChangeScene());            // zwischen Level und Room wechseln
-            Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, () => StartDashing());
-            Globals.Input.HandleKeyInput(keyboardState, Keys.M, () => Globals.SaveInGameData());                       // Spiel speichern
+            Globals.Input.HandleKeyInput(keyboardState, Keys.Space, ChangeScene);            // zwischen Level und Room wechseln
+            Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, StartDashing);
+            Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
             Globals.Input.HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
+            Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
@@ -206,29 +208,119 @@ namespace Schloss
             Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f);
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
             if (_kritCount > 0) _kritCount--;
-            if (_kritCount == 0) Globals.Inventory.CurrentWeapon.krit = false;
+            if (_kritCount == 0) Globals.Inventory.CurrentWeapon.Krit = false;
             
-            foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            foreach (var enemy in from enemyList in Enemies from enemy in new List<Enemy>(enemyList) where enemy.attackingThePlayer(Globals.Player.position) == true select enemy)
             {
-                if (enemy.attackingThePlayer(Globals.Player.position) == true)
-                {
-                    enemy.attackTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                enemy.attackTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
 
-                    if (enemy.attackingThePlayer(Globals.Player.position) && enemy.attackTimer <= 0f)
-                    {
-                        Globals.Player.lifePoints -= enemy._damage; // Damage the player
-                        enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
+                if (enemy.attackingThePlayer(Globals.Player.position) && enemy.attackTimer <= 0f)
+                {
+                    Globals.Player.lifePoints -= enemy._damage; // Damage the player
+                    enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
                         
-                        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
-                        Globals.AchievementsScene.SetUnantastbarDidGetDamage();
-                    }
+                    // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+                    Globals.AchievementsScene.SetUnantastbarDidGetDamage();
                 }
             }
  
             CalculateFPS();
         }
 
-        public void UpdateAllExplosions()
+        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        {
+            List<Enemy> enemiesInRange = new List<Enemy>();
+
+            foreach (var enemyList in Enemies)
+            foreach (var enemy in enemyList)
+            {
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition + Globals.World.position);
+                if (distance <= range)
+                {
+                    enemiesInRange.Add(enemy);
+                    //Console.WriteLine($"distance: {distance}, range: {range}");
+                }
+                else
+                {
+                    Console.WriteLine("No enemies in Range");
+                }
+            }
+
+            return enemiesInRange;
+        }
+
+        
+        // For Demo purpose only, remove after the switching between the Casts has been implemented.
+        protected void DemoIceCast()
+        {
+            var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, 200); // range is the CastType.Ice --> _range
+            foreach (var enemyList in Enemies)
+            foreach (var enemy in new List<Enemy>(enemyList))
+            {
+                if (enemiesInRange.Contains(enemy))
+                {
+                    enemy.Freeze(5);
+                }
+            }
+        }
+        
+        // Spell Casting Logic
+        public void HandleSpellCasting()
+        {
+            var currentCast = Globals.Inventory.CurrentCast;
+            var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, currentCast._range);
+
+            if (currentCast.CastType == CastType.None)
+            {
+                return; // No spell equipped or invalid spell
+            }
+            
+            if (currentCast
+                .canCast) // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
+            {
+                // --------- Logic Fire Cast --------------
+                if (currentCast.CastType == CastType.Fire)
+                {
+                    ActiveExplosions.Add(new Explosion(FireExplosionTexture, Globals.Player.position, 96, 96, 32, 150f,
+                        1.5f));
+                    foreach (var enemyList in Enemies)
+                    foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        // if the enemies are in range, 
+                        if (enemiesInRange.Contains(enemy))
+                        {
+                            currentCast.AttackFire(enemy);
+
+                            // Enemies dying
+                            if (currentCast.AttackFire(enemy) <= 0)
+                            {
+                                Console.WriteLine($"Enemy at {enemy.position} is dead");
+                                enemyList.Remove(enemy);
+                                Globals.TileManager.Unregister(enemy);
+                                // Statistik Gegner getötet erhöhen:
+                                Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                            }
+                        }
+                    }
+
+                }
+
+                // ------- Logic Ice Cast -------------------
+                if (currentCast.CastType == CastType.Ice)
+                {
+                    foreach (var enemyList in Enemies)
+                    foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        if (enemiesInRange.Contains(enemy))
+                        {
+                            currentCast.AttackIce(enemy, 5);
+                        }
+                    }
+                }
+            }
+
+        }
+        private void UpdateAllExplosions()
         {
             for (int i = ActiveExplosions.Count - 1; i >= 0; i--)
             {
@@ -240,17 +332,15 @@ namespace Schloss
             }
         }
 
-        public void Attacking()
+        private void Attacking()
         {
             Globals.Player.attacking = true;
-
-            Globals.Inventory.CurrentWeapon.Attack(Globals.Player.attacking);
-
+            
             // Logic for attacking Trude specifically:
             if (Globals.Trude != null)
             {
                 var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.position + Globals.Player.position);
-                if (distanceToTrude <= Globals.Inventory.CurrentWeapon._range && !Globals.Trude.CheckTrudeKO() &&
+                if (distanceToTrude <= Globals.Inventory.CurrentWeapon.Range && !Globals.Trude.CheckTrudeKO() &&
                     Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
                     Console.WriteLine("Trude in Range of Weapon.");
@@ -262,12 +352,12 @@ namespace Schloss
                         int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
                         if (i > 8)
                         {
-                            Globals.Inventory.CurrentWeapon.krit = true;
+                            Globals.Inventory.CurrentWeapon.Krit = true;
                             _kritCount = 90;
                         }
-                        else Globals.Inventory.CurrentWeapon.krit = false;
+                        else Globals.Inventory.CurrentWeapon.Krit = false;
 
-                        Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon._damage;
+                        Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
                         // Statistik Schaden gemacht erhöhen:
                         // statistics.RaiseStatistic(Globals.Inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
                     }
@@ -289,7 +379,7 @@ namespace Schloss
             {
                 // Logic for attacking the enemy
                     var distanceToEnemy = MathUtils.GetDistance(enemy.position, Globals.World.position + Globals.Player.position);
-                    if (distanceToEnemy <= Globals.Inventory.CurrentWeapon._range)
+                    if (distanceToEnemy <= Globals.Inventory.CurrentWeapon.Range)
                     {
                         // play correct sound
                         Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
@@ -299,20 +389,20 @@ namespace Schloss
                             int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
                             if (i > 8)
                             {
-                                Globals.Inventory.CurrentWeapon.krit = true;
+                                Globals.Inventory.CurrentWeapon.Krit = true;
                                 _kritCount = 90;
                             }
-                            else Globals.Inventory.CurrentWeapon.krit = false;
+                            else Globals.Inventory.CurrentWeapon.Krit = false;
 
-                            enemy.lifePoints -= Globals.Inventory.CurrentWeapon._damage;
+                            enemy.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
                             // Statistik Schaden gemacht erhöhen:
-                            Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon._damage,
+                            Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage,
                                 StatisticsScene.StatisticType.DmgDone);
                         }
                         else
                         {
                             enemyList.Remove(enemy);
-                            TileManager.Unregister(enemy);
+                            Globals.TileManager.Unregister(enemy);
                             // Statistik Gegner getötet erhöhen:
                             Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         }
@@ -342,26 +432,6 @@ namespace Schloss
             _dash = 10;
             Globals.Player.vulnarable = false;
         }
-        
-        // TODO: Hier noch mit HashMap abfragen!
-        
-        protected void PickUpItem()
-        {
-            if (AllItems != null)
-            {
-                foreach (var item in AllItems.ToList())
-                {
-                    var distance = MathUtils.GetDistance(Globals.World.position, item.ItemPosition - Globals.Player.position);
-                 
-                    if (distance <= _minimumDistanceToPickUpItem)
-                    {
-                        Globals.Inventory.PickUpItem(item);
-                        AllItems.Remove(item);
-                    }
-                }
-            }
-
-        }
 
         protected virtual void ChangeScene() {}
 
@@ -370,7 +440,7 @@ namespace Schloss
             // Zeichne gemeinsame Inhalte
             Globals.Player.Draw(spriteBatch, Globals.World.position);
             if (Globals.Trude != null) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
-            Globals.SpriteBatch.DrawString(_font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
+            Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
 
             
             // Der rote Kreis der die Richtung anpasst
@@ -602,10 +672,10 @@ namespace Schloss
             spriteBatch.Draw(_keysTexture,
                 new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
-            Vector2 textSize = _font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
+            Vector2 textSize = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
   
             // Anzahl der Schlüssel oben rechts hinmalen.
-            spriteBatch.DrawString(_font, Globals.Inventory.countOfCurrentKeys.ToString(), new Vector2(
+            spriteBatch.DrawString(Font, Globals.Inventory.countOfCurrentKeys.ToString(), new Vector2(
                     Globals.Graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
                     30 + textSize.Y // 10px margin from the bottom
                 )
@@ -669,9 +739,9 @@ namespace Schloss
             {
                 if (room._chest.ChestOpened)
                 {
-                    _bonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     Globals.CountdownTime = 0; // Timer stoppen
-                    Console.WriteLine($"Bonuszeit hinzugefügt: {_bonusTime}");
+                    Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                 }
             }
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
@@ -680,7 +750,7 @@ namespace Schloss
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ROOM;
                 Globals.InGameScene = Globals.RoomScene;
-                Globals.CountdownTime += _bonusTime;
+                Globals.CountdownTime += BonusTime;
                 ResetTimer();
             }
             else if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM)
@@ -688,7 +758,7 @@ namespace Schloss
                 Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                _bonusTime += Globals.CountdownTime;
+                BonusTime += Globals.CountdownTime;
                 ResetTimer();
             }
 
@@ -698,7 +768,6 @@ namespace Schloss
         protected void ResetTimer()
         {
             Globals.CountdownTime = Globals.InitialCountdownTime;
-            _isTimerRunning = true; // Timer aktivieren
         }
     }
     

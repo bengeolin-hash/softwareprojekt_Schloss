@@ -24,8 +24,8 @@ namespace Schloss
             _originChange = new Vector2(0, 0); // Erstmal noch nicht übernommen.
 
             // Set the player's initial position to the center of the screen
-            position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
-                Globals.Graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2);
+            position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
+                Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
 
             Initialize();
         }
@@ -35,7 +35,7 @@ namespace Schloss
             int columns = SpriteSheet.Width / frameWidth;
             int row = currentFrame / columns;
             int column = currentFrame % columns;
-            drawDebugBox(worldPosition, spriteBatch);
+            drawDebugBox();
             // bereich f�r aktuellen Frame berechnen
             Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
             spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, _originChange,
