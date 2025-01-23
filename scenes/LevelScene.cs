@@ -16,8 +16,6 @@ namespace Schloss
         public List<Door> _doorList;
         private Gate _gate;
         private int _enterLevel;
-        private TileManager _tileManager;
-        
         Texture2D spriteSheet;
 
         // just for demonstration purposes
@@ -109,7 +107,8 @@ namespace Schloss
 
         protected override void ChangeScene()
         {
-            Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
+            
+            // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
             if (Globals.Trude.CheckTrudeKO())
             {
@@ -180,7 +179,7 @@ namespace Schloss
 
         public void AdjustLevel()
         {
-            _tileManager = new TileManager(100);
+            Globals.TileManager = new TileManager(100);
         }
 
         public override void Draw(SpriteBatch spriteBatch)

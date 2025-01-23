@@ -91,13 +91,13 @@ public abstract class Entity : Collidable
         return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
     }
 
-    protected void drawDebugBox(Vector2 worldPosition, SpriteBatch spriteBatch)
+    protected void drawDebugBox()
     {
         if (false)
         {
             Rectangle r2 = currentBbox;
-            r2.Offset(-worldPosition);
-            spriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
+            r2.Offset(-Globals.World.position);
+            Globals.SpriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
         }
     }
     

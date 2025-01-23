@@ -26,7 +26,7 @@ public class Enemy : Entity
     private List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
-    public Enemy(Rectangle roomArea, int enemyType, int level, TileManager tileManager):
+    public Enemy(Rectangle roomArea, int enemyType, int level):
         base( 4, 1, 0.2f)
     {
         Type = EntityType.Enemy;
@@ -78,7 +78,7 @@ public class Enemy : Entity
             x = rnd.Next(roomArea.X, roomArea.Width / 2);
             if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
             y = rnd.Next(roomArea.Y, roomArea.Height);
-            if (!tileManager.checkCollision(new Rectangle(x, y, frameWidth * scale, frameHeight * scale),this))
+            if (!Globals.TileManager.checkCollision(new Rectangle(x, y, frameWidth * scale, frameHeight * scale),this))
                 break;
             i++;
         }
@@ -154,7 +154,7 @@ public class Enemy : Entity
         int columns = SpriteSheet.Width / frameWidth;
         int row = currentFrame / columns;
         int column = currentFrame % columns;
-        drawDebugBox(worldPosition, spriteBatch);
+        drawDebugBox();
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
         spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, Vector2.Zero,
