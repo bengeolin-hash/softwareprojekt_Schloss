@@ -14,7 +14,7 @@ public class TechDemoScene : InGameScene
 
     // Variablen für den Geist:
     public List<Ghost> _allGhosts;
-    private int _numberOfGhosts = 10000; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
+    private int _numberOfGhosts = 1000; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
 
     
     public TechDemoScene() : base()
@@ -51,7 +51,7 @@ public class TechDemoScene : InGameScene
     {
         if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
         {
-            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y), TileManager));
         }
     }
 
@@ -66,9 +66,13 @@ public class TechDemoScene : InGameScene
     public void CreateOneThousandGhosts()
     {
         // Erstelle 1000 zufällige positionierte Geister:
-        for (int i = 0; i < _numberOfGhosts; i++)
+        int num = _numberOfGhosts;
+        for (int i = 0; i < num; i++)
         {
-            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Random.Next(0, 800), Random.Next(0, 600))));
+            Vector2 v = new Vector2(i % 50 * 200, i / 50 * 200);
+            Rectangle r = new Rectangle((int)v.X, (int)v.Y, 200, 200);
+            if (TileManager.checkCollision(r, null)) { num++;  continue; }
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, v, TileManager));
         }
     }
     
@@ -88,7 +92,7 @@ public class TechDemoScene : InGameScene
     {
         foreach (var ghost in _allGhosts)
         {
-            ghost.Update(Globals.GameTime, Globals.World);
+            ghost.Update(Globals.GameTime, Globals.World, TileManager);
         }
     }
     

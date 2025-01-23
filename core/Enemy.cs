@@ -82,6 +82,7 @@ public class Enemy : Entity
                 break;
             i++;
         }
+        //System.Diagnostics.Debug.WriteLine("spawned at "+ x +", "+ y +" after "+ i +" attempts");
         position = new Vector2(x, y);
     }
 

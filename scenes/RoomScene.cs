@@ -24,7 +24,6 @@ namespace Schloss
         private Door _door;
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
-        private Pillar _pillar;
         private static Random _random = new Random();
         private int _numberOfPillars = 4;
         
@@ -57,17 +56,17 @@ namespace Schloss
             {
                 // make sure the new pillars are being created at unique locations.
                 bool locationIsUnique;
+                Pillar pillar = new Pillar(Globals.Content, new Vector2(0, 0), Globals.World);
                 do
                 {
-                    _pillar = new Pillar(Globals.Content, new Vector2(0, 0), Globals.World);
                     //_pillar.InitializeRange(_top, _bot, _left, _right);
-                    _pillar.RandomizePosition();
+                    pillar.RandomizePosition();
 
                     locationIsUnique = true;
 
                     foreach (var existingPillar in _pillars)
                     {
-                        if (existingPillar._position == _pillar._position)
+                        if (existingPillar._position == pillar._position)
                         {
                             locationIsUnique = false;
                             break;
@@ -76,7 +75,7 @@ namespace Schloss
                 }
                 while(!locationIsUnique);
                 
-                _pillars.Add(_pillar);
+                _pillars.Add(pillar);
             }
             
 
@@ -85,7 +84,10 @@ namespace Schloss
         private void Inizialize(Door door)
         {
             TileManager = new TileManager(100);
-            TileManager.Register(_pillar);
+            foreach (var pillar in _pillars)
+            {
+                TileManager.Register(pillar);
+            }
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
             Enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
@@ -115,12 +117,6 @@ namespace Schloss
             makeWall(TileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
             makeWall(TileManager, _left, _bot    , _right - _left, 1);
             Globals.Player.moveIfPossible(0, 0, Globals.World, TileManager);
-
-            foreach (var pillar in _pillars)
-            {
-                TileManager.Register(pillar);                
-            }
-
         }
 
         private void makeWall(TileManager tileManager, int left, int top, int width, int height)

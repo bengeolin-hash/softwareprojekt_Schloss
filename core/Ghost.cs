@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
-public class Ghost : CollidingObject
+public class Ghost : Collidable
 {
     
     /*
@@ -62,7 +62,7 @@ public class Ghost : CollidingObject
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
-    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player, Vector2 startposition)
+    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player, Vector2 startposition, TileManager tileManager)
     {
         
         _content = content;
@@ -89,11 +89,12 @@ public class Ghost : CollidingObject
 
         _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
-        
+        currentBbox = getWorldBBox(_position);
+        tileManager.Register(this);
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
     }
     
-    public void Update(GameTime gameTime, World world)
+    public void Update(GameTime gameTime, World world, TileManager tileManager)
     {
         // Ghost macht nur Schaden in gewissen Zeitintervallen:
         _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
@@ -130,7 +131,7 @@ public class Ghost : CollidingObject
                     // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
                     if (distance >= 5)
                     {
-                        _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+                        moveIfPossible(tileManager);
                     }
                     else
                     {
@@ -140,10 +141,27 @@ public class Ghost : CollidingObject
                     break;
             }
     }
-    
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+
+    public bool moveIfPossible(TileManager tileManager)
     {
-        
+        Rectangle r = getWorldBBox(_position);
+        Vector2 pNew = _position - _direction * _walkingSpeed;
+        Rectangle rNew = getWorldBBox(pNew);
+        if (tileManager.checkCollision(rNew, this)) return false;
+        if (tileManager.NeedRegister(r, rNew))
+        {
+            tileManager.Unregister(this);
+            _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+            currentBbox = getWorldBBox(_position);
+            tileManager.Register(this);
+        }
+        else { _position -= _direction * _walkingSpeed; currentBbox = getWorldBBox(_position); }
+        System.Diagnostics.Debug.Assert(currentBbox == rNew);
+        return true;
+    }
+
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+    {   
         // Bereich für aktuellen Frame berechnen:
         Rectangle sourceRectangle = new Rectangle(0, 0, _spriteSheetWalking.Width, _spriteSheetWalking.Height);
         
@@ -160,7 +178,7 @@ public class Ghost : CollidingObject
                         sourceRectangle,
                         _currentColor,
                         0f,
-                        _originShift,
+                        Vector2.Zero,
                         _scaleGhost,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -174,7 +192,7 @@ public class Ghost : CollidingObject
                         sourceRectangle,
                         Color.Blue,
                         0f,
-                        _originShift,
+                        Vector2.Zero,
                         _scaleGhost,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -250,6 +268,11 @@ public class Ghost : CollidingObject
     {
         // Gibt den Schaden zurück, den der Geist anrichtet:
         return _damageAmount;
+    }
+
+    private Rectangle getWorldBBox(Vector2 pos)
+    {
+        return new Rectangle((int) Math.Round(pos.X), (int) Math.Round(pos.Y), (int)(_spriteSheetWalking.Width * _scaleGhost), (int)(_spriteSheetWalking.Height * _scaleGhost));
     }
     
 }
