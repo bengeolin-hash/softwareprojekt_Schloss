@@ -10,11 +10,18 @@ namespace Schloss
     {
         public bool attacking = false;
         public bool walking = false;
+
+        private Vector2 _originChange;
+        
         public Player()
             : base(4, 1, 0.1f)
         {
             Type = EntityType.Player;
             SpriteSheet = Globals.Content.Load<Texture2D>("playerSprites");
+            
+            // TODO: Hier kann die Origin verschoben werden:
+            // _originChange = new Vector2(SpriteSheet.Height / 2f, SpriteSheet.Height / 2f);
+            _originChange = new Vector2(0, 0); // Erstmal noch nicht übernommen.
 
             // Set the player's initial position to the center of the screen
             position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
@@ -31,7 +38,7 @@ namespace Schloss
             drawDebugBox(worldPosition, spriteBatch);
             // bereich f�r aktuellen Frame berechnen
             Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-            spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, Vector2.Zero,
+            spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, _originChange,
                              scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 

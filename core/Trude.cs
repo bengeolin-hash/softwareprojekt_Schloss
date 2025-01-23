@@ -25,6 +25,25 @@ public class Trude : CollidingObject
      Öffentliche Variablen:
      maxLifePoints (int) 
      lifePoints (int)
+    
+    // DER GROßE Trude REWORK:
+    
+    #271 - Trude Rework - Teil 1: Trude greift auch Gegner an:
+    [ ] Trude kämpft auch gegen Gegner.
+    
+    #272 - Trude Rework - Teil 2: Trude oder Spielfigur sammeln jetzt Schlüssel:
+    [ ] Wer mehr Gegner in einem Raum getötet hat - Trude oder die Spielfigur - bekommt einen Schlüssel.
+    
+    #273 - Trude Rework - Teil 3: Trude bekommt einen Nahkampfangriff:
+    [ ] Trude bekommt einen Nahkampfangriff, den sie (manchmal oder immer) ausführt, wenn sie nah an einem Gegner oder der Spielfigur ist.
+    
+    [ ] Trude kann nicht mehr aus dem Raum rennen.
+    [ ] Einfache Logik, die entscheidet, wann Trude was macht. Liste mit Aufgaben?
+    [ ] Fähigkeiten haben alle Cooldown 0 - Max.
+    [ ] Pathfinding nutzen, wenn sie sich bewegt.
+    ---optional---
+    [ ] Bilder ersetzen.
+    
      */
     
     // Verschiedenes:
@@ -46,6 +65,7 @@ public class Trude : CollidingObject
     public SpriteFont _font;
     
     // Variablen für Tudes SpriteSheets:
+    private Vector2 _originChange;
     private Texture2D _spriteSheetStanding;
     private Texture2D _spriteSheetWalking;
     private Texture2D _spriteSheetKO;
@@ -135,10 +155,10 @@ public class Trude : CollidingObject
         _spriteSheetAttacking = Globals.Content.Load<Texture2D>("trudeSprites_attacking");
         _spriteSheetShooting = Globals.Content.Load<Texture2D>("trudeSprites_shooting");
         _spriteSheetShootingProjectile = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile");
+        _originChange = new Vector2(11, 11);
         
         // Attacking Bildmaterial:
-        _attackCircleTextureLoading = MathUtils.CreateCircle(1, Color.Red, Globals.Graphics.GraphicsDevice);
-        _attackCircleTexturePreview = MathUtils.CreateCircle(1, Color.Snow, Globals.Graphics.GraphicsDevice);
+        _attackCircleTextureLoading = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile");
         // Weißes Pixel erstellen für Lebensbalken und Balken hinter Trudes K.O.-Timer:
         _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
@@ -672,7 +692,7 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.White,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -685,7 +705,7 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.White,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -698,7 +718,7 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.Red,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -711,7 +731,7 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.White,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -727,14 +747,11 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.White,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
-                    spriteBatch.Draw(_attackCircleTexturePreview, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(255, 255, 255, 25), _attackRotation, new Vector2(_attackCircleTexturePreview.Width / 2f , _attackCircleTexturePreview.Height / 2f),
-                        (1f), SpriteEffects.None, 0f);
-                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), _attackRotation, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f),
-                        (1f * _attackRadiusCurrent), SpriteEffects.None, 0f);
+                    spriteBatch.Draw(_attackCircleTextureLoading, new (_position.X - worldPosition.X, _position.Y - worldPosition.Y), null, new Color(155, 155, 255, 50), _attackRotation, new Vector2(_attackCircleTextureLoading.Width / 2f , _attackCircleTextureLoading.Height / 2f), (0.05f * _attackRadiusCurrent), SpriteEffects.None, 0f);
                     break;
                 case TrudeState.SHOOTINGFROMDISTANCE:
                     spriteBatch.Draw(_spriteSheetShooting,
@@ -742,7 +759,7 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.White,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -753,7 +770,7 @@ public class Trude : CollidingObject
                         sourceRectangle,
                         Color.LightGreen,
                         0f,
-                        Vector2.Zero,
+                        _originChange,
                         _scaleTrude,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
