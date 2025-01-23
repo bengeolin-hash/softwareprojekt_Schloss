@@ -12,13 +12,13 @@ namespace Schloss;
 public class Weapon : Item
 {
     public WeaponType WeaponType;
-    public float angle = 0f;
+    public float Angle = 0f;
     public Vector2 Position = new Vector2(0, 0);
     private int __damage;
-    public int _damage { get { if (krit) return __damage * 2; return __damage; } set { __damage = value; } }
-    public int _range;
-    public bool krit = false;
-    public AttackSpeed _attackSpeed;
+    public int Damage { get { if (Krit) return __damage * 2; return __damage; } set { __damage = value; } }
+    public int Range;
+    public bool Krit = false;
+    public readonly AttackSpeed _attackSpeed;
     
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
     private static float _cooldownTimer = 0f;
@@ -39,39 +39,39 @@ public class Weapon : Item
         switch (weaponType)
         {
             case WeaponType.None:
-                _damage = 0;
+                Damage = 0;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 0;
+                Range = 0;
                 _cooldownTime = 0;
                 break;
             case WeaponType.Sword:
-                _damage = 3;
+                Damage = 3;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 100;
+                Range = 100;
                 _cooldownTime = 5f;
                 Position = new Vector2(48f, 32f);
                 break;
             case WeaponType.Speer:
-                _damage = 5;
+                Damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 100;
+                Range = 100;
                 _cooldownTime = 7f;
                 Position = new Vector2(80f, 30f);
-                angle = 0.9f;
+                Angle = 0.9f;
                 break;
             case WeaponType.Dagger:
-                _damage = 3;
+                Damage = 3;
                 _attackSpeed = AttackSpeed.Fast;
-                _range = 100;
+                Range = 100;
                 _cooldownTime = 2f;
                 Position = new Vector2(25f, 25f); 
                 break;
             case WeaponType.Axe:
-                _damage = 3;
+                Damage = 3;
                 _attackSpeed = AttackSpeed.Fast;
-                _range = 100;
+                Range = 100;
                 Position = new Vector2(35f, 60f);
-                angle = (float)(1.5*Math.PI);
+                Angle = (float)(1.5*Math.PI);
                 break;
         }
     }
@@ -125,23 +125,23 @@ public class Weapon : Item
     {
         bool stillAttacking = false;
         // change angle and return if still executing an attack
-        if (attacking && angle < 1.0f)
+        if (attacking && Angle < 1.0f)
         {
-            angle += 0.10f;
+            Angle += 0.10f;
             stillAttacking = true;
         }
-        else if (!attacking && angle > 0f)
+        else if (!attacking && Angle > 0f)
         {
-            angle -= 0.10f;
+            Angle -= 0.10f;
         }
-        else if (attacking && angle < 1.0f && _goLeft)
+        else if (attacking && Angle < 1.0f && _goLeft)
         {
-            angle += 0.20f;
+            Angle += 0.20f;
             stillAttacking = true;
         }
-        else if (!attacking && angle > 0f && _goLeft)
+        else if (!attacking && Angle > 0f && _goLeft)
         {
-            angle += 0.20f;
+            Angle += 0.20f;
         }
         return stillAttacking;
     }
@@ -170,7 +170,7 @@ public class Weapon : Item
             spriteSheet,
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
             GetWeaponRectangle(),
-            krit ? Color.Red : Color.White,
+            Krit ? Color.Red : Color.White,
             effects ? (-rotation ?? 0f) : (rotation ?? 0f),
             getWeaponOrigin(),
             scale ?? new Microsoft.Xna.Framework.Vector2(3, 3),
@@ -200,18 +200,18 @@ public class Weapon : Item
     {
         bool stillAttacking = false;
         // change angle and return if still executing an attack
-        if (attacking && angle < 1.0f)
+        if (attacking && Angle < 1.0f)
         {
-            angle += 0.1f;
+            Angle += 0.1f;
             stillAttacking = true;
         }
-        else if (!attacking && angle > 0f)
+        else if (!attacking && Angle > 0f)
         {
-            angle -= 0.1f;
+            Angle -= 0.1f;
 
         }
 
-        float offsetX = 80 * angle;
+        float offsetX = 80 * Angle;
         Position = _goLeft 
             ? new Vector2(48f - offsetX, 32f) // Bewegung nach links
             : new Vector2(48f + offsetX, 32f); // Bewegung nach rechts
@@ -227,13 +227,13 @@ public class Weapon : Item
         }
         bool stillAttacking = false;
         // change angle and return if still executing an attack
-        if (attacking && angle > 2 * Math.PI)
+        if (attacking && Angle > 2 * Math.PI)
         {
-            angle = 0;
+            Angle = 0;
         }
         else if (attacking)
         {
-            angle += speed;
+            Angle += speed;
             stillAttacking = true;
         }
         return stillAttacking;    }

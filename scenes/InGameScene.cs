@@ -504,7 +504,7 @@ namespace Schloss
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 110, Globals.Inventory.CurrentWeapon.Position.Y + 25);;
                 }
                 
-                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.angle, effects: Globals.Player.goLeft);
+                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player.goLeft);
             }
         }
         
