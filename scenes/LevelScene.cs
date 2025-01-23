@@ -23,13 +23,9 @@ namespace Schloss
         // just for demonstration purposes
         private Color[] _floorColors;
 
-        public LevelScene(Game1 game, int doors)
-            : base(game)
+        public LevelScene(int doors)
+            : base()
         {
-
-            _game = game;
-            
-            
             _backgroundTexture = Globals.Content.Load<Texture2D>("background");
             spriteSheet = Globals.Content.Load<Texture2D>("allSprites");
             _floor = new Floor(10, _backgroundTexture);
@@ -46,10 +42,7 @@ namespace Schloss
         public override void Update()
         {
             var keyboardState = Keyboard.GetState();
-            
-            // PLAYER
-            if (!Globals.Player.isAlive()) _game.GameOver();
-            
+                        
             // LEVEL
             _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
@@ -143,7 +136,7 @@ namespace Schloss
                     if (isColliding)
                     {
                         Globals.SoundManager._environmentSoundEffects["door"].Play();
-                        _game.ChangeScene(door);
+                        ChangeScene(door);
                         break;
                     }
                 }
@@ -172,14 +165,14 @@ namespace Schloss
                 // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
                 Globals.AchievementsScene.StartInNewLevel();
                 // Check 'Geschwindigkeit ist alles' Achievement:
-                Globals.AchievementsScene.CheckGeschwindigkeitAfterLevelDone(base.secondsPerLevel);
+                Globals.AchievementsScene.CheckGeschwindigkeitAfterLevelDone(base.SecondsPerLevel);
                 // Statistik erhöhen Level durchgespielt:
                 Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:
-                Globals.StatisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
-                base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
+                Globals.StatisticsScene.RaiseStatistic((float)base.SecondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
+                base.SecondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
                 
-                levelFinished = true;
+                LevelFinished = true;
                 Globals.SaveInGameData();
             }
             

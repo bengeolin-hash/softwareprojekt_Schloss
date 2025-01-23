@@ -69,25 +69,23 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonTechDemo;
     
     private float _stretchBackgroundBy;
-    private readonly ContentManager _content;
 
-    public MainMenuScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
+    public MainMenuScene()
     {
-        _content = content;
-        _font = content.Load<SpriteFont>("font");
+        Globals.Content = Globals.Content;
+        _font = Globals.Content.Load<SpriteFont>("font");
 
-        _buttonTextureButtonNeuesSpiel = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
-        _buttonTextureButtonSpielLaden = content.Load<Texture2D>("MainMenuButton_SpielLaden");
-        _buttonTextureButtonAchievements = content.Load<Texture2D>("MainMenuButton_Achievements");
-        _buttonTextureButtonStatistiken = content.Load<Texture2D>("MainMenuButton_Statistiken");
-        _buttonTextureButtonOptionen = content.Load<Texture2D>("MainMenuButton_Optionen");
-        _buttonTextureButtonControls = content.Load<Texture2D>("MainMenuButton_Controls");
-        _buttonTextureButtonSpielBeenden = content.Load<Texture2D>("MainMenuButton_SpielBeenden");
-        _buttonTextureButtonTechDemo = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _buttonTextureButtonNeuesSpiel = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _buttonTextureButtonSpielLaden = Globals.Content.Load<Texture2D>("MainMenuButton_SpielLaden");
+        _buttonTextureButtonAchievements = Globals.Content.Load<Texture2D>("MainMenuButton_Achievements");
+        _buttonTextureButtonStatistiken = Globals.Content.Load<Texture2D>("MainMenuButton_Statistiken");
+        _buttonTextureButtonOptionen = Globals.Content.Load<Texture2D>("MainMenuButton_Optionen");
+        _buttonTextureButtonControls = Globals.Content.Load<Texture2D>("MainMenuButton_Controls");
+        _buttonTextureButtonSpielBeenden = Globals.Content.Load<Texture2D>("MainMenuButton_SpielBeenden");
+        _buttonTextureButtonTechDemo = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         
-        _mainMenuBackgroundTexture = _content.Load<Texture2D>("MainMenu_Background");
-
-        Globals.CurrentlyActiveScene = activeScene;
+        _mainMenuBackgroundTexture = Globals.Content.Load<Texture2D>("MainMenu_Background");
+        
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
         UpdateButtons();
@@ -198,7 +196,7 @@ public class MainMenuScene
             new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
             {
                 Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
-                Globals.CurrentlyActiveScene.activeScene = Scenes.TECHDEMO;
+                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.TECHDEMO;
             });
         ScreenManager.ScreenWasAdjusted();
     }
@@ -237,6 +235,7 @@ public class MainMenuScene
                         .LOADGAME; // // Wenn im MainMenuChoice 'LOADGAME' ausgewählt ist, wird aus der Json-Datei geladen
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Console.WriteLine($"Button 'Spiel Laden' pressed: {MainMenuChoice.ToString()}");
+                
             }
             else if (_buttonHitboxButtonAchievements.Contains(mousePosition.X, mousePosition.Y))
             {

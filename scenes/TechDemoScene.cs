@@ -17,7 +17,7 @@ public class TechDemoScene : InGameScene
     private int _numberOfGhosts = 10000; // Hier noch auf 10000 stellen, wenn das nicht mehr laggt.
 
     
-    public TechDemoScene(Game1 game) : base(game)
+    public TechDemoScene() : base()
     {
         _backgroundTexture = Globals.Content.Load<Texture2D>("background");
         _floor = new Floor(10, _backgroundTexture);
@@ -68,7 +68,7 @@ public class TechDemoScene : InGameScene
         // Erstelle 1000 zufällige positionierte Geister:
         for (int i = 0; i < _numberOfGhosts; i++)
         {
-            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(_random.Next(0, 800), _random.Next(0, 600))));
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Random.Next(0, 800), Random.Next(0, 600))));
         }
     }
     
@@ -115,7 +115,7 @@ public class TechDemoScene : InGameScene
     // ------------------------------------
     
 
-    public void Draw()
+    public override void Draw(SpriteBatch spriteBatch)
     {
         DrawFloor();
         DrawGhosts();

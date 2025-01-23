@@ -20,9 +20,8 @@ namespace Schloss
     public class RoomScene : InGameScene
     {
 
-        private Chest _chest;
+        public Chest _chest;
         private Door _door;
-        private Game1 _game;
         private bool _allEnemyListsAreEnmty = false; // Ob es noch Gegener in den Unterlisten von _enemies gibt oder nicht.
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
         private Pillar _pillar;
@@ -45,13 +44,11 @@ namespace Schloss
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
         
-        public RoomScene(Game1 game)
-            : base(game)
+        public RoomScene()
+            : base()
         {
-            _game = game;
-
-            EnemysAreAllDead = false;
-            _allItems = new List<Item>();
+            EnemiesAreAllDead = false;
+            AllItems = new List<Item>();
             _door = new Door(new Vector2(375, -19 * _scale));
             _background = Globals.Content.Load<Texture2D>("backgroundTile");
             _pillars = new List<Pillar>();
@@ -87,19 +84,19 @@ namespace Schloss
 
         private void Inizialize(Door door)
         {
-            _tileManager = new TileManager(100);
-            _tileManager.Register(_pillar);
+            TileManager = new TileManager(100);
+            TileManager.Register(_pillar);
             int type = 0;
             Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
-            _enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
+            Enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
             foreach (int x in door.army)
             {
-                _enemies.Add(new List<Enemy>());
+                Enemies.Add(new List<Enemy>());
                 for (int i = 0; i < x; i++)
                 {
-                    Enemy enemy = new Enemy( r, type, door.level, _tileManager);
-                    enemy.moveIfPossible(0, 0, Globals.World, _tileManager);
-                    _enemies[type].Add(enemy);
+                    Enemy enemy = new Enemy( r, type, door.level, TileManager);
+                    enemy.moveIfPossible(0, 0, Globals.World, TileManager);
+                    Enemies[type].Add(enemy);
                 }
                 type++;
             }
@@ -111,17 +108,17 @@ namespace Schloss
                 _bot = y;
                 _right = x;
             }
-            makeWall(_tileManager, _left - 1, _top, 1, _bot - _top);
-            makeWall(_tileManager, _right,    _top, 1, _bot - _top);
-            makeWall(_tileManager, _left, _top - 1, 375 - _left, 1);
-            makeWall(_tileManager, 375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
-            makeWall(_tileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
-            makeWall(_tileManager, _left, _bot    , _right - _left, 1);
-            Globals.Player.moveIfPossible(0, 0, Globals.World, _tileManager);
+            makeWall(TileManager, _left - 1, _top, 1, _bot - _top);
+            makeWall(TileManager, _right,    _top, 1, _bot - _top);
+            makeWall(TileManager, _left, _top - 1, 375 - _left, 1);
+            makeWall(TileManager, 375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
+            makeWall(TileManager, 375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
+            makeWall(TileManager, _left, _bot    , _right - _left, 1);
+            Globals.Player.moveIfPossible(0, 0, Globals.World, TileManager);
 
             foreach (var pillar in _pillars)
             {
-                _tileManager.Register(pillar);                
+                TileManager.Register(pillar);                
             }
 
         }
@@ -138,16 +135,39 @@ namespace Schloss
         {
             var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
+            
+            // Trigger puzzles if the timer in room scene ends.
+            if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM && Globals.CountdownTime <= 0)
+            {
+                // Achievement Lichtgeschwindigkeit jetzt nicht mehr in dieser Ebene möglich:
+                Globals.AchievementsScene.SetLichtgeschwZeitWarAbgelaufen();
+                
+                // Go To Puzzle Scene:
+                Globals.CurrentlyActiveScene.activeScene = Scenes.PUZZLE;
+            }
+            
+            // If puzzle is solved, switch to level scene.
+            if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE && Globals.PuzzleScene.PuzzleIsSolved)
+            {
+                Globals.LevelScene.AdjustLevel();
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+                Globals.InGameScene = Globals.LevelScene;
+                _bonusTime += Globals.CountdownTime;
+                ResetTimer();
+            }
+            
+            
             Rectangle bBox = Globals.Player.getWorldBBox();
+            
 
-            foreach (var enemyList in _enemies) foreach (var enemy in enemyList)
+            foreach (var enemyList in Enemies) foreach (var enemy in enemyList)
             {
                 Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
                 enemy.Update();
             }
             
             // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
-            if (EnemysAreAllDead){
+            if (EnemiesAreAllDead){
                 OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
             }
 
@@ -168,7 +188,7 @@ namespace Schloss
         }
         public void RemoveDeadEnemies()
         {
-            foreach (var enemyList in _enemies)
+            foreach (var enemyList in Enemies)
             foreach (var enemy in new List<Enemy>(enemyList))
             {
                 if (enemy.WillBeKilledNextUpdate)
@@ -186,23 +206,23 @@ namespace Schloss
         public void OpenChestAndSpillItems()
         {
             _chest.OpenChest();
-            _allItems.AddRange(_chest._itemsToDrop);
+            AllItems.AddRange(_chest._itemsToDrop);
             _chest._itemsToDrop.Clear();
         }
         public void  PickUpItemsAroundChest()
         {
-            foreach (var item in _allItems.ToList())
+            foreach (var item in AllItems.ToList())
             {
                 if (MathUtils.GetDistance(Globals.World.position + Globals.Player.position, item.ItemPosition) < 50)
                 {
-                    _allItems.Remove(item);
+                    AllItems.Remove(item);
 
                     if (item is Weapon weapon)
                     {
                         if (Globals.Inventory.CurrentWeapon.WeaponType != WeaponType.None)
                         {
                             Globals.Inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
-                            _allItems.Add(Globals.Inventory.CurrentWeapon);
+                            AllItems.Add(Globals.Inventory.CurrentWeapon);
                         }
 
                         Globals.Inventory.PickUpItem(weapon: weapon);
@@ -213,7 +233,7 @@ namespace Schloss
                         if (Globals.Inventory.CurrentCast.CastType != CastType.None)
                         {
                             Globals.Inventory.CurrentCast.ItemPosition = cast.ItemPosition;
-                            _allItems.Add(Globals.Inventory.CurrentCast);
+                            AllItems.Add(Globals.Inventory.CurrentCast);
                         }
 
                         Globals.Inventory.PickUpItem(cast: cast);
@@ -224,7 +244,7 @@ namespace Schloss
                         if (Globals.Inventory.CurrentPotion.PotionType != PotionType.None)
                         {
                             Globals.Inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
-                            _allItems.Add(Globals.Inventory.CurrentPotion);
+                            AllItems.Add(Globals.Inventory.CurrentPotion);
                         }
 
                         Globals.Inventory.PickUpItem(potion: potion);
@@ -243,7 +263,7 @@ namespace Schloss
         {
             List<Enemy> enemiesInRange = new List<Enemy>();
 
-            foreach (var enemyList in _enemies)
+            foreach (var enemyList in Enemies)
             foreach (var enemy in enemyList)
             {
                 float distance = MathUtils.GetDistance(enemy.position, playerPosition + Globals.World.position);
@@ -300,9 +320,9 @@ namespace Schloss
                 // --------- Logic Fire Cast --------------
                 if (currentCast.CastType == CastType.Fire)
                 {
-                    _activeExplosions.Add(new Explosion(fireExplosionTexture, Globals.Player.position, 96, 96, 32, 150f,
+                    ActiveExplosions.Add(new Explosion(FireExplosionTexture, Globals.Player.position, 96, 96, 32, 150f,
                         1.5f));
-                    foreach (var enemyList in _enemies)
+                    foreach (var enemyList in Enemies)
                     foreach (var enemy in new List<Enemy>(enemyList))
                     {
                         // if the enemies are in range, 
@@ -315,7 +335,7 @@ namespace Schloss
                             {
                                 Console.WriteLine($"Enemy at {enemy.position} is dead");
                                 enemyList.Remove(enemy);
-                                _tileManager.Unregister(enemy);
+                                TileManager.Unregister(enemy);
                                 // Statistik Gegner getötet erhöhen:
                                 Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                             }
@@ -327,7 +347,7 @@ namespace Schloss
                 // ------- Logic Ice Cast -------------------
                 if (currentCast.CastType == CastType.Ice)
                 {
-                    foreach (var enemyList in _enemies)
+                    foreach (var enemyList in Enemies)
                     foreach (var enemy in new List<Enemy>(enemyList))
                     {
                         if (enemiesInRange.Contains(enemy))
@@ -344,7 +364,7 @@ namespace Schloss
         protected void DemoIceCast()
         {
             var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, 200); // range is the CastType.Ice --> _range
-            foreach (var enemyList in _enemies)
+            foreach (var enemyList in Enemies)
             foreach (var enemy in new List<Enemy>(enemyList))
             {
                 if (enemiesInRange.Contains(enemy))
@@ -373,7 +393,7 @@ namespace Schloss
             if (isColliding)
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
-                _game.ChangeScene(_door);
+                ChangeScene(_door);
                 savedCountdownTime = countdownTime; // Speichert den aktuellen Timer-Stand
             }
         }
@@ -385,7 +405,7 @@ namespace Schloss
             _door.Draw(spriteBatch, Globals.World.position);
 
             // draw Enemies
-            foreach (var enemyList in _enemies)
+            foreach (var enemyList in Enemies)
             foreach (var enemy in enemyList)
             {
                 enemy.Draw(spriteBatch, Globals.World.position);
@@ -399,7 +419,7 @@ namespace Schloss
             base.Draw(spriteBatch);
 
             // Draw Explosions
-            foreach (var explosion in _activeExplosions)
+            foreach (var explosion in ActiveExplosions)
             {
                 explosion.Draw(spriteBatch);
             }
@@ -410,6 +430,22 @@ namespace Schloss
                 pillar.Draw(spriteBatch);
             }
 
+            if (Globals.CountdownTime > 0)
+            {
+                Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+                spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
+                string timerText = ($"Timer: {Math.Ceiling(Globals.CountdownTime)} Sekunden");
+                spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
+                string bonusText = ($"Bonuszeit: {Math.Ceiling(_bonusTime)} Sekunden");
+                spriteBatch.DrawString(_font, bonusText, new Vector2(345, 43), Color.Black);
+            }
+            else
+            {
+                Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+                spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
+                string timerText = ($"Zeit ist abgelaufen!");
+                spriteBatch.DrawString(_font, timerText, new Vector2(360, 25), Color.Black);
+            }
         }
 
         // helper function for DrawFloor
@@ -448,28 +484,28 @@ namespace Schloss
             int x0 = _left - wallWidth;
             int y0 = _top - wallWidth + _scale;
             int y01 = y0;
-            DrawPiece(spriteBatch, _upLeft, x0, y0); // draw upper left edge
-            DrawPiece(spriteBatch, _upRight, x, y0); // draw upper right edge
-            for (y0 += _upLeft.Height * _scale; y0 < y - _midPiece.Height * _scale; y0 += _midPiece.Height * _scale)
+            DrawPiece(spriteBatch, UpLeft, x0, y0); // draw upper left edge
+            DrawPiece(spriteBatch, UpRight, x, y0); // draw upper right edge
+            for (y0 += UpLeft.Height * _scale; y0 < y - MidPiece.Height * _scale; y0 += MidPiece.Height * _scale)
             {
-                DrawPiece(spriteBatch, _midPiece, x0, y0);
-                DrawPiece(spriteBatch, _midPiece, x, y0);
+                DrawPiece(spriteBatch, MidPiece, x0, y0);
+                DrawPiece(spriteBatch, MidPiece, x, y0);
             }
 
-            DrawPiece(spriteBatch, _smallMidPiece, x0, y0);
-            DrawPiece(spriteBatch, _smallMidPiece, x, y0);
-            DrawPiece(spriteBatch, _downLeft, x0, y - _scale + wallWidth - _downLeft.Height * _scale);
-            DrawPiece(spriteBatch, _downRight, x, y - _scale + wallWidth - _downLeft.Height * _scale);
-            for (x0 += _upLeft.Width * _scale; x0 < x - _down.Width * _scale; x0 += _down.Width * _scale)
+            DrawPiece(spriteBatch, SmallMidPiece, x0, y0);
+            DrawPiece(spriteBatch, SmallMidPiece, x, y0);
+            DrawPiece(spriteBatch, DownLeft, x0, y - _scale + wallWidth - DownLeft.Height * _scale);
+            DrawPiece(spriteBatch, DownRight, x, y - _scale + wallWidth - DownLeft.Height * _scale);
+            for (x0 += UpLeft.Width * _scale; x0 < x - Down.Width * _scale; x0 += Down.Width * _scale)
             {
-                DrawPiece(spriteBatch, _down, x0, y);
-                DrawPiece(spriteBatch, _up, x0, y01);
+                DrawPiece(spriteBatch, Down, x0, y);
+                DrawPiece(spriteBatch, Up, x0, y01);
             }
 
-            DrawPiece(spriteBatch, _smallDown, x - 2 * _smallDown.Width * _scale, y);
-            DrawPiece(spriteBatch, _smallDown, x - _smallDown.Width * _scale, y);
+            DrawPiece(spriteBatch, SmallDown, x - 2 * SmallDown.Width * _scale, y);
+            DrawPiece(spriteBatch, SmallDown, x - SmallDown.Width * _scale, y);
             //DrawPiece(spriteBatch, _smallUp, x - 2 * _smallUp.Width * _scale, y01);
-            DrawPiece(spriteBatch, _smallUp, x - _smallUp.Width * _scale, y01);
+            DrawPiece(spriteBatch, SmallUp, x - SmallUp.Width * _scale, y01);
         }
 
 
