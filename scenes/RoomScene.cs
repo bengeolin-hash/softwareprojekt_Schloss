@@ -156,14 +156,10 @@ namespace Schloss
                 ResetTimer();
             }
             
-            
-            Rectangle bBox = Globals.Player.getWorldBBox();
-            
-
+            Rectangle roomArea = new Rectangle(_left, _top, _right - _left, _bot - _top);
             foreach (var enemyList in Enemies) foreach (var enemy in enemyList)
             {
-                Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
-                enemy.Update();
+                enemy.Update(TileManager, roomArea);
             }
             
             // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
