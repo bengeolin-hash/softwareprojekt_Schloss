@@ -26,8 +26,13 @@ namespace Schloss
             // Set the player's initial position to the center of the screen
             position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
+        }
 
+        public void PlayerInitialize()
+        {
             Initialize();
+            currentBbox = getWorldBBox();
+            Globals.TileManager.Register(this);
         }
 
         public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)

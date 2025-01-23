@@ -51,7 +51,7 @@ public class TechDemoScene : InGameScene
     {
         if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
         {
-            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y), TileManager));
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
         }
     }
 
@@ -71,8 +71,8 @@ public class TechDemoScene : InGameScene
         {
             Vector2 v = new Vector2(i % 50 * 200, i / 50 * 200);
             Rectangle r = new Rectangle((int)v.X, (int)v.Y, 200, 200);
-            if (TileManager.checkCollision(r, null)) { num++;  continue; }
-            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, v, TileManager));
+            if (Globals.TileManager.checkCollision(r, null)) { num++;  continue; }
+            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, v));
         }
     }
     
@@ -92,7 +92,7 @@ public class TechDemoScene : InGameScene
     {
         foreach (var ghost in _allGhosts)
         {
-            ghost.Update(Globals.GameTime, Globals.World, TileManager);
+            ghost.Update(Globals.GameTime, Globals.World);
         }
     }
     

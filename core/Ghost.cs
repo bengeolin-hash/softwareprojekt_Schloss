@@ -35,7 +35,6 @@ public class Ghost : Collidable
     
     // Variablen für die Darstellung:
     private Texture2D _spriteSheetWalking;
-    private Vector2 _originShift;
     private float _scaleGhost = 2f; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     private bool _highlighted = false;
     private Color _currentColor = Color.White;
@@ -62,7 +61,7 @@ public class Ghost : Collidable
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
-    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player, Vector2 startposition, TileManager tileManager)
+    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player, Vector2 startposition)
     {
         
         _content = content;
@@ -76,7 +75,6 @@ public class Ghost : Collidable
 
         // Bilder:
         _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
-        _originShift = new Vector2(_spriteSheetWalking.Width / 2, _spriteSheetWalking.Height / 2);
         
         // Weißes Pixel erstellen für Lebensbalken und Balken:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
@@ -90,11 +88,11 @@ public class Ghost : Collidable
         _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
         currentBbox = getWorldBBox(_position);
-        tileManager.Register(this);
+        Globals.TileManager.Register(this);
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
     }
     
-    public void Update(GameTime gameTime, World world, TileManager tileManager)
+    public void Update(GameTime gameTime, World world)
     {
         // Ghost macht nur Schaden in gewissen Zeitintervallen:
         _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
@@ -131,7 +129,7 @@ public class Ghost : Collidable
                     // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
                     if (distance >= 5)
                     {
-                        moveIfPossible(tileManager);
+                        moveIfPossible();
                     }
                     else
                     {
@@ -142,18 +140,18 @@ public class Ghost : Collidable
             }
     }
 
-    public bool moveIfPossible(TileManager tileManager)
+    private bool moveIfPossible()
     {
         Rectangle r = getWorldBBox(_position);
         Vector2 pNew = _position - _direction * _walkingSpeed;
         Rectangle rNew = getWorldBBox(pNew);
-        if (tileManager.checkCollision(rNew, this)) return false;
-        if (tileManager.NeedRegister(r, rNew))
+        if (Globals.TileManager.checkCollision(rNew, this)) return false;
+        if (Globals.TileManager.NeedRegister(r, rNew))
         {
-            tileManager.Unregister(this);
+            Globals.TileManager.Unregister(this);
             _position -= _direction * _walkingSpeed; // Gheist laufen lassen
             currentBbox = getWorldBBox(_position);
-            tileManager.Register(this);
+            Globals.TileManager.Register(this);
         }
         else { _position -= _direction * _walkingSpeed; currentBbox = getWorldBBox(_position); }
         System.Diagnostics.Debug.Assert(currentBbox == rNew);
@@ -240,8 +238,8 @@ public class Ghost : Collidable
     public void CheckMouseAndHighlight(World world)
     {
         Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
-        Vector2 gp = new Vector2(_position.X - world.position.X,
-            _position.Y - world.position.Y);
+        Vector2 gp = new Vector2(_position.X + _spriteSheetWalking.Width  / 2 - world.position.X,
+                                 _position.Y + _spriteSheetWalking.Height / 2 - world.position.Y);
         float dist = MathUtils.GetDistance(mp, gp);
         if (dist <= _spriteSheetWalking.Width)
         {
