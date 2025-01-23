@@ -31,6 +31,7 @@ namespace Schloss
         public static InputHandler Input;
         public static GraphicsDeviceManager Graphics;
 
+        public static TileManager TileManager;
         
         public static ContentManager Content;
         
