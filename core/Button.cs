@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.Mime;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -11,6 +12,8 @@ public class Button
     public Texture2D Texture { get; }
     public Rectangle Hitbox { get; set; }
     public Action OnClick { get; }
+    
+    public SpriteFont Font { get; }
 
     public float scale { get; set; }
 
@@ -31,12 +34,14 @@ public class Button
     public Button(string label, Texture2D texture, Vector2 position, Vector2 size, Action onClick)
     {
         Label = label;
-        Texture = texture;
+        Texture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         Hitbox = new Rectangle((int)position.X, (int)position.Y, (int)size.X, (int)size.Y);
         OnClick = onClick;
         _isEnabled = true; // Standardmäßig aktiviert
         _currentColor = _defaultColor;
         scale = texture.Height / size.Y;
+        Font = Globals.Content.Load<SpriteFont>("font");
+
     }
 
     /// <summary>
@@ -108,5 +113,12 @@ public class Button
             SpriteEffects.None, // No sprite effects
             0f              // Layer depth
         );
-    }
+        
+
+        Vector2 textSize = Font.MeasureString(Label);
+        Vector2 textPosition = new Vector2(
+            scaledHitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
+            scaledHitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
+        );
+        spriteBatch.DrawString(Font, Label, textPosition, _currentColor);    }
 }

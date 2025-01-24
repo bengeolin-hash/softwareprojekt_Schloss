@@ -88,20 +88,20 @@ public class Chest
             new System.Numerics.Vector2(chestposition.X + 64, chestposition.Y + 64), ItemType.Potion));
         
         // Cast
-        randomNumber = random.Next(1, 3);
+        randomNumber = random.Next(0, 2);
         
         CastType castTypeToDrop = CastType.None;
 
         switch (randomNumber)
         {
-            case 1:
-                castTypeToDrop = CastType.Ghost;
+            case 0:
+                castTypeToDrop = CastType.Ice;
                 break;
-            case 2:
+            case 1:
                 castTypeToDrop = CastType.Fire;
                 break;
-            case 3:
-                castTypeToDrop = CastType.Ice;
+            case 2:
+                castTypeToDrop = CastType.Bloodthirst;
                 break;
         }
         

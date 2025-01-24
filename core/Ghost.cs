@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -44,6 +46,9 @@ public class Ghost : Collidable
     private int _damageAmountMax = 50;
     private float _damageIntervallTimeDamage = 0.15f;
     private float _damageIntervallTimeBetween = 1.0f;
+
+    // Debug Vars:
+    private Texture2D _pixel;
     
     // Die States in denen sich der Geist befinden kann:
     private enum GhostState
@@ -58,6 +63,7 @@ public class Ghost : Collidable
     private Vector2 _position;
     private Vector2 _walkingtowards; // Zu diesem Punkt ist Trude gerade unterwegs.
     private Vector2 _direction; // In diese Richtung ist Trude aktuell unterwegs.
+    private List<Vector2> _path = new List<Vector2>();
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
@@ -90,9 +96,13 @@ public class Ghost : Collidable
         currentBbox = getWorldBBox(_position);
         Globals.TileManager.Register(this);
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
+
+        // Debug
+        _pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
+        _pixel.SetData(new[] { Color.White });
     }
     
-    public void Update(GameTime gameTime, World world)
+    public void Update(GameTime gameTime, World world, Rectangle roomSize)
     {
         // Ghost macht nur Schaden in gewissen Zeitintervallen:
         _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
@@ -121,15 +131,39 @@ public class Ghost : Collidable
                     break;
                 case GhostState.WALKING:
                 case GhostState.WALKINGHIGHLIGHTED:
-                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y) - new Vector2(
-                        _walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y)
+                               - new Vector2(_walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
+                    Vector2 _dir = _position - _walkingtowards;
+                    //System.Diagnostics.Debug.Assert(_dir.X == _direction.X && _dir.Y == _direction.Y);
                     float distance = _direction.Length();
                     if (distance > 0) _direction.Normalize();
                     _goLeft = _direction.X > 0;
                     // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
                     if (distance >= 5)
                     {
-                        moveIfPossible();
+                        if (_path == null)
+                        {
+                            moveIfPossible();
+                        }
+                        else
+                        {
+                            if (_path.Count == 0)
+                            {
+                                _path = new AStar(roomSize, getWorldBBox(_position), Globals.TileManager, this, null)
+                                .MakePath(_walkingtowards, _position);
+                            }
+                            if (_path == null) return;
+                            if (_path.Count == 0) return;
+                            //Vector2 toMove = _path[0] - position;
+                            //Vector2 step = Vector2.Normalize(toMove) * _speed;
+                            //if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
+                            //{
+                            //    step = toMove;
+                            //    _path.RemoveAt(0);
+                            //}
+                            //bool possible = moveIfPossible((int)step.X, (int)step.Y, Globals.World, tileManager);
+                            //if (!possible) _path = new List<Vector2>();
+                        }
                     }
                     else
                     {
@@ -162,7 +196,17 @@ public class Ghost : Collidable
     {   
         // Bereich für aktuellen Frame berechnen:
         Rectangle sourceRectangle = new Rectangle(0, 0, _spriteSheetWalking.Width, _spriteSheetWalking.Height);
-        
+
+        // debug pathfinding
+        if (_path != null && _path.Count > 0)
+        {
+            Vector2 p = _position;
+            foreach (Vector2 vec in _path)
+            {
+                DrawPath(spriteBatch, p, vec);
+                p = vec;
+            }
+        }
         switch (_ghostState)
         {
             case GhostState.STANDING:
@@ -200,7 +244,19 @@ public class Ghost : Collidable
                 break;
         }
     }
-    
+
+    // ALL DEBUG!!!
+    private void DrawPath(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
+    {
+        Rectangle r2;
+        r2 = toRect(to, from);
+        if (r2.Width == 0) r2.Width = 2;
+        if (r2.Height == 0) r2.Height = 2;
+        r2.X -= (int)Globals.World.position.X;
+        r2.Y -= (int)Globals.World.position.Y;
+        spriteBatch.Draw(_pixel, r2, new Color(200, 200, 0, 128));
+    }
+
     private void DrawLine(SpriteBatch spriteBatch, Vector2 start, Vector2 end, Color color, float thickness)
     {
         // Berechne die Länge und den Winkel der Linie
@@ -213,7 +269,25 @@ public class Ghost : Collidable
         // Zeichne die Linie
         spriteBatch.Draw(lineTexture, start, null, color, angle, Vector2.Zero, new Vector2(length / lineTexture.Width, 1), SpriteEffects.None, 0);
     }
-    
+
+    private Rectangle toRect(Vector2 a, Vector2 b)
+    {
+        //we need to figure out the top left and bottom right coordinates
+        //we need to account for the fact that a and b could be any two opposite points of a rectangle, not always coming into this method as topleft and bottomright already.
+        int smallestX = (int)Math.Min(a.X, b.X); //Smallest X
+        int smallestY = (int)Math.Min(a.Y, b.Y); //Smallest Y
+        int largestX = (int)Math.Max(a.X, b.X);  //Largest X
+        int largestY = (int)Math.Max(a.Y, b.Y);  //Largest Y
+
+        //calc the width and height
+        int width = largestX - smallestX;
+        int height = largestY - smallestY;
+
+        //assuming Y is small at the top of screen
+        return new Rectangle(smallestX, smallestY, width, height);
+    }
+    // DEBUG STOP !!!
+
     private Texture2D CreateLineTexture(GraphicsDevice graphics, float thickness)
     {
         // Erstelle eine Textur für die Linie
@@ -247,6 +321,7 @@ public class Ghost : Collidable
         } else if (dist > _spriteSheetWalking.Width && _highlighted)
         {
             _walkingtowards = world.position + mp;
+            _path = new List<Vector2>();
             _ghostState = GhostState.WALKING;
             _highlighted = false;
         }

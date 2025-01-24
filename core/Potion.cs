@@ -39,6 +39,7 @@ public class Potion : Item
         }
 
         ItemTexture = GetPotionTexture();
+        ItemRectangle = new Rectangle((int)itemPosition.X,(int) itemPosition.Y, getPotionRectangle().Width, getPotionRectangle().Height);
     }
 
     public Texture2D GetPotionTexture()

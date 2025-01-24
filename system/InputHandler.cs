@@ -61,10 +61,10 @@ public class InputHandler
 
     protected void ActionC()
     {
-        if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
+        /*if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
         {
             //ghostsInList.Add(new Ghost(Content, _graphics, Globals.Player, new Vector2(_world.position.X + Mouse.GetState().X, _world.position.Y + Mouse.GetState().Y)));
-        }
+        }*/
 
     }
 

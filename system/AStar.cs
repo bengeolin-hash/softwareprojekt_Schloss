@@ -26,7 +26,7 @@ public class AStar
     private Rectangle _roomRect, _patchRect;
     private int[,] _grid;
 
-    public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Enemy enemy, Player player)
+    public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Collidable collidable, Player player)
     {
         // inizialize grid
         _patchRect = patchRect; // _ is der kleinere. (für genauere Wege)
@@ -46,7 +46,7 @@ public class AStar
             {
                 patchRect.X = (int) _startGrid.X + x * _patchRect.Width;
                 patchRect.Y = (int) _startGrid.Y + y * _patchRect.Height;
-                if (tileManager.checkCollision(patchRect, enemy, player)) _grid[x, y] = 1;
+                if (tileManager.checkCollision(patchRect, collidable, player)) _grid[x, y] = 1;
                 else _grid[x, y] = 0;
             }
         } 

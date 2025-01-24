@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Numerics;
 using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Vector2 = System.Numerics.Vector2;
 
 namespace Schloss;
 
@@ -17,6 +18,13 @@ public class Cast : Item
     public AttackSpeed _attackSpeed;
     public int _coolDownTime = 3;
     public bool canCast = true;     // indicates whether the Spell is ready to be cast after the cool down.
+    
+    // 
+    public int EnemyFreezingDuration;
+    public int EnemyBurningDuration;
+
+    
+    
     
 
     public enum AttackSpeed
@@ -37,19 +45,21 @@ public class Cast : Item
                 _range = 0;
                 break;
             case CastType.Fire:
-                _damage = 100;
+                _damage = 10;
                 _attackSpeed = AttackSpeed.Slow;
                 _range = 300;
                 position = new Vector2(48f, 32f);
+                EnemyBurningDuration = 3; // Sekunden
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _attackSpeed = AttackSpeed.Slow;
-                _range = 200;
+                _range = 300;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
+                EnemyFreezingDuration = 2;
                 break;
-            case CastType.Ghost:
+            case CastType.Bloodthirst:
                 _damage = 10;
                 _attackSpeed = AttackSpeed.Fast;
                 _range = 10;
@@ -58,8 +68,42 @@ public class Cast : Item
         }
 
         ItemTexture = GetCastTexture();
+        ItemRectangle = new Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetCastRectangle().Width, GetCastRectangle().Height);
     }
 
+    void Update()
+    {
+        
+    }
+
+    void IceCast()
+    {
+        
+    }
+    
+    void FireCast()
+    {
+        
+    }
+
+    private void BloodthirstCast()
+    {
+        
+    }
+
+    private Rectangle GetCastRectangle()
+    {
+        switch (CastType)
+        {
+            case CastType.Fire: 
+                return new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height);
+            case CastType.Ice:
+                return new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height);
+            default:
+                return new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height);
+        }
+    } 
+    
     public Texture2D GetCastTexture()
     {
         switch (CastType)
@@ -68,8 +112,6 @@ public class Cast : Item
                 return Globals.Content.Load<Texture2D>("Projektil");
             case CastType.Ice:
                 return Globals.Content.Load<Texture2D>("castIce");
-            case CastType.Ghost:
-                return Globals.Content.Load<Texture2D>("castGhost");
             default:
                 return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }

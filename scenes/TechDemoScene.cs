@@ -49,10 +49,10 @@ public class TechDemoScene : InGameScene
 
     public void CreateGhost()
     {
-        if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
+        /*if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
         {
             _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
-        }
+        }*/
     }
 
     private void MarkAllGhosts()
@@ -90,9 +90,10 @@ public class TechDemoScene : InGameScene
 
     public void UpdateAllGhosts()
     {
+        Rectangle roomSize = new Rectangle(0, 0, 50 * 200, 21 * 200); // == enough space for all ghosts // borders = new Rectangle(Left, Top, Right - Left, Bottom - Top);
         foreach (var ghost in _allGhosts)
         {
-            ghost.Update(Globals.GameTime, Globals.World);
+            ghost.Update(Globals.GameTime, Globals.World, roomSize);
         }
     }
     

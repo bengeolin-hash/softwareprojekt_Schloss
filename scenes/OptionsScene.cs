@@ -93,7 +93,7 @@ public class OptionsScene
         
         _resetOptionsButtonPosition = new Vector2(590, 20);
 
-        _resetOptionsButton = new Button("Standard Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
+        _resetOptionsButton = new Button("Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 Globals.ResetOptionsData();
@@ -144,14 +144,7 @@ public class OptionsScene
         //spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         graphicsTabButton.Draw(spriteBatch);
-        string graphics = "Grafik Einstellungen";
-        Vector2 fontGraphics = _font.MeasureString(graphics) / 2;
-        spriteBatch.DrawString(_font, graphics, new Vector2(130, 50), Color.Black, 0, fontGraphics, 1.1f, SpriteEffects.None, 0.5f);
-        
         audioTabButton.Draw(spriteBatch);
-        string audio = "Audio Einstellungen";
-        Vector2 fontAudio = _font.MeasureString(audio) / 2;
-        spriteBatch.DrawString(_font, audio, new Vector2(400, 50), Color.Black, 0, fontAudio, 1.1f, SpriteEffects.None, 0.5f);
         
         switch (_currentView)
         {
@@ -164,8 +157,5 @@ public class OptionsScene
         }
         
         _resetOptionsButton.Draw(spriteBatch);
-        string optionen = "Optionen zurücksetzen";
-        Vector2 fontOptionen = _font.MeasureString(optionen) / 2;
-        spriteBatch.DrawString(_font, optionen, new Vector2(690, 50), Color.Black, 0, fontOptionen, 1.0f, SpriteEffects.None, 0.5f);
     }
 }

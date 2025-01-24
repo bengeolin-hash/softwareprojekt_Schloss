@@ -65,7 +65,7 @@ public class GameOverScene
         
         // neues Spiel Button
         _newGameButtonPosition = new Vector2(100, 100);
-        _newGameButton = new Button("MainMenuButton_NeuesSpiel", _newgameTexture, _newGameButtonPosition,
+        _newGameButton = new Button("Neues Spiel", _newgameTexture, _newGameButtonPosition,
             new Vector2(_newgameTexture.Width, _newgameTexture.Height) * 1f, () =>
             {
                 NewGame();
@@ -144,7 +144,7 @@ public class GameOverScene
         
         // TILE
         spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        // spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
         string title = "GAME OVER";
         // Find the center of the string
         Vector2 fontOrigin = _font.MeasureString(title) / 2;

@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework.Content;
 using System.Transactions;
 
@@ -17,9 +18,19 @@ namespace Schloss
         private Gate _gate;
         private int _enterLevel;
         Texture2D spriteSheet;
+        
+        WallManager _wallManager;
+        private const int _scale = 5;
+        int left = 0;
+        int top = 0;
+        int right = 800;  // Raumweite
+        int bottom = 600; // Raumhöhe
+
 
         // just for demonstration purposes
         private Color[] _floorColors;
+
+        private Rectangle wallRectangle;
 
         public LevelScene(int doors)
             : base()
@@ -35,12 +46,30 @@ namespace Schloss
             _floorColors[3] = Color.Firebrick;
             CreateDoors();
             AdjustLevel();
+            
+            // ... andere Initialisierungen ...
+            _wallManager = new WallManager(
+                Scale, top, bottom, left, right
+            );
+            
+            CreateRoom();
         }
 
+        public void CreateRoom()
+        {
+            // Wände erstellen
+            _wallManager.MakeWall(left - 1, top, 1, bottom - top); // Linke Wand
+            _wallManager.MakeWall(right, top, 1, bottom - top);    // Rechte Wand
+            _wallManager.MakeWall(left, top - 1, right - left, 1); // Obere Wand
+            _wallManager.MakeWall(left, bottom, right - left, 1);  // Untere Wand
+            
+            // _wallManager.DrawFloor();
+        }
+        
         public override void Update()
         {
             var keyboardState = Keyboard.GetState();
-                        
+            
             // LEVEL
             _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
@@ -91,7 +120,7 @@ namespace Schloss
 
             for (int i = 0; i < Globals.Level; i++)
             {
-                Door door = new Door(new Vector2(750f / Globals.Level * i + x_offset, -200));
+                Door door = new Door(new Vector2(750f / Globals.Level * i + x_offset, -95));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
@@ -184,9 +213,12 @@ namespace Schloss
 
         public override void Draw(SpriteBatch spriteBatch)
         {
-            CreateWall(spriteBatch);
+            _wallManager.DrawWalls(left, top, right, bottom);
+            _wallManager.DrawFloor();
+            
+            
             // Zeichne den Boden
-            DrawFloor(spriteBatch);
+            // DrawFloor(spriteBatch);
             // Zeichne die Türen
             foreach (var door in _doorList)
             {
