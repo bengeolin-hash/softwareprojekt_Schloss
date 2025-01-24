@@ -90,9 +90,10 @@ public class TechDemoScene : InGameScene
 
     public void UpdateAllGhosts()
     {
+        Rectangle roomSize = new Rectangle(0, 0, 50 * 200, 21 * 200); // == enough space for all ghosts // borders = new Rectangle(Left, Top, Right - Left, Bottom - Top);
         foreach (var ghost in _allGhosts)
         {
-            ghost.Update(Globals.GameTime, Globals.World);
+            ghost.Update(Globals.GameTime, Globals.World, roomSize);
         }
     }
     
