@@ -270,7 +270,7 @@ namespace Schloss
             // add more if rooms differ in more
         }
 
-        public static Vector2 GetRandomPosition()
+        public Vector2 GetRandomPosition()
         {
             int randomX = _random.Next(Left, Right);
             int randomY = _random.Next(Top, Bottom);
@@ -280,7 +280,7 @@ namespace Schloss
         public Vector2 GetRoomSize()
         {
             // Gibt die Größe des Raumes zurück.
-            return new Vector2(_right, _bot);
+            return new Vector2(Right, Bottom);
         }
 
         private static void OnTimedEvent(object source, ElapsedEventArgs e)

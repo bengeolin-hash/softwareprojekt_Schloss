@@ -20,6 +20,7 @@ public class Button
     private Color _defaultColor = Color.White; // Standardfarbe
     private Color _hoverColor = Color.LightGray; // Farbe beim Hover
     private Color _disabledColor = Color.DarkGray; // Farbe für deaktivierten Button
+    private Color _fontColor = Color.Black; // Farbe für deaktivierten Button
 
     private Color _currentColor;
 
@@ -40,7 +41,7 @@ public class Button
         _isEnabled = true; // Standardmäßig aktiviert
         _currentColor = _defaultColor;
         scale = texture.Height / size.Y;
-        Font = Globals.Content.Load<SpriteFont>("font");
+        Font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
     }
 
@@ -120,5 +121,5 @@ public class Button
             scaledHitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
             scaledHitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
         );
-        spriteBatch.DrawString(Font, Label, textPosition, _currentColor);    }
+        spriteBatch.DrawString(Font, Label, textPosition, _fontColor);    }
 }
