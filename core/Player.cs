@@ -26,7 +26,6 @@ namespace Schloss
 
             position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
-
         }
 
         public void PlayerInitialize()
@@ -36,12 +35,16 @@ namespace Schloss
             Globals.TileManager.Register(this);
         }
 
-        public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
+        public void Draw(SpriteBatch spriteBatch)
         {
             int columns = SpriteSheet.Width / frameWidth;
             int row = currentFrame / columns;
             int column = currentFrame % columns;
             drawDebugBox();
+            
+            healthBarPosition = new Vector2(30, 20);
+            DrawHealthBar();
+            
             // bereich f�r aktuellen Frame berechnen
             sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
             // _originChange = new (sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
