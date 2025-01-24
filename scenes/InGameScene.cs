@@ -65,7 +65,6 @@ namespace Schloss
         protected List<Item> AllItems;
         protected readonly int MinimumDistanceToPickUpItem = 50;
         
-        // Für Lebensanzeige
         private readonly Texture2D _whitePixel;
 
         protected readonly Random Random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
@@ -78,9 +77,7 @@ namespace Schloss
         // Level Time und Bonuszeit Variablen
         protected double BonusTime;
         protected readonly Texture2D BannerTexture;
-
-
-
+        
 
         // base is the input handler
         protected InGameScene() 
@@ -451,7 +448,7 @@ namespace Schloss
         public virtual void Draw(SpriteBatch spriteBatch)
         {   
             // Zeichne gemeinsame Inhalte
-            Globals.Player.Draw(spriteBatch, Globals.World.position);
+            Globals.Player.Draw(spriteBatch);
             if (Globals.Trude != null) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
             Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
 
@@ -514,8 +511,6 @@ namespace Schloss
         
         private void DrawHud(SpriteBatch spriteBatch) 
         {
-            Vector2 sliderPosition = new Vector2(35, 50); // Abstand von 20 Pixeln von links und oben
-            
             // Hintergrund Schlüssel
             //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
@@ -590,16 +585,9 @@ namespace Schloss
             
             // Hintergrund Leben
             Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
-            spriteBatch.Draw(_lifelineTexture, lifelinePosition, Color.White);
+            spriteBatch.Draw(_lifelineTexture, lifelinePosition, null, Color.White, 0, Vector2.Zero, 1, 0, 0.1f);
 
-            // Hintergrundbalken (grau)
-            Rectangle backgroundRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, 200, 20);
-            spriteBatch.Draw(_whitePixel, backgroundRect, Color.Gray);
             
-            // Lebensbalken (grün)
-            int lifeBarWidth = (int)(200 * ((float)Globals.Player.lifePoints / Globals.Player.maxLifePoints)); // Breite basierend auf Lebenspunkten
-            Rectangle lifeBarRect = new Rectangle((int)sliderPosition.X, (int)sliderPosition.Y, lifeBarWidth, 20);
-            spriteBatch.Draw(_whitePixel, lifeBarRect, Color.Green);
             
             
             // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
@@ -610,9 +598,6 @@ namespace Schloss
                 spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
             }
             
-            // Lebensbalken Text Player
-            spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("Font"), $"{Globals.Player.lifePoints}/{Globals.Player.maxLifePoints}", new Vector2(sliderPosition.X, sliderPosition.Y - 20), Color.Black);
-
             // Zeichne HUD-Elemente (Items & Schlüssel):
             
             // Berechnung des Zentrums des Slots

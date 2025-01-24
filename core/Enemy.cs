@@ -47,7 +47,7 @@ public class Enemy : Entity
         {
             case 0:
                 SpriteSheet = Globals.Content.Load<Texture2D>("enemySprites");
-                lifePoints = 100 * level;
+                maxLifePoints = 100 * level;
                 _speed = 2;
                 attackRange = 100;
                 _damage = 9;
@@ -55,7 +55,7 @@ public class Enemy : Entity
                 break;
             case 1:
                 SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
-                lifePoints = 50 * level;
+                maxLifePoints = 50 * level;
                 attackRange = 100;
                 _speed = 3;
                 _damage = 15;
@@ -63,7 +63,7 @@ public class Enemy : Entity
                 break;
             case 2:
                 SpriteSheet = Globals.Content.Load<Texture2D>("enemyDemon");
-                lifePoints = 150 * level;
+                maxLifePoints = 150 * level;
                 _speed = 2;
                 attackRange = 100;
                 _damage = 6;
@@ -71,7 +71,7 @@ public class Enemy : Entity
                 break;
             case 3:
                 SpriteSheet = Globals.Content.Load<Texture2D>("enemyTroll");
-                lifePoints = 250 * level;
+                maxLifePoints = 250 * level;
                 _speed = 1;
                 attackRange = 100;
                 _damage = 80;
@@ -79,6 +79,7 @@ public class Enemy : Entity
                 break;
         }
 
+        lifePoints = maxLifePoints;
         Initialize();
         // random x, y for enemy spawn
         Random rnd = new Random();
@@ -200,6 +201,9 @@ public class Enemy : Entity
         int row = currentFrame / columns;
         int column = currentFrame % columns;
         drawDebugBox();
+
+        healthBarPosition = new Vector2(position.X - Globals.World.position.X, position.Y - Globals.World.position.Y - 20);
+        DrawHealthBar();
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);

@@ -32,6 +32,14 @@ public abstract class Entity : Collidable
     protected int frameRows;
 
     protected Texture2D _pixel;
+    protected Vector2 healthBarPosition;
+    protected int healthBarWidth;
+    protected int healthBarHeight;
+    Color healthBarColor;
+
+
+
+    protected readonly Random Random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
     
     public Entity(int frameColumns, int frameRows, float frameRate)
@@ -49,6 +57,34 @@ public abstract class Entity : Collidable
         frameWidth = SpriteSheet.Width / frameColumns;
         frameHeight = SpriteSheet.Height / frameRows;
         totalFrames = frameColumns * frameRows;
+        
+        // Lebensbalken
+        if (this is Player)
+        {
+            healthBarColor = Color.LawnGreen;
+            healthBarWidth = 200;
+            healthBarHeight = 20;
+            
+        }
+        else
+        {
+            healthBarColor = Color.Red;
+            healthBarWidth = 50;
+            healthBarHeight = 5;
+        }
+
+    }
+
+    protected void DrawHealthBar()
+    {
+        // Hintergrundbalken (grau)
+        
+        Rectangle backgroundRect = new Rectangle((int)healthBarPosition.X, (int)healthBarPosition.Y, healthBarWidth, healthBarHeight);
+        Globals.SpriteBatch.Draw(_pixel, backgroundRect, Color.Gray);
+        
+        int lifeBarWidth = (int)(healthBarWidth * ((float)lifePoints / maxLifePoints)); // Breite basierend auf Lebenspunkten
+        Rectangle lifeBarRect = new Rectangle((int)healthBarPosition.X, (int)healthBarPosition.Y, lifeBarWidth, healthBarHeight);
+        Globals.SpriteBatch.Draw(_pixel, healthBarPosition, lifeBarRect, healthBarColor, 0f, Vector2.Zero, 1f, SpriteEffects.None, 1);
     }
     
     public void Update()
@@ -93,7 +129,7 @@ public abstract class Entity : Collidable
 
     protected void drawDebugBox()
     {
-        if (true)
+        if (false)
         {
             Rectangle r2 = currentBbox;
             r2.Offset(-Globals.World.position);
