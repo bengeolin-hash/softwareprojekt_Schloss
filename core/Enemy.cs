@@ -203,7 +203,7 @@ public class Enemy : Entity
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
-        spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, origin,
+        spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, Vector2.Zero, 
                         scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         // debug pathfinding
         if (_path != null && _path.Count > 0)

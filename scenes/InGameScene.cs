@@ -231,32 +231,40 @@ namespace Schloss
  
             CalculateFPS();
         }
-
-        private static float Clamp(float value, float min, float max)
-        {
-            if (value < min) return min;
-            if (value > max) return max;
-            return value;
-        }
         
         // Check if an enemy is within range
         private bool IsEnemyInRange(float range, Rectangle enemyBounds)
         {
-            // Check distance from the circle's center (player) to the rectangle
-            float closestX = Clamp(Globals.Player.position.X + Globals.World.position.X, enemyBounds.Left, enemyBounds.Right);
-            float closestY = Clamp(Globals.Player.position.Y + Globals.World.position.Y, enemyBounds.Top, enemyBounds.Bottom);
+            // Calculate the center of the range (player position adjusted for world position)
+            Vector2 rangeCenter = Globals.Player.position + Globals.World.position;
 
-            // Calculate the distance from the player's position to the closest point on the rectangle
-            float distanceX = Globals.Player.position.X - Globals.World.position.X - closestX;
-            float distanceY = Globals.Player.position.Y - Globals.World.position.Y - closestY;
+            // Check each corner of the rectangle to see if it lies within the circle
+            Vector2[] corners = new Vector2[]
+            {
+                new Vector2(enemyBounds.Left, enemyBounds.Top),    // Top-left
+                new Vector2(enemyBounds.Right, enemyBounds.Top),   // Top-right
+                new Vector2(enemyBounds.Left, enemyBounds.Bottom), // Bottom-left
+                new Vector2(enemyBounds.Right, enemyBounds.Bottom) // Bottom-right
+            };
 
-            // Calculate the squared distance and compare to the squared range (to avoid sqrt for performance)
-            double squaredDistance = Math.Sqrt(distanceX * distanceX + distanceY * distanceY);
-            float squaredRange = range;
-            Console.WriteLine($"Enemy Range?: {squaredDistance}, {squaredRange}");
-            return squaredDistance <= squaredRange; // Enemy is in range if true
+            // Check if any corner is within the range
+            foreach (Vector2 corner in corners)
+            {
+                if (MathUtils.GetDistance(corner, rangeCenter) <= range)
+                {
+                    return true;
+                }
+            }
+
+            // Check if the circle overlaps the rectangle's edges or is completely inside the rectangle
+            if (rangeCenter.X >= enemyBounds.Left && rangeCenter.X <= enemyBounds.Right &&
+                rangeCenter.Y >= enemyBounds.Top && rangeCenter.Y <= enemyBounds.Bottom)
+            {
+                return true;
+            }
+
+            return false; // No overlap
         }
-
 
         private void HandleCasts()
         {
@@ -462,7 +470,7 @@ namespace Schloss
             
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
-                DrawRangeIndicator(new (Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f), Globals.Inventory.CurrentWeapon.Range);
+                DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentWeapon.Range);
  
             
             // DrawRangeIndicator(new (Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f), 100);
