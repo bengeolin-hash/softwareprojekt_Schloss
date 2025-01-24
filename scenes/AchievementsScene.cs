@@ -31,16 +31,10 @@ namespace Schloss;
 
 public class AchievementsScene
 {
-    private GraphicsDeviceManager _graphics;
-    private GraphicsDevice _graphicsDevice;
     private double _roomTime;
     private int _currentLevel;
-    private ScenesClass _activeScene;
-    public MainMenuChoice MainMenuChoice;
-    private SpriteBatch _spriteBatch;
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
-    private GameTime _gameTime;
     private Vector2 _achievementBannerPosition;
     private Texture2D _achievementBannerTexture;
     private double _achievementBannerDuration = 3.0f;
@@ -130,43 +124,38 @@ public class AchievementsScene
     private SavedAchievementsData _achievementsData;
     private const string PATH = "savedAchievementsData.json";
 
-    public AchievementsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, double countdownTime, SpriteBatch spriteBatch, GameTime gameTime)
+    public AchievementsScene()
     {
-        _graphics = graphics;
-        _activeScene = activeScene;
-        _graphicsDevice = _graphics.GraphicsDevice;
-        _roomTime = countdownTime;
-        _spriteBatch = spriteBatch;
-        _gameTime = gameTime;
+        _roomTime = Globals.CountdownTime;
         
         // Schriftart laden + zugehörige Variablen:
-        _font = content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("font");
         _spaceBetweenTextLines = 10;
 
         // Achievements-Variablen initialisieren:
         _boolAchievements = new List<bool> {false, false, false, false, false, false, false, false};
         
         // Hintergrundbild über gesamtes Fenster strecken
-        _achievementsMenuBackgroundTexture = content.Load<Texture2D>("AchievementsMenu_Background");
+        _achievementsMenuBackgroundTexture = Globals.Content.Load<Texture2D>("AchievementsMenu_Background");
 
         // Weißes Pixel erstellen für den Hintergrund hinter den Achievements:
-        _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
         
         // Daten aus der Json-Datei laden, die die Achievements gespeichert hat:
         _achievementsData = AchievementsToJsonLoad();
         
         // Achievement-Banner anlegen:
-        _achievementBannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _achievementBannerPosition = new Vector2(50, 50);
         _achievementsToShowBannerList = new List<string>();
         
         // Reset Button :
-        _resetButtonTexture = content.Load<Texture2D>("ResetAchievements");
+        _resetButtonTexture = Globals.Content.Load<Texture2D>("ResetAchievements");
 
         // Back to Main Menu Button anlegen:
-        _mainMenuButtonTexture = content.Load<Texture2D>("ZumHauptmenu");
-UpdateButtons();
+        _mainMenuButtonTexture = Globals.Content.Load<Texture2D>("ZumHauptmenu");
+        UpdateButtons();
         _prevMouseState = Mouse.GetState();
     }
 
@@ -192,8 +181,8 @@ UpdateButtons();
             {
                 // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
                 Console.WriteLine("Back to Home Button pressed!");
-                MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                _activeScene.activeScene = Scenes.MAINMENU;
+                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
                 
             });
         ScreenManager.ScreenWasAdjusted();
@@ -220,9 +209,9 @@ UpdateButtons();
 
     public void CheckGeschwindigkeitAfterLevelDone(double EbenenZeit)
     {
-        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
+        Console.WriteLine($"Achievement Geschwindigkeit wird jetzt geprueft! CurrentLevel: {Globals.Level}, Zeit uebrig: {_roomTime - EbenenZeit}, Zeit urspruenglich: {_roomTime}");
         // Hier prüfen wir, ob das Level in der Hälfte der gegebenen Zeit durchgespielt wurde:
-        if ((Globals.level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
+        if ((Globals.Level * _roomTime / 2) <= (_roomTime - EbenenZeit)) RaiseAchievement(true, AchievementsType.geschwindigkeitIstAllesDone);
     }
     
     public void SetLichtgeschwZeitWarAbgelaufen()
@@ -395,14 +384,14 @@ UpdateButtons();
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        _graphicsDevice.Clear(Color.Black);
+        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
 
         if (_achievementBannerRunTime <= _achievementBannerDuration)
         {
             // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
             spriteBatch.Draw(_achievementBannerTexture, _achievementBannerPosition, null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
             spriteBatch.DrawString(_font, ($"Achievement erledigt"), new Vector2((int)_achievementBannerPosition.X + _paddingInside, (int)_achievementBannerPosition.Y + _paddingInside), Color.Black);
-            _achievementBannerRunTime += _gameTime.ElapsedGameTime.TotalSeconds;
+            _achievementBannerRunTime += Globals.GameTime.ElapsedGameTime.TotalSeconds;
         }
         else
         {

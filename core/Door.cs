@@ -24,9 +24,9 @@ public class Door
     public Vector4 chestLoot;
     public int level;
 
-    public Door(ContentManager content, Vector2 pos)
+    public Door(Vector2 pos)
     {
-        _doorTexture = content.Load<Texture2D>("door");
+        _doorTexture = Globals.Content.Load<Texture2D>("door");
         position = pos;
     }
 

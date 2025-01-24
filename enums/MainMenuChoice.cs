@@ -10,5 +10,6 @@ public enum MainMenuChoice
     
     NEWGAME,
     LOADGAME,
+    TECHDEMO,
     NOTCHOSEN,
 };

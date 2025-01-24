@@ -23,6 +23,7 @@ public enum Scenes
     CONTROLS,
     PAUSE,
     EXPLANATION,
+    TECHDEMO,
     EXIT
 };
 

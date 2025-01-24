@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
-public class Ghost : CollidingObject
+public class Ghost : Collidable
 {
     
     /*
@@ -35,7 +35,6 @@ public class Ghost : CollidingObject
     
     // Variablen für die Darstellung:
     private Texture2D _spriteSheetWalking;
-    private Vector2 _originShift;
     private float _scaleGhost = 2f; // Skalierung speziell für Trude - da diese größer angezeigt werden soll.
     private bool _highlighted = false;
     private Color _currentColor = Color.White;
@@ -76,7 +75,6 @@ public class Ghost : CollidingObject
 
         // Bilder:
         _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
-        _originShift = new Vector2(_spriteSheetWalking.Width / 2, _spriteSheetWalking.Height / 2);
         
         // Weißes Pixel erstellen für Lebensbalken und Balken:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
@@ -89,7 +87,8 @@ public class Ghost : CollidingObject
 
         _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
-        
+        currentBbox = getWorldBBox(_position);
+        Globals.TileManager.Register(this);
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
     }
     
@@ -130,7 +129,7 @@ public class Ghost : CollidingObject
                     // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
                     if (distance >= 5)
                     {
-                        _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+                        moveIfPossible();
                     }
                     else
                     {
@@ -140,10 +139,27 @@ public class Ghost : CollidingObject
                     break;
             }
     }
-    
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+
+    private bool moveIfPossible()
     {
-        
+        Rectangle r = getWorldBBox(_position);
+        Vector2 pNew = _position - _direction * _walkingSpeed;
+        Rectangle rNew = getWorldBBox(pNew);
+        if (Globals.TileManager.checkCollision(rNew, this)) return false;
+        if (Globals.TileManager.NeedRegister(r, rNew))
+        {
+            Globals.TileManager.Unregister(this);
+            _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+            currentBbox = getWorldBBox(_position);
+            Globals.TileManager.Register(this);
+        }
+        else { _position -= _direction * _walkingSpeed; currentBbox = getWorldBBox(_position); }
+        System.Diagnostics.Debug.Assert(currentBbox == rNew);
+        return true;
+    }
+
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+    {   
         // Bereich für aktuellen Frame berechnen:
         Rectangle sourceRectangle = new Rectangle(0, 0, _spriteSheetWalking.Width, _spriteSheetWalking.Height);
         
@@ -160,7 +176,7 @@ public class Ghost : CollidingObject
                         sourceRectangle,
                         _currentColor,
                         0f,
-                        _originShift,
+                        Vector2.Zero,
                         _scaleGhost,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -174,7 +190,7 @@ public class Ghost : CollidingObject
                         sourceRectangle,
                         Color.Blue,
                         0f,
-                        _originShift,
+                        Vector2.Zero,
                         _scaleGhost,
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
@@ -222,8 +238,8 @@ public class Ghost : CollidingObject
     public void CheckMouseAndHighlight(World world)
     {
         Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
-        Vector2 gp = new Vector2(_position.X - world.position.X,
-            _position.Y - world.position.Y);
+        Vector2 gp = new Vector2(_position.X + _spriteSheetWalking.Width  / 2 - world.position.X,
+                                 _position.Y + _spriteSheetWalking.Height / 2 - world.position.Y);
         float dist = MathUtils.GetDistance(mp, gp);
         if (dist <= _spriteSheetWalking.Width)
         {
@@ -250,6 +266,11 @@ public class Ghost : CollidingObject
     {
         // Gibt den Schaden zurück, den der Geist anrichtet:
         return _damageAmount;
+    }
+
+    private Rectangle getWorldBBox(Vector2 pos)
+    {
+        return new Rectangle((int) Math.Round(pos.X), (int) Math.Round(pos.Y), (int)(_spriteSheetWalking.Width * _scaleGhost), (int)(_spriteSheetWalking.Height * _scaleGhost));
     }
     
 }

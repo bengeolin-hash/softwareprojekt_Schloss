@@ -17,9 +17,6 @@ public class PauseScene
 {
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
-    private ScenesClass _activeScene;
-    private GraphicsDeviceManager _graphics;
-    private readonly GraphicsDevice _graphicsDevice;
     
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
@@ -72,21 +69,18 @@ public class PauseScene
 
     public PauseScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
-        _graphics = graphics;
-        _graphicsDevice = graphics.GraphicsDevice;
-        _activeScene = activeScene;
         _font = content.Load<SpriteFont>("font");
         _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
 
         // Hintergrundbild über gesamtes Fenster strecken
         _PauseSceneBackgroundTexture = content.Load<Texture2D>("pauseMenu");
-        if (_PauseSceneBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
+        if (_PauseSceneBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = (float)_PauseSceneBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
+            _stretchBackgroundBy = (float)_PauseSceneBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
         }
-        else if (_PauseSceneBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
+        else if (_PauseSceneBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
         {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_PauseSceneBackgroundTexture.Width;
+            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_PauseSceneBackgroundTexture.Width;
         }
         else
         {
@@ -132,24 +126,25 @@ public class PauseScene
 
         if (SelectedPauseSceneOption == PauseSceneOptions.Continue)
         {
-            MainMenuChoice = MainMenuChoice.LOADGAME;
+            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.ReturnToMainMenu)
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-            _activeScene.activeScene = Scenes.MAINMENU;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.Explanation)
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-            _activeScene.activeScene = Scenes.EXPLANATION;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.EXPLANATION;
             Console.WriteLine("opened Explanation");
 
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.OptionMenu)
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-            _activeScene.activeScene = Scenes.OPTIONS;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
         }
 
         if (SelectedPauseSceneOption == PauseSceneOptions.SaveGame)
@@ -175,7 +170,7 @@ public class PauseScene
     public void Draw(SpriteBatch spriteBatch)
     
     {
-        _graphicsDevice.Clear(Color.Black);
+        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _PauseSceneBackgroundTexture.Width, _PauseSceneBackgroundTexture.Height);

@@ -13,34 +13,21 @@ namespace Schloss
     {
         private Floor _floor;
         private Texture2D _backgroundTexture;
-        private StatisticsScene _statisticsScene;
-        private AchievementsScene _achievementsScene;
         public List<Door> _doorList;
         private Gate _gate;
-        private ContentManager _content;
-        private Inventory _inventory;
         private int _enterLevel;
-        private TileManager _tileManager;
-        private Game1 _game;
-
-
+        Texture2D spriteSheet;
 
         // just for demonstration purposes
         private Color[] _floorColors;
 
-        public LevelScene(ContentManager content, GraphicsDeviceManager graphics, Game1 game, MainMenuScene mainMenuScene, Inventory inventory, Player player, Trude trude, int doors, StatisticsScene statisticsScene, AchievementsScene achievementsScene)
-            : base(game, content, graphics, mainMenuScene, inventory, player, trude, statisticsScene, achievementsScene)
+        public LevelScene(int doors)
+            : base()
         {
-            _statisticsScene = statisticsScene;
-            _achievementsScene = achievementsScene;
-            _content = content;
-            _inventory = inventory;
-            _game = game;
-            
-            
-            _backgroundTexture = content.Load<Texture2D>("background");
+            _backgroundTexture = Globals.Content.Load<Texture2D>("background");
+            spriteSheet = Globals.Content.Load<Texture2D>("allSprites");
             _floor = new Floor(10, _backgroundTexture);
-            _gate = new Gate(content, new Vector2(350, 500), 4, 1);
+            _gate = new Gate(Globals.Content, new Vector2(350, 500), 4, 1);
             _floorColors = new Color[4];
             _floorColors[0] = Color.Aqua;
             _floorColors[1] = Color.White;
@@ -50,29 +37,32 @@ namespace Schloss
             AdjustLevel();
         }
 
-        public override void Update(GameTime gameTime, SoundManager soundManager)
+        public override void Update()
         {
             var keyboardState = Keyboard.GetState();
-            
-            // PLAYER
-            if (!_player.isAlive()) _game.GameOver();
-            
+                        
             // LEVEL
-            _gate.Update(gameTime, _enterLevel);
+            _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
             
             // KEYBOARD
-            HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
+            Globals.Input.HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
             
             // BASE-FUNCTION
-            base.Update(gameTime, soundManager);
+            base.Update();
+
         }
 
+        void CreateWall(SpriteBatch spriteBatch)
+        {
+            Rectangle wallTextureRect = new Rectangle(100, 100, 128, 128);
+            spriteBatch.Draw(spriteSheet, new Vector2(200, 200) - Globals.World.position, wallTextureRect, Color.White);
+        }
 
         private void CreateDoors()
         {
             _doorList = new List<Door>();
-            int x_offset = 750 / Globals.level / 2;
+            int x_offset = 750 / Globals.Level / 2;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -99,36 +89,37 @@ namespace Schloss
             chestPos[2] = new Vector2(850, 80);
             chestPos[3] = new Vector2(50, 500);
 
-            for (int i = 0; i < Globals.level; i++)
+            for (int i = 0; i < Globals.Level; i++)
             {
-                Door door = new Door(_content, new Vector2(750 / Globals.level * i + x_offset, -200));
+                Door door = new Door(new Vector2(750f / Globals.Level * i + x_offset, -200));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                door.level = Globals.level;
+                door.level = Globals.Level;
                 _doorList.Add(door);
             }
         }
 
     public Vector2 GetDoorPosition(Door door)
         {
-            return _world.position - door.position;
+            return Globals.World.position - door.position;
         }
 
         protected override void ChangeScene()
         {
-            Console.WriteLine($"Trude wird auf KO getestet: {_trude.CheckTrudeKO()}");
+            
+            // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            if (_trude.CheckTrudeKO())
+            if (Globals.Trude.CheckTrudeKO())
             {
-                if (_trude.CheckIfTrudeIsInSameRoom())
+                if (Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
                     // Trude erstmal ausblenden, wenn sie im anderen Raum bereits K.O. war:
-                    _trude.KickTrudeOutOfRoom();
+                    Globals.Trude.KickTrudeOutOfRoom();
                 }
                 else
                 {
-                    _trude.GetTrudeInRoom();
+                    Globals.Trude.GetTrudeInRoom();
                 }
                 
                 foreach (Door door in _doorList)
@@ -139,80 +130,81 @@ namespace Schloss
                     * 3: for this copy of r is needed to be modified without changing the original
                     */
                     Rectangle r = door.getBoundingBox();
-                    Rectangle pr = _player.getWorldBBox(_world);
+                    Rectangle pr = Globals.Player.getWorldBBox();
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
-                        _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
-                        _game.ChangeScene(door);
+                        Globals.SoundManager._environmentSoundEffects["door"].Play();
+                        ChangeScene(door);
                         break;
                     }
                 }
             }
             else
             {
-                _trude.SetToAttackMode();
+                Globals.Trude.SetToAttackMode();
             }
         }
 
         private void LevelUp()
         {
             Rectangle r = _gate.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)_world.position.X,
-                           r.Y - (int)_world.position.Y, r.Width, r.Height);
-            Rectangle pr = _player.getBoundingBox();
+            Rectangle re = new Rectangle(r.X - (int)Globals.World.position.X,
+                           r.Y - (int)Globals.World.position.Y, r.Width, r.Height);
+            Rectangle pr = Globals.Player.getBoundingBox();
             bool isColliding = re.Contains(pr.Center);
-            if (isColliding && _doorList.Count <= _inventory.countOfCurrentKeys)
+            if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
-                _soundManager.PlaySound(_soundManager._environmentSoundEffects["door"]);
+                Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
-                _inventory.countOfCurrentKeys = 0;
+                Globals.Inventory.countOfCurrentKeys = 0;
                 _enterLevel = 120;
                 CreateDoors();
                 
                 // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
-                _achievementsScene.StartInNewLevel();
+                Globals.AchievementsScene.StartInNewLevel();
                 // Check 'Geschwindigkeit ist alles' Achievement:
-                _achievementsScene.CheckGeschwindigkeitAfterLevelDone(base.secondsPerLevel);
+                Globals.AchievementsScene.CheckGeschwindigkeitAfterLevelDone(base.SecondsPerLevel);
                 // Statistik erhöhen Level durchgespielt:
-                _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
+                Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:
-                _statisticsScene.RaiseStatistic((float)base.secondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
-                base.secondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
+                Globals.StatisticsScene.RaiseStatistic((float)base.SecondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
+                base.SecondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
                 
-                levelFinished = true;
-                Save();
+                LevelFinished = true;
+                Globals.SaveInGameData();
             }
             
         }
 
         public void AdjustLevel()
         {
-            _tileManager = new TileManager(100);
+            Globals.TileManager = new TileManager(100);
         }
 
-        public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+        public override void Draw(SpriteBatch spriteBatch)
         {
+            CreateWall(spriteBatch);
             // Zeichne den Boden
             DrawFloor(spriteBatch);
             // Zeichne die Türen
             foreach (var door in _doorList)
             {
-                door.Draw(spriteBatch, _world.position);
+                door.Draw(spriteBatch, Globals.World.position);
             }
-            if (_enterLevel < 60) _gate.Draw(spriteBatch, _world.position);
+            if (_enterLevel < 60) _gate.Draw(spriteBatch, Globals.World.position);
             // call draw of inGameSCene, draws player, inventory, etc.
-            base.Draw(gameTime, spriteBatch);
-            if (_enterLevel >= 60) _gate.Draw(spriteBatch, _world.position);
+            base.Draw(spriteBatch);
+            if (_enterLevel >= 60) _gate.Draw(spriteBatch, Globals.World.position);
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)
         {
             // Berechne sichtbare Tiles
-            int startX = (int)(_world.position.X / _floor.tileSize) - _floor.viewDistance;
-            int endX = (int)(_world.position.X / _floor.tileSize) + _floor.viewDistance;
-            int startY = (int)(_world.position.Y / _floor.tileSize) - _floor.viewDistance;
-            int endY = (int)(_world.position.Y / _floor.tileSize) + _floor.viewDistance;
+            int startX = (int)(Globals.World.position.X / _floor.tileSize) - _floor.viewDistance;
+            int endX = (int)(Globals.World.position.X / _floor.tileSize) + _floor.viewDistance;
+            int startY = (int)(Globals.World.position.Y / _floor.tileSize) - _floor.viewDistance;
+            int endY = (int)(Globals.World.position.Y / _floor.tileSize) + _floor.viewDistance;
 
             Color tileColor = Color.Green;
 
@@ -221,19 +213,19 @@ namespace Schloss
             {
                 for (int y = startY; y <= endY; y++)
                 {
-                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - _world.position.X,
-                        y * _floor.tileSize - _world.position.Y);
+                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.position.X,
+                        y * _floor.tileSize - Globals.World.position.Y);
                     spriteBatch.Draw(_floor.tile, tilePosition, tileColor);
                 }
             }
 
             // Zeichne grauen Boden
-            for (int x = 0; x < _graphics.PreferredBackBufferWidth; x += _backgroundTexture.Width)
+            for (int x = 0; x < Globals.Graphics.PreferredBackBufferWidth; x += _backgroundTexture.Width)
             {
-                for (int y = 0; y < _graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
+                for (int y = 0; y < Globals.Graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
                 {
-                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - _world.position.X, y - _world.position.Y),
-                        _floorColors[Globals.level % 4]);
+                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.position.X, y - Globals.World.position.Y),
+                        _floorColors[Globals.Level % 4]);
                 }
             }
         }

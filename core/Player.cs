@@ -10,17 +10,29 @@ namespace Schloss
     {
         public bool attacking = false;
         public bool walking = false;
-        public Player(ContentManager content, GraphicsDeviceManager graphics)
-            : base(4, 1, content, graphics, 0.1f)
+
+        private Vector2 _originChange;
+        
+        public Player()
+            : base(4, 1, 0.1f)
         {
             Type = EntityType.Player;
-            SpriteSheet = Content.Load<Texture2D>("playerSprites");
+            SpriteSheet = Globals.Content.Load<Texture2D>("playerSprites");
+            
+            // TODO: Hier kann die Origin verschoben werden:
+            // _originChange = new Vector2(SpriteSheet.Height / 2f, SpriteSheet.Height / 2f);
+            _originChange = new Vector2(0, 0); // Erstmal noch nicht übernommen.
 
             // Set the player's initial position to the center of the screen
-            position = new Vector2(_graphics.PreferredBackBufferWidth / 2 - RectangleSize / 2,
-                _graphics.PreferredBackBufferHeight / 2 - RectangleSize / 2);
+            position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
+                Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
+        }
 
+        public void PlayerInitialize()
+        {
             Initialize();
+            currentBbox = getWorldBBox();
+            Globals.TileManager.Register(this);
         }
 
         public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
@@ -28,24 +40,24 @@ namespace Schloss
             int columns = SpriteSheet.Width / frameWidth;
             int row = currentFrame / columns;
             int column = currentFrame % columns;
-            drawDebugBox(worldPosition, spriteBatch);
+            drawDebugBox();
             // bereich f�r aktuellen Frame berechnen
             Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-            spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, Vector2.Zero,
+            spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, _originChange,
                              scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 
-        public override void moveBy(int dx, int dy, World world)
+        public override void moveBy(int dx, int dy)
         {
-            world.position.X += dx;
-            world.position.Y += dy;
+            Globals.World.position.X += dx;
+            Globals.World.position.Y += dy;
             if (dx != 0) goLeft = dx < 0;
-            currentBbox = getWorldBBox(world);
+            currentBbox = getWorldBBox();
         }
 
-        public override Rectangle getWorldBBox(World world)
+        public override Rectangle getWorldBBox()
         {
-            Rectangle r = new Rectangle((int)(position.X + world.position.X), (int)(position.Y + world.position.Y), frameWidth * scale, frameHeight * scale);
+            Rectangle r = new Rectangle((int)(position.X + Globals.World.position.X), (int)(position.Y + Globals.World.position.Y), frameWidth * scale, frameHeight * scale);
             r.Y += 6 * scale; // Helmfeder weg
             r.Height -= 7 * scale;
             return r;

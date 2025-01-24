@@ -19,17 +19,11 @@ public class SliderView
     public bool IsDragging = false;
     private int _minSliderX, _maxSliderX;
     public float SliderValue; // Initialer Wert, 50% Lautstärke
-
-    private ContentManager _content;
-    private GraphicsDeviceManager _graphics;
     
     public Vector2 SliderPosition;
 
-    public SliderView(ContentManager content, GraphicsDeviceManager graphic, Vector2 sliderPosition, int initialSliderValue)
+    public SliderView(Vector2 sliderPosition, int initialSliderValue)
     {
-        _content = content;
-        _graphics = graphic;
-
         SliderPosition = sliderPosition;
         SliderValue = initialSliderValue;
         
@@ -57,7 +51,7 @@ public class SliderView
     
     private Texture2D CreateTexture(int width, int height, Color color)
     {
-        Texture2D texture = new Texture2D(_graphics.GraphicsDevice, width, height);
+        Texture2D texture = new Texture2D(Globals.Graphics.GraphicsDevice, width, height);
         Color[] data = new Color[width * height];
         for (int i = 0; i < data.Length; ++i) data[i] = color;
         texture.SetData(data);
