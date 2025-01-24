@@ -4,6 +4,6 @@ public enum CastType
 {
     Fire,
     Ice,
-    Ghost,
+    Bloodthirst,
     None,
 }

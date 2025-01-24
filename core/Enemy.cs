@@ -19,8 +19,20 @@ public class Enemy : Entity
     public float attackCooldown;
     public float attackTimer = 0f;
     private int framesPerMove = 0;
+    
     public bool IsFrozen = false;
     private float _freezeTimer = 0f;
+    
+    public bool IsBurning = false;
+    private float _timeSinceLastDamage = 0f;
+    private float _burnDuration = 0f;
+    private float _burnInterval = 0.5f;
+    private float _burnTimer = 0f;
+
+    private int _burningDamage = 0;
+    
+    public bool IsDead = false;
+    
     private int _lastMove = 0;
     private Vector2 _lwp = new Vector2();
     private List<Vector2> _path = new List<Vector2>();
@@ -92,8 +104,23 @@ public class Enemy : Entity
         _freezeTimer = duration;
     }
 
+    public void Burn(int damage, float duration)
+    {
+        IsBurning = true;
+        _timeSinceLastDamage = 0;
+        _burnTimer = duration;
+        _burningDamage = damage;
+    }
+    
     public void Update(TileManager tileManager, Rectangle roomRect)
     {
+        if (lifePoints <= 0)
+        {
+            IsDead = true;
+            return;
+        }
+        
+        
         if (IsFrozen)
         {
             _freezeTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
@@ -103,6 +130,24 @@ public class Enemy : Entity
             }
             return; // Skip normal updates if frozen
         }
+
+        if (IsBurning)
+        {
+            _timeSinceLastDamage += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            _burnTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            if (_timeSinceLastDamage >= _burnInterval)
+            {
+                lifePoints -= _burningDamage;
+                Console.WriteLine("Burning");
+                _timeSinceLastDamage = 0f;
+            }
+
+            if (_burnTimer <= 0)
+            {
+                IsBurning = false;
+            }
+        }
+        
         base.Update();
         if (framesPerMove-- < 0)
         {
@@ -139,11 +184,11 @@ public class Enemy : Entity
         }
     }
 
-    public bool attackingThePlayer(Vector2 playerPosition)
+    public bool AttackingThePlayer(Vector2 playerPosition)
     {
         if (MathUtils.GetDistance(playerPosition, position) < attackRange)
         {
-            return true;
+            return false;
         }
 
         return false;
@@ -157,7 +202,8 @@ public class Enemy : Entity
         drawDebugBox();
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-        spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, Vector2.Zero,
+        var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
+        spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, origin,
                         scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         // debug pathfinding
         if (_path != null && _path.Count > 0)

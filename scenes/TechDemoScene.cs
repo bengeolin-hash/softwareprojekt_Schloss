@@ -49,10 +49,10 @@ public class TechDemoScene : InGameScene
 
     public void CreateGhost()
     {
-        if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
+        /*if (Globals.Inventory.CurrentCast.CastType == CastType.Ghost)
         {
             _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, new Vector2(Globals.World.position.X + Mouse.GetState().X, Globals.World.position.Y + Mouse.GetState().Y)));
-        }
+        }*/
     }
 
     private void MarkAllGhosts()

@@ -40,7 +40,6 @@ namespace Schloss
         protected bool EnemiesAreAllDead = false;
         protected  List<List<Enemy>> Enemies; // list of lists of all enemy objects
         protected readonly List<Explosion> ActiveExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
-        private readonly Texture2D _circleTexture;
         protected readonly Texture2D FireExplosionTexture;
         private readonly Random _kritRnd = new Random();
         private int _kritCount = 0;
@@ -93,9 +92,8 @@ namespace Schloss
 
             _keysTexture = Globals.Content.Load<Texture2D>("keys");
             BannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-
-            Font = Globals.Content.Load<SpriteFont>("font");
-
+            Font = Globals.Content.Load<SpriteFont>("Font");
+            
             if (this is TechDemoScene)
             {
                 Globals.Trude = null;
@@ -136,7 +134,6 @@ namespace Schloss
             // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
         
             ActiveExplosions = [];
-            _circleTexture = CreateCircle((int)100, Color.Red, Globals.Graphics.GraphicsDevice);
             FireExplosionTexture = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
             
             Enemies = [];
@@ -197,7 +194,7 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
             Globals.Input.HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
-            Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleSpellCasting);
+            Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleCasts);
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
@@ -210,11 +207,19 @@ namespace Schloss
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) Globals.Inventory.CurrentWeapon.Krit = false;
             
-            foreach (var enemy in from enemyList in Enemies from enemy in new List<Enemy>(enemyList) where enemy.attackingThePlayer(Globals.Player.position) == true select enemy)
+            foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
             {
+                if (enemy.IsDead)
+                {
+                    enemyList.Remove(enemy);
+                    Globals.TileManager.Unregister(enemy);
+                    // Statistik Gegner getötet erhöhen:
+                    Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                }
+                
                 enemy.attackTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
 
-                if (enemy.attackingThePlayer(Globals.Player.position) && enemy.attackTimer <= 0f)
+                if (enemy.AttackingThePlayer(Globals.Player.position) && enemy.attackTimer <= 0f)
                 {
                     Globals.Player.lifePoints -= enemy._damage; // Damage the player
                     enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
@@ -227,56 +232,73 @@ namespace Schloss
             CalculateFPS();
         }
 
-        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        private static float Clamp(float value, float min, float max)
         {
-            List<Enemy> enemiesInRange = new List<Enemy>();
+            if (value < min) return min;
+            if (value > max) return max;
+            return value;
+        }
+        
+        // Check if an enemy is within range
+        private bool IsEnemyInRange(float range, Rectangle enemyBounds)
+        {
+            // Check distance from the circle's center (player) to the rectangle
+            float closestX = Clamp(Globals.Player.position.X + Globals.World.position.X, enemyBounds.Left, enemyBounds.Right);
+            float closestY = Clamp(Globals.Player.position.Y + Globals.World.position.Y, enemyBounds.Top, enemyBounds.Bottom);
 
-            foreach (var enemyList in Enemies)
-            foreach (var enemy in enemyList)
-            {
-                float distance = MathUtils.GetDistance(enemy.position, playerPosition + Globals.World.position);
-                if (distance <= range)
-                {
-                    enemiesInRange.Add(enemy);
-                    //Console.WriteLine($"distance: {distance}, range: {range}");
-                }
-                else
-                {
-                    Console.WriteLine("No enemies in Range");
-                }
-            }
+            // Calculate the distance from the player's position to the closest point on the rectangle
+            float distanceX = Globals.Player.position.X - Globals.World.position.X - closestX;
+            float distanceY = Globals.Player.position.Y - Globals.World.position.Y - closestY;
 
-            return enemiesInRange;
+            // Calculate the squared distance and compare to the squared range (to avoid sqrt for performance)
+            double squaredDistance = Math.Sqrt(distanceX * distanceX + distanceY * distanceY);
+            float squaredRange = range;
+            Console.WriteLine($"Enemy Range?: {squaredDistance}, {squaredRange}");
+            return squaredDistance <= squaredRange; // Enemy is in range if true
         }
 
-        
-        // For Demo purpose only, remove after the switching between the Casts has been implemented.
-        protected void DemoIceCast()
+
+        private void HandleCasts()
         {
-            var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, 200); // range is the CastType.Ice --> _range
-            foreach (var enemyList in Enemies)
-            foreach (var enemy in new List<Enemy>(enemyList))
+            switch (Globals.Inventory.CurrentCast.CastType)
             {
-                if (enemiesInRange.Contains(enemy))
-                {
-                    enemy.Freeze(5);
-                }
+                case CastType.Ice:
+                    foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        if (IsEnemyInRange(Globals.Inventory.CurrentCast._range, enemy.currentBbox))
+                        {
+                            enemy.Freeze(Globals.Inventory.CurrentCast.EnemyFreezingDuration);
+                        }
+                    }
+                    break;
+                case CastType.Fire:
+                    foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
+                    {
+                        if (IsEnemyInRange(Globals.Inventory.CurrentCast._range, enemy.currentBbox))
+                        {
+                            enemy.Burn(Globals.Inventory.CurrentCast._damage, Globals.Inventory.CurrentCast.EnemyBurningDuration);
+                        }
+                    }
+                    break;
+                case CastType.Bloodthirst:
+                    break;
+                default:
+                    break;
             }
         }
         
         // Spell Casting Logic
-        public void HandleSpellCasting()
+        /*public void HandleSpellCasting()
         {
             var currentCast = Globals.Inventory.CurrentCast;
-            var enemiesInRange = this.GetEnemiesInRange(Globals.Player.position, currentCast._range);
+            var enemiesInRange = IsEnemyIsnRange(currentCast._range);
 
             if (currentCast.CastType == CastType.None)
             {
                 return; // No spell equipped or invalid spell
             }
             
-            if (currentCast
-                .canCast) // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
+            if (currentCast.canCast) // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
             {
                 // --------- Logic Fire Cast --------------
                 if (currentCast.CastType == CastType.Fire)
@@ -319,7 +341,7 @@ namespace Schloss
                 }
             }
 
-        }
+        }*/
         private void UpdateAllExplosions()
         {
             for (int i = ActiveExplosions.Count - 1; i >= 0; i--)
@@ -378,8 +400,7 @@ namespace Schloss
             foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
             {
                 // Logic for attacking the enemy
-                    var distanceToEnemy = MathUtils.GetDistance(enemy.position, Globals.World.position + Globals.Player.position);
-                    if (distanceToEnemy <= Globals.Inventory.CurrentWeapon.Range)
+                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.currentBbox))
                     {
                         // play correct sound
                         Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
@@ -401,10 +422,6 @@ namespace Schloss
                         }
                         else
                         {
-                            enemyList.Remove(enemy);
-                            Globals.TileManager.Unregister(enemy);
-                            // Statistik Gegner getötet erhöhen:
-                            Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                         }
                     }
             }
@@ -445,20 +462,10 @@ namespace Schloss
             
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
-                if (Globals.Inventory.CurrentWeapon.WeaponType != WeaponType.Axe)
-                {
-                    spriteBatch.Draw(_circleTexture,
-                        ScreenManager.currentCenter, null,
-                        new Color(255, 255, 255, 40), 0f, new Vector2(_circleTexture.Width / 2f, _circleTexture.Height / 2f),
-                        1f, SpriteEffects.None, 0f);
-                }
-                else
-                {
-                    spriteBatch.Draw(_circleTexture,
-                        ScreenManager.currentCenter, null,
-                        new Color(255, 255, 255, 40), 0f, new Vector2(_circleTexture.Width / 2f, _circleTexture.Height / 2f),
-                        1f, SpriteEffects.None, 0f);
-                }
+                DrawRangeIndicator(new (Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f), Globals.Inventory.CurrentWeapon.Range);
+ 
+            
+            // DrawRangeIndicator(new (Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f), 100);
             
             
             DrawInventory(spriteBatch);
@@ -497,11 +504,11 @@ namespace Schloss
 
                 if (Globals.Player.goLeft)
                 {
-                    currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 58, Globals.Inventory.CurrentWeapon.Position.Y + 25);
+                    currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 10, Globals.Inventory.CurrentWeapon.Position.Y - 10);
                 }
                 else // Wenn der Spieler nach rechts schaut
                 {
-                    currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 110, Globals.Inventory.CurrentWeapon.Position.Y + 25);;
+                    currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 85, Globals.Inventory.CurrentWeapon.Position.Y - 10);;
                 }
                 
                 Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player.goLeft);
@@ -682,39 +689,6 @@ namespace Schloss
                 , Color.Black);
             
         }
-
-        
-        // Methode zum Erstellen einer Kreistextur
-        private Texture2D CreateCircle(int radius, Color color, GraphicsDevice graphics)
-        {
-            int diameter = radius * 2;
-            Texture2D texture = new Texture2D(graphics, diameter, diameter);
-
-            Color[] data = new Color[diameter * diameter];
-
-            float center = radius;
-            float radiusSquared = radius * radius;
-
-            for (int y = 0; y < diameter; y++)
-            {
-                for (int x = 0; x < diameter; x++)
-                {
-                    // Überprüfen, ob der Punkt innerhalb des Kreises liegt
-                    float distanceSquared = (x - center) * (x - center) + (y - center) * (y - center);
-                    if (distanceSquared <= radiusSquared)
-                    {
-                        data[y * diameter + x] = color;
-                    }
-                    else
-                    {
-                        data[y * diameter + x] = Color.Transparent;
-                    }
-                }
-            }
-
-            texture.SetData(data);
-            return texture;
-        }
         
         public void CalculateFPS()
         {
@@ -769,7 +743,68 @@ namespace Schloss
         {
             Globals.CountdownTime = Globals.InitialCountdownTime;
         }
+        
+        // Kreis für Radius anzeigen
+
+        
+        // Draws a non-filled circle
+        public void DrawCircle(Vector2 center, float radius, int segments, Color color, Texture2D pixelTexture)
+        {
+            float angleStep = MathHelper.TwoPi / segments; // Angle between each point
+            Vector2 previousPoint = center + new Vector2(radius, 0); // Start point on the circle
+
+            for (int i = 1; i <= segments; i++)
+            {
+                // Calculate the next point
+                float angle = angleStep * i;
+                Vector2 currentPoint = center + new Vector2(MathF.Cos(angle) * radius, MathF.Sin(angle) * radius);
+
+                // Draw line between the previous and current points
+                DrawLine(previousPoint, currentPoint, color, pixelTexture);
+
+                // Update the previous point
+                previousPoint = currentPoint;
+            }
+        }
+
+// Draws a line between two points
+        private void DrawLine(Vector2 start, Vector2 end, Color color, Texture2D pixelTexture)
+        {
+            Vector2 edge = end - start;
+            float angle = MathF.Atan2(edge.Y, edge.X);
+            Globals.SpriteBatch.Draw(
+                pixelTexture, 
+                start, 
+                null, 
+                color, 
+                angle, 
+                Vector2.Zero, 
+                new Vector2(edge.Length(), 1), 
+                SpriteEffects.None, 
+                0
+            );
+        }
+
+// Usage Example
+        public void DrawRangeIndicator(Vector2 itemPosition, float range)
+        {
+            int segments = 100; // Number of segments for the circle (higher = smoother)
+            Color borderColor = Color.Aqua; // Color of the circle border
+
+            // Ensure you have a single-pixel texture to use for drawing
+            Texture2D pixel = CreatePixelTexture();
+
+            // Draw the circle border
+            DrawCircle(itemPosition, range, segments, borderColor, pixel);
+        }
+
+// Creates a 1x1 white texture (needed to draw lines)
+        private Texture2D CreatePixelTexture()
+        {
+            Texture2D texture = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
+            texture.SetData(new[] { Color.White });
+            return texture;
+        }
     }
-    
     
 }
