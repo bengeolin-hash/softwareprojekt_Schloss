@@ -66,7 +66,7 @@ namespace Schloss
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Item> AllItems;
-        private readonly int _minimumDistanceToPickUpItem = 50;
+        protected readonly int _minimumDistanceToPickUpItem = 50;
         
         // Für Lebensanzeige
         private readonly Texture2D _whitePixel;
@@ -233,7 +233,7 @@ namespace Schloss
         }
         
         // Check if an enemy is within range
-        private bool IsEnemyInRange(float range, Rectangle enemyBounds)
+        protected bool IsEnemyInRange(float range, Rectangle enemyBounds)
         {
             // Calculate the center of the range (player position adjusted for world position)
             Vector2 rangeCenter = Globals.Player.position + Globals.World.position;

@@ -7,11 +7,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Entity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Entity.cs" afterDir="false" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329">
+      <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Item.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Item.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Potion.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Potion.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Weapon.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,6 +68,7 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/PauseScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/StatisticsScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
@@ -421,7 +424,15 @@
       <option name="project" value="LOCAL" />
       <updated>1737731325105</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329">
+      <option name="closed" value="true" />
+      <created>1737733290803</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1737733290803</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -442,7 +453,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Truhen lassen jetzt zufällige Items fallen&#10;&#10;close #173" />
     <MESSAGE value="Waffen werden jetzt richtig aufgehoben und fallen gelassen&#10;&#10;close #200" />
     <MESSAGE value="Speichern #221&#10;&#10;- Die Lebenspunkte des Spielers werden jetzt gespeichert&#10;- Die Anzahl der Schlüssel werden jetzt gespeichert &#10;- Jetzt wird automatisch gespeichert, wenn man den Raum wechselt" />
     <MESSAGE value="Gameover Menu funktioniert jetzt #222" />
@@ -467,6 +477,7 @@
     <MESSAGE value="#328" />
     <MESSAGE value="Paar Button Text Fixes #328" />
     <MESSAGE value="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324" />
-    <option name="LAST_COMMIT_MESSAGE" value="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324" />
+    <MESSAGE value=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329" />
+    <option name="LAST_COMMIT_MESSAGE" value=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329" />
   </component>
 </project>

@@ -18,7 +18,6 @@ public class Cast : Item
     public AttackSpeed _attackSpeed;
     public int _coolDownTime = 3;
     public bool canCast = true;     // indicates whether the Spell is ready to be cast after the cool down.
-    public Rectangle CastRectangle;
     
     // 
     public int EnemyFreezingDuration;
@@ -69,7 +68,7 @@ public class Cast : Item
         }
 
         ItemTexture = GetCastTexture();
-        CastRectangle = GetCastRectangle();
+        ItemRectangle = new Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetCastRectangle().Width, GetCastRectangle().Height);
     }
 
     void Update()

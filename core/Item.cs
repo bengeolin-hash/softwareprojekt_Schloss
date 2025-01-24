@@ -12,6 +12,7 @@ public class Item
     public Vector2 ItemPosition;
     public bool PickedUp = false;
     protected Texture2D spriteSheet;
+    public Rectangle ItemRectangle;
 
 
     public Item(Vector2 itemPosition, ItemType itemType)

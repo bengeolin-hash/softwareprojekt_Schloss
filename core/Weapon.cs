@@ -74,6 +74,8 @@ public class Weapon : Item
                 Angle = (float)(1.5*Math.PI);
                 break;
         }
+
+        ItemRectangle = new Microsoft.Xna.Framework.Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetWeaponRectangle().Width, GetWeaponRectangle().Height);
     }
 
     public Microsoft.Xna.Framework.Rectangle GetWeaponRectangle()

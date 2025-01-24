@@ -203,7 +203,7 @@ namespace Schloss
         {
             foreach (var item in AllItems.ToList())
             {
-                if (MathUtils.GetDistance(Globals.World.position + Globals.Player.position, item.ItemPosition) < 50)
+                if (IsEnemyInRange(_minimumDistanceToPickUpItem, item.ItemRectangle))
                 {
                     AllItems.Remove(item);
 
