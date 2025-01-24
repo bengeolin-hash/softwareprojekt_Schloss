@@ -9,10 +9,14 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="#323">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Entity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Entity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/AchievementsMenu_Background.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/AchievementsMenu_Background.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Controls_Background.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Controls_Background.jpeg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/GameOverMenu_Background.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/Content/GameOverMenu_Background.jpeg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/MainMenu_Background.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/MainMenu_Background.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/OptionsMenu_Background.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/OptionsMenu_Background.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/StatisticsMenu_Background.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/StatisticsMenu_Background.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/optionsBackground.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/Content/optionsBackground.jpeg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/pauseMenu.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/pauseMenu.png" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,7 +24,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="firstShow" value="false" />
+    <option name="autoShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
