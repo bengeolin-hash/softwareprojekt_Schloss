@@ -302,6 +302,12 @@ namespace Schloss
             // Zeichne den Raum-Boden
             DrawFloor(spriteBatch);
             _door.Draw(spriteBatch, Globals.World.position);
+            
+            // Draw Pillar
+            foreach (var pillar in _pillars)
+            {
+                pillar.Draw(spriteBatch);
+            }
 
             // draw Enemies
             foreach (var enemyList in Enemies)
@@ -321,12 +327,6 @@ namespace Schloss
             foreach (var explosion in ActiveExplosions)
             {
                 explosion.Draw(spriteBatch);
-            }
-            
-            // Draw Pillar
-            foreach (var pillar in _pillars)
-            {
-                pillar.Draw(spriteBatch);
             }
 
             if (Globals.CountdownTime > 0)

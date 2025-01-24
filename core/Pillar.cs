@@ -28,7 +28,16 @@ public class Pillar: Collidable
         _world = world;
         _position = position - _world.position;
         _random = new Random();
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, (_texture.Height * _scale / 2));
+        /*currentBbox = new Rectangle(
+            (int)_position.X,
+            (int)(_position.Y - (_texture.Height * _scale)),
+            _texture.Width * _scale,
+            (_texture.Height * _scale)
+        );*/
+        
+        //Testing
+
     }
 
     public void InitializeRange(int top, int bottom, int left, int right)
@@ -49,17 +58,29 @@ public class Pillar: Collidable
             new Vector2(400, 150),
             new Vector2(750, 400)
         };
-        
+
         // randomly choose a pillar location from the list.
         int index = _random.Next(locations.Count);
         _position = locations[index];
-        
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
+
+        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, (_texture.Height * _scale / 2));
+        /*currentBbox = new Rectangle(
+            (int)_position.X,
+            (int)(_position.Y - (_texture.Height * _scale)),
+            _texture.Width * _scale,
+            (_texture.Height * _scale)
+        );*/
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_texture, _position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        
+        // Testing
+        // Create a 1x1 pixel texture 
+        /*var dotTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        dotTexture.SetData(new[] { Color.White });
+        spriteBatch.Draw(dotTexture, _position-_world.position, Color.Red);*/
     }
     
     
