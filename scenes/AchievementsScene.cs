@@ -169,14 +169,14 @@ public class AchievementsScene
         
         // Buttons
         _resetButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - 3*ScreenManager.buttonSize.Y );
-        _resetButton = new Button("ResetAchievements", _resetButtonTexture, _resetButtonPosition,
+        _resetButton = new Button("Reset Achievements", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
                 ResetAllAchievements(); // Reset json-Data.
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
         _mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
-        _mainMenuButton = new Button("ZumHauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
+        _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
             {
                 // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.

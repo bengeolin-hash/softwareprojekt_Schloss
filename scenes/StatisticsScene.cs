@@ -158,7 +158,7 @@ public class StatisticsScene
         // Reset Button anlegen:
         _resetButtonTexture = content.Load<Texture2D>("ResetStatistics");
         _resetButtonPosition = new Vector2(Globals.Graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, Globals.Graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
-        _resetButton = new Button("ResetStatistics", _resetButtonTexture, _resetButtonPosition,
+        _resetButton = new Button("Reset Statistics", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
                 ResetAllStatistics();

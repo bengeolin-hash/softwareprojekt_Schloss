@@ -221,7 +221,7 @@ public class PauseScene
             (int)(_buttonSize.Y*scale));
 // continue Button
         _continueButtonPosition = new Vector2(_continueButtonHittbox.X, _continueButtonHittbox.Y);
-        _continueButton = new Button("Hauptmenu", _continueTexture, _continueButtonPosition,
+        _continueButton = new Button("Fortsetzen", _continueTexture, _continueButtonPosition,
             new Vector2(_continueTexture.Width, _continueTexture.Height) * 1f,
             () => { SelectedPauseSceneOption = PauseSceneOptions.Continue; });
     
@@ -236,7 +236,7 @@ public class PauseScene
         
         //explanation Button
         _explanationButtonPosition = new Vector2(_explanationButtonHittbox.X, _explanationButtonHittbox.Y);
-        _explanationButton = new Button("Hauptmenu", _explanationTexture, _explanationButtonPosition,
+        _explanationButton = new Button("Erklärung", _explanationTexture, _explanationButtonPosition,
             new Vector2(_explanationTexture.Width, _explanationTexture.Height) * 1f, () =>
             {
                 SelectedPauseSceneOption = PauseSceneOptions.Explanation;
@@ -244,7 +244,7 @@ public class PauseScene
         
         //Otion menu Button
         _optionMenuPosition = new Vector2(_optionMenuButtonHittbox.X, _optionMenuButtonHittbox.Y);
-        _optionMenuButton = new Button("Hauptmenu", _optionMenuTexture, _optionMenuPosition,
+        _optionMenuButton = new Button("Optionen", _optionMenuTexture, _optionMenuPosition,
             new Vector2(_optionMenuTexture.Width, _optionMenuTexture.Height) * 1f, () =>
             {
                 SelectedPauseSceneOption = PauseSceneOptions.OptionMenu;
@@ -252,7 +252,7 @@ public class PauseScene
         
         // Save game Button
         _saveGamePosition = new Vector2(_saveGameButtonHittbox.X, _saveGameButtonHittbox.Y);
-        _saveGameButton = new Button("Hauptmenu", _saveGameTexture, _saveGamePosition,
+        _saveGameButton = new Button("Spiel Speichern", _saveGameTexture, _saveGamePosition,
             new Vector2(_saveGameTexture.Width, _saveGameTexture.Height) * 1f,
             () => { SelectedPauseSceneOption = PauseSceneOptions.SaveGame; });
        
