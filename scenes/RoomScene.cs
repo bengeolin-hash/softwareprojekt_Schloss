@@ -28,28 +28,20 @@ namespace Schloss
         private int _numberOfPillars = 4;
         
 
-        private const int _scale = 5;
-
-        // dimensions of floor
-        public static int _top = 0;
-        public static int _bot = 600; // will be adjusted in draw
-        public static int _left = 0;
-        public static int _right = 1000; // will be adjusted in draw
-
         // private TileManager _tileManager;
 
 
-        private Texture2D _background;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
+        
+        WallManager _wallManager;
         
         public RoomScene()
             : base()
         {
             EnemiesAreAllDead = false;
             AllItems = new List<Item>();
-            _door = new Door(new Vector2(375, -19 * _scale));
-            _background = Globals.Content.Load<Texture2D>("backgroundTile");
+            _door = new Door(new Vector2(375, -19 * Scale));
             _pillars = new List<Pillar>();
 
             Globals.World = new World(new(0,0));
@@ -88,8 +80,11 @@ namespace Schloss
             {
                 Globals.TileManager.Register(pillar);
             }
+            
+            var _background =  Globals.Content.Load<Texture2D>("backgroundTile");
+
             int type = 0;
-            Rectangle r = new Rectangle(_left, _top, _right - _left, _bot - _top);
+            Rectangle r = new Rectangle(Left, Top, Right - Left, Bottom - Top);
             Enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
             foreach (int x in door.army)
             {
@@ -105,28 +100,22 @@ namespace Schloss
             _allEnemyListsAreEnmty = false; // Die Liste der Enemies ist wieder gefüllt.
             {
                 int x, y = 0;
-                for (x = _left; x < _right; x += _background.Width * _scale) { }
-                for (y = _top; y < _bot; y += _background.Height * _scale) { }
-                _bot = y;
-                _right = x;
+                for (x = Left; x < Right; x += _background.Width * Scale) { }
+                for (y = Top; y < Bottom; y += _background.Height * Scale) { }
+                Bottom = y;
+                Right = x;
             }
-            makeWall(_left - 1, _top, 1, _bot - _top);
-            makeWall(_right,    _top, 1, _bot - _top);
-            makeWall(_left, _top - 1, 375 - _left, 1);
-            makeWall(375 + _door.getBoundingBox().Width, _top - 1, _right - (375 + _door.getBoundingBox().Width), 1);
-            makeWall(375, -19  * _scale - 1, _door.getBoundingBox().Width, 1);
-            makeWall(_left, _bot    , _right - _left, 1);
+            _wallManager = new WallManager(Scale, Top, Bottom, Left, Right);
+            
+            _wallManager.MakeWall(Left - 1, Top, 1, Bottom - Top);
+            _wallManager.MakeWall(Right,    Top, 1, Bottom - Top);
+            _wallManager.MakeWall(Left, Top - 1, 375 - Left, 1);
+            _wallManager.MakeWall(375 + _door.getBoundingBox().Width, Top - 1, Right - (375 + _door.getBoundingBox().Width), 1);
+            _wallManager.MakeWall(375, -19  * Scale - 1, _door.getBoundingBox().Width, 1);
+            _wallManager.MakeWall(Left, Bottom    , Right - Left, 1);
             Globals.Player.moveIfPossible(0, 0, Globals.World, Globals.TileManager);
         }
-
-        private void makeWall(int left, int top, int width, int height)
-        {
-            Wall w = new Wall();
-            Rectangle wr = new Rectangle(left, top, width, height);
-            w.currentBbox = wr;
-            Globals.TileManager.Register(w);
-        }
-
+        
         public override void Update()
         {
             var mouseState = Mouse.GetState();
@@ -152,7 +141,7 @@ namespace Schloss
                 ResetTimer();
             }
             
-            Rectangle roomArea = new Rectangle(_left, _top, _right - _left, _bot - _top);
+            Rectangle roomArea = new Rectangle(Left, Top, Right - Left, Bottom - Top);
             foreach (var enemyList in Enemies) foreach (var enemy in enemyList)
             {
                 enemy.Update(Globals.TileManager, roomArea);
@@ -203,7 +192,7 @@ namespace Schloss
         {
             foreach (var item in AllItems.ToList())
             {
-                if (IsEnemyInRange(_minimumDistanceToPickUpItem, item.ItemRectangle))
+                if (IsEnemyInRange(MinimumDistanceToPickUpItem, item.ItemRectangle))
                 {
                     AllItems.Remove(item);
 
@@ -262,8 +251,8 @@ namespace Schloss
 
         public static Vector2 GetRandomPosition()
         {
-            int randomX = _random.Next(_left, _right);
-            int randomY = _random.Next(_top, _bot);
+            int randomX = _random.Next(Left, Right);
+            int randomY = _random.Next(Top, Bottom);
             return new Vector2(randomX, randomY);
         }
 
@@ -299,9 +288,9 @@ namespace Schloss
 
         public override void Draw(SpriteBatch spriteBatch)
         {
-            // Zeichne den Raum-Boden
-            DrawFloor(spriteBatch);
             _door.Draw(spriteBatch, Globals.World.position);
+            _wallManager.DrawWalls(Left, Top, Right, Bottom);
+            _wallManager.DrawFloor();
             
             // Draw Pillar
             foreach (var pillar in _pillars)
@@ -346,67 +335,8 @@ namespace Schloss
                 spriteBatch.DrawString(Font, timerText, new Vector2(360, 25), Color.Black);
             }
         }
-
-        // helper function for DrawFloor
-        private void DrawPiece(SpriteBatch spriteBatch, Texture2D piece, int x, int y)
-        {
-            spriteBatch.Draw(piece,
-                new Vector2(x, y) - Globals.World.position,
-                null,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                _scale,
-                SpriteEffects.None,
-                0f);
-        }
-
-        // draws Floor and Walls
-        private void DrawFloor(SpriteBatch spriteBatch)
-        {
-            int x, y = 0;
-            // draw floor
-            for (x = _left; x < _right; x += _background.Width * _scale)
-            {
-                for (y = _top; y < _bot; y += _background.Height * _scale)
-                {
-                    DrawPiece(spriteBatch, _background, x, y);
-                }
-            }
-            System.Diagnostics.Debug.Assert(_bot == y);
-            System.Diagnostics.Debug.Assert(_right == x);
-            // draw walls arround (_left,_top) ---- (x,_top)
-            //                         |             |
-            //                    (_left,y)    ---- (x,y)
-
-            int wallWidth = 5 * _scale;
-            int x0 = _left - wallWidth;
-            int y0 = _top - wallWidth + _scale;
-            int y01 = y0;
-            DrawPiece(spriteBatch, UpLeft, x0, y0); // draw upper left edge
-            DrawPiece(spriteBatch, UpRight, x, y0); // draw upper right edge
-            for (y0 += UpLeft.Height * _scale; y0 < y - MidPiece.Height * _scale; y0 += MidPiece.Height * _scale)
-            {
-                DrawPiece(spriteBatch, MidPiece, x0, y0);
-                DrawPiece(spriteBatch, MidPiece, x, y0);
-            }
-
-            DrawPiece(spriteBatch, SmallMidPiece, x0, y0);
-            DrawPiece(spriteBatch, SmallMidPiece, x, y0);
-            DrawPiece(spriteBatch, DownLeft, x0, y - _scale + wallWidth - DownLeft.Height * _scale);
-            DrawPiece(spriteBatch, DownRight, x, y - _scale + wallWidth - DownLeft.Height * _scale);
-            for (x0 += UpLeft.Width * _scale; x0 < x - Down.Width * _scale; x0 += Down.Width * _scale)
-            {
-                DrawPiece(spriteBatch, Down, x0, y);
-                DrawPiece(spriteBatch, Up, x0, y01);
-            }
-
-            DrawPiece(spriteBatch, SmallDown, x - 2 * SmallDown.Width * _scale, y);
-            DrawPiece(spriteBatch, SmallDown, x - SmallDown.Width * _scale, y);
-            //DrawPiece(spriteBatch, _smallUp, x - 2 * _smallUp.Width * _scale, y01);
-            DrawPiece(spriteBatch, SmallUp, x - SmallUp.Width * _scale, y01);
-        }
-
+        
+        
 
     }
 }

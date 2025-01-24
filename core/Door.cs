@@ -46,7 +46,7 @@ public class Door
                 Vector2.Zero,
                 _scale,
                 SpriteEffects.None,
-                0f);
+                0.1f);
     }
 
 }

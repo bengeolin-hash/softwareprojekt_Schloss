@@ -46,19 +46,16 @@ namespace Schloss
         private int _dash = 0;
         private int _lmx, _lmy; // last move x/y
         protected StatisticsScene Statistics;
+        
+        
+        // dimensions of floor
+        protected static int Left = 0;
+        protected static int Top = 0;
+        protected static int Bottom = 600; // Raumhöhe
+        protected static int Right = 800;  // Raumweite
+        
+        protected int Scale = 5;
 
-
-        // Wall-Textures
-        protected readonly Texture2D Down;
-        protected readonly Texture2D SmallDown;
-        protected readonly Texture2D DownLeft;
-        protected readonly Texture2D DownRight;
-        protected readonly Texture2D MidPiece;
-        protected readonly Texture2D SmallMidPiece;
-        protected readonly Texture2D Up;
-        protected readonly Texture2D SmallUp;
-        protected readonly Texture2D UpLeft;
-        protected readonly Texture2D UpRight;
         
         private Song _swordHit;
         private Song _gunShot;
@@ -66,7 +63,7 @@ namespace Schloss
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Item> AllItems;
-        protected readonly int _minimumDistanceToPickUpItem = 50;
+        protected readonly int MinimumDistanceToPickUpItem = 50;
         
         // Für Lebensanzeige
         private readonly Texture2D _whitePixel;
@@ -93,6 +90,7 @@ namespace Schloss
             _keysTexture = Globals.Content.Load<Texture2D>("keys");
             BannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
             Font = Globals.Content.Load<SpriteFont>("Font");
+
             
             if (this is TechDemoScene)
             {
@@ -102,18 +100,6 @@ namespace Schloss
             {
                 Globals.Trude = new Trude(4, 1);
             }
-            
-            // Wall-Sprites
-            Down = Globals.Content.Load<Texture2D>("WallSprites/down");
-            SmallDown = Globals.Content.Load<Texture2D>("WallSprites/smallDown");
-            DownLeft = Globals.Content.Load<Texture2D>("WallSprites/downLeft");
-            DownRight = Globals.Content.Load<Texture2D>("WallSprites/downRight");
-            MidPiece = Globals.Content.Load<Texture2D>("WallSprites/midPiece");
-            SmallMidPiece = Globals.Content.Load<Texture2D>("WallSprites/smallMidPiece");
-            Up = Globals.Content.Load<Texture2D>("WallSprites/up");
-            SmallUp = Globals.Content.Load<Texture2D>("WallSprites/smallUp");
-            UpLeft = Globals.Content.Load<Texture2D>("WallSprites/upLeft");
-            UpRight = Globals.Content.Load<Texture2D>("WallSprites/upRight");
 
             // Sound laden (used here: swordHit, gunShot, collision
             _swordHit = Globals.Content.Load<Song>("footstep_normal");
@@ -231,6 +217,8 @@ namespace Schloss
  
             CalculateFPS();
         }
+        
+        
         
         // Check if an enemy is within range
         protected bool IsEnemyInRange(float range, Rectangle enemyBounds)
