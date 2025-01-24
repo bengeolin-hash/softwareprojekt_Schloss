@@ -238,7 +238,28 @@ namespace Schloss
             return countdownTime;
         }
 
-        
+        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        {
+            List<Enemy> enemiesInRange = new List<Enemy>();
+
+            foreach (var enemyList in Enemies)
+            foreach (var enemy in enemyList)
+            {
+                float distance = MathUtils.GetDistance(enemy.position, playerPosition + Globals.World.position);
+                if (distance <= range)
+                {
+                    enemiesInRange.Add(enemy);
+                    //Console.WriteLine($"distance: {distance}, range: {range}");
+                }
+                else
+                {
+                    // Console.WriteLine("No enemies in Range");
+                }
+            }
+
+            return enemiesInRange;
+        }
+
         public void AdjustRoom(LevelScene levelScene, Door door)
         {
             Vector2 v = levelScene.GetDoorPosition(door);
@@ -254,6 +275,12 @@ namespace Schloss
             int randomX = _random.Next(Left, Right);
             int randomY = _random.Next(Top, Bottom);
             return new Vector2(randomX, randomY);
+        }
+
+        public Vector2 GetRoomSize()
+        {
+            // Gibt die Größe des Raumes zurück.
+            return new Vector2(_right, _bot);
         }
 
         private static void OnTimedEvent(object source, ElapsedEventArgs e)

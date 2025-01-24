@@ -89,7 +89,7 @@ public class Trude : CollidingObject
     private int _attackDamage = 25;
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
-    private float _distanceToPlayer;
+    private float _distanceToWalkingtarget;
 
     // Variablen für Trudes SHOOTING (Trude schießt ein paar Projektile Richtung der Spielfigur):
     private int _maxProjectiles = 5;
@@ -110,6 +110,10 @@ public class Trude : CollidingObject
     private double _timeBetweenHealing = 10.0;
     private double _healingCooldown = 0.0;
     
+    // Variablen für CHASINGENEMY:
+    private bool _choosingNewWalkingTargetIsLocked = false;
+    private bool _targetIsPlayer = true;
+    
     // Trude K.O.
     private float _trudeKOTime = 15f;
     private float _trudeKOTimeCountingDown = 15f;
@@ -120,6 +124,7 @@ public class Trude : CollidingObject
         STANDING,
         WALKING,
         CHASINGPLAYER,
+        CHASINGENEMY,
         KO,
         ATTACKING,
         SHOOTINGFROMDISTANCE,
@@ -221,28 +226,18 @@ public class Trude : CollidingObject
             }
             else
             {
+                _trudeState = TrudeState.CHASINGENEMY;
                 /*
-                 Trudes mögliche States:
-                    (1) Standing = Trude steht an der Stelle, an der sie sich als letztes befunden hat.
-                    Walking:
-                        (2) Möglichkeit 1: Trude läuft zu einem zufälligen Punkt im Raum.
-                        (3) Möglichkeit 2: Trude läuft zur Position der Spielfigur.
-                    K.O. = Trude ist eine Zeit lang K.O.
-                    Attacking:
-                        (4) Möglichkeit 1: Trude lädt einen Schlag auf und schlägt dann zu.
-                        (...) Möglichkeit 2: ... (weitere Möglichkeiten folgen)
-                 */
-                
                 // Wenn Trude gerade im Modus ist, dass sie die Entfernung ignoriert und einfach angreift, dann geht sie nicht in WALKING über, sollte man sich enfernen:
                 if (_attackingAndIgnoringDistance)
                 {
                     Vector2 dire = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
                         Globals.Player.position.X, Globals.Player.position.Y);
-                    _distanceToPlayer = dire.Length();
+                    _distanceToWalkingtarget = dire.Length();
                     if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed && !_shootingInProgress)
                     {
                         if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.HEALING;
-                    } else if (_distanceToPlayer < 10)
+                    } else if (_distanceToWalkingtarget < 10)
                     {
                         if (_trudeIsAllowedToSwitchStates) _trudeState = TrudeState.ATTACKING;
                     } else
@@ -261,14 +256,14 @@ public class Trude : CollidingObject
                     {
                         Vector2 dire = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
                             Globals.Player.position.X, Globals.Player.position.Y);
-                        _distanceToPlayer = dire.Length();
+                        _distanceToWalkingtarget = dire.Length();
                         if (lifePoints <= (maxLifePoints / 3) && !_healingJustUsed && !_shootingInProgress)
                         {
                             _trudeState = TrudeState.HEALING;
-                        } else if (_distanceToPlayer < 10)
+                        } else if (_distanceToWalkingtarget < 10)
                         {
                             _trudeState = TrudeState.ATTACKING;
-                        } else if (_distanceToPlayer >= 10 && _distanceToPlayer < 200 && _trudeState != TrudeState.ATTACKING)
+                        } else if (_distanceToWalkingtarget >= 10 && _distanceToWalkingtarget < 200 && _trudeState != TrudeState.ATTACKING)
                         {
                             _trudeState = TrudeState.CHASINGPLAYER;
                             _attackRadiusCurrent = 1;
@@ -278,33 +273,33 @@ public class Trude : CollidingObject
                         }
                     }
                 }
-                
-                // Wenn Trude eben schon geheilt hat, hat sie einen Cooldown auf die Fähigkeit:
-                // Der Cooldown wird hier abgewartet.
-                if (_healingJustUsed)
+                 */
+            }
+            
+            // Wenn Trude eben schon geheilt hat, hat sie einen Cooldown auf die Fähigkeit:
+            // Der Cooldown wird hier abgewartet.
+            if (_healingJustUsed)
+            {
+                _healingCooldown += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+                if (_healingCooldown >= _timeBetweenHealing)
                 {
-                    _healingCooldown += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
-                    if (_healingCooldown >= _timeBetweenHealing)
-                    {
-                        _healingJustUsed = false;
-                        _healingCooldown = 0.0;
-                        Console.WriteLine($"HEALING RESET! {DateTime.Now}");
-                    }
+                    _healingJustUsed = false;
+                    _healingCooldown = 0.0;
+                    Console.WriteLine($"HEALING RESET! {DateTime.Now}");
                 }
-                
-                // Wenn Trude im Shooting Modus war, kann sie eine Weile nicht wieder da hinein:
-                // Der Cooldown wird hier abgewartet.
-                if (_shootingJustDone)
+            }
+            
+            // Wenn Trude im Shooting Modus war, kann sie eine Weile nicht wieder da hinein:
+            // Der Cooldown wird hier abgewartet.
+            if (_shootingJustDone)
+            {
+                _shootingCooldown += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                if (_shootingCooldown >= _timeBetweenShooting)
                 {
-                    _shootingCooldown += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-                    if (_shootingCooldown >= _timeBetweenShooting)
-                    {
-                        _shootingJustDone = false;
-                        _shootingCooldown = 0.0;
-                        Console.WriteLine($"SHOOTING RESET! {DateTime.Now}");
-                    }
+                    _shootingJustDone = false;
+                    _shootingCooldown = 0.0;
+                    Console.WriteLine($"SHOOTING RESET! {DateTime.Now}");
                 }
-                
             }
             
             switch (_trudeState)
@@ -335,8 +330,65 @@ public class Trude : CollidingObject
                     }
                     _direction = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
                         Globals.Player.position.X, Globals.Player.position.Y);
-                    _distanceToPlayer = _direction.Length();
-                    if (_distanceToPlayer > 0) _direction.Normalize();
+                    _distanceToWalkingtarget = _direction.Length();
+                    if (_distanceToWalkingtarget > 0) _direction.Normalize();
+
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                    _trudeWalkingSpeed = 1f;
+                    break;
+                case TrudeState.CHASINGENEMY:
+                    List<Enemy> listE = Globals.RoomScene.GetEnemiesInRange(_position, 600);
+                    if (!_choosingNewWalkingTargetIsLocked) Console.WriteLine($"List Enemies: {listE.Count}");
+                    _trudeWalkingSpeed = 2f;
+                    _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                    if (!_choosingNewWalkingTargetIsLocked)
+                    {
+                        // Ziel korrigieren, wenn eine gewisse Zeit vergangen ist:
+                        if (_runtimeAction >= 0.25)
+                        {
+                            if (listE.Count >= 1)
+                            {
+                                Console.WriteLine($"Enemy Position: {listE[0].position.X}:{listE[0].position.Y}");
+                                _walkingtowards = new Vector2(listE[0].position.X, listE[0].position.Y);
+                                _targetIsPlayer = false;
+                                _choosingNewWalkingTargetIsLocked = true;
+                            }
+                            else
+                            {
+                                _walkingtowards = new Vector2(Globals.Player.position.X, Globals.Player.position.Y);
+                                _targetIsPlayer = true;
+                                _choosingNewWalkingTargetIsLocked = true;
+                            }
+                            _runtimeAction = 0.0;
+                        }
+                    }
+                    // Die '_direction' müssen wir anders ausrechnen, wenn es sich um einen Enemy handelt, als wenn es die Spielfigur ist.
+                    // Deswegen unterscheiden wir hier.
+                    if (_targetIsPlayer)
+                    {
+                        _direction = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
+                            _walkingtowards.X, _walkingtowards.Y);
+                    }
+                    else
+                    {
+                        _direction = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
+                            _walkingtowards.X - Globals.World.position.X, _walkingtowards.Y - Globals.World.position.Y);
+                    }
+                    _distanceToWalkingtarget = _direction.Length();
+                    if (_distanceToWalkingtarget > 0) _direction.Normalize();
 
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
@@ -361,7 +413,9 @@ public class Trude : CollidingObject
                     {
                         // Random x, y für den Punkt zu dem Trude als nächstes läuft...
                         // TODO: Auf die aktuelle Raumgröße anpassen! Wo kriegen wir die Informationen her.
-                        _walkingtowards = new Vector2(_random.Next(0, 800) - Globals.World.position.X, _random.Next(0, 600) - Globals.World.position.Y);
+                        // _walkingtowards = new Vector2(_random.Next(0, 800) - Globals.World.position.X, _random.Next(0, 600) - Globals.World.position.Y);
+                        Vector2 vec = Globals.RoomScene.GetRandomPosition();
+                        _walkingtowards = new Vector2(vec.X - Globals.World.position.X, vec.Y - Globals.World.position.Y);
                         _runtimeAction = 0.0;
                     }
                     _direction = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
@@ -421,9 +475,9 @@ public class Trude : CollidingObject
                         // Schlag ausführen
                         Vector2 dire = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
                             Globals.Player.position.X, Globals.Player.position.Y);
-                        _distanceToPlayer = dire.Length();
+                        _distanceToWalkingtarget = dire.Length();
                         // Schaden an Player anrichten, wenn Player zu nah
-                        if (_distanceToPlayer < _attackRadiusMax) Globals.Player.lifePoints -= _attackDamage;
+                        if (_distanceToWalkingtarget < _attackRadiusMax) Globals.Player.lifePoints -= _attackDamage;
                         // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
                         Globals.AchievementsScene.SetUnantastbarDidGetDamage();
                         // Statistics Schaden erlitten erhöhen:
@@ -465,19 +519,20 @@ public class Trude : CollidingObject
                     if (!_shootingInProgress)
                     {
                         // Trude läuft (zufällig) in eine der 4 Ecken, von der aus sie dann schießt:
+                        Vector2 roomSize = Globals.RoomScene.GetRoomSize();
                         int cornerToHealIn = _random.Next(1, 4);
                         if(cornerToHealIn == 1)
                         {
                             _walkingtowards = new Vector2(0 - Globals.World.position.X, 0 - Globals.World.position.Y);
                         } else if (cornerToHealIn == 2)
                         {
-                            _walkingtowards = new Vector2(800 - Globals.World.position.X, 0 - Globals.World.position.Y);
+                            _walkingtowards = new Vector2(roomSize.X - Globals.World.position.X, 0 - Globals.World.position.Y);
                         } else if (cornerToHealIn == 3)
                         {
-                            _walkingtowards = new Vector2(0 - Globals.World.position.X, 600 - Globals.World.position.Y);
+                            _walkingtowards = new Vector2(0 - Globals.World.position.X, roomSize.Y - Globals.World.position.Y);
                         } else
                         {
-                            _walkingtowards = new Vector2(800 - Globals.World.position.X, 600 - Globals.World.position.Y);
+                            _walkingtowards = new Vector2(roomSize.X - Globals.World.position.X, roomSize.Y - Globals.World.position.Y);
                         }
 
                         _shootingInProgress = true; // Das Schießen findet bereits statt - das Suchen der Ecke wird derweil nicht mehr gestartet.
@@ -686,6 +741,7 @@ public class Trude : CollidingObject
             
             switch (_trudeState)
             {
+                case TrudeState.CHASINGENEMY:
                 case TrudeState.STANDING:
                     spriteBatch.Draw(_spriteSheetStanding,
                         _position - worldPosition,
