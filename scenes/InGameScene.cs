@@ -85,8 +85,11 @@ namespace Schloss
         protected double BonusTime;
         protected readonly Texture2D BannerTexture;
         
-        // Spech
-        SpeechBubble speechBubble;
+        // Sprechblasen
+        protected bool ToolTipActive;
+        protected SpeechBubble[] SpeechBubbles;
+        protected SpeechBubble CurrentSpeechBubble;
+        public bool FirstPlaytrough = true;
         
 
         // base is the input handler
@@ -132,7 +135,35 @@ namespace Schloss
             Enemies = [];
             castCooldownBar = new StatusBar(80, 7);
 
-            speechBubble = new SpeechBubble("Drücke Leertaste\num in den Raum\nzu kommen", new (Globals.Player.position.ToNumerics().X  + 140, Globals.Player.position.ToNumerics().Y - 40));
+            ToolTipActive = true;
+            Vector2 speechBubblePosition = new(Globals.Player.position.ToNumerics().X + 140,
+                Globals.Player.position.ToNumerics().Y - 40);
+            SpeechBubbles = [
+                new SpeechBubble("W / A / S / D drücken\nzum bewegen", speechBubblePosition.ToNumerics()), // 0
+                new SpeechBubble("Lauf zur Tür\nund\ndrück leerzeichen", speechBubblePosition.ToNumerics()), // 1
+                new SpeechBubble("Trude bekämpfen", speechBubblePosition.ToNumerics()), // 2
+                new SpeechBubble("Lauf zur Tür\nund\ndrück leerzeichen", speechBubblePosition.ToNumerics()), // 3
+
+                new SpeechBubble("Mit der rechten Maustaste schlagen", speechBubblePosition.ToNumerics()), // 4
+                
+                new SpeechBubble("Alle Gegner Töten", speechBubblePosition.ToNumerics()), // 5
+                new SpeechBubble("Zur Kiste laufen", speechBubblePosition.ToNumerics()), // 6
+                new SpeechBubble("Kiste mit E öffnen", speechBubblePosition.ToNumerics()), // 7
+                new SpeechBubble("Schlüssel wurde zum Inventar hinzugefügt", speechBubblePosition.ToNumerics()), // 8
+                new SpeechBubble("Mit F restliche Items aufheben", speechBubblePosition.ToNumerics()), // 9
+                new SpeechBubble("Kehre in den Hauptraum zurück", speechBubblePosition.ToNumerics()), // 10
+                
+                new SpeechBubble("Lauf zur\nGrößen Tür\nund\ndrücke E", speechBubblePosition.ToNumerics()), // 11
+                new SpeechBubble("F drücken, um eine Eben höher zu laufen", speechBubblePosition.ToNumerics()), // 12
+                new SpeechBubble("Das ganze Wiederholen bis man zum höchsten Level kommt", speechBubblePosition.ToNumerics()), // 13
+
+                new SpeechBubble("H drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()),
+                new SpeechBubble("C drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()),
+                
+                new SpeechBubble("Zerstöre die Statue, vielleicht lässt sie was fallen", speechBubblePosition.ToNumerics()),
+            ];
+            
+            CurrentSpeechBubble = SpeechBubbles[0];
         }
 
         public virtual void Update()
@@ -157,6 +188,15 @@ namespace Schloss
             else
             {
                 Globals.Player.Update();
+                if (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.S) ||
+                    keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.D))
+                {
+                    if (!SpeechBubbles[1].AlreadyShown && this is LevelScene)
+                    {
+                        CurrentSpeechBubble = SpeechBubbles[1];
+                        SpeechBubbles[0].AlreadyShown = true;
+                    }
+                }
                 if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
                 if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
                 if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
@@ -404,7 +444,8 @@ namespace Schloss
 
         private void DrawSpeechBubble()
         {
-            speechBubble.Draw();
+            if (!CurrentSpeechBubble.AlreadyShown && Globals.SavedInGameData.FirstPlaythrough)
+                CurrentSpeechBubble.Draw();
         }
 
         private void DrawItems(SpriteBatch spriteBatch)

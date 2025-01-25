@@ -38,7 +38,6 @@ public abstract class Entity : Collidable
 
     protected readonly Random Random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
     
-    
     public Entity(int frameColumns, int frameRows, float frameRate)
     {
         this.frameColumns = frameColumns;

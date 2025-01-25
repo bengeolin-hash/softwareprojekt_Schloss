@@ -12,6 +12,8 @@ public class SpeechBubble
     private SpriteFont _font;
     private Texture2D _speechBubbleTexture;
     
+    public bool AlreadyShown = false;
+    
     public SpeechBubble(String text, Vector2 position)
     {
         _text = text;
