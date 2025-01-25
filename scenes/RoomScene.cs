@@ -26,6 +26,7 @@ namespace Schloss
         private List<Pillar> _pillars; // Liste aller Säule im Raum.
         private static Random _random = new Random();
         private int _numberOfPillars = 4;
+        private Statue _statue;
         
 
         // private TileManager _tileManager;
@@ -39,12 +40,16 @@ namespace Schloss
         public RoomScene()
             : base()
         {
+            Globals.World = new World(new(0,0));
+            
             EnemiesAreAllDead = false;
             AllItems = new List<Item>();
             _door = new Door(new Vector2(375, -19 * Scale));
             _pillars = new List<Pillar>();
-
-            Globals.World = new World(new(0,0));
+            _statue = new Statue(Globals.Content, Globals.World);
+            _statue.RandomizePosition();
+            _statue.LoadStatue();
+            
 
             for (int i = 0; i < _numberOfPillars; i++)
             {
@@ -83,6 +88,8 @@ namespace Schloss
             
             var _background =  Globals.Content.Load<Texture2D>("backgroundTile");
 
+            
+            Globals.TileManager.Register(_statue);
             int type = 0;
             Rectangle r = new Rectangle(Left, Top, Right - Left, Bottom - Top);
             Enemies = new List<List<Enemy>>(door.army.Count); // number of enemies
@@ -161,6 +168,9 @@ namespace Schloss
                         
             // CHEST            
             // _chest.Update(Globals.World.position);
+            
+            //Statue
+            _statue.Update(Globals.GameTime);
             
             // BASE-FUNCTION
             base.Update();
@@ -324,6 +334,9 @@ namespace Schloss
             {
                 pillar.Draw(spriteBatch);
             }
+            
+            // Draw Statue
+            _statue.Draw(Globals.SpriteBatch);
 
             // draw Enemies
             foreach (var enemyList in Enemies)
