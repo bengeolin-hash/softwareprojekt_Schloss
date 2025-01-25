@@ -354,7 +354,7 @@ public class Trude : CollidingObject
                     if (!_choosingNewWalkingTargetIsLocked) Console.WriteLine($"List Enemies: {listE.Count}");
                     _trudeWalkingSpeed = 2f;
                     _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-                    if (!_choosingNewWalkingTargetIsLocked)
+                    if (!_choosingNewWalkingTargetIsLocked || _choosingNewWalkingTargetIsLocked)
                     {
                         // Ziel korrigieren, wenn eine gewisse Zeit vergangen ist:
                         if (_runtimeAction >= 0.25)
