@@ -57,8 +57,10 @@ public class TechDemoScene : InGameScene
 
     private void MarkAllGhosts()
     {
+        int i = 0;
         foreach (var ghost in _allGhosts)
         {
+            if (i++ >= 10) break;
             ghost.Mark();
         }
     }
