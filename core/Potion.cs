@@ -91,14 +91,13 @@ public class Potion : Item
     }
     
     // Adds a set number of life.Points 
-    public void UseHealing(Player player)
+    public void UseHealing()
     {
-        player.lifePoints += 20;
+        Globals.Player.lifePoints += 40;
 
-        if (player.lifePoints > player.maxLifePoints)
+        if (Globals.Player.lifePoints > Globals.Player.maxLifePoints)
         {
-            player.lifePoints = player.maxLifePoints;
+            Globals.Player.lifePoints = Globals.Player.maxLifePoints;
         }
-        
     }
 }

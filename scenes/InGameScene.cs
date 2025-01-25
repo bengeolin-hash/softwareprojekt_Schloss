@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
+using System.Runtime.ExceptionServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -38,7 +40,7 @@ namespace Schloss
         public bool LevelFinished = false;
         //
         protected bool EnemiesAreAllDead = false;
-        protected  List<List<Enemy>> Enemies; // list of lists of all enemy objects
+        public List<List<Enemy>> Enemies; // list of lists of all enemy objects
         protected readonly List<Explosion> ActiveExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
         protected readonly Texture2D FireExplosionTexture;
         private readonly Random _kritRnd = new Random();
@@ -60,6 +62,11 @@ namespace Schloss
         private Song _swordHit;
         private Song _gunShot;
         private Song _collision;
+        
+        //
+        StatusBar castCooldownBar;
+        private int castCooldownValue;
+        private int castMaxCooldown;
         
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Item> AllItems;
@@ -120,10 +127,14 @@ namespace Schloss
             FireExplosionTexture = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
             
             Enemies = [];
+            castCooldownBar = new StatusBar(80, 7);
+
         }
 
         public virtual void Update()
         {
+
+            
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
             
@@ -178,6 +189,7 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
             Globals.Input.HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
             Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleCasts);
+            Globals.Inventory.CurrentCast.Update();
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
@@ -218,7 +230,7 @@ namespace Schloss
         
         
         // Check if an enemy is within range
-        protected bool IsEnemyInRange(float range, Rectangle enemyBounds)
+        public static bool IsEnemyInRange(float range, Rectangle enemyBounds)
         {
             // Calculate the center of the range (player position adjusted for world position)
             Vector2 rangeCenter = Globals.Player.position + Globals.World.position;
@@ -253,88 +265,15 @@ namespace Schloss
 
         private void HandleCasts()
         {
-            switch (Globals.Inventory.CurrentCast.CastType)
-            {
-                case CastType.Ice:
-                    foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
-                    {
-                        if (IsEnemyInRange(Globals.Inventory.CurrentCast._range, enemy.currentBbox))
-                        {
-                            enemy.Freeze(Globals.Inventory.CurrentCast.EnemyFreezingDuration);
-                        }
-                    }
-                    break;
-                case CastType.Fire:
-                    foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
-                    {
-                        if (IsEnemyInRange(Globals.Inventory.CurrentCast._range, enemy.currentBbox))
-                        {
-                            enemy.Burn(Globals.Inventory.CurrentCast._damage, Globals.Inventory.CurrentCast.EnemyBurningDuration);
-                        }
-                    }
-                    break;
-                case CastType.Bloodthirst:
-                    break;
-                default:
-                    break;
-            }
+            var currentCast = Globals.Inventory.CurrentCast;
+
+            // Activate the ability if possible and enemies are in range
+            currentCast.ActivateAbility();
+
+            // Update the current cast (for timers)
+            currentCast.Update();
         }
         
-        // Spell Casting Logic
-        /*public void HandleSpellCasting()
-        {
-            var currentCast = Globals.Inventory.CurrentCast;
-            var enemiesInRange = IsEnemyIsnRange(currentCast._range);
-
-            if (currentCast.CastType == CastType.None)
-            {
-                return; // No spell equipped or invalid spell
-            }
-            
-            if (currentCast.canCast) // Checks if the cooldown time is up and the Cast is ready for use. -- coolDown is not implemented yet.
-            {
-                // --------- Logic Fire Cast --------------
-                if (currentCast.CastType == CastType.Fire)
-                {
-                    ActiveExplosions.Add(new Explosion(FireExplosionTexture, Globals.Player.position, 96, 96, 32, 150f,
-                        1.5f));
-                    foreach (var enemyList in Enemies)
-                    foreach (var enemy in new List<Enemy>(enemyList))
-                    {
-                        // if the enemies are in range, 
-                        if (enemiesInRange.Contains(enemy))
-                        {
-                            currentCast.AttackFire(enemy);
-
-                            // Enemies dying
-                            if (currentCast.AttackFire(enemy) <= 0)
-                            {
-                                Console.WriteLine($"Enemy at {enemy.position} is dead");
-                                enemyList.Remove(enemy);
-                                Globals.TileManager.Unregister(enemy);
-                                // Statistik Gegner getötet erhöhen:
-                                Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                            }
-                        }
-                    }
-
-                }
-
-                // ------- Logic Ice Cast -------------------
-                if (currentCast.CastType == CastType.Ice)
-                {
-                    foreach (var enemyList in Enemies)
-                    foreach (var enemy in new List<Enemy>(enemyList))
-                    {
-                        if (enemiesInRange.Contains(enemy))
-                        {
-                            currentCast.AttackIce(enemy, 5);
-                        }
-                    }
-                }
-            }
-
-        }*/
         private void UpdateAllExplosions()
         {
             for (int i = ActiveExplosions.Count - 1; i >= 0; i--)
@@ -422,17 +361,12 @@ namespace Schloss
 
         public void HandlePotionCasting()
         {
-            var currentPotion = Globals.Inventory.CurrentPotion;
 
-            if (currentPotion == null || currentPotion.PotionType == PotionType.None)
+            if (Globals.Inventory.CurrentPotion.PotionType == PotionType.Healing)
             {
-                return; // No spell equipped or invalid spell
-            }
-
-            if (currentPotion.PotionType == PotionType.Healing)
-            {
-                currentPotion.UseHealing(Globals.Player);
-                Globals.Inventory.RemovePotion(); // Potion nach einmaligem Nutzen entfernen.
+                Globals.Inventory.CurrentPotion.UseHealing();
+                Globals.Inventory.CurrentPotion =
+                    new Potion(PotionType.None, new(0, 0), ItemType.Potion); // Potion nach einmaligem Nutzen entfernen.
             }
         }
         
@@ -452,13 +386,12 @@ namespace Schloss
             if (Globals.Trude != null) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
             Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
 
-            
+            // DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentCast._range);
+
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
                 DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentWeapon.Range);
  
-            
-            // DrawRangeIndicator(new (Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f), 100);
             
             
             DrawInventory(spriteBatch);
@@ -563,7 +496,13 @@ namespace Schloss
                 0f                    // Standard-Depth
             );
             
+            Color castStatusBarColor = Globals.Inventory.CurrentCast.CastType == CastType.Fire ? Color.DarkRed : Color.Aqua; 
+            
             // Hintergrund Cast
+            if (Globals.Inventory.CurrentCast.CastType != CastType.None)
+                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.cooldownTimer, Globals.Inventory.CurrentCast._cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+
+            
             Vector2 castSlotHudPosition = new Vector2(0 , Globals.Graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners
             
             slotCenterPosition = new Vector2(

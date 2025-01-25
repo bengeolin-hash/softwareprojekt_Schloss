@@ -80,6 +80,8 @@ public class Enemy : Entity
         }
 
         lifePoints = maxLifePoints;
+        healthBar = new StatusBar(50, 5);
+        
         Initialize();
         // random x, y for enemy spawn
         Random rnd = new Random();
@@ -202,8 +204,9 @@ public class Enemy : Entity
         int column = currentFrame % columns;
         drawDebugBox();
 
-        healthBarPosition = new Vector2(position.X - Globals.World.position.X, position.Y - Globals.World.position.Y - 20);
-        DrawHealthBar();
+        var healthBarPosition = new Vector2(position.X - Globals.World.position.X, position.Y - Globals.World.position.Y - 20);
+        healthBar.Draw(lifePoints, maxLifePoints, Color.Red, healthBarPosition);
+        
         // bereich f�r aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
