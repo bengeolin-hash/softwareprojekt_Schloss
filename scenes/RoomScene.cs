@@ -325,9 +325,9 @@ namespace Schloss
 
         public override void Draw(SpriteBatch spriteBatch)
         {
-            _door.Draw(spriteBatch, Globals.World.position);
             _wallManager.DrawWalls(Left, Top, Right, Bottom);
             _wallManager.DrawFloor();
+            _door.Draw(spriteBatch, Globals.World.position);
             
             // Draw Pillar
             foreach (var pillar in _pillars)

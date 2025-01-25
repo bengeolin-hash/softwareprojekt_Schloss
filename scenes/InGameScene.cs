@@ -436,10 +436,10 @@ namespace Schloss
  
             
             
-            DrawInventory(spriteBatch);
-            DrawHud(spriteBatch);
             DrawItems(spriteBatch);
             DrawSpeechBubble();
+            DrawHud(spriteBatch);
+            DrawInventory(spriteBatch);
         }
 
         private void DrawSpeechBubble()
