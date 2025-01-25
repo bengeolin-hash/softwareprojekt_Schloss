@@ -7,13 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="#324">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Entity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Entity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Potion.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Potion.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/StatusBar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/StatusBar.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -29,67 +25,14 @@
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Button.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Button.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Ghost.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/enums/CastType.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/enums/CastType.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/AchievementsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/GameOverScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/GraphicOptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/PauseScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/StatisticsScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/InputHandler.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/InputHandler.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/InputHandler.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/15/f0bd3dec/Vector2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/16/0282d8ce/Game.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/12777fc8c60ccaa6418271ef2ea6562485b67c10b3799e4e6062947118bf65/Object.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -182,7 +125,7 @@
       <workItem from="1737555870666" duration="18531000" />
       <workItem from="1737621967984" duration="4563000" />
       <workItem from="1737755003360" duration="3397000" />
-      <workItem from="1737801351597" duration="5084000" />
+      <workItem from="1737801351597" duration="6292000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />
@@ -464,7 +407,23 @@
       <option name="project" value="LOCAL" />
       <updated>1737738750150</updated>
     </task>
-    <option name="localTasksCounter" value="36" />
+    <task id="LOCAL-00036" summary="Zauber haben jetzt einen Cooldown. Der Cooldown wird unten über den Zauberslot im Inventar angezeigt #324">
+      <option name="closed" value="true" />
+      <created>1737808030909</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1737808030910</updated>
+    </task>
+    <task id="LOCAL-00037" summary="#324">
+      <option name="closed" value="true" />
+      <created>1737808096899</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1737808096899</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -500,8 +459,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Man kann jetzt im Hauptraum kämpfen #230" />
-    <MESSAGE value="fix" />
     <MESSAGE value="Die Item HUD wird jetzt an den richtigen Positionen gezeichnet, im Vollbild und vcie versa #267" />
     <MESSAGE value="Das Escape drücken funktioniert jetzt richtig" />
     <MESSAGE value="Das Escape drücken funktioniert jetzt richtig&#10;&#10;#283" />
@@ -525,6 +482,8 @@
     <MESSAGE value="Items benutzen jetzt die selbe Funktion IsEnemyInRange.&#10;&#10;#330" />
     <MESSAGE value="Der Hauptraum hat jetzt richtige Texturen #323" />
     <MESSAGE value="#323" />
-    <option name="LAST_COMMIT_MESSAGE" value="#323" />
+    <MESSAGE value="Zauber haben jetzt einen Cooldown. Der Cooldown wird unten über den Zauberslot im Inventar angezeigt #324" />
+    <MESSAGE value="#324" />
+    <option name="LAST_COMMIT_MESSAGE" value="#324" />
   </component>
 </project>

@@ -85,6 +85,9 @@ namespace Schloss
         protected double BonusTime;
         protected readonly Texture2D BannerTexture;
         
+        // Spech
+        SpeechBubble speechBubble;
+        
 
         // base is the input handler
         protected InGameScene() 
@@ -129,12 +132,11 @@ namespace Schloss
             Enemies = [];
             castCooldownBar = new StatusBar(80, 7);
 
+            speechBubble = new SpeechBubble("Drücke Leertaste\num in den Raum\nzu kommen", new (Globals.Player.position.ToNumerics().X  + 140, Globals.Player.position.ToNumerics().Y - 40));
         }
 
         public virtual void Update()
         {
-
-            
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
             
@@ -397,6 +399,12 @@ namespace Schloss
             DrawInventory(spriteBatch);
             DrawHud(spriteBatch);
             DrawItems(spriteBatch);
+            DrawSpeechBubble();
+        }
+
+        private void DrawSpeechBubble()
+        {
+            speechBubble.Draw();
         }
 
         private void DrawItems(SpriteBatch spriteBatch)
