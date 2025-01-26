@@ -232,6 +232,7 @@ namespace Schloss
             _optionsScene = new OptionsScene();
             Globals.RoomScene = new RoomScene();
             Globals.LevelScene = new LevelScene( 4);
+            Globals.Trude = new Trude(4, 1);
             Globals.Player.PlayerInitialize();
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.

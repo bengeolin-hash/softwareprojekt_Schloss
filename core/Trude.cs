@@ -131,6 +131,7 @@ public class Trude : CollidingObject
     // Trude K.O.
     private float _trudeKOTime = 4f;
     private float _trudeKOTimeCountingDown = 4f;
+    public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
@@ -239,6 +240,7 @@ public class Trude : CollidingObject
             if (lifePoints <= 0)
             {
                 _trudeState = TrudeState.KO;
+                koNotNecessaryAnymore = true;
                 
                 // Schlüssel, die Trude gerade besitzt auf Spielfigur übertragen:
                 if (Globals.Inventory.countOfTrudesKeys >= 0)
@@ -381,8 +383,8 @@ public class Trude : CollidingObject
                     break;
                 case TrudeState.CHASINGENEMY:
                     List<Enemy> listE = Globals.RoomScene.GetEnemiesInRange(_position, 600);
-                    if (!_choosingNewWalkingTargetIsLocked) Console.WriteLine($"List Enemies: {listE.Count}");
-                    _trudeWalkingSpeed = 2f;
+                    // if (!_choosingNewWalkingTargetIsLocked) Console.WriteLine($"List Enemies: {listE.Count}");
+                    _trudeWalkingSpeed = 2.6f;
                     _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
                     if (!_choosingNewWalkingTargetIsLocked || _choosingNewWalkingTargetIsLocked)
                     {

@@ -159,7 +159,8 @@ namespace Schloss
             
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            if (Globals.Trude.CheckTrudeKO())
+            Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
+            if (Globals.Trude.CheckTrudeKO() || Globals.Trude.koNotNecessaryAnymore)
             {
                 if (Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {

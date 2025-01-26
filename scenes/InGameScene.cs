@@ -105,14 +105,19 @@ namespace Schloss
             BannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
             Font = Globals.Content.Load<SpriteFont>("Font");
 
-            
-            if (this is TechDemoScene)
+            if (this is TechDemoScene && Globals.Trude != null)
             {
-                Globals.Trude = null;
+                Globals.Trude.KickTrudeOutOfRoom();
+                
+                // Trude wird jetzt wieder in Game1 initialisiert.
+                // Hier kann man sie einfach ausschalten.
+                
+                // Globals.Trude = null;
             }
             else
             {
-                Globals.Trude = new Trude(4, 1);
+                // Hier machen wir nichts, da es sich nicht um die Techdemo handelt.
+                // Globals.Trude = new Trude(4, 1);
             }
 
             // Sound laden (used here: swordHit, gunShot, collision
@@ -269,6 +274,13 @@ namespace Schloss
                     Globals.AchievementsScene.SetUnantastbarDidGetDamage();
                 }
             }
+            
+            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+            bool allEmpty = Enemies.All(innerList => !innerList.Any());
+            if (allEmpty)
+            {
+                EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+            }
  
             CalculateFPS();
         }
@@ -393,13 +405,6 @@ namespace Schloss
                         Globals.Trude.lifePoints = 0; // Trude auf K.O. setzen
                     }
                 }
-            }
-
-            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-            bool allEmpty = Enemies.All(innerList => !innerList.Any());
-            if (allEmpty)
-            {
-                EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
             }
 
             foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
