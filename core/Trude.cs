@@ -116,7 +116,7 @@ public class Trude : CollidingObject
     
     // Variablen für Trudes HEALING:
     private int _healingAmount = 300;
-    private double _healingLoadTime = 4.3;
+    private double _healingLoadTime = 1.5;
     private bool _healingInProgress = false;
     private float _currentHealingBalkenWidth = 0;
     private bool _healingJustUsed = false;
@@ -259,6 +259,7 @@ public class Trude : CollidingObject
                 {
                     _trudeState = TrudeState.WEAPONHIT;
                 }
+
                 /*
                 // Wenn Trude gerade im Modus ist, dass sie die Entfernung ignoriert und einfach angreift, dann geht sie nicht in WALKING über, sollte man sich enfernen:
                 if (_attackingAndIgnoringDistance)
@@ -717,19 +718,20 @@ public class Trude : CollidingObject
                     if (!_healingInProgress)
                     {
                         // Trude läuft (zufällig) in eine der 4 Ecken, in der sie sich dann heilen wird:
-                        int cornerToHealIn = _random.Next(1, 4);
+                        // int cornerToHealIn = _random.Next(1, 4);
+                        int cornerToHealIn = 1;
                         if(cornerToHealIn == 1)
                         {
-                            _walkingtowards = new Vector2(0 - Globals.World.position.X, 0 - Globals.World.position.Y);
+                            _walkingtowards = Globals.RoomScene.GetRandomPosition();
                         } else if (cornerToHealIn == 2)
                         {
-                            _walkingtowards = new Vector2(800 - Globals.World.position.X, 0 - Globals.World.position.Y);
+                            _walkingtowards = new Vector2(800, 0);
                         } else if (cornerToHealIn == 3)
                         {
-                            _walkingtowards = new Vector2(0 - Globals.World.position.X, 600 - Globals.World.position.Y);
+                            _walkingtowards = new Vector2(0, 600);
                         } else
                         {
-                            _walkingtowards = new Vector2(800 - Globals.World.position.X, 600 - Globals.World.position.Y);
+                            _walkingtowards = new Vector2(800, 600);
                         }
 
                         _healingInProgress = true; // Das Heilen findet bereits statt - das Suchen der Ecke wird derweil nicht mehr gestartet.
@@ -752,10 +754,17 @@ public class Trude : CollidingObject
                         if (_runtimeAction < _healingLoadTime)
                         {
                             // Heilung aufladen:
-                            _currentHealingBalkenWidth += 0.85f;
+                            _currentHealingBalkenWidth += 1.92f;
                         } else {
                             // Heilen:
-                            lifePoints += _healingAmount;
+                            if (lifePoints + _healingAmount > maxLifePoints)
+                            {
+                                lifePoints = maxLifePoints;
+                            }
+                            else
+                            {
+                                lifePoints += _healingAmount;
+                            }
                             _currentHealingBalkenWidth = 0;
                             _healingInProgress = false;
                             _runtimeAction = 0.0;
@@ -857,14 +866,14 @@ public class Trude : CollidingObject
             Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
 
             // Trude: Hintergrundbalken (grau)
-            Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, 200, 20);
+            Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X - 100, (int)_position.Y - (int)worldPosition.Y - 70, 200, 20);
             spriteBatch.Draw(_whitePixel, backgroundRectTrude, Color.Gray);
             // Trude: Lebensbalken (rot)
             int lifeBarWidthTrude = (int)(200 * ((float)lifePoints / maxLifePoints)); // Breite basierend auf Lebenspunkten
-            Rectangle lifeBarRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y - 20, lifeBarWidthTrude, 20);
+            Rectangle lifeBarRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X - 100, (int)_position.Y - (int)worldPosition.Y - 70, lifeBarWidthTrude, 20);
             spriteBatch.Draw(_whitePixel, lifeBarRectTrude, Color.Red);
             // Trude: Lebensbalken Text
-            spriteBatch.DrawString(_font, $"{lifePoints}/{maxLifePoints}", new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 20), Color.White);
+            spriteBatch.DrawString(_font, $"{lifePoints}/{maxLifePoints}", new Vector2(_position.X - worldPosition.X - 50, _position.Y - worldPosition.Y - 70), Color.White);
 
             
             switch (_trudeState)
@@ -982,8 +991,8 @@ public class Trude : CollidingObject
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // Castbar Heilzauber
-                    Rectangle HealingRectangke = new Rectangle((int)_position.X - (int)worldPosition.X, (int)_position.Y - (int)worldPosition.Y, (int)_currentHealingBalkenWidth, 40);
-                    spriteBatch.Draw(_whitePixel, HealingRectangke, Color.Green);
+                    Rectangle HealingRectangle = new Rectangle((int)_position.X - (int)worldPosition.X - 80, (int)_position.Y - (int)worldPosition.Y, (int)_currentHealingBalkenWidth, 30);
+                    spriteBatch.Draw(_whitePixel, HealingRectangle, Color.Green);
                     break;
             }
             // Draw Projectiles:
