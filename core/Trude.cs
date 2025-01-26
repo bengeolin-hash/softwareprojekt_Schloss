@@ -573,6 +573,9 @@ public class Trude : CollidingObject
                             {
                                 Enemy.lifePoints -= _weaponDamage;
                                 Enemy.IsDead = true;
+                                Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
+                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                             }
                             else
                             {
@@ -581,7 +584,16 @@ public class Trude : CollidingObject
                         }
                         // Auf jeden Fall Schaden am ursprünglichen Ziel:
                         // (Dieser Schaden sollte eventuell weg.)
-                        if(_enemyAsTarget != null) _enemyAsTarget.lifePoints -= _weaponDamage;
+                        if(_enemyAsTarget != null && _enemyAsTarget.lifePoints > 0)
+                        {
+                            _enemyAsTarget.lifePoints -= _weaponDamage;
+                            if (_enemyAsTarget.lifePoints <= 0)
+                            {
+                                Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
+                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                            }
+                        }
                         
                         // State einstellen:
                         _trudeState = TrudeState.CHASINGENEMY;

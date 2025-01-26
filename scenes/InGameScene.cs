@@ -36,6 +36,11 @@ namespace Schloss
         private readonly Texture2D _lifelineTexture;
         private readonly Texture2D _itemBackgroundTexture;
         
+        // In dieser Liste sammeln wir, wie viele Gegner die Spielfigur und Trude in diesem Raum erledigt haben.
+        // KillCounterPlayerAndTrude[0] = Anzahl erledigte Gegner Player.
+        // KillCounterPlayerAndTrude[1] = Anzahl erledigte Gegner Trude.
+        public static List<int> KillCounterPlayerAndTrude = new List<int>{0, 0};
+        
         //
         public bool LevelFinished = false;
         //
@@ -57,7 +62,6 @@ namespace Schloss
         protected static int Right = 800;  // Raumweite
         
         protected int Scale = 5;
-
         
         private Song _swordHit;
         private Song _gunShot;
@@ -315,6 +319,23 @@ namespace Schloss
             // Update the current cast (for timers)
             currentCast.Update();
         }
+
+        public List<int> ReturnKillCounterPlayerTrude()
+        {
+            // Gibt die Liste mit der Anzahl der getöteten Gegner für Spielfigur und Trude zurück: 
+            return KillCounterPlayerAndTrude;
+        }
+        
+        /// <summary>
+        /// Kill Counter für Spielfigur oder Trude erhöhen.
+        /// </summary>
+        /// <param name="index">0 = Zähler Spielfigur; 1 = Zähler Trude.</param>
+        /// <param name="count">Wie viele Kills sollen angerechnet werden?</param>
+        /// <returns>Void.</returns>
+        public void SetKillCounterPlayerTrude(int index, int count)
+        {
+            KillCounterPlayerAndTrude[index] += count;
+        }
         
         private void UpdateAllExplosions()
         {
@@ -339,7 +360,7 @@ namespace Schloss
                 if (distanceToTrude <= Globals.Inventory.CurrentWeapon.Range && !Globals.Trude.CheckTrudeKO() &&
                     Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
-                    Console.WriteLine("Trude in Range of Weapon.");
+                    // Console.WriteLine("Trude in Range of Weapon.");
                     // play correct sound
                     Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                     if (Globals.Trude.lifePoints > 0)
@@ -355,7 +376,7 @@ namespace Schloss
 
                         Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
                         // Statistik Schaden gemacht erhöhen:
-                        // statistics.RaiseStatistic(Globals.Inventory.CurrentWeapon._damage, StatisticsScene.StatisticType.DmgDone);
+                        // StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
                     }
                     else
                     {
@@ -390,6 +411,15 @@ namespace Schloss
                             else Globals.Inventory.CurrentWeapon.Krit = false;
 
                             enemy.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
+                            
+                            // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
+                            // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
+                            if (enemy.lifePoints <= 0)
+                            {
+                                Globals.InGameScene.SetKillCounterPlayerTrude(0, 1);
+                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                            }
                             // Statistik Schaden gemacht erhöhen:
                             Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage,
                                 StatisticsScene.StatisticType.DmgDone);

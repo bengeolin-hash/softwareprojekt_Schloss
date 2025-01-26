@@ -24,6 +24,7 @@ namespace Schloss;
  
  Public Variablen:
     • public int countOfCurrentKeys => Aktuell getragene Schlüssel! Kann von außen manipuliert werden.
+    • public int countOfTrudesKeys => Aktuell getragene Schlüssel von Trude! Kann von außen manipuliert werden.
  
  Methoden:
     • EquipWeapon(int weaponNumber) => Packt die Waffe mit der entsprechenden Nummer in den Waffenslot
@@ -48,6 +49,7 @@ public class Inventory
 {
     // Von außen erreichbar:
     public int countOfCurrentKeys;
+    public int countOfTrudesKeys;
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
