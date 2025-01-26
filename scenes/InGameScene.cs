@@ -487,7 +487,7 @@ namespace Schloss
 
         private void DrawSpeechBubble()
         {
-            if (!CurrentSpeechBubble.AlreadyShown && Globals.SavedInGameData.FirstPlaythrough)
+            if (CurrentSpeechBubble is { AlreadyShown: false } && Globals.SavedInGameData.FirstPlaythrough)
                 CurrentSpeechBubble.Draw();
         }
 
