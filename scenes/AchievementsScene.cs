@@ -421,11 +421,11 @@ public class AchievementsScene
             // Wenn Achievement erreicht: Grüner Text.
             if (value)
             {
-                Vector2 PositionOfLine = new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside,
-                    (int)_positionOfAchievementsDrawBox.Y + _paddingInside +
+                Vector2 PositionOfLine =new Vector2(ScreenManager.Pos1.X ,
+                    ScreenManager.Pos4.Y +
                     linesPrintedCounter * (25 + _spaceBetweenTextLines));
                 Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 25, 0);
-                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green);
+                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 // Kleines Kästchen in grün dazu malen:
                 Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y,
                     FontHeight, FontHeight);
@@ -433,7 +433,7 @@ public class AchievementsScene
             }
             else // Sonst weißer Text.
             {
-                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.White);
+                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
             }
             index += 1;
             linesPrintedCounter += 1;

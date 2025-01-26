@@ -139,17 +139,7 @@ public class StatisticsScene
         
         // Hintergrundbild über gesamtes Fenster strecken
         _StatisticsMenuBackgroundTexture = content.Load<Texture2D>("StatisticsMenu_Background");
-        if (_StatisticsMenuBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_StatisticsMenuBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
-        } else if (_StatisticsMenuBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_StatisticsMenuBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
+ 
 
         // Weißes Pixel erstellen für den Hintergrund hinter den Statistiken:
         _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
@@ -332,8 +322,8 @@ public class StatisticsScene
         spriteBatch.Draw(_StatisticsMenuBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
 
         // Hintergrund hinter dem Text malen:
-        Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, Globals.Graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
-        spriteBatch.Draw(_whitePixel, textBackground, Color.White);
+        //Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, Globals.Graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
+        //spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
         // Werte aus der Float-Liste alle malen:
         string textToWrite = "";
@@ -341,15 +331,25 @@ public class StatisticsScene
         int linesPrintedCounter = 0;
         foreach (var value in _floatStatistics)
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextFloatValues[index]}{Math.Ceiling(_floatStatistics[index])}"), new Vector2((int)_positionOfStatisticsDrawBox.X + _paddingInside, (int)_positionOfStatisticsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            string text = $"{_dictionaryPrefixTextFloatValues[index]}{Math.Ceiling(_floatStatistics[index])}";
+            Vector2 position = new Vector2(ScreenManager.Pos1.X ,
+                ScreenManager.Pos4.Y +
+                linesPrintedCounter * (25 + _spaceBetweenTextLines));
+            spriteBatch.DrawString(_font, text, position, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
             index += 1;
             linesPrintedCounter += 1;
         }
         index = 0; // Zum Start der neuen Liste wieder resetten.
         // Werte aus der Integer-Liste malen:
         foreach (var value in _integerStatistics)
+        
         {
-            spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextIntValues[index]}{_integerStatistics[index]}"), new Vector2((int)_positionOfStatisticsDrawBox.X + _paddingInside, (int)_positionOfStatisticsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+            string text = $"{_dictionaryPrefixTextIntValues[index]}{_integerStatistics[index]}";
+            Vector2 position = new Vector2(ScreenManager.Pos1.X,
+                ScreenManager.Pos5.Y +
+                linesPrintedCounter * (25 + _spaceBetweenTextLines));
+
+            spriteBatch.DrawString(_font, text, position, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
             index += 1;
             linesPrintedCounter += 1;
         }

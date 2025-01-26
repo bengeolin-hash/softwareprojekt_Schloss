@@ -56,7 +56,7 @@ public class Controls
         _prevMouseState = Mouse.GetState();
     }
 
-    private void UpdateButtons()
+    public void UpdateButtons()
     {
         Vector2 lowerRightCorner = new Vector2(ScreenManager.currentScreen.X+ ScreenManager.currentScreen.Width, ScreenManager.currentScreen.Y + ScreenManager.currentScreen.Height);
 
@@ -87,7 +87,8 @@ public class Controls
     }
     private void ReturnToMainMenu()
     {
-        SelectedGameOverOption = GameOverOptions.ReturnToMainMenu;
+        Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+        Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
     }
 
     public void Draw(SpriteBatch spriteBatch)
@@ -104,46 +105,26 @@ public class Controls
             _MainmenuButton.Draw(spriteBatch);
             // Hintergrund hinter dem Text malen:
             Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
-            spriteBatch.Draw(_whitePixel, textBackground, Color.White);
+            //spriteBatch.Draw(_whitePixel, textBackground, Color.White);
+            string text =
+                "\n" +
+                "W, A, S, D    Laufen                 \n" +
+                "    F         Items aufheben         \n" +
+                "    H         Heiltrank nutzen       \n" +
+                "   ESC        Hauptmenü öffnen       \n" +
+                "    M         Speichern              \n" +
+                "    P         Pause                  \n" +
+                "linke Maus    Schlagen               \n" +
+                "                                     \n" +
+                "Test-Tasten:                         \n" +
+                "    O         Truhe öffnen           \n" +
+                "    7         Geister spawnen        \n" +
+                "    6         Alle Geister auswählen \n" +
+                "    R         Rätsel öffnen          ";
             
-            spriteBatch.DrawString(_font, "Steuerung", new Vector2(_graphics.PreferredBackBufferWidth - 400, 40), Color.Black, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
-            
-            spriteBatch.DrawString(_font, "Tasten", new Vector2(120,160), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, "Funktion", new Vector2(270,160), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
-            
-            spriteBatch.DrawString(_font, "W, A, S, D", new Vector2(120,190), Color.Black);
-            spriteBatch.DrawString(_font, "Laufen", new Vector2(270,190), Color.Black);
-            
-            spriteBatch.DrawString(_font, "F", new Vector2(120,210), Color.Black);
-            spriteBatch.DrawString(_font, "Items aufheben", new Vector2(270,210), Color.Black);
-            
-            spriteBatch.DrawString(_font, "H", new Vector2(120,230), Color.Black);
-            spriteBatch.DrawString(_font, "Heiltrank nutzen", new Vector2(270,230), Color.Black);
-            
-            spriteBatch.DrawString(_font, "ESC", new Vector2(120,250), Color.Black);
-            spriteBatch.DrawString(_font, "Hauptmenü öffnen", new Vector2(270,250), Color.Black);
-            
-            spriteBatch.DrawString(_font, "M", new Vector2(120,270), Color.Black);
-            spriteBatch.DrawString(_font, "Speichern", new Vector2(270,270), Color.Black);
-            
-            spriteBatch.DrawString(_font, "P", new Vector2(120,290), Color.Black);
-            spriteBatch.DrawString(_font, "Pause", new Vector2(270,290), Color.Black);
-            
-            spriteBatch.DrawString(_font, "Linke Maustaste", new Vector2(120,310), Color.Black);
-            spriteBatch.DrawString(_font, "Schlagen", new Vector2(270,310), Color.Black);
-            
-            spriteBatch.DrawString(_font, "Test-Tasten:", new Vector2(120,325), Color.Black, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, "O", new Vector2(120,350), Color.Black);
-            spriteBatch.DrawString(_font, "Truhe öffnen", new Vector2(270,350), Color.Black);
-            
-            spriteBatch.DrawString(_font, "7", new Vector2(120,370), Color.Black);
-            spriteBatch.DrawString(_font, "Geister spawnen", new Vector2(270,370), Color.Black);
-            
-            spriteBatch.DrawString(_font, "6", new Vector2(120,390), Color.Black);
-            spriteBatch.DrawString(_font, "Alle Geister auswählen", new Vector2(270,390), Color.Black);
-            
-            spriteBatch.DrawString(_font, "R", new Vector2(120,410), Color.Black);
-            spriteBatch.DrawString(_font, "Rätsel öffnen", new Vector2(270,410), Color.Black);
+            //spriteBatch.DrawString(_font, "Steuerung", new Vector2(_graphics.PreferredBackBufferWidth - 400, 40), Color.Black, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+            Vector2 position = new Vector2(ScreenManager.currentScreen.X+ (int)(ScreenManager.Pos1.X), ScreenManager.currentScreen.Y + (int)(ScreenManager.Pos4.Y));
+            spriteBatch.DrawString(_font, text, position, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
             
             //spriteBatch.Draw(_MainmenuTexture, new Vector2(_graphics.PreferredBackBufferWidth - 280, _graphics.PreferredBackBufferHeight / 2f), Color.White);
         }

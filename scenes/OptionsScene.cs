@@ -55,6 +55,7 @@ public class OptionsScene
         _graphicOptionsScene = new GraphicOptionsScene();
         
         _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
+        _font = Globals.Content.Load<SpriteFont>("font");
 
 
         // Hintergrundbild über gesamtes Fenster strecken
@@ -74,8 +75,7 @@ public class OptionsScene
         graphicsTabButton = new Button("Grafik Tab", _buttonTexture,graphicsTabButtonPosition,
             new Vector2(_buttonTexture.Width + 20, _buttonTexture.Height) * 0.8f, () =>
             {
-                _curre        _font = Globals.Content.Load<SpriteFont>("font");
-ntView = OptionsSceneTypes.Graphics;
+                _currentView = OptionsSceneTypes.Graphics;
             });
         
         audioTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos5.Y);;

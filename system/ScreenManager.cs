@@ -67,7 +67,7 @@ public class ScreenManager
 
         // WORLD
         // BUTTONS
-         Pos1 = new Vector2((int)(buttonSize.X*0.25), gapBetweenButtons*2);
+         Pos1 = new Vector2((int)(currentScreen.X+buttonSize.X*0.25), currentScreen.Y +gapBetweenButtons*2);
          Pos2 = new Vector2(currentCenter.X-buttonSize.X / 2, Pos1.Y);
         Pos3 = new Vector2(currentScreen.X + currentScreen.Width-(int)(buttonSize.X*1.5), Pos1.Y);
          Pos4 = new Vector2(Pos3.X, Pos3.Y+buttonSize.Y+ gapBetweenButtons);
@@ -82,6 +82,8 @@ public class ScreenManager
         menuHeadingPosition.X = currentScreen.X / 2 - buttonSize.X;
         menuHeadingPosition.Y = currentScreen.Y + buttonSize.Y / 2;
         // other positions
+        
+        
         
 
     }
