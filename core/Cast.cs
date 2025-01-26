@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices.JavaScript;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,22 +16,16 @@ public class Cast : Item
     public Vector2 position = new Vector2(0, 0);
     public int _damage;
     public int _range;
-    public AttackSpeed _attackSpeed;
-    public int _coolDownTime = 3;
-    public bool canCast = true;     // indicates whether the Spell is ready to be cast after the cool down.
     
     // 
-    public int EnemyFreezingDuration;
-    public int EnemyBurningDuration;
+    public float CastDuration = 2f;
+    public int _cooldown = 4; // Cooldown duration in seconds
+    
+    public double abilityTimer = 0.0; // Timer for the active ability
+    public double cooldownTimer = 0.0; // Timer for the cooldown
 
-    
-    
-    
-
-    public enum AttackSpeed
-    {
-        Fast, Slow, Medium
-    }
+    public bool isCastActive = false;
+    public bool IsOnCooldown = false;
 
     public Cast(CastType castType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
     {
@@ -41,27 +36,21 @@ public class Cast : Item
         {
             case CastType.None:
                 _damage = 0;
-                _attackSpeed = AttackSpeed.Slow;
                 _range = 0;
                 break;
             case CastType.Fire:
                 _damage = 10;
-                _attackSpeed = AttackSpeed.Slow;
-                _range = 300;
+                _range = 150;
                 position = new Vector2(48f, 32f);
-                EnemyBurningDuration = 3; // Sekunden
                 break;
             case CastType.Ice:
                 _damage = 5;
-                _attackSpeed = AttackSpeed.Slow;
-                _range = 300;
+                _range = 200;
                 position = new Vector2(80f, 30f);
                 angle = 0.9f;
-                EnemyFreezingDuration = 2;
                 break;
             case CastType.Bloodthirst:
                 _damage = 10;
-                _attackSpeed = AttackSpeed.Fast;
                 _range = 10;
                 position = new Vector2(25f, 25f); 
                 break;
@@ -71,9 +60,63 @@ public class Cast : Item
         ItemRectangle = new Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetCastRectangle().Width, GetCastRectangle().Height);
     }
 
-    void Update()
+    public void Update()
     {
+        double deltaTime = Globals.GameTime.ElapsedGameTime.TotalSeconds;
         
+        if (isCastActive)
+        {
+            abilityTimer -= deltaTime;
+            if (abilityTimer <= 0)
+            {
+                isCastActive = false;
+                IsOnCooldown = true;
+                cooldownTimer = _cooldown;
+            }
+        }
+        else if (IsOnCooldown)
+        {
+            cooldownTimer -= deltaTime;
+            if (cooldownTimer <= 0)
+            {
+                IsOnCooldown = false;
+            }
+        }
+        
+    }
+    
+    public void ActivateAbility()
+    {
+        if (IsOnCooldown || isCastActive)
+        {
+            Console.WriteLine("Ability is either on cooldown or already active.");
+            return;
+        }
+
+        // TODO: Check if Tude is in Range
+        
+        // Check if any enemy is in range
+
+        foreach (var enemyList in Globals.InGameScene.Enemies)
+        {
+            foreach (var enemy in enemyList)
+            {
+                if (InGameScene.IsEnemyInRange(_range, enemy.currentBbox))
+                {
+                    isCastActive = true;    // Activate the ability
+                    abilityTimer = CastDuration; // Start the ability duration time
+
+                    if (CastType == CastType.Fire)
+                    {
+                        enemy.Burn(_damage, CastDuration);
+                    }
+                    else if (CastType == CastType.Ice)
+                    {
+                        enemy.Freeze(CastDuration);
+                    }
+                }
+            }
+        }
     }
 
     void IceCast()

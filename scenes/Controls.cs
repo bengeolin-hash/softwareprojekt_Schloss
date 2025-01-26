@@ -45,32 +45,29 @@ public class Controls
 
         _MainmenuTexture = content.Load<Texture2D>("Hauptmenu");
         _ControlsBackgroundTexture = content.Load<Texture2D>("Controls_Background");
-        if (_ControlsBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_ControlsBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        }
-        else if (_ControlsBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_ControlsBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
+
 
         // Weißes Pixel erstellen für den Hintergrund hinter den Statistiken:
         _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
-        
+
+        UpdateButtons();
+
+        _prevMouseState = Mouse.GetState();
+    }
+
+    private void UpdateButtons()
+    {
+        Vector2 lowerRightCorner = new Vector2(ScreenManager.currentScreen.X+ ScreenManager.currentScreen.Width, ScreenManager.currentScreen.Y + ScreenManager.currentScreen.Height);
+
         // Hauptmenü Button
-        _MainmenuButtonPosition = new Vector2(_graphics.PreferredBackBufferWidth - 200, _graphics.PreferredBackBufferHeight / 2f);
+        _MainmenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y -(int)(1.5*ScreenManager.buttonSize.Y ));
         _MainmenuButton = new Button("Hauptmenu", _MainmenuTexture, _MainmenuButtonPosition,
             new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f, () =>
             {
                 ReturnToMainMenu();
             });
-
-        _prevMouseState = Mouse.GetState();
+        ScreenManager.ScreenWasAdjusted();
     }
     
     public void Update()
@@ -81,6 +78,11 @@ public class Controls
         if (mouseState != _prevMouseState)
         {
             _prevMouseState = mouseState;
+        }
+        
+        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        {
+            UpdateButtons();
         }
     }
     private void ReturnToMainMenu()
@@ -95,11 +97,11 @@ public class Controls
                 
             // BACKGROUND
             // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-            Microsoft.Xna.Framework.Rectangle destinationRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _graphicsDevice.Viewport.Width, _graphicsDevice.Viewport.Height);
             Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _ControlsBackgroundTexture.Width, _ControlsBackgroundTexture.Height);
             // Zeichne das Bild
-            spriteBatch.Draw(_ControlsBackgroundTexture, destinationRectangle, sourceRectangle, Color.White);
+            spriteBatch.Draw(_ControlsBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.White);
 
+            _MainmenuButton.Draw(spriteBatch);
             // Hintergrund hinter dem Text malen:
             Rectangle textBackground = new Rectangle((int)_positionOfStatisticsDrawBox.X, (int)_positionOfStatisticsDrawBox.Y, _graphics.PreferredBackBufferWidth / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
             spriteBatch.Draw(_whitePixel, textBackground, Color.White);

@@ -13,6 +13,8 @@ public class SavedData
 {
     [JsonPropertyName("Level")] public int Level { get; set; } = 1;
     
+    [JsonPropertyName("First Playthrough")] public bool FirstPlaythrough { get; set; } = true;
+    
     [JsonPropertyName("Key Count")] public int KeyCount { get; set; } = 0;
     
     [JsonPropertyName("Player Health")] public int PlayerHealth { get; set; } = 100;

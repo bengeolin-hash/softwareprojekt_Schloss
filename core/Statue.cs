@@ -8,7 +8,7 @@ namespace Schloss;
 
 public class Statue: Collidable
 {
-    private Vector2 _position;
+    public Vector2 position;
     private Texture2D _texture;
     public Rectangle Bbox;
     private int _scale = 2;
@@ -23,7 +23,7 @@ public class Statue: Collidable
     private int _right;
     
     // Specific Properties
-    private int lifePoints = 100;
+    public int lifePoints = 100;
     private bool _isBroken = false;
     private bool _isLoaded = false;     //Ob es einen Heiltrank enthält
     private float _probability = 0.7f;
@@ -31,13 +31,13 @@ public class Statue: Collidable
     
     public Statue(ContentManager content, World world)
     {
-        _texture = _content.Load<Texture2D>("Statue");
         _content = content;
+        _texture = _content.Load<Texture2D>("StatueCracked1");
         _world = world;
         _random = new Random();
         
         // Hit-box
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        currentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
         
         // Setzt den Wert von True/False je nachdem was die Wahrscheinlichkeit ist.
         _isLoaded = LoadStatue();
@@ -45,25 +45,25 @@ public class Statue: Collidable
 
     public void LoadTexture()
     {
-        if (lifePoints == 100)
+        if (_isBroken)
         {
-            _content.Load<Texture2D>("Statue");
+            _content.Load<Texture2D>("StatueBroken");
         }
-        else if (lifePoints >= 75 && lifePoints < 100)
+        else if (lifePoints == 100)
+        {
+            _content.Load<Texture2D>("StatueSolid");
+        }
+        else if (lifePoints >= 75)
         {
             _content.Load<Texture2D>("StatueCracked1");
         }
-        else if (lifePoints >= 50 && lifePoints < 75)
+        else if (lifePoints >= 50)
         {
             _content.Load<Texture2D>("StatueCracked2");
         }
-        else if (lifePoints < 50)
+        else
         {
             _content.Load<Texture2D>("StatueCracked3");
-        }
-        else if (_isBroken)
-        {
-            _content.Load<Texture2D>("StatueBroken");
         }
     }
 
@@ -99,19 +99,51 @@ public class Statue: Collidable
         
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
-        _position = locations[index];
+        position = locations[index] - _world.position;
         
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        currentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
+    }
+
+    public bool CheckRange()
+    {
+        var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
+        if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range)
+        {
+            return true;
+        } 
+        
+        return false;
+    }
+    public void AttackStatue()
+    {
+        if (lifePoints > 0)
+        {
+            var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
+            if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range && Globals.Player.attacking)
+            {
+                lifePoints = lifePoints - 10;
+                Console.WriteLine($"Statue attacked: life points {lifePoints}");
+            }
+        }
+
+        else if (lifePoints <= 0)
+        {
+            _isBroken = true;
+            // Console.WriteLine($"Statue broken");
+        }
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        LoadTexture();
-        spriteBatch.Draw(_texture, _position, Color.White);
+        spriteBatch.Draw(_texture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
 
     public void Update(GameTime gameTime)
     {
-        //..
+        if (CheckRange())
+        {
+            AttackStatue();            
+        }
+        LoadTexture();
     }
 }

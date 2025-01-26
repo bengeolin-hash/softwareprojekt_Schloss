@@ -26,6 +26,8 @@ namespace Schloss
 
             position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
+
+            healthBar = new StatusBar(100, 20);
         }
 
         public void PlayerInitialize()
@@ -42,8 +44,7 @@ namespace Schloss
             int column = currentFrame % columns;
             drawDebugBox();
             
-            healthBarPosition = new Vector2(30, 20);
-            DrawHealthBar();
+            healthBar.Draw(lifePoints, maxLifePoints, Color.LawnGreen, new (30, 20));
             
             // bereich f�r aktuellen Frame berechnen
             sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);

@@ -77,6 +77,26 @@ namespace Schloss
             // KEYBOARD
             Globals.Input.HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
             
+            if (Globals.Trude.CheckTrudeKO())
+            {
+                // Trude ist jetzt K.O, also sagt die Sprechblase: "Lauf zur Tür und drücke Leertaste"
+                if (!SpeechBubbles[3].AlreadyShown)
+                {
+                    CurrentSpeechBubble = SpeechBubbles[3];
+                    SpeechBubbles[2].AlreadyShown = true;
+                }
+            }
+
+            if (Globals.Inventory.countOfCurrentKeys > 0)
+            {
+                // Trude ist jetzt K.O, also sagt die Sprechblase: "Lauf zur Tür und drücke Leertaste"
+                if (!SpeechBubbles[3].AlreadyShown)
+                {
+                    CurrentSpeechBubble = SpeechBubbles[11];
+                    SpeechBubbles[3].AlreadyShown = true;
+                }
+            }
+            
             // BASE-FUNCTION
             base.Update();
 
@@ -139,7 +159,8 @@ namespace Schloss
             
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            if (Globals.Trude.CheckTrudeKO())
+            Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
+            if (Globals.Trude.CheckTrudeKO() || Globals.Trude.koNotNecessaryAnymore)
             {
                 if (Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
@@ -148,7 +169,7 @@ namespace Schloss
                 }
                 else
                 {
-                    Globals.Trude.GetTrudeInRoom();
+                    
                 }
                 
                 foreach (Door door in _doorList)
@@ -172,6 +193,13 @@ namespace Schloss
             else
             {
                 Globals.Trude.SetToAttackMode();
+                
+                // Trude ist nicht KO also sagt die Sprechblase, Trude bekämpfen
+                if (!SpeechBubbles[2].AlreadyShown)
+                {
+                    CurrentSpeechBubble = SpeechBubbles[2];
+                    SpeechBubbles[1].AlreadyShown = true;
+                }
             }
         }
 
@@ -186,7 +214,9 @@ namespace Schloss
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
+                // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;
+                
                 _enterLevel = 120;
                 CreateDoors();
                 
@@ -201,6 +231,7 @@ namespace Schloss
                 base.SecondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
                 
                 LevelFinished = true;
+                Globals.SavedInGameData.FirstPlaythrough = false;
                 Globals.SaveInGameData();
             }
             

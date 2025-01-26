@@ -45,8 +45,19 @@ public class Chest
         ChestOpened = true;
         
         // Schlüssel auswerfen, bzw. anrechnen
-        Globals.Inventory.countOfCurrentKeys += 1;
-        Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
+        List<int> killCount = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+        // Spielfigur hat mehr Schlüssel:
+        if (killCount[0] > killCount[1])
+        {
+            Globals.Inventory.countOfCurrentKeys += 1;
+            Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
+        }
+        else
+        {
+            Globals.Inventory.countOfTrudesKeys += 1;
+        }
+        // Reset Kill-Counter:
+        Globals.InGameScene.ResetKillCounterPlayerTrude();
             
         // Waffe
         Random random = new Random();
