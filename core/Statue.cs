@@ -36,7 +36,7 @@ public class Statue: Collidable
     public int lifePoints = 100;
     public bool _isBroken = false;
     private bool _isLoaded = false;     //Ob es einen Heiltrank enthält
-    private float _probability = 0.7f;
+    private float _probability = 0.4f;
     
     
     public Statue(ContentManager content, World world)
@@ -110,8 +110,8 @@ public class Statue: Collidable
         {
             new Vector2(250, 250),
             new Vector2(600, 500),
-            new Vector2(600, 150),
-            new Vector2(700, 400)
+            new Vector2(600, 150), //
+            new Vector2(500, 400)
         };
         
         // randomly choose a statue location from the list.
@@ -148,6 +148,15 @@ public class Statue: Collidable
         {
             _isBroken = true;
             LoadTexture();
+            Globals.TileManager.Unregister(this);
+
+            if (_isLoaded)
+            {
+                var positionToSystemNumerics = MathUtils.ToSystemNumerics(position);
+                var potion = new Potion(PotionType.Healing, positionToSystemNumerics, ItemType.Potion);
+                Globals.Inventory.PickUpItem(potion: potion);
+            }
+            
             // Console.WriteLine($"Statue broken");
         }
     }
