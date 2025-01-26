@@ -52,4 +52,17 @@ public class MathUtils
         texture.SetData(data);
         return texture;
     }
+    
+    // Convert from XNA Vector 2 to System-Numerics Vector2
+    public static System.Numerics.Vector2 ToSystemNumerics(Vector2 xnaVector)
+    {
+        return new System.Numerics.Vector2(xnaVector.X, xnaVector.Y);
+    }
+    
+    // Convert from System.Numerics Vector2 to XNA Vector2
+    public static Vector2 ToXna(System.Numerics.Vector2 numericsVector)
+    {
+        return new Vector2(numericsVector.X, numericsVector.Y);
+    }
+    
 }

@@ -53,10 +53,10 @@ public class Pillar: Collidable
         // list of possible pillar locations
         var locations = new List<Vector2>
         {
-            new Vector2(150, 150),
-            new Vector2(500, 400),
-            new Vector2(400, 150),
-            new Vector2(750, 400)
+            new Vector2(200, 150),
+            new Vector2(450, 400),
+            new Vector2(450, 150),
+            new Vector2(700, 400)
         };
 
         // randomly choose a pillar location from the list.

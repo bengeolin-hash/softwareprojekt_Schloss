@@ -187,6 +187,13 @@ namespace Schloss
             
             //Statue
             _statue.Update(Globals.GameTime);
+            if (_statue._isBroken)
+            {
+                Globals.TileManager.Unregister(_statue);
+                var positionToSystemNumerics = MathUtils.ToSystemNumerics(_statue.position);
+                var potion = new Potion(PotionType.Healing, positionToSystemNumerics, ItemType.Potion);
+                Globals.Inventory.PickUpItem(potion: potion);
+            }
             
             // BASE-FUNCTION
             base.Update();
