@@ -56,6 +56,8 @@ public class Chest
         {
             Globals.Inventory.countOfTrudesKeys += 1;
         }
+        // Reset Kill-Counter:
+        Globals.InGameScene.ResetKillCounterPlayerTrude();
             
         // Waffe
         Random random = new Random();

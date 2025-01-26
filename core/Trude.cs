@@ -239,6 +239,13 @@ public class Trude : CollidingObject
             if (lifePoints <= 0)
             {
                 _trudeState = TrudeState.KO;
+                
+                // Schlüssel, die Trude gerade besitzt auf Spielfigur übertragen:
+                if (Globals.Inventory.countOfTrudesKeys >= 0)
+                {
+                    Globals.Inventory.countOfCurrentKeys += Globals.Inventory.countOfTrudesKeys;
+                    Globals.Inventory.countOfTrudesKeys = 0;
+                }
             }
             else
             {
