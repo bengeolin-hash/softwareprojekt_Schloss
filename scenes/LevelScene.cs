@@ -53,6 +53,7 @@ namespace Schloss
             );
             
             CreateRoom();
+            CurrentSpeechBubble = SpeechBubbles[0];
         }
 
         public void CreateRoom()
@@ -159,7 +160,8 @@ namespace Schloss
             
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            if (Globals.Trude.CheckTrudeKO())
+            Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
+            if (Globals.Trude.CheckTrudeKO() || Globals.Trude.koNotNecessaryAnymore)
             {
                 if (Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
@@ -213,7 +215,9 @@ namespace Schloss
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
+                // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;
+                
                 _enterLevel = 120;
                 CreateDoors();
                 

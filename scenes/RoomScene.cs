@@ -76,6 +76,9 @@ namespace Schloss
                 
                 _pillars.Add(pillar);
             }
+
+            SpeechBubbles[4].AlreadyShown = true;
+            CurrentSpeechBubble = SpeechBubbles[5];
         }
 
         private void Initialize(Door door)
@@ -86,7 +89,7 @@ namespace Schloss
                 Globals.TileManager.Register(pillar);
             }
             
-            var _background =  Globals.Content.Load<Texture2D>("backgroundTile");
+            var background =  Globals.Content.Load<Texture2D>("backgroundTile");
 
             
             Globals.TileManager.Register(_statue);
@@ -107,8 +110,8 @@ namespace Schloss
             _allEnemyListsAreEnmty = false; // Die Liste der Enemies ist wieder gefüllt.
             {
                 int x, y = 0;
-                for (x = Left; x < Right; x += _background.Width * Scale) { }
-                for (y = Top; y < Bottom; y += _background.Height * Scale) { }
+                for (x = Left; x < Right; x += background.Width * Scale) { }
+                for (y = Top; y < Bottom; y += background.Height * Scale) { }
                 Bottom = y;
                 Right = x;
             }
@@ -121,12 +124,20 @@ namespace Schloss
             _wallManager.MakeWall(375, -19  * Scale - 1, _door.getBoundingBox().Width, 1);
             _wallManager.MakeWall(Left, Bottom    , Right - Left, 1);
             Globals.Player.moveIfPossible(0, 0, Globals.World, Globals.TileManager);
+            
+            
         }
         
         public override void Update()
         {
             var mouseState = Mouse.GetState();
             var keyboardState = Keyboard.GetState();
+
+            if (EnemiesAreAllDead && !SpeechBubbles[6].AlreadyShown)
+            {
+                SpeechBubbles[5].AlreadyShown = true;
+                CurrentSpeechBubble = SpeechBubbles[6];
+            }
             
             // Trigger puzzles if the timer in room scene ends.
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM && Globals.CountdownTime <= 0)
@@ -153,15 +164,20 @@ namespace Schloss
             {
                 enemy.Update(Globals.TileManager, roomArea);
             }
-            
-            // If all enemies are dead, open Chest (only do this until chest open - therefore first if tests):
-            if (EnemiesAreAllDead){
-                OpenChestAndSpillItems(); // Chest öffnen, weil alle enemy Listen leer sind.
-            }
 
             // KEYBOARD
             Globals.Input.HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
-            Globals.Input.HandleKeyInput(keyboardState, Keys.O, OpenChestAndSpillItems);
+
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle))
+            {
+                if (!SpeechBubbles[7].AlreadyShown)
+                {
+                    SpeechBubbles[6].AlreadyShown = true;
+                    CurrentSpeechBubble = SpeechBubbles[7];
+                }
+            }
+            
+            Globals.Input.HandleKeyInput(keyboardState, Keys.E, OpenChestAndSpillItems);
 
             
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
@@ -194,16 +210,32 @@ namespace Schloss
         
         public void OpenChestAndSpillItems()
         {
-            _chest.OpenChest();
-            AllItems.AddRange(_chest._itemsToDrop);
-            _chest._itemsToDrop.Clear();
+            if (EnemiesAreAllDead && IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle))
+            {
+                _chest.OpenChest();
+                AllItems.AddRange(_chest.ItemsToDrop);
+                _chest.ItemsToDrop.Clear();
+                
+                if (!SpeechBubbles[9].AlreadyShown)
+                {
+                    SpeechBubbles[7].AlreadyShown = true;
+                    CurrentSpeechBubble = SpeechBubbles[9];
+                }
+            }
         }
+        
         public void  PickUpItemsAroundChest()
         {
             foreach (var item in AllItems.ToList())
             {
                 if (IsEnemyInRange(MinimumDistanceToPickUpItem, item.ItemRectangle))
                 {
+                    if (!SpeechBubbles[10].AlreadyShown)
+                    {
+                        SpeechBubbles[9].AlreadyShown = true;
+                        CurrentSpeechBubble = SpeechBubbles[10];
+                    }
+                    
                     AllItems.Remove(item);
 
                     if (item is Weapon weapon)

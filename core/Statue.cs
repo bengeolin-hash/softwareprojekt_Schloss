@@ -129,7 +129,7 @@ public class Statue: Collidable
         else if (lifePoints <= 0)
         {
             _isBroken = true;
-            Console.WriteLine($"Statue broken");
+            // Console.WriteLine($"Statue broken");
         }
     }
     

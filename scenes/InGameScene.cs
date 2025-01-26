@@ -105,14 +105,19 @@ namespace Schloss
             BannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
             Font = Globals.Content.Load<SpriteFont>("Font");
 
-            
-            if (this is TechDemoScene)
+            if (this is TechDemoScene && Globals.Trude != null)
             {
-                Globals.Trude = null;
+                Globals.Trude.KickTrudeOutOfRoom();
+                
+                // Trude wird jetzt wieder in Game1 initialisiert.
+                // Hier kann man sie einfach ausschalten.
+                
+                // Globals.Trude = null;
             }
             else
             {
-                Globals.Trude = new Trude(4, 1);
+                // Hier machen wir nichts, da es sich nicht um die Techdemo handelt.
+                // Globals.Trude = new Trude(4, 1);
             }
 
             // Sound laden (used here: swordHit, gunShot, collision
@@ -150,9 +155,9 @@ namespace Schloss
 
                 new SpeechBubble("Mit der rechten Maustaste schlagen", speechBubblePosition.ToNumerics()), // 4
                 
-                new SpeechBubble("Alle Gegner Töten", speechBubblePosition.ToNumerics()), // 5
-                new SpeechBubble("Zur Kiste laufen", speechBubblePosition.ToNumerics()), // 6
-                new SpeechBubble("Kiste mit E öffnen", speechBubblePosition.ToNumerics()), // 7
+                new SpeechBubble("Erledige alle Gegner", speechBubblePosition.ToNumerics()), // 5
+                new SpeechBubble("Zur Truhe laufen", speechBubblePosition.ToNumerics()), // 6
+                new SpeechBubble("Truhe mit E öffnen", speechBubblePosition.ToNumerics()), // 7
                 new SpeechBubble("Schlüssel wurde zum Inventar hinzugefügt", speechBubblePosition.ToNumerics()), // 8
                 new SpeechBubble("Mit F restliche Items aufheben", speechBubblePosition.ToNumerics()), // 9
                 new SpeechBubble("Kehre in den Hauptraum zurück", speechBubblePosition.ToNumerics()), // 10
@@ -166,8 +171,6 @@ namespace Schloss
                 
                 new SpeechBubble("Zerstöre die Statue, vielleicht lässt sie was fallen", speechBubblePosition.ToNumerics()),
             ];
-            
-            CurrentSpeechBubble = SpeechBubbles[0];
         }
 
         public virtual void Update()
@@ -269,6 +272,13 @@ namespace Schloss
                     Globals.AchievementsScene.SetUnantastbarDidGetDamage();
                 }
             }
+            
+            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
+            bool allEmpty = Enemies.All(innerList => !innerList.Any());
+            if (allEmpty)
+            {
+                EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
+            }
  
             CalculateFPS();
         }
@@ -337,6 +347,16 @@ namespace Schloss
             KillCounterPlayerAndTrude[index] += count;
         }
         
+        /// <summary>
+        /// Zurücksetzen: Kill Counter für Spielfigur und Trude.
+        /// </summary>
+        /// <returns>Void.</returns>
+        public void ResetKillCounterPlayerTrude()
+        {
+            KillCounterPlayerAndTrude[0] = 0;
+            KillCounterPlayerAndTrude[1] = 0;
+        }
+        
         private void UpdateAllExplosions()
         {
             for (int i = ActiveExplosions.Count - 1; i >= 0; i--)
@@ -383,13 +403,6 @@ namespace Schloss
                         Globals.Trude.lifePoints = 0; // Trude auf K.O. setzen
                     }
                 }
-            }
-
-            // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-            bool allEmpty = Enemies.All(innerList => !innerList.Any());
-            if (allEmpty)
-            {
-                EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
             }
 
             foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
@@ -672,20 +685,31 @@ namespace Schloss
                 hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
-            
-            
-            // Keys (oben rechts)
+            // Anzahl der Schlüssel von Spielfigur oben rechts malen:
+            // Hintergrund:
             spriteBatch.Draw(_keysTexture,
                 new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
             Vector2 textSize = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
-  
-            // Anzahl der Schlüssel oben rechts hinmalen.
+            // Anzahl der Schlüssel oben rechts hinschreiben:
             spriteBatch.DrawString(Font, Globals.Inventory.countOfCurrentKeys.ToString(), new Vector2(
                     Globals.Graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
                     30 + textSize.Y // 10px margin from the bottom
                 )
                 , Color.Black);
+            
+            // Wenn Trude Schlüssel hat, malen wir die Anzahl direkt auf Trude:
+            if (Globals.Inventory.countOfTrudesKeys > 0)
+            {
+                spriteBatch.Draw(_keysTexture,
+                    Globals.Trude.GetPosition() - Globals.World.position, null, Color.White, 0f, Vector2.Zero,
+                    new Vector2(0.6f, 0.6f), SpriteEffects.None, 0f);
+                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
+                // Anzahl der Schlüssel hinschreiben:
+                spriteBatch.DrawString(Font, Globals.Inventory.countOfTrudesKeys.ToString(), new Vector2(
+                    (Globals.Trude.GetPositionX() - Globals.World.position.X - textSizeTrude.X + 30),
+                    (Globals.Trude.GetPositionY() - Globals.World.position.Y + 5 + textSizeTrude.Y)), Color.Black);
+            }
             
         }
         

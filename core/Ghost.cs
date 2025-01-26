@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
@@ -127,17 +128,12 @@ public class Ghost : Collidable
                     // Standing...
                     break;
                 case GhostState.STANDINGHIGHLIGHTED:
-                    // Ausgewählt...
-                    break;
                 case GhostState.WALKING:
                 case GhostState.WALKINGHIGHLIGHTED:
-                    _direction = new Vector2(_position.X - world.position.X, _position.Y - world.position.Y)
-                               - new Vector2(_walkingtowards.X - world.position.X, _walkingtowards.Y - world.position.Y);
-                    Vector2 _dir = _position - _walkingtowards;
-                    //System.Diagnostics.Debug.Assert(_dir.X == _direction.X && _dir.Y == _direction.Y);
+                    _direction = _walkingtowards - _position;
                     float distance = _direction.Length();
-                    if (distance > 0) _direction.Normalize();
-                    _goLeft = _direction.X > 0;
+                    if (distance > 1) _direction.Normalize();
+                    _goLeft = _direction.X < 0;
                     // Laufen oder angekommen sein und dann auf STANDING stellen und Highlight entdernen:
                     if (distance >= 5)
                     {
@@ -147,22 +143,26 @@ public class Ghost : Collidable
                         }
                         else
                         {
-                            if (_path.Count == 0)
+                            if (_path.Count == 0 && distance > 50)
                             {
+                                Stopwatch sw = new Stopwatch();
+                                sw.Start();
                                 _path = new AStar(roomSize, getWorldBBox(_position), Globals.TileManager, this, null)
                                 .MakePath(_walkingtowards, _position);
+                                sw.Stop();
+                                System.Diagnostics.Debug.WriteLine($"Astar braucht: {sw.ElapsedMilliseconds} path-Länage = {(_path == null ? -1 : _path.Count)}");
                             }
                             if (_path == null) return;
                             if (_path.Count == 0) return;
-                            //Vector2 toMove = _path[0] - position;
-                            //Vector2 step = Vector2.Normalize(toMove) * _speed;
-                            //if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
-                            //{
-                            //    step = toMove;
-                            //    _path.RemoveAt(0);
-                            //}
-                            //bool possible = moveIfPossible((int)step.X, (int)step.Y, Globals.World, tileManager);
-                            //if (!possible) _path = new List<Vector2>();
+                            Vector2 toMove = _path[0] - _position;
+                            Vector2 step = Vector2.Normalize(toMove) * _walkingSpeed;
+                            if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
+                            {
+                                step = toMove;
+                                _path.RemoveAt(0);
+                            }
+                            _direction = step;
+                            moveIfPossible();
                         }
                     }
                     else
@@ -177,17 +177,17 @@ public class Ghost : Collidable
     private bool moveIfPossible()
     {
         Rectangle r = getWorldBBox(_position);
-        Vector2 pNew = _position - _direction * _walkingSpeed;
+        Vector2 pNew = _position + _direction * _walkingSpeed;
         Rectangle rNew = getWorldBBox(pNew);
         if (Globals.TileManager.checkCollision(rNew, this)) return false;
         if (Globals.TileManager.NeedRegister(r, rNew))
         {
             Globals.TileManager.Unregister(this);
-            _position -= _direction * _walkingSpeed; // Gheist laufen lassen
+            _position += _direction * _walkingSpeed; // Gheist laufen lassen
             currentBbox = getWorldBBox(_position);
             Globals.TileManager.Register(this);
         }
-        else { _position -= _direction * _walkingSpeed; currentBbox = getWorldBBox(_position); }
+        else { _position += _direction * _walkingSpeed; currentBbox = getWorldBBox(_position); }
         System.Diagnostics.Debug.Assert(currentBbox == rNew);
         return true;
     }

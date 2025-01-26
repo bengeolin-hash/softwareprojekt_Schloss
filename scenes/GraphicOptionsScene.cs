@@ -41,6 +41,9 @@ public class GraphicOptionsScene
     private void ChangeFullscreenState()
     {  
         Globals.IsFullScreen = !Globals.IsFullScreen;
+        Globals.Graphics.IsFullScreen = Globals.IsFullScreen;
+        Globals.SaveOptionData();
+        Globals.Graphics.ApplyChanges();
     }
 
 }
