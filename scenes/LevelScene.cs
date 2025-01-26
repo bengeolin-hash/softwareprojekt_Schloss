@@ -213,7 +213,10 @@ namespace Schloss
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
+                // Anzahl Schlüssel zurücksetzen und auch Kill-Counter von Spielfigur und Trude:
                 Globals.Inventory.countOfCurrentKeys = 0;
+                Globals.InGameScene.ResetKillCounterPlayerTrude();
+                
                 _enterLevel = 120;
                 CreateDoors();
                 

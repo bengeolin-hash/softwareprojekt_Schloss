@@ -1005,6 +1005,16 @@ public class Trude : CollidingObject
         return _position;
     }
 
+    public float GetPositionX()
+    {
+        return _position.X;
+    }
+    
+    public float GetPositionY()
+    {
+        return _position.Y;
+    }
+    
     public void SetToAttackMode()
     {
         _attackingAndIgnoringDistance = true;
