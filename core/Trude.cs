@@ -90,7 +90,20 @@ public class Trude : CollidingObject
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
     private float _distanceToWalkingtarget;
-
+    
+    // Variablen für Trudes Nahkampfangriff 'WEAPONHIT':
+    private double _weaponRaiseTimeMax = 1.25;
+    private double _weaponRaiseTimeCurrent = 0;
+    private int _weaponRaiseDistanceMax = 50;
+    private int _weaponRaiseDistanceCurrent = 0;
+    private double _weaponRotationCurrent = 180f;
+    private double _weaponScaleMax = 3f;
+    private double _weaponScaleCurrent = 1f;
+    private int _weaponDamage = 70;
+    private int _weaponRange = 70;
+    private Texture2D _weaponTexture;
+    private bool _trudeIsNowHitting = false; // Führt Trude gerade einen Schlag aus?
+    
     // Variablen für Trudes SHOOTING (Trude schießt ein paar Projektile Richtung der Spielfigur):
     private int _maxProjectiles = 5;
     private List<Projectile> _projectilesList;
@@ -113,10 +126,11 @@ public class Trude : CollidingObject
     // Variablen für CHASINGENEMY:
     private bool _choosingNewWalkingTargetIsLocked = false;
     private bool _targetIsPlayer = true;
+    private Enemy _enemyAsTarget;
     
     // Trude K.O.
-    private float _trudeKOTime = 15f;
-    private float _trudeKOTimeCountingDown = 15f;
+    private float _trudeKOTime = 4f;
+    private float _trudeKOTimeCountingDown = 4f;
     
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
@@ -127,6 +141,7 @@ public class Trude : CollidingObject
         CHASINGENEMY,
         KO,
         ATTACKING,
+        WEAPONHIT,
         SHOOTINGFROMDISTANCE,
         HEALING,
         ISNOTWHEREPLAYERIS
@@ -160,6 +175,7 @@ public class Trude : CollidingObject
         _spriteSheetAttacking = Globals.Content.Load<Texture2D>("trudeSprites_attacking");
         _spriteSheetShooting = Globals.Content.Load<Texture2D>("trudeSprites_shooting");
         _spriteSheetShootingProjectile = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile");
+        _weaponTexture = Globals.Content.Load<Texture2D>("weaponAxe");
         _originChange = new Vector2(11, 11);
         
         // Attacking Bildmaterial:
@@ -226,7 +242,14 @@ public class Trude : CollidingObject
             }
             else
             {
-                _trudeState = TrudeState.CHASINGENEMY;
+                if (!_trudeIsNowHitting)
+                {
+                    _trudeState = TrudeState.CHASINGENEMY;
+                }
+                else
+                {
+                    _trudeState = TrudeState.WEAPONHIT;
+                }
                 /*
                 // Wenn Trude gerade im Modus ist, dass sie die Entfernung ignoriert und einfach angreift, dann geht sie nicht in WALKING über, sollte man sich enfernen:
                 if (_attackingAndIgnoringDistance)
@@ -354,15 +377,15 @@ public class Trude : CollidingObject
                     if (!_choosingNewWalkingTargetIsLocked) Console.WriteLine($"List Enemies: {listE.Count}");
                     _trudeWalkingSpeed = 2f;
                     _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-                    if (!_choosingNewWalkingTargetIsLocked)
+                    if (!_choosingNewWalkingTargetIsLocked || _choosingNewWalkingTargetIsLocked)
                     {
                         // Ziel korrigieren, wenn eine gewisse Zeit vergangen ist:
                         if (_runtimeAction >= 0.25)
                         {
                             if (listE.Count >= 1)
                             {
-                                Console.WriteLine($"Enemy Position: {listE[0].position.X}:{listE[0].position.Y}");
                                 _walkingtowards = new Vector2(listE[0].position.X, listE[0].position.Y);
+                                _enemyAsTarget = listE[0];
                                 _targetIsPlayer = false;
                                 _choosingNewWalkingTargetIsLocked = true;
                             }
@@ -389,6 +412,13 @@ public class Trude : CollidingObject
                     }
                     _distanceToWalkingtarget = _direction.Length();
                     if (_distanceToWalkingtarget > 0) _direction.Normalize();
+                    // Enemy ist nah genug angelaufen und jetzt erreichbar:
+                    if (_distanceToWalkingtarget < _weaponRange / 2f)
+                    {
+                        Console.WriteLine($"Enemy Reached! Distance: {_distanceToWalkingtarget}");
+                        _trudeState = TrudeState.WEAPONHIT;
+                        _trudeIsNowHitting = true;
+                    }
 
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
@@ -485,6 +515,95 @@ public class Trude : CollidingObject
                         _attackRadiusCurrent = 1;
                         _runtimeAction = 0.0;
                         _trudeState = TrudeState.STANDING;
+                    }
+                    // Zeit für das nächste Frame-Update berechnen:
+                    _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+                    if (_timeCounter > _frameRate)
+                    {
+                        _currentFrame++; // Nächster Frame.
+                        _timeCounter -= _frameRate;   // Zeit zurücksetzen
+
+                        // Zurück zum Anfang wenn Frames durch sind:
+                        if (_currentFrame >= _totalFrames)
+                        {
+                            _currentFrame = 0;
+                        }
+                    }
+                    break;
+                case TrudeState.WEAPONHIT:
+                    // Trude greift an:
+                    _weaponRaiseTimeCurrent += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                    if (_weaponRaiseTimeCurrent < _weaponRaiseTimeMax * 0.75)
+                    {
+                        // Schlag aufladen Phase 1 - Waffe heben:
+                        if (_weaponRaiseDistanceCurrent < _weaponRaiseDistanceMax) _weaponRaiseDistanceCurrent += 1;
+                        _weaponRotationCurrent -= 0.025f;
+                        if (_weaponScaleCurrent < _weaponScaleMax) _weaponScaleCurrent += 0.075f;
+                    } else if (_weaponRaiseTimeCurrent >= _weaponRaiseTimeMax * 0.75 && _weaponRaiseTimeCurrent < _weaponRaiseTimeMax * 0.90)
+                    {
+                        // Schlag aufladen Phase 2 - Waffe runter schlagen:
+                        if (_weaponRaiseDistanceCurrent > 0) _weaponRaiseDistanceCurrent -= 10;
+                        _weaponRotationCurrent += 0.20f;
+                    } else if (_weaponRaiseTimeCurrent >= _weaponRaiseTimeMax * 0.90 && _weaponRaiseTimeCurrent <= _weaponRaiseTimeMax)
+                    {
+                        // Schlag aufladen Phase 3 - Waffe kurz halten...
+                        _weaponRotationCurrent += 0.05f;
+                    }
+                    else
+                    {
+                        // Schlag ausführen/Schaden berechnen:
+                        Vector2 dire = new Vector2(_position.X - Globals.World.position.X, _position.Y - Globals.World.position.Y) - new Vector2(
+                            Globals.Player.position.X, Globals.Player.position.Y);
+                        _distanceToWalkingtarget = dire.Length();
+                        // Schaden an Player anrichten, wenn Player zu nah:
+                        if (_distanceToWalkingtarget < _weaponRange) Globals.Player.lifePoints -= _weaponDamage;
+                        
+                        // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
+                        Globals.AchievementsScene.SetUnantastbarDidGetDamage();
+                        // Statistics Schaden erlitten erhöhen:
+                        Globals.StatisticsScene.RaiseStatistic(_attackDamage, StatisticsScene.StatisticType.DmgTaken);
+                        
+                        // Enemies in Reichweite der Waffe abrufen:
+                        List<Enemy> listEnemiesInRange = Globals.RoomScene.GetEnemiesInRange(_position, _weaponRange);
+                        
+                        // Schlag ausführen/Schaden berechnen:
+                        foreach (var Enemy in listEnemiesInRange)
+                        {
+                            if (Enemy.lifePoints - _weaponDamage <= 0)
+                            {
+                                Enemy.lifePoints -= _weaponDamage;
+                                Enemy.IsDead = true;
+                                Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
+                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                            }
+                            else
+                            {
+                                Enemy.lifePoints -= _weaponDamage;
+                            }
+                        }
+                        // Auf jeden Fall Schaden am ursprünglichen Ziel:
+                        // (Dieser Schaden sollte eventuell weg.)
+                        if(_enemyAsTarget != null && _enemyAsTarget.lifePoints > 0)
+                        {
+                            _enemyAsTarget.lifePoints -= _weaponDamage;
+                            if (_enemyAsTarget.lifePoints <= 0)
+                            {
+                                Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
+                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                            }
+                        }
+                        
+                        // State einstellen:
+                        _trudeState = TrudeState.CHASINGENEMY;
+                        _targetIsPlayer = true;
+                        _trudeIsNowHitting = false;
+                            
+                        _weaponRaiseTimeCurrent = 0.0;
+                        _weaponRaiseDistanceCurrent = 0;
+                        _weaponRotationCurrent = 180f;
+                        _weaponScaleCurrent = 1f;
                     }
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
@@ -767,6 +886,29 @@ public class Trude : CollidingObject
                         0f);
                     // GRÜNE Linie zum aktullen Ziel malen, wenn WALKING:
                     DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X, _walkingtowards.Y - worldPosition.Y), Color.Green, 2);
+                    break;
+                case TrudeState.WEAPONHIT:
+                    spriteBatch.Draw(_spriteSheetStanding,
+                        _position - worldPosition,
+                        sourceRectangle,
+                        Color.White,
+                        0f,
+                        _originChange,
+                        _scaleTrude,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // Waffe Malen, wenn sie den Nahkampfschlag macht:
+                    spriteBatch.Draw(_weaponTexture,
+                        new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - _weaponRaiseDistanceCurrent),
+                        new Rectangle(0, 0, _weaponTexture.Width, _weaponTexture.Height),
+                        Color.White,
+                        (float)_weaponRotationCurrent,
+                        _originChange,
+                        (float)_weaponScaleCurrent,
+                        _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                        0f);
+                    // WEIßE Linie zur Spielfigur malen, wenn STANDING:
+                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.position.X, Globals.Player.position.Y), Color.White, 2);
                     break;
                 case TrudeState.CHASINGPLAYER:
                     spriteBatch.Draw(_spriteSheetWalking,
