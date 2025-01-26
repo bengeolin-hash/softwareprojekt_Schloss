@@ -155,9 +155,9 @@ namespace Schloss
 
                 new SpeechBubble("Mit der rechten Maustaste schlagen", speechBubblePosition.ToNumerics()), // 4
                 
-                new SpeechBubble("Alle Gegner Töten", speechBubblePosition.ToNumerics()), // 5
-                new SpeechBubble("Zur Kiste laufen", speechBubblePosition.ToNumerics()), // 6
-                new SpeechBubble("Kiste mit E öffnen", speechBubblePosition.ToNumerics()), // 7
+                new SpeechBubble("Erledige alle Gegner", speechBubblePosition.ToNumerics()), // 5
+                new SpeechBubble("Zur Truhe laufen", speechBubblePosition.ToNumerics()), // 6
+                new SpeechBubble("Truhe mit E öffnen", speechBubblePosition.ToNumerics()), // 7
                 new SpeechBubble("Schlüssel wurde zum Inventar hinzugefügt", speechBubblePosition.ToNumerics()), // 8
                 new SpeechBubble("Mit F restliche Items aufheben", speechBubblePosition.ToNumerics()), // 9
                 new SpeechBubble("Kehre in den Hauptraum zurück", speechBubblePosition.ToNumerics()), // 10
@@ -171,8 +171,6 @@ namespace Schloss
                 
                 new SpeechBubble("Zerstöre die Statue, vielleicht lässt sie was fallen", speechBubblePosition.ToNumerics()),
             ];
-            
-            CurrentSpeechBubble = SpeechBubbles[0];
         }
 
         public virtual void Update()

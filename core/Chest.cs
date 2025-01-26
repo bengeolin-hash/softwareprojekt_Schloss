@@ -12,25 +12,27 @@ namespace Schloss;
 
 public class Chest
 {
-    public Vector2 chestposition;
+    private Vector2 _chestposition;
     
-    public List<Item> _itemsToDrop; // Hier sammeln wir die Items, die aus der Truhe kommen
+    public List<Item> ItemsToDrop; // Hier sammeln wir die Items, die aus der Truhe kommen
     private Texture2D _chestTextureClosed;
     private Texture2D _chestTextureOpened;
     public bool ChestOpened;
+    public Rectangle ChestRectangle;
 
     private ContentManager _content;
 
     public Chest(ContentManager content, Vector2 chestposition, Vector4 items, Inventory inventory, StatisticsScene statisticsScene)
     {
         _content = content;
-        _itemsToDrop = new List<Item>(4);
-        this.chestposition = chestposition;
+        ItemsToDrop = new List<Item>(4);
+        this._chestposition = chestposition;
         
         _chestTextureClosed = content.Load<Texture2D>("chestClosed");
         _chestTextureOpened = content.Load<Texture2D>("chestOpened");
         
         ChestOpened = false; 
+        ChestRectangle = new Rectangle((int)this._chestposition.X, (int)this._chestposition.Y, _chestTextureClosed.Width, _chestTextureClosed.Height);
     }
 
     public void ResetChest()
@@ -81,7 +83,7 @@ public class Chest
                 break;
         }
         
-        _itemsToDrop.Add(new Weapon(weaponTypeToDrop, new System.Numerics.Vector2(chestposition.X + 64, chestposition.Y), ItemType.Weapon));
+        ItemsToDrop.Add(new Weapon(weaponTypeToDrop, new System.Numerics.Vector2(_chestposition.X + 64, _chestposition.Y), ItemType.Weapon));
 
         // Potion
         randomNumber = random.Next(1, 1);
@@ -95,8 +97,8 @@ public class Chest
                 break;
         }
         
-        _itemsToDrop.Add(new Potion(potionTypeToDrop,
-            new System.Numerics.Vector2(chestposition.X + 64, chestposition.Y + 64), ItemType.Potion));
+        ItemsToDrop.Add(new Potion(potionTypeToDrop,
+            new System.Numerics.Vector2(_chestposition.X + 64, _chestposition.Y + 64), ItemType.Potion));
         
         // Cast
         randomNumber = random.Next(0, 2);
@@ -116,19 +118,19 @@ public class Chest
                 break;
         }
         
-        _itemsToDrop.Add(new Cast(castTypeToDrop,
-            new System.Numerics.Vector2(chestposition.X, chestposition.Y + 64), ItemType.Cast));
+        ItemsToDrop.Add(new Cast(castTypeToDrop,
+            new System.Numerics.Vector2(_chestposition.X, _chestposition.Y + 64), ItemType.Cast));
     }
     
     public void Draw(SpriteBatch spriteBatch, Vector2 worldposition)
     {
         if (ChestOpened)
         {
-            spriteBatch.Draw(_chestTextureOpened, chestposition - worldposition, null, Color.White, 45f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(_chestTextureOpened, _chestposition - worldposition, null, Color.White, 45f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
         }
         else
         {
-            spriteBatch.Draw(_chestTextureClosed, chestposition - worldposition, null, Color.White, 0f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(_chestTextureClosed, _chestposition - worldposition, null, Color.White, 0f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
 
         }
     }

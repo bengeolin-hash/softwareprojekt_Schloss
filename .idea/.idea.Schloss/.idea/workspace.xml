@@ -7,13 +7,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Neue SpeechBubble.cs Klasse, welche eine Sprachblase über den Spieler platziert, und einen beliebigen Text anzeigt">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Entity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Entity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/savedData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data/savedData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Chest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Chest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/SpeechBubble.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/SpeechBubble.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -129,7 +128,8 @@
       <workItem from="1737555870666" duration="18531000" />
       <workItem from="1737621967984" duration="4563000" />
       <workItem from="1737755003360" duration="3397000" />
-      <workItem from="1737801351597" duration="12434000" />
+      <workItem from="1737801351597" duration="14829000" />
+      <workItem from="1737903655459" duration="2697000" />
     </task>
     <task id="LOCAL-00001" summary="ScreenManager überarbeitet &amp; Items und eine Waffenklasse hinzugefügt &#10;&#10;- InGameScene.cs &#10;-&gt; Eine neue Klasse die die LevelScene und RoomScene managed. Beide erben von InGameScene.cs&#10;-&gt; Man kann jetzt die Leertaste tippen, um zum Raum zu springen und Vice Versa&#10;&#10;- RoomScene.cs&#10;-&gt; Eine neue Klasse die die alte Klasse &quot;Room.cs&quot; ersetzt&#10;&#10;- Entity.cs&#10;-&gt; Eine neue Klasse von der jetzt die Player.cs und die Enemy.cs erben&#10;-&gt; Beinhaltet alle Member und Methoden die Player.cs und Enemy.cs brauchen&#10;&#10;- Weapon.cs&#10;-&gt; Eine neue Klasse die die Waffen updated und zeichnet&#10;-&gt; Die Tasten 0, 1, 2, 3, 4 entsprechen jetzt jeweils einem Inventar-Slot&#10;-&gt; 0 ist immer eine leere Hand&#10;-&gt; 1 ist am Anfang ein Schwert&#10;-&gt; Momentan kann man noch keine Waffen aufheben, aber mit F fügt man ein Schwert zum Waffen-Slot der gerade aktiv ist&#10;-&gt; Man kann jetzt unten Rechts im Inventar HUD erkennen welchen Slot man benutzt&#10;&#10;-&gt; Item.cs&#10;-&gt; Eine neue Klasse von der Weapon.cs erbt&#10;&#10;&#10;&#10;Allgemein etwas Code überarbeitet #98">
       <option name="closed" value="true" />
@@ -435,7 +435,15 @@
       <option name="project" value="LOCAL" />
       <updated>1737809443241</updated>
     </task>
-    <option name="localTasksCounter" value="39" />
+    <task id="LOCAL-00039" summary="Neue Sprachblasen wurden hinzugefügt, welche dem Spieler anzeigen, was er Schritte er machen muss.&#10;&#10;Ist man mit dem ersten Level fertig, dann wird einem keine Sprechblasen mehr angezeigt. &#10;&#10;Sprechblasen wurden bis jetzt nur zur LevelScene hinzugefügt. RoomScene coming soon #325">
+      <option name="closed" value="true" />
+      <created>1737820578539</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1737820578539</updated>
+    </task>
+    <option name="localTasksCounter" value="40" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -471,7 +479,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Das Escape drücken funktioniert jetzt richtig" />
     <MESSAGE value="Das Escape drücken funktioniert jetzt richtig&#10;&#10;#283" />
     <MESSAGE value="Die Gegner können jetzt dem Spieler schaden zufügen und etc. #284" />
     <MESSAGE value="Fix #283" />
@@ -496,6 +503,7 @@
     <MESSAGE value="Zauber haben jetzt einen Cooldown. Der Cooldown wird unten über den Zauberslot im Inventar angezeigt #324" />
     <MESSAGE value="#324" />
     <MESSAGE value="Neue SpeechBubble.cs Klasse, welche eine Sprachblase über den Spieler platziert, und einen beliebigen Text anzeigt" />
-    <option name="LAST_COMMIT_MESSAGE" value="Neue SpeechBubble.cs Klasse, welche eine Sprachblase über den Spieler platziert, und einen beliebigen Text anzeigt" />
+    <MESSAGE value="Neue Sprachblasen wurden hinzugefügt, welche dem Spieler anzeigen, was er Schritte er machen muss.&#10;&#10;Ist man mit dem ersten Level fertig, dann wird einem keine Sprechblasen mehr angezeigt. &#10;&#10;Sprechblasen wurden bis jetzt nur zur LevelScene hinzugefügt. RoomScene coming soon #325" />
+    <option name="LAST_COMMIT_MESSAGE" value="Neue Sprachblasen wurden hinzugefügt, welche dem Spieler anzeigen, was er Schritte er machen muss.&#10;&#10;Ist man mit dem ersten Level fertig, dann wird einem keine Sprechblasen mehr angezeigt. &#10;&#10;Sprechblasen wurden bis jetzt nur zur LevelScene hinzugefügt. RoomScene coming soon #325" />
   </component>
 </project>

@@ -53,6 +53,7 @@ namespace Schloss
             );
             
             CreateRoom();
+            CurrentSpeechBubble = SpeechBubbles[0];
         }
 
         public void CreateRoom()
