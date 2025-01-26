@@ -146,9 +146,9 @@ public class AchievementsScene
         _achievementsData = AchievementsToJsonLoad();
         
         // Achievement-Banner anlegen:
-        _achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-        _achievementBannerPosition = new Vector2(50, 50);
-        _achievementsToShowBannerList = new List<string>();
+        //_achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+       // _achievementBannerPosition = new Vector2(50, 50);
+        //_achievementsToShowBannerList = new List<string>();
         
         // Reset Button :
         _resetButtonTexture = Globals.Content.Load<Texture2D>("ResetAchievements");
@@ -161,21 +161,18 @@ public class AchievementsScene
 
     public void UpdateButtons()
     {
-        Vector2 lowerRightCorner = new Vector2(ScreenManager.currentScreen.X+ ScreenManager.currentScreen.Width, ScreenManager.currentScreen.Y + ScreenManager.currentScreen.Height);
-
-        float scale = ScreenManager.scaleFactor;
-        
-        
-        
+      
         // Buttons
-        _resetButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - 3*ScreenManager.buttonSize.Y );
+        //_resetButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - 3*ScreenManager.buttonSize.Y );
+        _resetButtonPosition = ScreenManager.Pos8;
         _resetButton = new Button("Reset Achievements", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
                 ResetAllAchievements(); // Reset json-Data.
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
-        _mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
+        //_mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
+        _mainMenuButtonPosition = ScreenManager.Pos9;
         _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
             {
@@ -386,7 +383,7 @@ public class AchievementsScene
     {
         Globals.Graphics.GraphicsDevice.Clear(Color.Black);
 
-        if (_achievementBannerRunTime <= _achievementBannerDuration)
+        /*if (_achievementBannerRunTime <= _achievementBannerDuration)
         {
             // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
             spriteBatch.Draw(_achievementBannerTexture, _achievementBannerPosition, null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
@@ -397,6 +394,7 @@ public class AchievementsScene
         {
             _achievementBannerRunTime = 0.0f;
         }
+        */
         
         
         // Hintergrundbild malen:
@@ -408,8 +406,8 @@ public class AchievementsScene
         //spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         // Hintergrund hinter dem Text malen:
-        Rectangle textBackground = new Rectangle((int)(_positionOfAchievementsDrawBox.X*ScreenManager.scaleFactor), (int)(_positionOfAchievementsDrawBox.Y*ScreenManager.scaleFactor), ScreenManager.currentScreen.Width / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
-        spriteBatch.Draw(_whitePixel, textBackground, Color.White);
+        //Rectangle textBackground = new Rectangle((int)(_positionOfAchievementsDrawBox.X*ScreenManager.scaleFactor), (int)(_positionOfAchievementsDrawBox.Y*ScreenManager.scaleFactor), ScreenManager.currentScreen.Width / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
+        //spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
         // Werte aus der Achievement-Liste alle malen:
         string textToWrite = "";
@@ -433,9 +431,9 @@ public class AchievementsScene
                     FontHeight, FontHeight);
                 spriteBatch.Draw(_whitePixel, Checkbox, Color.Green);
             }
-            else // Sonst schwarzer Text.
+            else // Sonst weißer Text.
             {
-                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Black);
+                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.White);
             }
             index += 1;
             linesPrintedCounter += 1;

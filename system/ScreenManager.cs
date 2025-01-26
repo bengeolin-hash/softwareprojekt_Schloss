@@ -18,8 +18,25 @@ public class ScreenManager
     public static float scaleFactor = 1f; // Skalierungsfaktor
     public static Vector2 buttonSizeBase = new Vector2(150, 50);
     public static Vector2 buttonSize = new Vector2(150, 50);
-    public static int gapBetweenButtons = 8;
+    public static int gapBetweenButtons = 10;
     public static Vector2 menuHeadingPosition = new Vector2(395, 10);
+    // Button Positions (can be used in the scenes
+    /*
+     * 1 2 3
+     *     4
+     *     ...
+     *     9
+     */
+    public static Vector2 Pos1 = new Vector2(50, 20);
+    public static Vector2 Pos2 = new Vector2(225, 20);
+    public static Vector2 Pos3 = new Vector2(600, 20);
+    public static Vector2 Pos4 = new Vector2(600, 80);
+    public static Vector2 Pos5 = new Vector2(600, 140);
+    public static Vector2 Pos6 = new Vector2(600, 200);
+    public static Vector2 Pos7 = new Vector2(600, 260);
+    public static Vector2 Pos8 = new Vector2(600, 320);
+    public static Vector2 Pos9 = new Vector2(600, 380);
+    
     
 
     public static void  Update(int screenWidth, int screenHeight)
@@ -50,6 +67,15 @@ public class ScreenManager
 
         // WORLD
         // BUTTONS
+         Pos1 = new Vector2((int)(buttonSize.X*0.25), gapBetweenButtons*2);
+         Pos2 = new Vector2(currentCenter.X-buttonSize.X / 2, Pos1.Y);
+        Pos3 = new Vector2(currentScreen.X + currentScreen.Width-(int)(buttonSize.X*1.5), Pos1.Y);
+         Pos4 = new Vector2(Pos3.X, Pos3.Y+buttonSize.Y+ gapBetweenButtons);
+         Pos5 = new Vector2(Pos3.X, Pos4.Y+buttonSize.Y+gapBetweenButtons);
+         Pos6 = new Vector2(Pos3.X, Pos5.Y+buttonSize.Y+gapBetweenButtons);
+        Pos7 = new Vector2(Pos3.X, Pos6.Y+buttonSize.Y+gapBetweenButtons);
+        Pos8 = new Vector2(Pos3.X, Pos7.Y+buttonSize.Y+gapBetweenButtons);
+        Pos9 = new Vector2(Pos3.X, Pos8.Y+buttonSize.Y+gapBetweenButtons);
         // size
         
         // menu heading

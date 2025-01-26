@@ -24,7 +24,7 @@ public class OptionsScene
 
     private MouseState _prevMouseState;
     private readonly Texture2D _buttonTexture;
-    private readonly SpriteFont _font;
+    private SpriteFont _font;
     
     private OptionsSceneTypes _currentView; 
     private GraphicOptionsScene _graphicOptionsScene;
@@ -34,15 +34,15 @@ public class OptionsScene
     public bool IsMusicMuted { get; set; }
     
         
-    private readonly Button _resetOptionsButton;
-    private readonly Vector2 _resetOptionsButtonPosition;
+    private Button _resetOptionsButton;
+    private Vector2 _resetOptionsButtonPosition;
     private SavedOptionsData _optionsData;
     private const string Path = "savedOptionsData.json";
 
     private Button graphicsTabButton;
     private Button audioTabButton;
-    private readonly Vector2 audioTabButtonPosition;
-    private readonly Vector2 graphicsTabButtonPosition;
+    private Vector2 audioTabButtonPosition;
+    private Vector2 graphicsTabButtonPosition;
     private Vector2 fontPositionGraphics;
     private Vector2 fontPositionAudio;
     private Vector2 fontPositionOptionsreseten;
@@ -55,54 +55,57 @@ public class OptionsScene
         _graphicOptionsScene = new GraphicOptionsScene();
         
         _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
-        _font = Globals.Content.Load<SpriteFont>("font");
 
 
         // Hintergrundbild über gesamtes Fenster strecken
         optionsBackground = Globals.Content.Load<Texture2D>("optionsBackground");
-        if (optionsBackground.Width > Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)optionsBackground.Width / Globals.Graphics.PreferredBackBufferWidth;
-        } else if (optionsBackground.Width < Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)optionsBackground.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
+
 
         
+        UpdateButtons();
+        _prevMouseState = Mouse.GetState();
         
+    }
+    public void UpdateButtons()
+    {
         // Optionen Zurücksetzen
-        graphicsTabButtonPosition = new Vector2(25, 20);
+        graphicsTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos4.Y);
         
         graphicsTabButton = new Button("Grafik Tab", _buttonTexture,graphicsTabButtonPosition,
             new Vector2(_buttonTexture.Width + 20, _buttonTexture.Height) * 0.8f, () =>
             {
-                _currentView = OptionsSceneTypes.Graphics;
+                _curre        _font = Globals.Content.Load<SpriteFont>("font");
+ntView = OptionsSceneTypes.Graphics;
             });
         
-        audioTabButtonPosition = new Vector2(300, 20);
+        audioTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos5.Y);;
 
         audioTabButton = new Button("Audio Tab", _buttonTexture,audioTabButtonPosition,
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 _currentView = OptionsSceneTypes.Audio;
             });
-        
-        _resetOptionsButtonPosition = new Vector2(590, 20);
+
+        _resetOptionsButtonPosition = ScreenManager.Pos8;
 
         _resetOptionsButton = new Button("Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 Globals.ResetOptionsData();
             });
-
-        _prevMouseState = Mouse.GetState();
+        /*VOLLBILSCHIRM AUCH ALS BUTTON
         
-    }
+        _fullScreenButton = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos6.Y);;
+        _fullScreenButton = new Button("Vollbildschirm", _buttonTexture,_resetOptionsButtonPosition,
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
+            {
+                Globals.ResetOptionsData();
+            });
+            */
+        ScreenManager.ScreenWasAdjusted();
+        
 
+    }
     public void Update()
     {
         var mouseState = Mouse.GetState();
@@ -128,6 +131,10 @@ public class OptionsScene
         {
             _prevMouseState = mouseState;
         }
+        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        {
+            UpdateButtons();
+        }
     }
     
     public void Draw(SpriteBatch spriteBatch)
@@ -145,6 +152,7 @@ public class OptionsScene
         
         graphicsTabButton.Draw(spriteBatch);
         audioTabButton.Draw(spriteBatch);
+        
         
         switch (_currentView)
         {

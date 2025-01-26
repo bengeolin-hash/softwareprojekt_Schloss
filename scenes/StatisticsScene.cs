@@ -75,6 +75,9 @@ public class StatisticsScene
     private Button _resetButton;
     private Vector2 _resetButtonPosition;
     private Texture2D _resetButtonTexture;
+    private Button _mainMenuButton;
+    private Vector2 _mainMenuButtonPosition;
+    private Texture2D _mainMenuButtonTexture;
     private MouseState _prevMouseState;
     
     // Statistike-Variablen (float und int getrennt in Listen):
@@ -155,29 +158,54 @@ public class StatisticsScene
         // Daten aus der Json-Datei laden, die die Statistiken gespeichert hat:
         _statisticsData = StatisticsToJsonLoad();
         
-        // Reset Button anlegen:
+        // Button Textures sind fest:
         _resetButtonTexture = content.Load<Texture2D>("ResetStatistics");
-        _resetButtonPosition = new Vector2(Globals.Graphics.PreferredBackBufferWidth - _resetButtonTexture.Width - 5, Globals.Graphics.PreferredBackBufferHeight - _resetButtonTexture.Height - 5);
+        _mainMenuButtonTexture = content.Load<Texture2D>("ResetStatistics");
+
+        // alle anderen Button-Eigenschaften sind variabel:
+        UpdateButtons();
+        _prevMouseState = Mouse.GetState();
+    }
+    public void UpdateButtons()
+    {
+        // update reset Button 
+        _resetButtonPosition = ScreenManager.Pos8;
         _resetButton = new Button("Reset Statistics", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
             {
                 ResetAllStatistics();
                 Console.WriteLine("Statistics Reset Button pressed!");
             });
-        _prevMouseState = Mouse.GetState();
+        //_mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
+        _mainMenuButtonPosition = ScreenManager.Pos9;
+        _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
+            new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
+            {
+                // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
+                Console.WriteLine("Back to Home Button pressed!");
+                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
+                
+            });
+        ScreenManager.ScreenWasAdjusted();
+
     }
     public void Update()
     {
         // Abfragen, ob der Reset-Button gedrückt wurde:
         var mouseState = Mouse.GetState();
         _resetButton.Update(mouseState, _prevMouseState);
+        _mainMenuButton.Update(mouseState, _prevMouseState);
         
         // Nur aktualisieren, wenn sich der Zustand verändert hat
         if (mouseState != _prevMouseState)
         {
             _prevMouseState = mouseState;
         }
-
+        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        {
+            UpdateButtons();
+        }
     }
     
     public void RaiseStatistic(float value, StatisticType statisticType)
@@ -331,5 +359,6 @@ public class StatisticsScene
         
         // Draw Reset Button:
         _resetButton.Draw(spriteBatch);
+        _mainMenuButton.Draw(spriteBatch);
     }
 }
