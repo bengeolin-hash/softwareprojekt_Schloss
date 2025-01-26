@@ -148,8 +148,6 @@ public class Statue: Collidable
         {
             _isBroken = true;
             LoadTexture();
-            var positionToSystemNumerics = MathUtils.ToSystemNumerics(position);
-            new Potion(PotionType.Healing, positionToSystemNumerics, ItemType.Potion);
             // Console.WriteLine($"Statue broken");
         }
     }
