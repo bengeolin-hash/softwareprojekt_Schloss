@@ -111,11 +111,12 @@ public class Trude : CollidingObject
     private int _projectileDamage = 20;
     private bool _shootingInProgress = false;
     private bool _shootingJustDone = false;
-    private double _timeBetweenShooting = 15.0;
+    private double _timeBetweenShooting = 20.0;
     private double _shootingCooldown = 0.0;
     private int _lastCorner = 1;
     private int _howOftenToShootMax = 4;
     private int _howOftenToShootCurrent = 1;
+    private bool _shootingMode = false;
     
     // Variablen für Trudes HEALING:
     private int _healingAmount = 300;
@@ -157,6 +158,11 @@ public class Trude : CollidingObject
     private Vector2 _direction; // In diese Richtung ist Trude aktuell unterwegs.
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+    private int _randomAction = 50;
+    private bool _randomActionJustSet = false;
+    private double _randomActionCooldown = 4.0f;
+    private double _randomActionCurrent = 0.0f;
+
     
     protected const int RectangleSize = 50;
     
@@ -246,6 +252,14 @@ public class Trude : CollidingObject
         // Maximales Leben an Spiel-Level anpassen.
         CalculateMaxLifePointsTrude();
         
+        // Random Number, die beim Starten der folgenden Aktionen teilweise angefragt wird:
+        if(!_randomActionJustSet)
+        {
+            _randomAction = _random.Next(1, 101);
+            Console.WriteLine($"_randomAction = {_randomAction}");
+            _randomActionJustSet = true;
+        }
+        
         if (_isWherePlayerIs)
         {
             // Wenn Leben aufgebraucht, dann in den K.O Stand setzen:
@@ -261,9 +275,26 @@ public class Trude : CollidingObject
                     Globals.Inventory.countOfTrudesKeys = 0;
                 }
             }
+            else if (_shootingMode)
+            {
+                _trudeState = TrudeState.SHOOTINGFROMDISTANCE;
+                
+                // Prüfen, aus wie vielen Ecken/wie oft geschossen wurde und dann State beenden:
+                if (_howOftenToShootCurrent >= _howOftenToShootMax)
+                {
+                    _howOftenToShootCurrent = 0;
+                    _trudeIsAllowedToSwitchStates = true;
+                    _shootingMode = false;
+                }
+            }
             else if (lifePoints <= maxLifePoints * 0.4f && !_healingJustUsed)
             {
-                _trudeState = TrudeState.HEALING;
+                // Eine Chance hier in den ShootingMode zu wechseln:
+                if (!_shootingJustDone)
+                {
+                    _shootingMode = true;
+                }
+                if (_randomAction > 30) _trudeState = TrudeState.HEALING;
                 // Reset Values:
                 ResetValuesAttacking();
             }
@@ -279,6 +310,18 @@ public class Trude : CollidingObject
                 }
                 
             }
+
+            // Timer zwischen der Neusetzung von '_randomAction':
+            if (_randomActionJustSet)
+            {
+                _randomActionCurrent += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+                if (_randomActionCurrent >= _randomActionCooldown)
+                {
+                    _randomActionJustSet = false;
+                    _randomActionCurrent = 0.0;
+                    // Console.WriteLine($"RANDOM RESET! {DateTime.Now}");
+                }
+            }
             
             // Wenn Trude eben schon geheilt hat, hat sie einen Cooldown auf die Fähigkeit:
             // Der Cooldown wird hier abgewartet.
@@ -289,7 +332,7 @@ public class Trude : CollidingObject
                 {
                     _healingJustUsed = false;
                     _healingCooldown = 0.0;
-                    Console.WriteLine($"HEALING RESET! {DateTime.Now}");
+                    // Console.WriteLine($"HEALING RESET! {DateTime.Now}");
                 }
             }
             
@@ -302,7 +345,7 @@ public class Trude : CollidingObject
                 {
                     _shootingJustDone = false;
                     _shootingCooldown = 0.0;
-                    Console.WriteLine($"SHOOTING RESET! {DateTime.Now}");
+                    // Console.WriteLine($"SHOOTING RESET! {DateTime.Now}");
                 }
             }
             
@@ -396,7 +439,7 @@ public class Trude : CollidingObject
                     // Enemy ist nah genug angelaufen und jetzt erreichbar:
                     if (_distanceToWalkingtarget < _weaponRange / 2f)
                     {
-                        Console.WriteLine($"Enemy Reached! Distance: {_distanceToWalkingtarget}");
+                        // Console.WriteLine($"Enemy Reached! Distance: {_distanceToWalkingtarget}");
                         _trudeState = TrudeState.WEAPONHIT;
                         _trudeIsNowHitting = true;
                     }
@@ -604,6 +647,9 @@ public class Trude : CollidingObject
                     }
                     break;
                 case TrudeState.SHOOTINGFROMDISTANCE:
+                    // Trude bleibt erstmal in diesem State, bis es intern hier wieder freigegeben wird:
+                    _trudeIsAllowedToSwitchStates = false;
+                    
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
                     if (_timeCounter > _frameRate)
@@ -618,12 +664,11 @@ public class Trude : CollidingObject
                         }
                     }
                     
-                    
                     if (!_shootingInProgress)
                     {
                         // Trude läuft (zufällig) in eine der 4 Ecken, von der aus sie dann schießt:
                         Vector2 roomSize = Globals.RoomScene.GetRoomSize();
-                        int cornerToHealIn = _random.Next(1, 4);
+                        int cornerToHealIn = _random.Next(1, 5);
                         if (cornerToHealIn == _lastCorner)
                         {
                             if (cornerToHealIn + 1 > 4)
@@ -636,6 +681,7 @@ public class Trude : CollidingObject
                             }
                         }
                         _lastCorner = cornerToHealIn; // Letzte Ecke sichern:
+                        
                         if(cornerToHealIn == 1)
                         {
                             _walkingtowards = new Vector2(0, 0);
@@ -679,17 +725,10 @@ public class Trude : CollidingObject
                                 if (lifePoints + _projectileDamage <= maxLifePoints) lifePoints += _projectileDamage; // Trude heilt sich auch um eine gewisse Menge.
                             }
                             
+                            _howOftenToShootCurrent += 1;
                             _shootingInProgress = false;
                             _shootingJustDone = true;
                             _runtimeAction = 0.0;
-
-                            // Prüfen, aus wie vielen Ecken/wie oft geschossen wurde und dann State beenden:
-                            _howOftenToShootCurrent += 1;
-                            if (_howOftenToShootCurrent >= _howOftenToShootMax)
-                            {
-                                _howOftenToShootCurrent = 0;
-                                _trudeIsAllowedToSwitchStates = true;
-                            }
                         }
                     }
                     break;
@@ -711,7 +750,7 @@ public class Trude : CollidingObject
                     if (!_healingInProgress)
                     {
                         // Trude läuft (zufällig) in eine der 4 Ecken, in der sie sich dann heilen wird:
-                        // int cornerToHealIn = _random.Next(1, 4);
+                        // int cornerToHealIn = _random.Next(1, 5);
                         int cornerToHealIn = 1;
                         if(cornerToHealIn == 1)
                         {
