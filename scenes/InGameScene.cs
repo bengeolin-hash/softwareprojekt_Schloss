@@ -159,8 +159,8 @@ namespace Schloss
                 new SpeechBubble("Zur Truhe laufen", speechBubblePosition.ToNumerics()), // 6
                 new SpeechBubble("Truhe mit E öffnen", speechBubblePosition.ToNumerics()), // 7
                 new SpeechBubble("Schlüssel wurde zum Inventar hinzugefügt", speechBubblePosition.ToNumerics()), // 8
-                new SpeechBubble("Mit F restliche Items aufheben", speechBubblePosition.ToNumerics()), // 9
-                new SpeechBubble("Kehre in den Hauptraum zurück", speechBubblePosition.ToNumerics()), // 10
+                new SpeechBubble("Mit F\nrestliche Items\naufheben", speechBubblePosition.ToNumerics()), // 9
+                new SpeechBubble("Kehre in\nden Hauptraum\nzurück", speechBubblePosition.ToNumerics()), // 10
                 
                 new SpeechBubble("Lauf zur\nGrößen Tür\nund\ndrücke E", speechBubblePosition.ToNumerics()), // 11
                 new SpeechBubble("F drücken, um eine Eben höher zu laufen", speechBubblePosition.ToNumerics()), // 12

@@ -168,7 +168,8 @@ namespace Schloss
             // KEYBOARD
             Globals.Input.HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
 
-            if (IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle))
+            
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle) && EnemiesAreAllDead)
             {
                 if (!SpeechBubbles[7].AlreadyShown)
                 {

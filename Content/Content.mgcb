@@ -835,7 +835,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:speechBubble.png
+/build:PixelSpeechBubble.png
 
 #begin Start_Button_Placeholder.jpg
 /importer:TextureImporter
