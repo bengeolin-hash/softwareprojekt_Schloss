@@ -218,6 +218,10 @@ namespace Schloss
                 // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;
                 
+                // Ein paar von Trudes Zählern zurücksetzen:
+                // (Damit z.B. der Schlag wieder von vorne beginnt, nach dem Wechsel ins neue Level.)
+                Globals.Trude.ResetValuesAndCounters();
+                
                 _enterLevel = 120;
                 CreateDoors();
                 
