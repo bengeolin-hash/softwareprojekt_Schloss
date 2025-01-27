@@ -39,7 +39,9 @@ public class InputHandler
         { "Zauber", Keys.C },
         { "Truhe öffnen", Keys.E },
         { "Item aufheben", Keys.F },
-        { "Zum nächsten Level", Keys.E},
+        { "Zum nächsten Level", Keys.E },
+        { "Dash", Keys.LeftControl },
+        { "Raum wechseln", Keys.Space},
     };
 
 

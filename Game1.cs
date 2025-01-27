@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
@@ -23,6 +24,7 @@ namespace Schloss
         public static Player Player;
         
         public static InputHandler Input;
+        public static Dictionary<string, Keys> KeyBindings;
         public static GraphicsDeviceManager Graphics;
 
         public static TileManager TileManager;
@@ -124,6 +126,9 @@ namespace Schloss
             SavedOptionsData.FullScreen = IsFullScreen;
             SavedOptionsData.ScreenBrightness = ScreenBrightness;
             
+            // Controlls
+            SavedOptionsData.KeyBindings = InputHandler.KeyBindings;
+            
             var serializedData = JsonSerializer.Serialize(SavedOptionsData);
             File.WriteAllText("savedOptionsData.json", serializedData);
         }
@@ -139,6 +144,7 @@ namespace Schloss
                 MusicVolume = SavedOptionsData.MusicVolume;
                 IsFullScreen = SavedOptionsData.FullScreen;
                 ScreenBrightness = SavedOptionsData.ScreenBrightness;
+                InputHandler.KeyBindings = SavedOptionsData.KeyBindings;
             }
             else
             {

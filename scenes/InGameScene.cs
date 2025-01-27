@@ -231,8 +231,8 @@ namespace Schloss
 
             Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.lifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
             // Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
-            Globals.Input.HandleKeyInput(keyboardState, Keys.Space, ChangeScene);            // zwischen Level und Room wechseln
-            Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, StartDashing);
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Heiltrank"], HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zauber"], HandleCasts);

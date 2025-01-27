@@ -7,11 +7,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/SavedOptionsData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data/SavedOptionsData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/ChangeControlsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/ChangeControlsScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/InputHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/InputHandler.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -511,7 +513,15 @@
       <option name="project" value="LOCAL" />
       <updated>1737994554080</updated>
     </task>
-    <option name="localTasksCounter" value="47" />
+    <task id="LOCAL-00047" summary="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317">
+      <option name="closed" value="true" />
+      <created>1737995102923</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1737995102923</updated>
+    </task>
+    <option name="localTasksCounter" value="48" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -547,7 +557,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Waffen aus Truhen werden jetzt auch mit der Textur aus dem Spritesheet gezeichnet #292" />
     <MESSAGE value="Viele Sachen die Global benutzt werden wurden in die Globals Klasse übertragen #307&#10;&#10;unter anderem:&#10;- level &#10;- GameTime&#10;- Alle gepeicherten Sachen&#10;- Inventar&#10;- Spieler&#10;- Trude&#10;- Input &#10;- Graphics&#10;- Content&#10;- MainmenuScene&#10;- AchievementsScene&#10;- StatisticsScene&#10;etc.&#10;&#10;Damit wurde auch das &quot;Neue Spiel&quot; erstellen gefixt #305" />
     <MESSAGE value="Weitere Globals angepasst und hinzugefügt #307&#10;&#10;Die Audiobuttons wurden entfernt #308" />
     <MESSAGE value="Das Pause Menu mit Escape öffnen und schließen können und auf Spiel fortsetzen klicken können&#10;#309" />
@@ -572,6 +581,7 @@
     <MESSAGE value="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326" />
     <MESSAGE value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
     <MESSAGE value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
-    <option name="LAST_COMMIT_MESSAGE" value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
+    <MESSAGE value="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317" />
+    <option name="LAST_COMMIT_MESSAGE" value="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317" />
   </component>
 </project>
