@@ -12,7 +12,7 @@ public class Button
     public Texture2D Texture { get; }
     public Rectangle Hitbox { get; set; }
     public Action OnClick { get; }
-    
+
     public SpriteFont Font { get; }
 
     public float scale { get; set; }
@@ -106,20 +106,22 @@ public class Button
 
         spriteBatch.Draw(
             Texture,
-            scaledHitbox,  // Use the scaled destination rectangle
-            null,          // No source rectangle, draw the entire texture
-            _currentColor,  // Tint color
-            0f,             // No rotation
-            Vector2.Zero,   // Origin at the top-left corner
+            scaledHitbox, // Use the scaled destination rectangle
+            null, // No source rectangle, draw the entire texture
+            _currentColor, // Tint color
+            0f, // No rotation
+            Vector2.Zero, // Origin at the top-left corner
             SpriteEffects.None, // No sprite effects
-            0f              // Layer depth
+            0f // Layer depth
         );
-        
+
 
         Vector2 textSize = Font.MeasureString(Label);
         Vector2 textPosition = new Vector2(
             scaledHitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
             scaledHitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
         );
-        spriteBatch.DrawString(Font, Label, textPosition, _fontColor);    }
+        spriteBatch.DrawString(Font, Label, textPosition, _fontColor, 0f, Vector2.Zero,
+            1.2f * ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+    }
 }
