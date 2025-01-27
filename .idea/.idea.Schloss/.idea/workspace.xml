@@ -7,11 +7,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/SavedOptionsData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data/SavedOptionsData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enums/OptionsSceneTypes.cs" beforeDir="false" afterPath="$PROJECT_DIR$/enums/OptionsSceneTypes.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/AudioOptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/AudioOptionsScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/GraphicOptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/GraphicOptionsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/InputHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/InputHandler.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,6 +41,7 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
@@ -493,7 +497,15 @@
       <option name="project" value="LOCAL" />
       <updated>1737989184191</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316">
+      <option name="closed" value="true" />
+      <created>1737992490367</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1737992490367</updated>
+    </task>
+    <option name="localTasksCounter" value="46" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -529,7 +541,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Waffentexturen der aktuellen Waffe, so wie der Waffentextur im HUD sind jetzt aktualisiert #292" />
     <MESSAGE value="kleiner fix, da zwei waffen übereinander gezeichnet wurden, einmal mit der alten und einaml mit der neuen Textur #292" />
     <MESSAGE value="Waffen aus Truhen werden jetzt auch mit der Textur aus dem Spritesheet gezeichnet #292" />
     <MESSAGE value="Viele Sachen die Global benutzt werden wurden in die Globals Klasse übertragen #307&#10;&#10;unter anderem:&#10;- level &#10;- GameTime&#10;- Alle gepeicherten Sachen&#10;- Inventar&#10;- Spieler&#10;- Trude&#10;- Input &#10;- Graphics&#10;- Content&#10;- MainmenuScene&#10;- AchievementsScene&#10;- StatisticsScene&#10;etc.&#10;&#10;Damit wurde auch das &quot;Neue Spiel&quot; erstellen gefixt #305" />
@@ -554,6 +565,7 @@
     <MESSAGE value="Neue Sprechblasentextur hinzugefügt #325" />
     <MESSAGE value="Bei der Statue wird jetzt ein Tool-Tip abgeben, was den Spieler darauf hinweist, dass er sie zerstören kann #325" />
     <MESSAGE value="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326" />
-    <option name="LAST_COMMIT_MESSAGE" value="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326" />
+    <MESSAGE value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
+    <option name="LAST_COMMIT_MESSAGE" value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
   </component>
 </project>

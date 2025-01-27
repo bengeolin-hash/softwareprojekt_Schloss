@@ -23,14 +23,14 @@ public class AudioOptionsScene
     
     public AudioOptionsScene()
     {
-        _font = Globals.Content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         _audioTexture = Globals.Content.Load<Texture2D>("audioBanner");
         
         // In Game Sound Lautstärke
-        Vector2 position = new Vector2(350, 200);
+        Vector2 position = new Vector2(100, 200);
         _volumeSlider = new SliderView(position, Globals.InGameSoundVolume);
         
-        position = new Vector2(350, 300);
+        position = new Vector2(100, 300);
         
         // Musik Lautstärke
         _musicSlider = new SliderView(position, Globals.MusicVolume);
@@ -60,15 +60,13 @@ public class AudioOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     
     {
-        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
-        
-        spriteBatch.Draw(_audioTexture, new Vector2(330, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(_font, $"In Game Audio Lautstärke: {Globals.InGameSoundVolume}", new Vector2(350, 180), Color.Black);
+        spriteBatch.Draw(_audioTexture, new Vector2(80, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(_font, $"In Game Audio Lautstärke: {Globals.InGameSoundVolume}", new Vector2(100, 180), Color.Black);
         _volumeSlider.Draw(spriteBatch);
         
         
-        spriteBatch.Draw(_audioTexture, new Vector2(330, 260), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(_font, $"Musik Audio Lautstärke: {Globals.MusicVolume}", new Vector2(350, 280), Color.Black);
+        spriteBatch.Draw(_audioTexture, new Vector2(80, 260), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(_font, $"Musik Audio Lautstärke: {Globals.MusicVolume}", new Vector2(100, 280), Color.Black);
         _musicSlider.Draw(spriteBatch);
 
     }

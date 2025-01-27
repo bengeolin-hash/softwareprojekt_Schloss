@@ -15,22 +15,23 @@ public class GraphicOptionsScene
     private readonly SpriteFont _font;
     private SliderView BrightnessSlider;
     private Vector2 BrightnessSliderPosition;
+    private Texture2D buttonTexture;
     
     public GraphicOptionsScene()
     {
         
-        _font = Globals.Content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
-        var buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
+        buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
 
 
         // Vollbildschirm aktivieren
-        _fullscreenButtonPosition = new Vector2(100, 100);
+        _fullscreenButtonPosition = new Vector2(80, 100);
         _fullscreenButton = new Button("", buttonTexture, _fullscreenButtonPosition,
-            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.9f, ChangeFullscreenState);
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.6f, ChangeFullscreenState);
         
         // Helligkeit anpassen
-        BrightnessSliderPosition = new Vector2(100, 200);
+        BrightnessSliderPosition = new Vector2(80, 200);
         BrightnessSlider = new SliderView(BrightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
             {
                 SliderValue = Globals.SavedOptionsData.MusicVolume
@@ -57,8 +58,14 @@ public class GraphicOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         _fullscreenButton.Draw(spriteBatch);
+        
+        
+        
+        spriteBatch.Draw(buttonTexture, new Vector2(70, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(_font, $"Bildschirm Helligkeit: {Globals.ScreenBrightness}", new Vector2(100, 178), Color.Black);
         BrightnessSlider.Draw(spriteBatch);
-        spriteBatch.DrawString(_font, $"Vollbildschirm: {Globals.IsFullScreen}", new Vector2(130, 130), Color.White);
+        
+        spriteBatch.DrawString(_font, $"Vollbildschirm: {Globals.IsFullScreen}", new Vector2(97, 115), Color.Black);
     }
     
     private void ChangeFullscreenState()

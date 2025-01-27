@@ -4,5 +4,5 @@ public enum OptionsSceneTypes
 {
     Graphics,
     Audio,
-    Steuerung
+    Steuerung,
 }

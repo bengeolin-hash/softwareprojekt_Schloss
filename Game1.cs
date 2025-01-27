@@ -401,7 +401,8 @@ namespace Schloss
         protected override void Draw(GameTime gameTime)
         {
             _spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap);
-            
+            Globals.Graphics.GraphicsDevice.Clear(Color.Black);
+
             
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
