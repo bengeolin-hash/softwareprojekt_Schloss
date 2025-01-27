@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -40,9 +41,9 @@ public class TechDemoScene : InGameScene
         
         CalculateFPS();
 
-        Globals.Input.HandleKeyInput(keyboardState, Keys.C, () => CreateGhost()); 
-        Globals.Input.HandleKeyInput(keyboardState, Keys.D6, () => MarkAllGhosts());             // Alle Geister auswählen
-        Globals.Input.HandleKeyInput(keyboardState, Keys.D7, () => CreateOneThousandGhosts());   // 1000 Geister erstellen
+        Globals.Input.HandleKeyInput(keyboardState, Keys.C, CreateGhost); 
+        Globals.Input.HandleKeyInput(keyboardState, Keys.D6, MarkAllGhosts);             // Alle Geister auswählen
+        Globals.Input.HandleKeyInput(keyboardState, Keys.D7, CreateOneThousandGhosts);   // 1000 Geister erstellen
         
     }
 
@@ -93,10 +94,10 @@ public class TechDemoScene : InGameScene
     public void UpdateAllGhosts()
     {
         Rectangle roomSize = new Rectangle(0, 0, 50 * 200, 21 * 200); // == enough space for all ghosts // borders = new Rectangle(Left, Top, Right - Left, Bottom - Top);
-        foreach (var ghost in _allGhosts)
+        Parallel.ForEach(_allGhosts, ghost =>
         {
             ghost.Update(Globals.GameTime, Globals.World, roomSize);
-        }
+        });
     }
     
     public void CheckForEnemysInGhostReach()

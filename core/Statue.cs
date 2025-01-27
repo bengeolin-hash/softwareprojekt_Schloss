@@ -131,6 +131,7 @@ public class Statue: Collidable
         
         return false;
     }
+    
     public void AttackStatue()
     {
         if (lifePoints > 0)

@@ -212,10 +212,8 @@ namespace Schloss
             }
             
             // TRUDE
-            if (Globals.Trude != null)
-            {
-                Globals.Trude.Update();
-            }
+            if (this is not TechDemoScene)
+               Globals.Trude.Update();
             
             
             // EXPLOSIONS

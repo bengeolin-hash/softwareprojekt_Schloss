@@ -97,7 +97,7 @@ public abstract class Entity : Collidable
 
     protected void drawDebugBox()
     {
-        if (false)
+        if (true)
         {
             Rectangle r2 = currentBbox;
             r2.Offset(-Globals.World.position);

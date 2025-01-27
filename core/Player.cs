@@ -43,14 +43,13 @@ namespace Schloss
             int row = currentFrame / columns;
             int column = currentFrame % columns;
             drawDebugBox();
-            
             healthBar.Draw(lifePoints, maxLifePoints, Color.LawnGreen, new (30, 20));
             
             // bereich f�r aktuellen Frame berechnen
             sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
-            // _originChange = new (sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
+            _originChange = new (sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
             // Set the player's initial position to the center of the screen
-            // position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
+            position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
 
             spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, _originChange,
                              scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
