@@ -1,16 +1,10 @@
-using System;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
-using System.Collections.Generic;
-using System.Timers;
-using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
-using Schloss;
 
 
 namespace Schloss
@@ -190,8 +184,6 @@ namespace Schloss
         // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
         {
-            
-            //chest = chest;
             Globals.Graphics = new GraphicsDeviceManager(this);
             Globals.Content = Content;
             Globals.Content.RootDirectory = "Content";
@@ -400,12 +392,7 @@ namespace Schloss
         // Draws the current Scene
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
-
-            _spriteBatch.Begin(SpriteSortMode.Deferred,
-                BlendState.AlphaBlend,
-                SamplerState.PointWrap);
-            
+            _spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap);
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
                 case Scenes.MAINMENU:
@@ -442,24 +429,19 @@ namespace Schloss
                 case Scenes.CONTROLS:
                     _controlsScene.Draw(_spriteBatch);
                     break;
- 
             }
-            
             _spriteBatch.End();
-
             base.Draw(gameTime);
         }
 
-        //Switch betweeen the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 
-        
-
+        //Switch between the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 
         public void GameOver()
         {
             Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
 
         }
 
-        public void Pause()
+        private static void Pause()
         {
             Globals.CurrentlyActiveScene.activeScene = Scenes.PAUSE;
         }
