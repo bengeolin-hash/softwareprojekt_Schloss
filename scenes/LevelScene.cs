@@ -76,7 +76,7 @@ namespace Schloss
             if (_enterLevel > 0) _enterLevel--;
             
             // KEYBOARD
-            Globals.Input.HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zum nächsten Level"], () => LevelUp());
             
             if (Globals.Trude.CheckTrudeKO())
             {

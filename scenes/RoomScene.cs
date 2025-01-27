@@ -166,7 +166,7 @@ namespace Schloss
             }
 
             // KEYBOARD
-            Globals.Input.HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Item aufheben"], PickUpItemsAroundChest); // picking up& droppign Items of same Type
 
             
             if (IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle) && EnemiesAreAllDead)
@@ -191,7 +191,7 @@ namespace Schloss
                 SpeechBubbles[16].AlreadyShown = true;
             }
             
-            Globals.Input.HandleKeyInput(keyboardState, Keys.E, OpenChestAndSpillItems);
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Truhe öffnen"], OpenChestAndSpillItems);
 
             
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;

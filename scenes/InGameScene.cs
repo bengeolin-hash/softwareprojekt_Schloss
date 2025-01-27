@@ -195,8 +195,8 @@ namespace Schloss
             else
             {
                 Globals.Player.Update();
-                if (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.S) ||
-                    keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.D))
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"]) || keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"]) ||
+                    keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"]) || keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"]))
                 {
                     if (!SpeechBubbles[1].AlreadyShown && this is LevelScene)
                     {
@@ -204,10 +204,10 @@ namespace Schloss
                         SpeechBubbles[0].AlreadyShown = true;
                     }
                 }
-                if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(Keys.D)) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"])) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"])) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"])) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"])) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, Globals.TileManager);
                 if (_dash < 0) _dash++; // cooldown
             }
             
@@ -234,8 +234,8 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, Keys.Space, ChangeScene);            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
-            Globals.Input.HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
-            Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleCasts);
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Heiltrank"], HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zauber"], HandleCasts);
             Globals.Inventory.CurrentCast.Update();
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
