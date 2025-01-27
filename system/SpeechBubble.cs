@@ -20,12 +20,12 @@ public class SpeechBubble
         _position = position;
         
         _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-        _speechBubbleTexture = Globals.Content.Load<Texture2D>("speechBubble");
+        _speechBubbleTexture = Globals.Content.Load<Texture2D>("PixelSpeechBubble");
     }
 
     public void Draw()
     {
-        Globals.SpriteBatch.Draw(_speechBubbleTexture, _position, null, Color.White, 0f, new (_speechBubbleTexture.Width / 2f, _speechBubbleTexture.Height / 2f), 0.6f, SpriteEffects.None, 0f);
+        Globals.SpriteBatch.Draw(_speechBubbleTexture, _position, null, Color.White, 0f, new (_speechBubbleTexture.Width / 2f, _speechBubbleTexture.Height / 2f), 0.03f, SpriteEffects.None, 0f);
         
         // Berechne die Größe des Textes
         Vector2 textSize = _font.MeasureString(_text).ToNumerics();
@@ -34,6 +34,6 @@ public class SpeechBubble
         Vector2 origin = textSize / 2; // Mitte des Textes als Ursprung nehmen
 
         // Zeichne den Text zentriert
-        Globals.SpriteBatch.DrawString(_font, _text, _position, Color.White, 0f, origin, 1, SpriteEffects.None, 0f);    
+        Globals.SpriteBatch.DrawString(_font, _text, new (_position.X, _position.Y - 10), Color.Black, 0f, origin, 1, SpriteEffects.None, 0f);    
     }
 }

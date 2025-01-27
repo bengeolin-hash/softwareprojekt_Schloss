@@ -156,7 +156,6 @@ public class Enemy : Entity
         {
             if ((_lwp - Globals.World.position).Length() > 25) _path = new List<Vector2>();
             framesPerMove = 2;
-            System.Diagnostics.Debug.Assert(Globals.Player.position.X == 375 && Globals.Player.position.Y == 215);
             if (_path == null)
             {
                 int dx = (position.X < Globals.Player.position.X + Globals.World.position.X) ? _speed : -_speed;

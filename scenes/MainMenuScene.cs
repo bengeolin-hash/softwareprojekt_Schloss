@@ -37,7 +37,6 @@ public class MainMenuScene
     private readonly Texture2D _buttonTextureButtonAchievements;
     private readonly Texture2D _buttonTextureButtonStatistiken;
     private readonly Texture2D _buttonTextureButtonOptionen;
-    private readonly Texture2D _buttonTextureButtonControls;
     private readonly Texture2D _buttonTextureButtonSpielBeenden;
     private readonly Texture2D _buttonTextureButtonTechDemo;
     
@@ -51,7 +50,6 @@ public class MainMenuScene
     private Vector2 _statisticsButtonPosition;   
     private Button _optionsButton;
     private Vector2 _optionsButtonPosition;   
-    private Button _controlsButton;
     private Vector2 _controlsButtonPosition;   
     private Button _exitButton;
     private Vector2 _exitButtonPosition;
@@ -64,7 +62,6 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonAchievements;
     private Rectangle _buttonHitboxButtonStatistiken;
     private Rectangle _buttonHitboxButtonOptionen;
-    private Rectangle _buttonHitboxButtonControls;
     private Rectangle _buttonHitboxButtonSpielBeenden;
     private Rectangle _buttonHitboxButtonTechDemo;
     
@@ -80,7 +77,6 @@ public class MainMenuScene
         _buttonTextureButtonAchievements = Globals.Content.Load<Texture2D>("MainMenuButton_Achievements");
         _buttonTextureButtonStatistiken = Globals.Content.Load<Texture2D>("MainMenuButton_Statistiken");
         _buttonTextureButtonOptionen = Globals.Content.Load<Texture2D>("MainMenuButton_Optionen");
-        _buttonTextureButtonControls = Globals.Content.Load<Texture2D>("MainMenuButton_Controls");
         _buttonTextureButtonSpielBeenden = Globals.Content.Load<Texture2D>("MainMenuButton_SpielBeenden");
         _buttonTextureButtonTechDemo = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         
@@ -126,9 +122,6 @@ public class MainMenuScene
         _buttonHitboxButtonOptionen = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
             (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonControls = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 5 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
         _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
             (int)(_buttonSize.Y*scale));
@@ -142,7 +135,6 @@ public class MainMenuScene
         _buttonHitboxButtonAchievements = new Rectangle((int)(ScreenManager.Pos5.X), (int)(ScreenManager.Pos5.Y), (int)(_buttonSize.X*scale),  (int)(_buttonSize.Y*scale));
         _buttonHitboxButtonStatistiken = new Rectangle((int)(ScreenManager.Pos6.X), (int)(ScreenManager.Pos6.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
         _buttonHitboxButtonOptionen = new Rectangle((int)(ScreenManager.Pos7.X), (int)(ScreenManager.Pos7.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonControls = new Rectangle((int)(ScreenManager.Pos8.X), (int)(ScreenManager.Pos8.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
         _buttonHitboxButtonSpielBeenden = new Rectangle((int)(ScreenManager.Pos9.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
         _buttonHitboxButtonTechDemo = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
         
@@ -187,13 +179,6 @@ public class MainMenuScene
                 Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             });
-        _controlsButtonPosition = new Vector2(_buttonHitboxButtonControls.X, _buttonHitboxButtonControls.Y);
-        _controlsButton = new Button("Controls", _buttonTextureButtonControls, _controlsButtonPosition,
-            new Vector2(_buttonTextureButtonControls.Width, _buttonTextureButtonControls.Height) * 1f, () =>
-            {
-                Globals.LastActiveScene = Globals.CurrentlyActiveScene.activeScene;
-                Globals.CurrentlyActiveScene.activeScene = Scenes.CONTROLS;
-            });
         _exitButtonPosition = new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y);
         _exitButton = new Button("Exit", _buttonTextureButtonSpielBeenden, _exitButtonPosition,
             new Vector2(_buttonTextureButtonSpielBeenden.Width, _buttonTextureButtonSpielBeenden.Height) * 1f, () =>
@@ -223,7 +208,6 @@ public class MainMenuScene
         _achievementsButton.Update(mouse, _prevMouseState);
         _statisticsButton.Update(mouse, _prevMouseState);
         _optionsButton.Update(mouse, _prevMouseState);
-        _controlsButton.Update(mouse, _prevMouseState);
         _exitButton.Update(mouse, _prevMouseState);
         _techDemoButton.Update(mouse, _prevMouseState);
         
@@ -259,10 +243,6 @@ public class MainMenuScene
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             }
-            else if (_buttonHitboxButtonControls.Contains(mousePosition.X, mousePosition.Y))
-            {
-                Globals.CurrentlyActiveScene.activeScene = Scenes.CONTROLS;
-            }
             else if (_buttonHitboxButtonSpielBeenden.Contains(mousePosition.X, mousePosition.Y))
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.EXIT; // Diese Scene führt dazu, dass das Spiel geschlossen wird
@@ -290,7 +270,6 @@ public class MainMenuScene
             _achievementsButton.Draw(spriteBatch);
             _statisticsButton.Draw(spriteBatch);
             _optionsButton.Draw(spriteBatch);
-            _controlsButton.Draw(spriteBatch);
             _exitButton.Draw(spriteBatch);
             _techDemoButton.Draw(spriteBatch);
             /*spriteBatch.Draw(_buttonTextureButtonNeuesSpiel,

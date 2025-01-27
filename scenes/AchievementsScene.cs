@@ -148,7 +148,7 @@ public class AchievementsScene
         // Achievement-Banner anlegen:
         //_achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
        // _achievementBannerPosition = new Vector2(50, 50);
-        //_achievementsToShowBannerList = new List<string>();
+        _achievementsToShowBannerList = new List<string>();
         
         // Reset Button :
         _resetButtonTexture = Globals.Content.Load<Texture2D>("ResetAchievements");

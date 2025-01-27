@@ -166,9 +166,10 @@ namespace Schloss
             }
 
             // KEYBOARD
-            Globals.Input.HandleKeyInput(keyboardState, Keys.F, PickUpItemsAroundChest); // picking up& droppign Items of same Type
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Item aufheben"], PickUpItemsAroundChest); // picking up& droppign Items of same Type
 
-            if (IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle))
+            
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem, _chest.ChestRectangle) && EnemiesAreAllDead)
             {
                 if (!SpeechBubbles[7].AlreadyShown)
                 {
@@ -177,7 +178,20 @@ namespace Schloss
                 }
             }
             
-            Globals.Input.HandleKeyInput(keyboardState, Keys.E, OpenChestAndSpillItems);
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.currentBbox))
+            {
+                if (!SpeechBubbles[16].AlreadyShown)
+                {
+                    CurrentSpeechBubble = SpeechBubbles[16];
+                }
+            }
+
+            if (_statue._isBroken)
+            {
+                SpeechBubbles[16].AlreadyShown = true;
+            }
+            
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Truhe öffnen"], OpenChestAndSpillItems);
 
             
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;

@@ -159,17 +159,17 @@ namespace Schloss
                 new SpeechBubble("Zur Truhe laufen", speechBubblePosition.ToNumerics()), // 6
                 new SpeechBubble("Truhe mit E öffnen", speechBubblePosition.ToNumerics()), // 7
                 new SpeechBubble("Schlüssel wurde zum Inventar hinzugefügt", speechBubblePosition.ToNumerics()), // 8
-                new SpeechBubble("Mit F restliche Items aufheben", speechBubblePosition.ToNumerics()), // 9
-                new SpeechBubble("Kehre in den Hauptraum zurück", speechBubblePosition.ToNumerics()), // 10
+                new SpeechBubble("Mit F\nrestliche Items\naufheben", speechBubblePosition.ToNumerics()), // 9
+                new SpeechBubble("Kehre in\nden Hauptraum\nzurück", speechBubblePosition.ToNumerics()), // 10
                 
                 new SpeechBubble("Lauf zur\nGrößen Tür\nund\ndrücke E", speechBubblePosition.ToNumerics()), // 11
                 new SpeechBubble("F drücken, um eine Eben höher zu laufen", speechBubblePosition.ToNumerics()), // 12
                 new SpeechBubble("Das ganze Wiederholen bis man zum höchsten Level kommt", speechBubblePosition.ToNumerics()), // 13
 
-                new SpeechBubble("H drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()),
-                new SpeechBubble("C drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()),
+                new SpeechBubble("H drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()), // 14
+                new SpeechBubble("C drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()), // 15
                 
-                new SpeechBubble("Zerstöre die Statue, vielleicht lässt sie was fallen", speechBubblePosition.ToNumerics()),
+                new SpeechBubble("Zerstöre die\nStatue Vielleicht lässt\nsie was fallen", speechBubblePosition.ToNumerics()), // 16
             ];
         }
 
@@ -195,8 +195,8 @@ namespace Schloss
             else
             {
                 Globals.Player.Update();
-                if (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.S) ||
-                    keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.D))
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"]) || keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"]) ||
+                    keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"]) || keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"]))
                 {
                     if (!SpeechBubbles[1].AlreadyShown && this is LevelScene)
                     {
@@ -204,18 +204,16 @@ namespace Schloss
                         SpeechBubbles[0].AlreadyShown = true;
                     }
                 }
-                if (keyboardState.IsKeyDown(Keys.W)) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(Keys.S)) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(Keys.A)) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(Keys.D)) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"])) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"])) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"])) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"])) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, Globals.TileManager);
                 if (_dash < 0) _dash++; // cooldown
             }
             
             // TRUDE
-            if (Globals.Trude != null)
-            {
-                Globals.Trude.Update();
-            }
+            if (this is not TechDemoScene)
+               Globals.Trude.Update();
             
             
             // EXPLOSIONS
@@ -233,11 +231,11 @@ namespace Schloss
 
             Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.lifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
             // Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
-            Globals.Input.HandleKeyInput(keyboardState, Keys.Space, ChangeScene);            // zwischen Level und Room wechseln
-            Globals.Input.HandleKeyInput(keyboardState, Keys.LeftControl, StartDashing);
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
-            Globals.Input.HandleKeyInput(keyboardState, Keys.H, HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
-            Globals.Input.HandleKeyInput(keyboardState, Keys.C, HandleCasts);
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Heiltrank"], HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zauber"], HandleCasts);
             Globals.Inventory.CurrentCast.Update();
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
@@ -487,7 +485,7 @@ namespace Schloss
 
         private void DrawSpeechBubble()
         {
-            if (!CurrentSpeechBubble.AlreadyShown && Globals.SavedInGameData.FirstPlaythrough)
+            if (CurrentSpeechBubble is { AlreadyShown: false } && Globals.SavedInGameData.FirstPlaythrough)
                 CurrentSpeechBubble.Draw();
         }
 

@@ -76,7 +76,7 @@ namespace Schloss
             if (_enterLevel > 0) _enterLevel--;
             
             // KEYBOARD
-            Globals.Input.HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zum nächsten Level"], () => LevelUp());
             
             if (Globals.Trude.CheckTrudeKO())
             {
@@ -134,10 +134,10 @@ namespace Schloss
             loots[3] = new Vector4(1, 0, 1, 1);
 
             Vector2[] chestPos = new Vector2[4];
-            chestPos[0] = new Vector2(50, 80);
-            chestPos[1] = new Vector2(850, 500);
-            chestPos[2] = new Vector2(850, 80);
-            chestPos[3] = new Vector2(50, 500);
+            chestPos[0] = new Vector2(55, 90); // Diese 4 Positionen sind noch hard coded - lassen wir das so? Passst eigentlich.
+            chestPos[1] = new Vector2(620, 500);
+            chestPos[2] = new Vector2(620, 90);
+            chestPos[3] = new Vector2(55, 500);
 
             for (int i = 0; i < Globals.Level; i++)
             {
@@ -217,6 +217,10 @@ namespace Schloss
                 
                 // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;
+                
+                // Ein paar von Trudes Zählern zurücksetzen:
+                // (Damit z.B. der Schlag wieder von vorne beginnt, nach dem Wechsel ins neue Level.)
+                Globals.Trude.ResetValuesAndCounters();
                 
                 _enterLevel = 120;
                 CreateDoors();

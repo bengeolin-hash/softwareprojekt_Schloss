@@ -1,13 +1,23 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Timers;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
 public class Statue: Collidable
 {
+    // Textures
+    private Texture2D _solidTexture;
+    private Texture2D _cracked1Texture;
+    private Texture2D _cracked2Texture;
+    private Texture2D _cracked3Texture;
+    private Texture2D _brokenTexture;
+    
     public Vector2 position;
     private Texture2D _texture;
     public Rectangle Bbox;
@@ -24,17 +34,24 @@ public class Statue: Collidable
     
     // Specific Properties
     public int lifePoints = 100;
-    private bool _isBroken = false;
+    public bool _isBroken = false;
     private bool _isLoaded = false;     //Ob es einen Heiltrank enthält
-    private float _probability = 0.7f;
+    private float _probability = 0.4f;
     
     
     public Statue(ContentManager content, World world)
     {
         _content = content;
-        _texture = _content.Load<Texture2D>("StatueCracked1");
         _world = world;
         _random = new Random();
+
+        _texture = _content.Load<Texture2D>("StatueSolid");
+        _solidTexture = content.Load<Texture2D>("StatueSolid");
+        _cracked1Texture = content.Load<Texture2D>("StatueCracked1");
+        _cracked2Texture = content.Load<Texture2D>("StatueCracked2");
+        _cracked3Texture = content.Load<Texture2D>("StatueCracked3");
+        _brokenTexture = content.Load<Texture2D>("StatueBroken");
+        
         
         // Hit-box
         currentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
@@ -47,23 +64,23 @@ public class Statue: Collidable
     {
         if (_isBroken)
         {
-            _content.Load<Texture2D>("StatueBroken");
+            _texture = _brokenTexture;
         }
         else if (lifePoints == 100)
         {
-            _content.Load<Texture2D>("StatueSolid");
+            _texture = _solidTexture;
         }
         else if (lifePoints >= 75)
         {
-            _content.Load<Texture2D>("StatueCracked1");
+            _texture = _cracked1Texture;
         }
         else if (lifePoints >= 50)
         {
-            _content.Load<Texture2D>("StatueCracked2");
+            _texture = _cracked2Texture;
         }
         else
         {
-            _content.Load<Texture2D>("StatueCracked3");
+            _texture = _cracked3Texture;
         }
     }
 
@@ -93,8 +110,8 @@ public class Statue: Collidable
         {
             new Vector2(250, 250),
             new Vector2(600, 500),
-            new Vector2(600, 150),
-            new Vector2(850, 400)
+            new Vector2(600, 150), //
+            new Vector2(500, 400)
         };
         
         // randomly choose a statue location from the list.
@@ -114,6 +131,7 @@ public class Statue: Collidable
         
         return false;
     }
+    
     public void AttackStatue()
     {
         if (lifePoints > 0)
@@ -123,12 +141,23 @@ public class Statue: Collidable
             {
                 lifePoints = lifePoints - 10;
                 Console.WriteLine($"Statue attacked: life points {lifePoints}");
+                LoadTexture();
             }
         }
 
         else if (lifePoints <= 0)
         {
             _isBroken = true;
+            LoadTexture();
+            Globals.TileManager.Unregister(this);
+
+            if (_isLoaded)
+            {
+                var positionToSystemNumerics = MathUtils.ToSystemNumerics(position);
+                var potion = new Potion(PotionType.Healing, positionToSystemNumerics, ItemType.Potion);
+                Globals.Inventory.PickUpItem(potion: potion);
+            }
+            
             // Console.WriteLine($"Statue broken");
         }
     }
@@ -144,6 +173,6 @@ public class Statue: Collidable
         {
             AttackStatue();            
         }
-        LoadTexture();
+        
     }
 }
