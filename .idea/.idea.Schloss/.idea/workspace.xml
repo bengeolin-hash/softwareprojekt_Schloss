@@ -7,13 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Fullscreen wurde nie richtig gepsiechert. Jetzt schon. #307">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Neue Sprechblasentextur hinzugefügt #325">
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/SpeechBubble.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/SpeechBubble.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/StatusBar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/StatusBar.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -460,7 +456,15 @@
       <option name="project" value="LOCAL" />
       <updated>1737910236908</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="Neue Sprechblasentextur hinzugefügt #325">
+      <option name="closed" value="true" />
+      <created>1737974262556</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1737974262556</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -496,7 +500,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Fix #283" />
     <MESSAGE value="Die Schlüsselanzeige oben rechts wird jetzt ebenfalls richtig angezeigt&#10;&#10;#267" />
     <MESSAGE value="Items im Inventar werden jetzt richtig gespeichert und geladen&#10;&#10;#256" />
     <MESSAGE value="Waffentexturen der aktuellen Waffe, so wie der Waffentextur im HUD sind jetzt aktualisiert #292" />
@@ -521,6 +524,7 @@
     <MESSAGE value="Neue Sprachblasen wurden hinzugefügt, welche dem Spieler anzeigen, was er Schritte er machen muss.&#10;&#10;Ist man mit dem ersten Level fertig, dann wird einem keine Sprechblasen mehr angezeigt. &#10;&#10;Sprechblasen wurden bis jetzt nur zur LevelScene hinzugefügt. RoomScene coming soon #325" />
     <MESSAGE value="Die Tool-Tipps für die Room Scene wurden jetzt hinzugefügt #325" />
     <MESSAGE value="Fullscreen wurde nie richtig gepsiechert. Jetzt schon. #307" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fullscreen wurde nie richtig gepsiechert. Jetzt schon. #307" />
+    <MESSAGE value="Neue Sprechblasentextur hinzugefügt #325" />
+    <option name="LAST_COMMIT_MESSAGE" value="Neue Sprechblasentextur hinzugefügt #325" />
   </component>
 </project>

@@ -178,6 +178,19 @@ namespace Schloss
                 }
             }
             
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.currentBbox))
+            {
+                if (!SpeechBubbles[16].AlreadyShown)
+                {
+                    CurrentSpeechBubble = SpeechBubbles[16];
+                }
+            }
+
+            if (_statue._isBroken)
+            {
+                SpeechBubbles[16].AlreadyShown = true;
+            }
+            
             Globals.Input.HandleKeyInput(keyboardState, Keys.E, OpenChestAndSpillItems);
 
             

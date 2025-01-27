@@ -166,10 +166,10 @@ namespace Schloss
                 new SpeechBubble("F drücken, um eine Eben höher zu laufen", speechBubblePosition.ToNumerics()), // 12
                 new SpeechBubble("Das ganze Wiederholen bis man zum höchsten Level kommt", speechBubblePosition.ToNumerics()), // 13
 
-                new SpeechBubble("H drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()),
-                new SpeechBubble("C drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()),
+                new SpeechBubble("H drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()), // 14
+                new SpeechBubble("C drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()), // 15
                 
-                new SpeechBubble("Zerstöre die Statue, vielleicht lässt sie was fallen", speechBubblePosition.ToNumerics()),
+                new SpeechBubble("Zerstöre die\nStatue Vielleicht lässt\nsie was fallen", speechBubblePosition.ToNumerics()), // 16
             ];
         }
 
