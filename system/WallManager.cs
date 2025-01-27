@@ -1,7 +1,5 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input.Touch;
 
 namespace Schloss
 {
@@ -16,7 +14,7 @@ namespace Schloss
         private static int _left;
         private static int _right;
 
-        private Texture2D _background;
+        private readonly Texture2D _background;
 
 
         public WallManager(int scale, int top, int bot, int left, int right)
@@ -44,8 +42,10 @@ namespace Schloss
 
         public void MakeWall(int left, int top, int width, int height)
         {
-            Wall wall = new Wall();
-            wall.currentBbox = new Rectangle(left, top, width, height);
+            Wall wall = new Wall
+            {
+                currentBbox = new Rectangle(left, top, width, height)
+            };
             Globals.TileManager.Register(wall);
         }
 

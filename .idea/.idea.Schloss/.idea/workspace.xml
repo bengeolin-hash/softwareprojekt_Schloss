@@ -9,7 +9,15 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Fullscreen wurde nie richtig gepsiechert. Jetzt schon. #307">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Button.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Button.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/Controls.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/Controls.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/TechDemoScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/TechDemoScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/achievement/Achievement.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/achievement/Achievement.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/achievement/AchievementManager.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/SoundManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/SoundManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/TileManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/TileManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/WallManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/WallManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

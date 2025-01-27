@@ -115,13 +115,7 @@ public class TechDemoScene : InGameScene
             }
         }
     }
-    
-    
-    // ------------------------------------
-    // -------------DRAW--------------------
-    // ------------------------------------
-    
-
+   
     public override void Draw(SpriteBatch spriteBatch)
     {
         DrawFloor();
