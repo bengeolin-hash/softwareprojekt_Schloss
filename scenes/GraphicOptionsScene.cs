@@ -13,6 +13,9 @@ public class GraphicOptionsScene
     private readonly Vector2 _fullscreenButtonPosition;
 
     private readonly SpriteFont _font;
+    private SliderView BrightnessSlider;
+    private Vector2 BrightnessSliderPosition;
+    
     public GraphicOptionsScene()
     {
         
@@ -24,17 +27,37 @@ public class GraphicOptionsScene
         // Vollbildschirm aktivieren
         _fullscreenButtonPosition = new Vector2(100, 100);
         _fullscreenButton = new Button("", buttonTexture, _fullscreenButtonPosition,
-            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.9f, () => { ChangeFullscreenState(); });
+            new Vector2(buttonTexture.Width, buttonTexture.Height) * 0.9f, ChangeFullscreenState);
+        
+        // Helligkeit anpassen
+        BrightnessSliderPosition = new Vector2(100, 200);
+        BrightnessSlider = new SliderView(BrightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
+            {
+                SliderValue = Globals.SavedOptionsData.MusicVolume
+            };
     }
 
     public void Update(MouseState mouseState, MouseState prevMouseState)
     {
+        MouseState currentMouseState = Mouse.GetState();
         _fullscreenButton.Update(mouseState, prevMouseState);
+        BrightnessSlider.Update(currentMouseState);
+        
+        if (BrightnessSlider.IsDragging)
+        {
+            Globals.ScreenBrightness = BrightnessSlider.SliderValue / 100f;
+            if (Globals.ScreenBrightness < 0.1)
+            {
+                Globals.ScreenBrightness = 0.1f;
+            }
+            Globals.SaveOptionData();
+        }
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
         _fullscreenButton.Draw(spriteBatch);
+        BrightnessSlider.Draw(spriteBatch);
         spriteBatch.DrawString(_font, $"Vollbildschirm: {Globals.IsFullScreen}", new Vector2(130, 130), Color.White);
     }
     

@@ -37,6 +37,7 @@ namespace Schloss
         public static int MusicVolume;
         public static int InGameSoundVolume;
         public static bool IsFullScreen;
+        public static float ScreenBrightness;
         
         // Menüs
         public static ScenesClass CurrentlyActiveScene;
@@ -121,6 +122,7 @@ namespace Schloss
             
             // Graphics
             SavedOptionsData.FullScreen = IsFullScreen;
+            SavedOptionsData.ScreenBrightness = ScreenBrightness;
             
             var serializedData = JsonSerializer.Serialize(SavedOptionsData);
             File.WriteAllText("savedOptionsData.json", serializedData);
@@ -136,6 +138,7 @@ namespace Schloss
                 InGameSoundVolume = SavedOptionsData.InGamevolume;
                 MusicVolume = SavedOptionsData.MusicVolume;
                 IsFullScreen = SavedOptionsData.FullScreen;
+                ScreenBrightness = SavedOptionsData.ScreenBrightness;
             }
             else
             {
@@ -173,6 +176,8 @@ namespace Schloss
         private ExplanationScene _explanationScene; 
 
         private SpriteFont _font;
+
+        private Texture2D _blackTexture;
         
         SavedOptionsData _optionsData;
         private const string PATH = "savedOptionsData.json";
@@ -234,6 +239,9 @@ namespace Schloss
             
             Song backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");
             MediaPlayer.Play(backgroundMusic);
+            
+            _blackTexture = new Texture2D(GraphicsDevice, 1, 1);
+            _blackTexture.SetData(new[] { Color.Black });
 
             base.Initialize();
         }
@@ -392,7 +400,9 @@ namespace Schloss
         // Draws the current Scene
         protected override void Draw(GameTime gameTime)
         {
-            _spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap);
+            _spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap);
+            
+            
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
                 case Scenes.MAINMENU:
@@ -430,6 +440,12 @@ namespace Schloss
                     _controlsScene.Draw(_spriteBatch);
                     break;
             }
+            
+            Globals.SpriteBatch.Draw(
+                _blackTexture, 
+                new Rectangle(0, 0, Globals.Graphics.GraphicsDevice.Viewport.Width, Globals.Graphics.GraphicsDevice.Viewport.Height), 
+                Color.Black * (1 - Globals.ScreenBrightness) // (1 - brightness) reguliert die Helligkeit
+            );
             _spriteBatch.End();
             base.Draw(gameTime);
         }
