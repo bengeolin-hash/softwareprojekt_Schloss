@@ -603,6 +603,18 @@
 /processorParam:TextureFormat=Color
 /build:Pillar.png
 
+#begin PixelSpeechBubble.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:PixelSpeechBubble.png
+
 #begin playerSprites.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -825,18 +837,6 @@
 /processorParam:Quality=Best
 /build:Sounds/vidGameShot.wav
 
-#begin speechBubble.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:PixelSpeechBubble.png
-
 #begin Start_Button_Placeholder.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -1053,6 +1053,18 @@
 /processorParam:TextureFormat=Color
 /build:TimerBackgroundNeuErstellt.png
 
+#begin trudeSprites_attacking_V2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_attacking_V2.png
+
 #begin trudeSprites_attacking.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -1065,6 +1077,18 @@
 /processorParam:TextureFormat=Color
 /build:trudeSprites_attacking.png
 
+#begin trudeSprites_KO_V2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_KO_V2.png
+
 #begin trudeSprites_KO.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -1076,6 +1100,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:trudeSprites_KO.png
+
+#begin trudeSprites_shooting_projectile_V2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_shooting_projectile_V2.png
 
 #begin trudeSprites_shooting_projectile.png
 /importer:TextureImporter

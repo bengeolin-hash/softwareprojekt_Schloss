@@ -179,12 +179,12 @@ public class Trude : CollidingObject
         
         Type = EntityType.Trude;
         // Trudes Bilder:
-        _spriteSheetStanding = Globals.Content.Load<Texture2D>("trudeSprites_standing");
-        _spriteSheetWalking = Globals.Content.Load<Texture2D>("trudeSprites_walking");
-        _spriteSheetKO = Globals.Content.Load<Texture2D>("trudeSprites_KO");
-        _spriteSheetAttacking = Globals.Content.Load<Texture2D>("trudeSprites_attacking");
-        _spriteSheetShooting = Globals.Content.Load<Texture2D>("trudeSprites_shooting");
-        _spriteSheetShootingProjectile = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile");
+        _spriteSheetStanding = Globals.Content.Load<Texture2D>("trudeSprites_attacking_V2");
+        _spriteSheetWalking = Globals.Content.Load<Texture2D>("trudeSprites_attacking_V2");
+        _spriteSheetKO = Globals.Content.Load<Texture2D>("trudeSprites_KO_V2");
+        _spriteSheetAttacking = Globals.Content.Load<Texture2D>("trudeSprites_attacking_V2");
+        _spriteSheetShooting = Globals.Content.Load<Texture2D>("trudeSprites_attacking_V2");
+        _spriteSheetShootingProjectile = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile_V2");
         _weaponTexture = Globals.Content.Load<Texture2D>("weaponAxe");
         _originChange = new Vector2(11, 11);
         
