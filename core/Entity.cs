@@ -92,7 +92,7 @@ public abstract class Entity : Collidable
 
     public Rectangle getBoundingBox()
     {
-        return new Rectangle((int) position.X, (int) position.Y, frameWidth * scale, frameHeight * scale);
+        return new Rectangle((int) position.X - frameWidth * scale / 2, (int) position.Y - frameHeight * scale / 2, frameWidth * scale, frameHeight * scale);
     }
 
     protected void drawDebugBox()

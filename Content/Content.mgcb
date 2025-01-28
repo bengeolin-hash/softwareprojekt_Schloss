@@ -368,6 +368,18 @@
 /processorParam:TextureFormat=Color
 /build:GameOverMenu_Background.jpeg
 
+#begin GameWonBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GameWonBackground.png
+
 #begin gate.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -603,6 +615,18 @@
 /processorParam:TextureFormat=Color
 /build:Pillar.png
 
+#begin PixelSpeechBubble.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:PixelSpeechBubble.png
+
 #begin playerSprites.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -824,18 +848,6 @@
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:Sounds/vidGameShot.wav
-
-#begin speechBubble.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:PixelSpeechBubble.png
 
 #begin Start_Button_Placeholder.jpg
 /importer:TextureImporter

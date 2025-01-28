@@ -171,6 +171,7 @@ namespace Schloss
         
         private OptionsScene _optionsScene;
         private GameOverScene _gameOverScene;
+        private GameOverScene _gameWonScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
         private ExplanationScene _explanationScene; 
@@ -224,6 +225,7 @@ namespace Schloss
             _controlsScene = new Controls(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _pauseScene = new PauseScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _gameOverScene = new GameOverScene();
+            _gameWonScene = new GameOverScene(true);
 
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
@@ -332,6 +334,11 @@ namespace Schloss
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
+
+            if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO())
+            {
+                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
+            }
             
             // SOUND
             Globals.SoundManager.Update();
@@ -371,6 +378,9 @@ namespace Schloss
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
+                    break;
+                case Scenes.GAMEWON:
+                    _gameWonScene.Update();
                     break;
                 case Scenes.PUZZLE:
                     Globals.PuzzleScene.Update(gameTime);
@@ -429,6 +439,9 @@ namespace Schloss
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.GAMEWON:
+                    _gameWonScene.Draw(_spriteBatch);
                     break;
                 case Scenes.PUZZLE:
                     Globals.PuzzleScene.Draw(_spriteBatch);

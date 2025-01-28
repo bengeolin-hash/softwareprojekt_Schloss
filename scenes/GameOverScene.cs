@@ -34,19 +34,22 @@ public class GameOverScene
     private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
+    private bool _win;
     
     SavedOptionsData _optionsData;
     private const string Path = "savedData.json";
 
     public GameOverOptions SelectedGameOverOption;
 
-    public GameOverScene()
+    public GameOverScene(bool win = false)
     {
         _font = Globals.Content.Load<SpriteFont>("font");
         _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-        
+        _win = win;
+
         // Hintergrundbild über gesamtes Fenster strecken
-        _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
+        if (_win) _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameWonBackground");
+        else _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
         if (_GameOverBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
         {
             _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
@@ -145,7 +148,9 @@ public class GameOverScene
         // TILE
         spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
         // spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        string title = "GAME OVER";
+        string title;
+        if (_win) title = "YOU WIN";
+        else title = "GAME OVER";
         // Find the center of the string
         Vector2 fontOrigin = _font.MeasureString(title) / 2;
         // Draw the string

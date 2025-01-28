@@ -23,7 +23,7 @@ public class AStar
 
     private Vector2 _startGrid;
     private int _cols, _rows;
-    private Rectangle _roomRect, _patchRect;
+    private Rectangle _patchRect;
     private int[,] _grid;
 
     public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Collidable collidable, Player player)
@@ -186,6 +186,7 @@ public class AStar
     }
 }
 
+/*
 public class Test
 {
     public static void Main()
@@ -220,3 +221,4 @@ public class Test
         }
     }
 }
+*/
