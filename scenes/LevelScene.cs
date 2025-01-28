@@ -112,7 +112,7 @@ namespace Schloss
         private void CreateDoors()
         {
             _doorList = new List<Door>();
-            int x_offset = 750 / Globals.Level / 2;
+            int x_offset = 750 / Globals.Level / 2; // HIER ÄNDERN
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -139,9 +139,9 @@ namespace Schloss
             chestPos[2] = new Vector2(620, 90);
             chestPos[3] = new Vector2(55, 500);
 
-            for (int i = 0; i < Globals.Level; i++)
+            for (int i = 0; i < 4; i++)
             {
-                Door door = new Door(new Vector2(750f / Globals.Level * i + x_offset, -95));
+                Door door = new Door(new Vector2(750f / 4 * i + x_offset, -95));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
