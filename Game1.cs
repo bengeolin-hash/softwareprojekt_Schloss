@@ -180,7 +180,8 @@ namespace Schloss
         private GameOverScene _gameWonScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
-        private ExplanationScene _explanationScene; 
+        private ExplanationScene _explanationScene;
+        private Queue<Book> booksQueue = new Queue<Book>();
 
         private SpriteFont _font;
 
@@ -220,7 +221,7 @@ namespace Schloss
             // Inventory anlegen
             Globals.Inventory = new Inventory();
             Globals.Input = new InputHandler();
-
+            
             // Szenen initialisieren
             Globals.CurrentlyActiveScene = new ScenesClass(Scenes.MAINMENU);
             Globals.MainMenuScene = new MainMenuScene();
@@ -258,6 +259,8 @@ namespace Schloss
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _font = Content.Load<SpriteFont>("font");
+            booksQueue.Enqueue(new Book(Content, Globals.World));  // Ein neues Buch zur Queue hinzufügen
+
             
             Globals.LoadInGameData();
             Globals.LoadAchievements();
@@ -280,6 +283,10 @@ namespace Schloss
             // check if game is running
             if (!IsActive) return;
             
+            foreach (var book in booksQueue)
+            {
+                book.Update(gameTime);  // Update jedes Buch
+            }
             
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
@@ -465,6 +472,7 @@ namespace Schloss
                 new Rectangle(0, 0, Globals.Graphics.GraphicsDevice.Viewport.Width, Globals.Graphics.GraphicsDevice.Viewport.Height), 
                 Color.Black * (1 - Globals.ScreenBrightness) // (1 - brightness) reguliert die Helligkeit
             );
+            
             _spriteBatch.End();
             base.Draw(gameTime);
         }
