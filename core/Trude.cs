@@ -136,8 +136,8 @@ public class Trude : CollidingObject
     private Enemy _enemyAsTarget;
     
     // Trude K.O.
-    private float _trudeKOTime = 4f;
-    private float _trudeKOTimeCountingDown = 4f;
+    private float _trudeKOTime = 15f;
+    private float _trudeKOTimeCountingDown = 15f;
     public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
