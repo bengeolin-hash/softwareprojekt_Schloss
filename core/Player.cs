@@ -13,12 +13,16 @@ namespace Schloss
 
         private Vector2 _originChange;
         private Rectangle sourceRectangle;
+        private readonly Texture2D _lifelineTexture;
+
         
         public Player()
             : base(4, 1, 0.1f)
         {
             Type = EntityType.Player;
             SpriteSheet = Globals.Content.Load<Texture2D>("playerSprites");
+            _lifelineTexture = Globals.Content.Load<Texture2D>("LifelineBackground");
+
             
             // TODO: Hier kann die Origin verschoben werden:
             // _originChange = new Vector2(SpriteSheet.Height / 2f, SpriteSheet.Height / 2f);
@@ -27,7 +31,7 @@ namespace Schloss
             Position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
 
-            HealthBar = new StatusBar(100, 20);
+            HealthBar = new StatusBar(200, 20);
         }
 
         public void PlayerInitialize()
@@ -43,7 +47,11 @@ namespace Schloss
             int row = CurrentFrame / columns;
             int column = CurrentFrame % columns;
             drawDebugBox();
-            HealthBar.Draw(LifePoints, MaxLifePoints, Color.LawnGreen, new (30, 20));
+            // Hintergrund Leben
+            Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
+            spriteBatch.Draw(_lifelineTexture, lifelinePosition, null, Color.White, 0, Vector2.Zero, 1, 0, 0.1f);
+
+            HealthBar.Draw(LifePoints, MaxLifePoints, Color.LawnGreen, new (35, 50));
             
             // bereich f�r aktuellen Frame berechnen
             sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);

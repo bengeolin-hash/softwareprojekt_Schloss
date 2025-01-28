@@ -58,8 +58,8 @@ public class Enemy : Entity
         int i = 0, x = 0, y = 0;
         while (i < 100)
         {
-            x = random.Next(roomArea.X, roomArea.Width / 2);
-            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
+            x = random.Next(roomArea.X, roomArea.Width / 2 - 1);
+            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2 - 5;
             y = random.Next(roomArea.Y, roomArea.Height);
             if (!Globals.TileManager.checkCollision(new Rectangle(x, y, FrameWidth * Scale, FrameHeight * Scale),this))
                 break;
@@ -157,8 +157,6 @@ public class Enemy : Entity
     public virtual void Draw()
     {
         // Draw Enemy Texture
-        Console.WriteLine($"Frame width = {FrameWidth}");
-        
         int columns = SpriteSheet.Width / FrameWidth;
         int row = CurrentFrame / columns;
         int column = CurrentFrame % columns;
