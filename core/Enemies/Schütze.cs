@@ -23,7 +23,7 @@ public class Schütze : Enemy
         new(305, 195, 14, 26)
     ];
 
-    private Rectangle currentBoxRect;
+    private Rectangle currentBowRect;
     
     public Schütze(Rectangle roomArea) : base(roomArea)
     {
@@ -86,8 +86,8 @@ public class Schütze : Enemy
         base.Draw();
         
         // Draw Bow
-        currentBoxRect = bowStatus ? _bowRects[0] : _bowRects[1];
-        Globals.SpriteBatch.Draw(bowTexture, Position - Globals.World.position, currentBoxRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
+        currentBowRect = bowStatus ? _bowRects[0] : _bowRects[1];
+        Globals.SpriteBatch.Draw(bowTexture, Position - Globals.World.position, currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
         
         foreach (var arrow in _arrows)
         {
@@ -160,7 +160,6 @@ public class Arrow : Collidable
     {
         if (Globals.TileManager.checkCollision(Globals.Player.currentBbox, this))
         {
-            Console.WriteLine("Player Hit");
             Collided = true;
             Globals.Player.LifePoints -= _damage;
             Globals.TileManager.Unregister(this);
