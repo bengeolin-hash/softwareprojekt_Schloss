@@ -107,7 +107,7 @@ public class Book : Collidable
 
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
-        position = locations[index] - _world.position;
+        position = locations[index] - _world.Position;
         // QUICK FIX:
         position = new Vector2(50, 150);
     }
@@ -115,7 +115,7 @@ public class Book : Collidable
     public void Update(GameTime gameTime)
     {
         // Hit-box
-        currentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
+        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
 
         if (IsCollected)
         {
@@ -168,6 +168,6 @@ public class Book : Collidable
             spriteBatch.Draw(_bookTexture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
         // QUICK FIX:
-        spriteBatch.Draw(_bookTexture, position - _world.position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
 }
