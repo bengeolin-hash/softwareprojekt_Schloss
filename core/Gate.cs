@@ -68,7 +68,7 @@ public class Gate
 
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
-        if (Globals.Level == 1) return;
+        if (Globals.Level == 5) return;
         int columns = _gateTexture.Width / _frameWidth;
         int row = _currentFrame / columns;
         int column = _currentFrame % columns;
