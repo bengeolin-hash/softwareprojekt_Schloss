@@ -19,6 +19,9 @@ public class SoundManager
         {
             { "door", Globals.Content.Load<SoundEffect>("Sounds/door").CreateInstance() },
             { "steps", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
+            { "fire", Globals.Content.Load<SoundEffect>("Sounds/fire").CreateInstance() },
+            { "magic", Globals.Content.Load<SoundEffect>("Sounds/MagicProjectile").CreateInstance() },
+            { "footstep", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
         };
 
         _weaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>
