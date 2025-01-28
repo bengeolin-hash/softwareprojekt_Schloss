@@ -33,6 +33,8 @@ public class AchievementsScene
 {
     private double _roomTime;
     private int _currentLevel;
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
     private Vector2 _achievementBannerPosition;
@@ -126,6 +128,9 @@ public class AchievementsScene
 
     public AchievementsScene()
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+
         _roomTime = Globals.CountdownTime;
         
         // Schriftart laden + zugehörige Variablen:
@@ -197,7 +202,8 @@ public class AchievementsScene
         {
             _prevMouseState = mouseState;
         }
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }

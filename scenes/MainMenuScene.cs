@@ -19,6 +19,7 @@ namespace Schloss;
 public class MainMenuScene
 {
     private readonly SpriteFont _font;
+    private Microsoft.Xna.Framework.Rectangle  _currentScreen;
 
     // Diese Variablen geben nach außen, was gedrückt wurde
     public MainMenuChoice MainMenuChoice;
@@ -71,7 +72,9 @@ public class MainMenuScene
     {
         Globals.Content = Globals.Content;
         _font = Globals.Content.Load<SpriteFont>("font");
-
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _buttonTextureButtonNeuesSpiel = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         _buttonTextureButtonSpielLaden = Globals.Content.Load<Texture2D>("MainMenuButton_SpielLaden");
         _buttonTextureButtonAchievements = Globals.Content.Load<Texture2D>("MainMenuButton_Achievements");
@@ -90,22 +93,23 @@ public class MainMenuScene
     public void Update()
     {
         Input();
-
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }
     }
 
-    private void UpdateButtons()
+    public void UpdateButtons()
     {
         Console.WriteLine("Positioning buttons");
+        _currentScreen = ScreenManager.currentScreen;
         // Positionierung der Buttons
         _buttonSize.X = ScreenManager.buttonSize.X;
         _buttonSize.Y = ScreenManager.buttonSize.Y;
         _gapBetweenButtons = ScreenManager.gapBetweenButtons;
-        _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2;
-        _positionOfFirstButton.Y = ScreenManager.currentScreen.Y + _gapBetweenButtons;
+        _positionOfFirstButton.X = _currentScreen.X + _currentScreen.Width / 2;
+        _positionOfFirstButton.Y = _currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
         
         _buttonHitboxButtonNeuesSpiel = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
@@ -252,6 +256,7 @@ public class MainMenuScene
     
     public void Draw(SpriteBatch spriteBatch)
         {
+            
             // Hintergrund
             Globals.Graphics.GraphicsDevice.Clear(Color.Black);
 

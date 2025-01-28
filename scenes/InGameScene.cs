@@ -231,7 +231,7 @@ namespace Schloss
             }
 
             Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.lifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
-            // Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => _game.Pause());                 // ins pause menü
+            Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => Pause());                 // ins pause menü
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
@@ -281,8 +281,11 @@ namespace Schloss
  
             CalculateFPS();
         }
-        
-        
+
+        private void Pause()
+        {
+            Game1.Pause();
+        }
         
         // Check if an enemy is within range
         public static bool IsEnemyInRange(float range, Rectangle enemyBounds)

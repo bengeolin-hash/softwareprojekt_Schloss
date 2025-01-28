@@ -67,6 +67,8 @@ INTEGER --------------------------
 
 public class StatisticsScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
@@ -128,6 +130,9 @@ public class StatisticsScene
     
     public StatisticsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         // Schriftart laden + zugehörige Variablen:
         _font = content.Load<SpriteFont>("font");
         _spaceBetweenTextLines = 10;
@@ -192,7 +197,8 @@ public class StatisticsScene
         {
             _prevMouseState = mouseState;
         }
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }

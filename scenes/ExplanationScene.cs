@@ -16,6 +16,8 @@ namespace Schloss;
 
 public class ExplanationScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
     private ScenesClass _activeScene;
@@ -26,8 +28,8 @@ public class ExplanationScene
     private readonly Texture2D _ExplanationTexture;
     private float _stretchBackgroundBy;
 
-    private readonly Button _closeButton;
-    private readonly Vector2 _closeButtonPosition;
+    private Button _closeButton;
+    private Vector2 _closeButtonPosition;
     private readonly Texture2D _closeTexture;
   
     private readonly string _explanationText;
@@ -45,6 +47,9 @@ public class ExplanationScene
 
     public ExplanationScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _graphics = graphics;
         _activeScene = activeScene;
         _textPosition = new Vector2(100, 100);
@@ -54,30 +59,12 @@ public class ExplanationScene
         
         // Hintergrundbild über gesamtes Fenster strecken
         _ExplanationBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
-        
-        if (_ExplanationBackgroundTexture.Width > _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_ExplanationBackgroundTexture.Width / _graphics.PreferredBackBufferWidth;
-        } else if (_ExplanationBackgroundTexture.Width < _graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = _graphics.PreferredBackBufferWidth / (float)_ExplanationBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
 
 
         _closeTexture = content.Load<Texture2D>("closeButton");
-      
-        
-        // close Explanation Button
-        _closeButtonPosition = new Vector2(500, 500);
-        _closeButton = new Button("close", _closeTexture, _closeButtonPosition,
-            new Vector2(_closeTexture.Width, _closeTexture.Height) * 1f, () =>
-            {
-                _closeExplanation = true;
-            });
+
+
+        UpdateButtons();
         
         _prevMouseState = Mouse.GetState();
         SelectedGameOverOption = GameOverOptions.NothingSelected;
@@ -94,6 +81,18 @@ public class ExplanationScene
                            "bevor du in die nächste Etage kommst.";
     }
 
+    private void UpdateButtons()
+    {
+        _currentScreen = ScreenManager.currentScreen;
+        // close Explanation Button
+        _closeButtonPosition = ScreenManager.Pos9;
+        _closeButton = new Button("close", _closeTexture, _closeButtonPosition,
+            new Vector2(_closeTexture.Width, _closeTexture.Height) * 1f, () =>
+            {
+                _closeExplanation = true;
+            });
+    }
+
     public void Update()
     {
         var mouseState = Mouse.GetState();
@@ -104,6 +103,11 @@ public class ExplanationScene
         if (mouseState != _prevMouseState)
         {
             if (_closeExplanation) Close();
+        }
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
+        {
+            UpdateButtons();
         }
     }
 
@@ -119,17 +123,17 @@ public class ExplanationScene
         _graphicsDevice.Clear(Color.Black);
         
         spriteBatch.Draw(_ExplanationBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
-        spriteBatch.Draw(_ExplanationTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+        //spriteBatch.Draw(_ExplanationTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
                
         _closeButton.Draw(spriteBatch);
-        string gameover = "ANLEITUNG";
+        //string gameover = "ANLEITUNG";
         // Find the center of the string
-        Vector2 fontOrigin = _font.MeasureString(gameover) / 2;
+        //Vector2 fontOrigin = _font.MeasureString(gameover) / 2;
         // Draw the string
-        spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
+       // spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f*ScreenManager.scaleFactor, SpriteEffects.None, 0.5f);
         
       
-        spriteBatch.DrawString(_font, _explanationText, _textPosition, Color.White);
+        spriteBatch.DrawString(_font, _explanationText, _textPosition, Color.White,  0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
 
     }
     
