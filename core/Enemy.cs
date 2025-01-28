@@ -13,29 +13,29 @@ public class Enemy : Entity
 {
     public Texture2D _enemySpriteSheet;
     int _enemyType;
-    int _speed;
+    protected int _speed;
     public int _damage;
     public int attackRange = 100;
     public float attackCooldown;
     public float attackTimer = 0f;
-    private int framesPerMove = 0;
+    protected int framesPerMove = 0;
     
     public bool IsFrozen = false;
-    private float _freezeTimer = 0f;
+    protected float _freezeTimer = 0f;
     
     public bool IsBurning = false;
-    private float _timeSinceLastDamage = 0f;
-    private float _burnDuration = 0f;
-    private float _burnInterval = 0.5f;
-    private float _burnTimer = 0f;
+    protected float _timeSinceLastDamage = 0f;
+    protected float _burnDuration = 0f;
+    protected float _burnInterval = 0.5f;
+    protected float _burnTimer = 0f;
 
-    private int _burningDamage = 0;
+    protected int _burningDamage = 0;
     
     public bool IsDead = false;
     
-    private int _lastMove = 0;
-    private Vector2 _lwp = new Vector2();
-    private List<Vector2> _path = new List<Vector2>();
+    protected int _lastMove = 0;
+    protected Vector2 _lwp = new Vector2();
+    protected List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
     public Enemy(Rectangle roomArea, int enemyType, int level):
@@ -77,6 +77,14 @@ public class Enemy : Entity
                 _damage = 80;
                 attackCooldown = 1.5f;
                 break;
+            case 4:
+                SpriteSheet = Globals.Content.Load<Texture2D>("enemySkeleton");
+                maxLifePoints = 100 * level;
+                _speed = 0;
+                attackRange = 0;
+                _damage = 0;
+                attackCooldown = 0;
+                break;
         }
 
         lifePoints = maxLifePoints;
@@ -115,7 +123,7 @@ public class Enemy : Entity
         _burningDamage = damage;
     }
     
-    public void Update(TileManager tileManager, Rectangle roomRect)
+    public virtual void Update(TileManager tileManager, Rectangle roomRect)
     {
         if (lifePoints <= 0)
         {
@@ -223,7 +231,7 @@ public class Enemy : Entity
         }
     }
 
-    private Rectangle toRect(Vector2 a, Vector2 b)
+    protected Rectangle toRect(Vector2 a, Vector2 b)
     {
         //we need to figure out the top left and bottom right coordinates
         //we need to account for the fact that a and b could be any two opposite points of a rectangle, not always coming into this method as topleft and bottomright already.
@@ -240,7 +248,7 @@ public class Enemy : Entity
         return new Rectangle(smallestX, smallestY, width, height);
     }
 
-    private void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
+    protected void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
     {
         Rectangle r2;
         r2 = toRect(to, from);
@@ -275,5 +283,5 @@ public class Enemy : Entity
         return r;
     }
 
-    private Rectangle getRealWorldBbox() { return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale); }
+    protected Rectangle getRealWorldBbox() { return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale); }
 }
