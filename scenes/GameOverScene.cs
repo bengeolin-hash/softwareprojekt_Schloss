@@ -136,6 +136,7 @@ public class GameOverScene
     private void NewGame()
     {
         SelectedGameOverOption = GameOverOptions.NewGame;
+        Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NEWGAME;
     }
 
     // Ending the game via changing Scene to Hauptmenü

@@ -47,7 +47,7 @@ public class Enemy : Entity
         RoomArea = roomArea;
 
         LifePoints = MaxLifePoints;
-        HealthBar = new StatusBar(50, 5);
+        HealthBar = new StatusBar(MaxLifePoints, 5);
         
         // random position for enemy spawn
         Random random = new Random();
@@ -172,7 +172,7 @@ public class Enemy : Entity
                         Scale, GoLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         
         // Draw Debug Info
-        drawDebugBox();
+        DrawDebugBox();
         
         if (_path is { Count: > 0 })
         {

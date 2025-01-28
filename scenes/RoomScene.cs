@@ -74,6 +74,8 @@ namespace Schloss
             // Gegner Kreieren
             ListOfEnemies.Add(new Schütze(_roomArea));
             ListOfEnemies.Add(new Herold(_roomArea));
+            ListOfEnemies.Add(new Wächter(_roomArea));
+
 
             Globals.Player.MoveIfPossible(0, 0);
             

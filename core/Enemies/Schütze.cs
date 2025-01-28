@@ -33,7 +33,7 @@ public class Schütze : Enemy
         MaxLifePoints = 50 * Globals.Level;
         attackRange = 100;
         _speed = 3;
-        _damage = 6;
+        _damage = 10;
         attackCooldown = 0.5f;
         _speed = 2;
         attackRange = 100;

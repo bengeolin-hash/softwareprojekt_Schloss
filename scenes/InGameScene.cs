@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -273,18 +271,24 @@ namespace Schloss
         }
         
         // Check if an enemy is within range
-        public static bool IsEnemyInRange(float range, Rectangle enemyBounds)
+        public static bool IsEnemyInRange(float range, Rectangle object2, Vector2? object1 = null)
         {
+            Vector2 rangeCenter;
+            
             // Calculate the center of the range (player position adjusted for world position)
-            Vector2 rangeCenter = Globals.Player.Position + Globals.World.position;
+            if (object1 == null)
+                rangeCenter = Globals.Player.Position + Globals.World.position;
+            else
+                rangeCenter = (Vector2)object1;
+            
 
             // Check each corner of the rectangle to see if it lies within the circle
             Vector2[] corners = new Vector2[]
             {
-                new Vector2(enemyBounds.Left, enemyBounds.Top),    // Top-left
-                new Vector2(enemyBounds.Right, enemyBounds.Top),   // Top-right
-                new Vector2(enemyBounds.Left, enemyBounds.Bottom), // Bottom-left
-                new Vector2(enemyBounds.Right, enemyBounds.Bottom) // Bottom-right
+                new Vector2(object2.Left, object2.Top),    // Top-left
+                new Vector2(object2.Right, object2.Top),   // Top-right
+                new Vector2(object2.Left, object2.Bottom), // Bottom-left
+                new Vector2(object2.Right, object2.Bottom) // Bottom-right
             };
 
             // Check if any corner is within the range
@@ -297,8 +301,8 @@ namespace Schloss
             }
 
             // Check if the circle overlaps the rectangle's edges or is completely inside the rectangle
-            if (rangeCenter.X >= enemyBounds.Left && rangeCenter.X <= enemyBounds.Right &&
-                rangeCenter.Y >= enemyBounds.Top && rangeCenter.Y <= enemyBounds.Bottom)
+            if (rangeCenter.X >= object2.Left && rangeCenter.X <= object2.Right &&
+                rangeCenter.Y >= object2.Top && rangeCenter.Y <= object2.Bottom)
             {
                 return true;
             }
