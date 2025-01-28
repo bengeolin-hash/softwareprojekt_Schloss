@@ -181,7 +181,7 @@ namespace Schloss
                     * 3: for this copy of r is needed to be modified without changing the original
                     */
                     Rectangle r = door.getBoundingBox();
-                    Rectangle pr = Globals.Player.getWorldBBox();
+                    Rectangle pr = Globals.Player.GetWorldBBox();
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
@@ -209,7 +209,7 @@ namespace Schloss
             Rectangle r = _gate.getBoundingBox();
             Rectangle re = new Rectangle(r.X - (int)Globals.World.position.X,
                            r.Y - (int)Globals.World.position.Y, r.Width, r.Height);
-            Rectangle pr = Globals.Player.getBoundingBox();
+            Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {

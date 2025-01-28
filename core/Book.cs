@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Timers;
@@ -82,8 +81,7 @@ public class Book : Collidable
         {
             throw new ArgumentOutOfRangeException(nameof(_probability), "Probability must be between 0.0 and 1.0.");
         }
-
-        return _random.NextDouble() < _probability; // Wahrscheinlichkeit, dass Buch erscheint
+        return _random.NextDouble() < _probability;
     }
     
     public void InitializeRange(int top, int bottom, int left, int right)
@@ -93,9 +91,10 @@ public class Book : Collidable
         _left = left;
         _right = right;
     }
-   
+
     public void RandomizeBook()
     {
+        // list of possible pillar locations
         var locations = new List<Vector2>
         {
             new Vector2(150, 200),
@@ -103,6 +102,8 @@ public class Book : Collidable
             new Vector2(600, 250),
             new Vector2(450, 350)
         };
+
+        // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
         position = locations[index] - _world.position;
     }
@@ -125,7 +126,7 @@ public class Book : Collidable
             }
             return;
         }
-        if (Globals.Player.getWorldBBox().Intersects(currentBbox))
+        if (Globals.Player.GetWorldBBox().Intersects(currentBbox))
         {
             Console.WriteLine("Buch wird eingesammelt.");
             CollectBook();
@@ -141,12 +142,12 @@ public class Book : Collidable
         {
             _effectActive = true;
             _effectTimer = _effectDuration; // Effektzeit zurücksetzen
-            Globals.Player.moveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10, Globals.World, Globals.TileManager);
+            Globals.Player.MoveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10);
         }
         void DeactivateEffect()
         {
             _effectActive = false;
-            Globals.Player.moveIfPossible(InGameScene._lmx * 1, InGameScene._lmy * 1, Globals.World, Globals.TileManager);
+            Globals.Player.MoveIfPossible(InGameScene._lmx * 1, InGameScene._lmy * 1);
         }
     }
     public void Draw(SpriteBatch spriteBatch)
@@ -160,5 +161,6 @@ public class Book : Collidable
             spriteBatch.Draw(debugTexture, currentBbox, Color.Red * 0.5f);
             spriteBatch.Draw(_bookTexture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
+        
     }
 }
