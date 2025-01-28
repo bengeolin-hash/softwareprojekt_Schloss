@@ -1,11 +1,14 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss;
 
 public class Herold : Enemy
 {
-    private float _teleportCooldown;     // Time between Teleports
+    private Texture2D _portalTexture;
+    private float _teleportCooldown = 3f;     // Time between Teleports
     private float _teleportTimer;
 
     private float _rangedAttackCooldown;
@@ -14,8 +17,12 @@ public class Herold : Enemy
     public Herold(Rectangle roomArea) : base(roomArea)
     {
         SpriteSheet = Globals.Content.Load<Texture2D>("enemySkeleton");
+        _portalTexture = Globals.Content.Load<Texture2D>("portal");
+        
         FrameColumns = 8;
         FrameRate = 0.1f;
+        
+        //Stats
         MaxLifePoints = 150 * Globals.Level;
         _speed = 2;
         _damage = 6;
@@ -36,7 +43,8 @@ public class Herold : Enemy
         // Teleport if the Cooldown is over
         if (_teleportTimer >= _teleportCooldown)
         {
-            //..
+            Teleport(RoomArea);
+            _teleportTimer = 0f;
         }
         
         // Perform ranged attack if the cooldown is over and the player is within range.
@@ -45,5 +53,38 @@ public class Herold : Enemy
             //..
         }
     }
-    
+
+    public void Teleport(Rectangle roomArea)
+    {
+        Random rnd = new Random();
+
+        for (int i = 0; i < 100; i++)
+        {
+            int x = rnd.Next(roomArea.X, roomArea.Width);
+            int y = rnd.Next(roomArea.Y, roomArea.Height);
+
+            if (!Globals.TileManager.checkCollision(new Rectangle(x, y, FrameWidth * Scale, FrameHeight * Scale), this))
+            {
+                Position = new Vector2(x, y);
+                break;
+            }
+        }
+    }
+
+    public override void Draw()
+    {
+        base.Draw();
+        
+        /*Globals.SpriteBatch.Draw(
+            _portalTexture,
+            new Vector2(Position.X, Position.Y + 100) - Globals.World.position,
+            null,
+            Color.White,
+            0, // Apply rotation
+            Vector2.Zero,
+            2f, // Scale
+            SpriteEffects.None,
+            0f
+        );*/    
+    }
 }

@@ -92,9 +92,9 @@ public abstract class Entity : Collidable
         return new Rectangle((int) Position.X - FrameWidth * Scale / 2, (int) Position.Y - FrameHeight * Scale / 2, FrameWidth * Scale, FrameHeight * Scale);
     }
 
-    protected void drawDebugBox()
+    protected void DrawDebugBox()
     {
-        if (true)
+        if (false)
         {
             Rectangle r2 = currentBbox;
             r2.Offset(-Globals.World.position);

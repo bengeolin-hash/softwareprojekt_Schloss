@@ -7,27 +7,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Man jetzt die Steuerung ändern. Diese wird auch nach dem schließen vom Spiel gespeichert. &#10;&#10;#317">
-      <change afterPath="$PROJECT_DIR$/core/Enemies/Schütze.cs" afterDir="false" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Neuer Gegner Typ Wächter: #341&#10;&#10;+ Neues Spiel Starten, nachdem man gestorben ist funktioniert jetzt">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Book.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Book.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemies/Herold.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Herold.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Entity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Entity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Potion.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Potion.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Statue.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Statue.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/ChangeControlsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/ChangeControlsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/PauseScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/PauseScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Enemies/Schütze.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Schütze.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Enemies/Wächter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Wächter.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/CollisonManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/CollisonManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/InputHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/InputHandler.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,29 +26,65 @@
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Book.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Herold.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Herold.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schütze.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schütze.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Ghost.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Entity.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Statue.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/AudioOptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Potion.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Trude.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Trude.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/ChangeControlsScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/ChangeControlsScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/MainMenuScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/OptionsScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/PauseScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/PauseScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/TechDemoScene.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/system/AStar.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/system/CollisonManager.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/system/CollisonManager.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/system/InputHandler.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/system/InputHandler.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/15/f0bd3dec/Vector2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/16/0282d8ce/Game.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/12777fc8c60ccaa6418271ef2ea6562485b67c10b3799e4e6062947118bf65/Object.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e747192abb38e2df82cbdb37e721567726f559914a7b81f8b26ba537de632f4/List.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -86,7 +106,7 @@
     ".NET Project.Schloss.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Merging master",
+    "git-widget-placeholder": "master",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -544,7 +564,15 @@
       <option name="project" value="LOCAL" />
       <updated>1737996113108</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="Neuer Gegner Typ Wächter: #341&#10;&#10;+ Neues Spiel Starten, nachdem man gestorben ist funktioniert jetzt">
+      <option name="closed" value="true" />
+      <created>1738088630796</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1738088630796</updated>
+    </task>
+    <option name="localTasksCounter" value="50" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -580,7 +608,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Weitere Globals angepasst und hinzugefügt #307&#10;&#10;Die Audiobuttons wurden entfernt #308" />
     <MESSAGE value="Das Pause Menu mit Escape öffnen und schließen können und auf Spiel fortsetzen klicken können&#10;#309" />
     <MESSAGE value="Die TechDemo hat jetzt eine eigene Szene. &#10;&#10;Nur in dieser Szene können die Geister gespawnt werden. &#10;&#10;Und es wurde eine FPS Anzeige unten Links hinzugefügt.&#10;&#10;#311" />
     <MESSAGE value="Die Axt wird jetzt von unten in der Mitte gedreht und nicht von genau der Mitte der Textur" />
@@ -605,6 +632,7 @@
     <MESSAGE value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
     <MESSAGE value="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317" />
     <MESSAGE value="Man jetzt die Steuerung ändern. Diese wird auch nach dem schließen vom Spiel gespeichert. &#10;&#10;#317" />
-    <option name="LAST_COMMIT_MESSAGE" value="Man jetzt die Steuerung ändern. Diese wird auch nach dem schließen vom Spiel gespeichert. &#10;&#10;#317" />
+    <MESSAGE value="Neuer Gegner Typ Wächter: #341&#10;&#10;+ Neues Spiel Starten, nachdem man gestorben ist funktioniert jetzt" />
+    <option name="LAST_COMMIT_MESSAGE" value="Neuer Gegner Typ Wächter: #341&#10;&#10;+ Neues Spiel Starten, nachdem man gestorben ist funktioniert jetzt" />
   </component>
 </project>

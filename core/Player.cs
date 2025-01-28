@@ -46,7 +46,7 @@ namespace Schloss
             int columns = SpriteSheet.Width / FrameWidth;
             int row = CurrentFrame / columns;
             int column = CurrentFrame % columns;
-            drawDebugBox();
+            DrawDebugBox();
             // Hintergrund Leben
             Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
             spriteBatch.Draw(_lifelineTexture, lifelinePosition, null, Color.White, 0, Vector2.Zero, 1, 0, 0.1f);
