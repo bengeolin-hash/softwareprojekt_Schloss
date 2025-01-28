@@ -115,6 +115,18 @@
 /processorParam:TextureFormat=Color
 /build:book.png
 
+#begin bookEffect.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:bookEffect.png
+
 #begin castBackground.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -306,6 +318,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:enemyDoctor.png
+
+#begin enemySkeleton.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:enemySkeleton.png
 
 #begin enemySprites.png
 /importer:TextureImporter
@@ -1065,6 +1089,18 @@
 /processorParam:TextureFormat=Color
 /build:TimerBackgroundNeuErstellt.png
 
+#begin trudeSprites_attacking_V2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_attacking_V2.png
+
 #begin trudeSprites_attacking.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -1077,6 +1113,18 @@
 /processorParam:TextureFormat=Color
 /build:trudeSprites_attacking.png
 
+#begin trudeSprites_KO_V2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_KO_V2.png
+
 #begin trudeSprites_KO.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -1088,6 +1136,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:trudeSprites_KO.png
+
+#begin trudeSprites_shooting_projectile_V2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:trudeSprites_shooting_projectile_V2.png
 
 #begin trudeSprites_shooting_projectile.png
 /importer:TextureImporter

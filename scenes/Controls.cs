@@ -8,6 +8,8 @@ namespace Schloss;
 
 public class Controls
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     private readonly GraphicsDeviceManager _graphics;
     private readonly GraphicsDevice _graphicsDevice;
     public MainMenuChoice MainMenuChoice;
@@ -37,6 +39,9 @@ public class Controls
 
     public Controls(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _graphics = graphics;
         _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         _font = content.Load<SpriteFont>("font");
@@ -77,7 +82,8 @@ public class Controls
             _prevMouseState = mouseState;
         }
         
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }

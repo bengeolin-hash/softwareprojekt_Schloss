@@ -76,7 +76,7 @@ namespace Schloss
             if (_enterLevel > 0) _enterLevel--;
             
             // KEYBOARD
-            Globals.Input.HandleKeyInput(keyboardState, Keys.E, () => LevelUp());
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zum nächsten Level"], () => LevelUp());
             
             if (Globals.Trude.CheckTrudeKO())
             {
@@ -112,7 +112,7 @@ namespace Schloss
         private void CreateDoors()
         {
             _doorList = new List<Door>();
-            int x_offset = 750 / Globals.Level / 2;
+            int x_offset = 750 / Globals.Level / 2; // HIER ÄNDERN
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -139,9 +139,9 @@ namespace Schloss
             chestPos[2] = new Vector2(620, 90);
             chestPos[3] = new Vector2(55, 500);
 
-            for (int i = 0; i < Globals.Level; i++)
+            for (int i = 0; i < 4; i++)
             {
-                Door door = new Door(new Vector2(750f / Globals.Level * i + x_offset, -95));
+                Door door = new Door(new Vector2(750f / 4 * i + x_offset, -95));
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
@@ -181,7 +181,7 @@ namespace Schloss
                     * 3: for this copy of r is needed to be modified without changing the original
                     */
                     Rectangle r = door.getBoundingBox();
-                    Rectangle pr = Globals.Player.getWorldBBox();
+                    Rectangle pr = Globals.Player.GetWorldBBox();
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
@@ -209,7 +209,7 @@ namespace Schloss
             Rectangle r = _gate.getBoundingBox();
             Rectangle re = new Rectangle(r.X - (int)Globals.World.position.X,
                            r.Y - (int)Globals.World.position.Y, r.Width, r.Height);
-            Rectangle pr = Globals.Player.getBoundingBox();
+            Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {

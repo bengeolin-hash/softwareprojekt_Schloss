@@ -39,7 +39,7 @@ public class ScreenManager
     
     
 
-    public static void  Update(int screenWidth, int screenHeight)
+    public static void Update(int screenWidth, int screenHeight)
     {
         // CURRENT SCREEN
         prevScreen = currentScreen;
@@ -70,7 +70,7 @@ public class ScreenManager
          Pos1 = new Vector2((int)(currentScreen.X+buttonSize.X*0.25), currentScreen.Y +gapBetweenButtons*2);
          Pos2 = new Vector2(currentCenter.X-buttonSize.X / 2, Pos1.Y);
         Pos3 = new Vector2(currentScreen.X + currentScreen.Width-(int)(buttonSize.X*1.5), Pos1.Y);
-         Pos4 = new Vector2(Pos3.X, Pos3.Y+buttonSize.Y+ gapBetweenButtons);
+        Pos4 = new Vector2(Pos3.X, Pos3.Y+buttonSize.Y+ gapBetweenButtons);
          Pos5 = new Vector2(Pos3.X, Pos4.Y+buttonSize.Y+gapBetweenButtons);
          Pos6 = new Vector2(Pos3.X, Pos5.Y+buttonSize.Y+gapBetweenButtons);
         Pos7 = new Vector2(Pos3.X, Pos6.Y+buttonSize.Y+gapBetweenButtons);
@@ -83,9 +83,22 @@ public class ScreenManager
         menuHeadingPosition.Y = currentScreen.Y + buttonSize.Y / 2;
         // other positions
         
-        
-        
+        //SZENES
+        UpdateSzenes();
+    }
 
+    private static void UpdateSzenes()
+    {
+        /*
+        AchievementsScene.UpdateButtons();
+        Controls.UpdateButtons();
+        ExplanationScene.UpdateButtons();
+        GameOverScene.UpdateButtons();
+        MainMenuScene.UpdateButtons();
+        OptionsScene.UpdateButtons();
+        PauseScene.UpdateButtons();
+        StatisticsScene.UpdateButtons();
+        */
     }
 
     public static void ScreenWasAdjusted()

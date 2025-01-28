@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
@@ -23,6 +24,7 @@ namespace Schloss
         public static Player Player;
         
         public static InputHandler Input;
+        public static Dictionary<string, Keys> KeyBindings;
         public static GraphicsDeviceManager Graphics;
 
         public static TileManager TileManager;
@@ -65,7 +67,7 @@ namespace Schloss
         {
             SavedInGameData ??= new SavedData();
             
-            SavedInGameData.PlayerHealth = Player.lifePoints;
+            SavedInGameData.PlayerHealth = Player.LifePoints;
             SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
             SavedInGameData.Level = Level;
             
@@ -86,7 +88,7 @@ namespace Schloss
                 SavedInGameData = JsonSerializer.Deserialize<SavedData>(fileContents);
                 
                 
-                Player.lifePoints = SavedInGameData.PlayerHealth;
+                Player.LifePoints = SavedInGameData.PlayerHealth;
                 Level = SavedInGameData.Level;
                 
                 // Inventar wird geladen
@@ -124,6 +126,9 @@ namespace Schloss
             SavedOptionsData.FullScreen = IsFullScreen;
             SavedOptionsData.ScreenBrightness = ScreenBrightness;
             
+            // Controlls
+            SavedOptionsData.KeyBindings = InputHandler.KeyBindings;
+            
             var serializedData = JsonSerializer.Serialize(SavedOptionsData);
             File.WriteAllText("savedOptionsData.json", serializedData);
         }
@@ -139,6 +144,7 @@ namespace Schloss
                 MusicVolume = SavedOptionsData.MusicVolume;
                 IsFullScreen = SavedOptionsData.FullScreen;
                 ScreenBrightness = SavedOptionsData.ScreenBrightness;
+                InputHandler.KeyBindings = SavedOptionsData.KeyBindings;
             }
             else
             {
@@ -335,14 +341,13 @@ namespace Schloss
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
 
-            if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO())
+            if (Globals.Level == 2 && Globals.Trude.CheckTrudeKO())
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
             }
             
             // SOUND
             Globals.SoundManager.Update();
-            
             // Szenen updaten
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
@@ -411,7 +416,8 @@ namespace Schloss
         protected override void Draw(GameTime gameTime)
         {
             _spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap);
-            
+            Globals.Graphics.GraphicsDevice.Clear(Color.Black);
+
             
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
@@ -470,7 +476,7 @@ namespace Schloss
 
         }
 
-        private static void Pause()
+        public static void Pause()
         {
             Globals.CurrentlyActiveScene.activeScene = Scenes.PAUSE;
         }

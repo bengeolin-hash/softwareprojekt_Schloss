@@ -15,6 +15,8 @@ namespace Schloss;
 
 public class PauseScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
     
@@ -69,23 +71,14 @@ public class PauseScene
 
     public PauseScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _font = content.Load<SpriteFont>("font");
         _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
 
         // Hintergrundbild über gesamtes Fenster strecken
         _PauseSceneBackgroundTexture = content.Load<Texture2D>("pauseMenu");
-        if (_PauseSceneBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_PauseSceneBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
-        }
-        else if (_PauseSceneBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_PauseSceneBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
 
 
         _continueTexture = content.Load<Texture2D>("ContinueButton");
@@ -116,6 +109,11 @@ public class PauseScene
         {
             UpdateScene();
             _prevMouseState = mouseState;
+        }
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
+        {
+            UpdateButtons();
         }
     }
    
@@ -201,24 +199,24 @@ public class PauseScene
         _buttonSize.X = ScreenManager.buttonSize.X;
         _buttonSize.Y = ScreenManager.buttonSize.Y;
         _gapBetweenButtons = (int)(ScreenManager.gapBetweenButtons*2);
-        _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2;
+        _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2f;
         _positionOfFirstButton.Y = ScreenManager.currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
 
         _continueButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
+            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X*scale), (int)(_buttonSize.Y));
         _MainmenuButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 1 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
+            (int)_positionOfFirstButton.Y + 1 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
+            (int)(_buttonSize.Y));
         _explanationButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 2 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
+            (int)_positionOfFirstButton.Y + 2 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
+            (int)(_buttonSize.Y));
         _optionMenuButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 3 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
+            (int)_positionOfFirstButton.Y + 3 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
+            (int)(_buttonSize.Y));
         _saveGameButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
+            (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
+            (int)(_buttonSize.Y));
 // continue Button
         _continueButtonPosition = new Vector2(_continueButtonHittbox.X, _continueButtonHittbox.Y);
         _continueButton = new Button("Fortsetzen", _continueTexture, _continueButtonPosition,

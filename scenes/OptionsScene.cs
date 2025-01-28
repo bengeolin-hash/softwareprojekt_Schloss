@@ -19,6 +19,8 @@ namespace Schloss;
 
 public class OptionsScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
 
@@ -29,6 +31,7 @@ public class OptionsScene
     private OptionsSceneTypes _currentView; 
     private GraphicOptionsScene _graphicOptionsScene;
     private AudioOptionsScene _audioScene;
+    private ChangeControlsScene _changeControlsScene;
     
     public bool IsAllSoundMuted { get; set; }
     public bool IsMusicMuted { get; set; }
@@ -40,7 +43,9 @@ public class OptionsScene
     private const string Path = "savedOptionsData.json";
 
     private Button graphicsTabButton;
-    private Button audioTabButton;
+    private Button audioTabButton;    
+    private Button controlsTabButton;
+
     private Vector2 audioTabButtonPosition;
     private Vector2 graphicsTabButtonPosition;
     private Vector2 fontPositionGraphics;
@@ -50,9 +55,13 @@ public class OptionsScene
 
     public OptionsScene()
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _currentView = OptionsSceneTypes.Graphics;
         _audioScene = new AudioOptionsScene();
         _graphicOptionsScene = new GraphicOptionsScene();
+        _changeControlsScene = new ChangeControlsScene();
         
         _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
         _font = Globals.Content.Load<SpriteFont>("font");
@@ -72,18 +81,24 @@ public class OptionsScene
         // Optionen Zurücksetzen
         graphicsTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos4.Y);
         
-        graphicsTabButton = new Button("Grafik Tab", _buttonTexture,graphicsTabButtonPosition,
-            new Vector2(_buttonTexture.Width + 20, _buttonTexture.Height) * 0.8f, () =>
+        graphicsTabButton = new Button("Grafik", _buttonTexture,graphicsTabButtonPosition,
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 _currentView = OptionsSceneTypes.Graphics;
             });
         
         audioTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos5.Y);;
 
-        audioTabButton = new Button("Audio Tab", _buttonTexture,audioTabButtonPosition,
+        audioTabButton = new Button("Audio", _buttonTexture,audioTabButtonPosition,
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 _currentView = OptionsSceneTypes.Audio;
+            });
+        
+        controlsTabButton = new Button("Steuerung", _buttonTexture,new (audioTabButtonPosition.X, audioTabButtonPosition.Y + 70),
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
+            {
+                _currentView = OptionsSceneTypes.Steuerung;
             });
 
         _resetOptionsButtonPosition = ScreenManager.Pos8;
@@ -92,6 +107,7 @@ public class OptionsScene
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 Globals.ResetOptionsData();
+                Globals.LoadOptionsData();
             });
         /*VOLLBILSCHIRM AUCH ALS BUTTON
         
@@ -112,9 +128,13 @@ public class OptionsScene
         
         graphicsTabButton.Update(mouseState, _prevMouseState);
         audioTabButton.Update(mouseState, _prevMouseState);
+        controlsTabButton.Update(mouseState, _prevMouseState);
         
         switch (_currentView)
         {
+            case OptionsSceneTypes.Steuerung: 
+                _changeControlsScene.Update();
+                break;
             case OptionsSceneTypes.Graphics:
                 _graphicOptionsScene.Update(mouseState, _prevMouseState);
                 break;
@@ -131,7 +151,8 @@ public class OptionsScene
         {
             _prevMouseState = mouseState;
         }
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }
@@ -145,17 +166,21 @@ public class OptionsScene
                 
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, optionsBackground.Width, optionsBackground.Height);
+        Rectangle sourceRectangle = new Rectangle(0, 0, optionsBackground.Width, optionsBackground.Height);
         // Zeichne das Bild
         spriteBatch.Draw(optionsBackground, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
         //spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         graphicsTabButton.Draw(spriteBatch);
         audioTabButton.Draw(spriteBatch);
+        controlsTabButton.Draw(spriteBatch);
         
         
         switch (_currentView)
         {
+            case OptionsSceneTypes.Steuerung:
+                _changeControlsScene.Draw();
+                break;
             case OptionsSceneTypes.Graphics:
                 _graphicOptionsScene.Draw(spriteBatch);
                 break;

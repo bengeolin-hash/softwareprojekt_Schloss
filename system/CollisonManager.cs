@@ -23,7 +23,7 @@ public class CollisonManager
             if (object2 is Enemy enemy)
             {
                 float radius = enemy._enemySpriteSheet.Width / 2f + player.SpriteSheet.Width / 2f;
-                if (Vector2.Distance(player.position, enemy.position) < radius)
+                if (Vector2.Distance(player.Position, enemy.Position) < radius)
                 {
                     Console.WriteLine(("collision of player and enemy \n"));
                     return true;

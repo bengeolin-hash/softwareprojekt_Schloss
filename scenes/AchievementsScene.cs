@@ -33,6 +33,8 @@ public class AchievementsScene
 {
     private double _roomTime;
     private int _currentLevel;
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
     private Vector2 _achievementBannerPosition;
@@ -126,6 +128,9 @@ public class AchievementsScene
 
     public AchievementsScene()
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+
         _roomTime = Globals.CountdownTime;
         
         // Schriftart laden + zugehörige Variablen:
@@ -197,7 +202,8 @@ public class AchievementsScene
         {
             _prevMouseState = mouseState;
         }
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }
@@ -396,18 +402,19 @@ public class AchievementsScene
         }
         */
         
-        
+        /*
         // Hintergrundbild malen:
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-  Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _achievementsMenuBackgroundTexture.Width, _achievementsMenuBackgroundTexture.Height);
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _achievementsMenuBackgroundTexture.Width, _achievementsMenuBackgroundTexture.Height);
 
-// Zeichne das Bild
+        // Zeichne das Bild
         spriteBatch.Draw(_achievementsMenuBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.White);
-        //spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_achievementsMenuBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
-        // Hintergrund hinter dem Text malen:
-        //Rectangle textBackground = new Rectangle((int)(_positionOfAchievementsDrawBox.X*ScreenManager.scaleFactor), (int)(_positionOfAchievementsDrawBox.Y*ScreenManager.scaleFactor), ScreenManager.currentScreen.Width / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
-        //spriteBatch.Draw(_whitePixel, textBackground, Color.White);
+        Hintergrund hinter dem Text malen:
+        Rectangle textBackground = new Rectangle((int)(_positionOfAchievementsDrawBox.X*ScreenManager.scaleFactor), (int)(_positionOfAchievementsDrawBox.Y*ScreenManager.scaleFactor), ScreenManager.currentScreen.Width / 2, 8 * (25 + _spaceBetweenTextLines) + _paddingInside);
+        spriteBatch.Draw(_whitePixel, textBackground, Color.White);
+        */
         
         // Werte aus der Achievement-Liste alle malen:
         string textToWrite = "";
@@ -421,15 +428,16 @@ public class AchievementsScene
             // Wenn Achievement erreicht: Grüner Text.
             if (value)
             {
-                Vector2 PositionOfLine =new Vector2(ScreenManager.Pos1.X ,
-                    ScreenManager.Pos4.Y +
-                    linesPrintedCounter * (25 + _spaceBetweenTextLines));
-                Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 25, 0);
-                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 50, 0);
+                // spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 // Kleines Kästchen in grün dazu malen:
-                Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y,
+                // Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y, FontHeight, FontHeight);
+                Rectangle Checkbox = new Rectangle((int)_positionOfAchievementsDrawBox.X + _paddingInside + (int)PositionChangeForCheckbox.X, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)  + (int)PositionChangeForCheckbox.Y,
                     FontHeight, FontHeight);
-                spriteBatch.Draw(_whitePixel, Checkbox, Color.Green);
+                // Checkbox erstmal ausblenden, weil das mit dem Verändern der Bildschirmgröße nicht mehr so klappt:
+                // spriteBatch.Draw(_whitePixel, Checkbox, Color.Green);
             }
             else // Sonst weißer Text.
             {
