@@ -52,7 +52,6 @@ public class Statue: Collidable
         _cracked3Texture = content.Load<Texture2D>("StatueCracked3");
         _brokenTexture = content.Load<Texture2D>("StatueBroken");
         
-        
         // Hit-box
         currentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
         

@@ -51,7 +51,8 @@ namespace Schloss
         private readonly Random _kritRnd = new Random();
         private int _kritCount = 0;
         private int _dash = 0;
-        private int _lmx, _lmy; // last move x/y
+        public static int _lmx; // last move x/y
+        public static int _lmy; // last move x/y
         protected StatisticsScene Statistics;
         
         

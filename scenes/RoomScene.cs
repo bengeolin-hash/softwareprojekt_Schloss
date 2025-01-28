@@ -27,11 +27,9 @@ namespace Schloss
         private static Random _random = new Random();
         private int _numberOfPillars = 4;
         private Statue _statue;
+        private Book _book;
         
-
         // private TileManager _tileManager;
-
-
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
         
@@ -49,6 +47,9 @@ namespace Schloss
             _statue = new Statue(Globals.Content, Globals.World);
             _statue.RandomizePosition();
             _statue.LoadStatue();
+            _book = new Book(Globals.Content, Globals.World);
+            _book.RandomizeBook();
+            _book.SpawnBook();
             
 
             for (int i = 0; i < _numberOfPillars; i++)
