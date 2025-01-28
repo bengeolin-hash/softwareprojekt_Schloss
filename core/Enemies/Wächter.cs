@@ -80,7 +80,6 @@ public class Wächter : Enemy
         base.Draw();
         
         // Draw weapon of Akhi
-        
         _wepaonRectangle = new(323, 41, 14, 22);
         var weaponPosition = new Vector2(Position.X - Globals.World.position.X + 45, Position.Y - Globals.World.position.Y + 90);
         Globals.SpriteBatch.Draw(_weaponTexture, weaponPosition, _wepaonRectangle, Color.White, _weaponRotation, new (_wepaonRectangle.Width / 2f, _wepaonRectangle.Height - 2), 4f, SpriteEffects.None, 0f);
