@@ -67,7 +67,7 @@ namespace Schloss
         {
             SavedInGameData ??= new SavedData();
             
-            SavedInGameData.PlayerHealth = Player.lifePoints;
+            SavedInGameData.PlayerHealth = Player.LifePoints;
             SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
             SavedInGameData.Level = Level;
             
@@ -88,7 +88,7 @@ namespace Schloss
                 SavedInGameData = JsonSerializer.Deserialize<SavedData>(fileContents);
                 
                 
-                Player.lifePoints = SavedInGameData.PlayerHealth;
+                Player.LifePoints = SavedInGameData.PlayerHealth;
                 Level = SavedInGameData.Level;
                 
                 // Inventar wird geladen

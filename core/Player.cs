@@ -24,50 +24,50 @@ namespace Schloss
             // _originChange = new Vector2(SpriteSheet.Height / 2f, SpriteSheet.Height / 2f);
             _originChange = new Vector2(0, 0); // Erstmal noch nicht übernommen.
 
-            position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
+            Position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
 
-            healthBar = new StatusBar(100, 20);
+            HealthBar = new StatusBar(100, 20);
         }
 
         public void PlayerInitialize()
         {
             Initialize();
-            currentBbox = getWorldBBox();
+            currentBbox = GetWorldBBox();
             Globals.TileManager.Register(this);
         }
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            int columns = SpriteSheet.Width / frameWidth;
-            int row = currentFrame / columns;
-            int column = currentFrame % columns;
+            int columns = SpriteSheet.Width / FrameWidth;
+            int row = CurrentFrame / columns;
+            int column = CurrentFrame % columns;
             drawDebugBox();
-            healthBar.Draw(lifePoints, maxLifePoints, Color.LawnGreen, new (30, 20));
+            HealthBar.Draw(LifePoints, MaxLifePoints, Color.LawnGreen, new (30, 20));
             
             // bereich f�r aktuellen Frame berechnen
-            sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+            sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
             _originChange = new (sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
             // Set the player's initial position to the center of the screen
-            position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
+            Position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
 
-            spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, _originChange,
-                             scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+            spriteBatch.Draw(SpriteSheet, Position, sourceRectangle, Color.White, 0f, _originChange,
+                             Scale, GoLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 
-        public override void moveBy(int dx, int dy)
+        public override void MoveBy(int dx, int dy)
         {
             Globals.World.position.X += dx;
             Globals.World.position.Y += dy;
-            if (dx != 0) goLeft = dx < 0;
-            currentBbox = getWorldBBox();
+            if (dx != 0) GoLeft = dx < 0;
+            currentBbox = GetWorldBBox();
         }
 
-        public override Rectangle getWorldBBox()
+        public override Rectangle GetWorldBBox()
         {
-            Rectangle r = new Rectangle((int)(position.X + Globals.World.position.X - frameWidth * scale / 2), (int)(position.Y + Globals.World.position.Y - frameHeight * scale / 2), frameWidth * scale, frameHeight * scale);
-            r.Y += 6 * scale; // Helmfeder weg
-            r.Height -= 7 * scale;
+            Rectangle r = new Rectangle((int)(Position.X + Globals.World.position.X - FrameWidth * Scale / 2), (int)(Position.Y + Globals.World.position.Y - FrameHeight * Scale / 2), FrameWidth * Scale, FrameHeight * Scale);
+            r.Y += 6 * Scale; // Helmfeder weg
+            r.Height -= 7 * Scale;
             return r;
         }
     }

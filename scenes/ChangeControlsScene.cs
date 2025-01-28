@@ -42,7 +42,7 @@ public class ChangeControlsScene
         if (isWaitingForInput)
         {
             // Optionally, display some message to the user while waiting for input
-            Globals.SpriteBatch.DrawString(_font, "Press a key to bind...", new Vector2(100, y), Color.White);
+            Globals.SpriteBatch.DrawString(_font, "Press a key to bind...", new Vector2(100, y), Color.Red);
         }
     }
 

@@ -109,7 +109,7 @@ public class Book : Collidable
     
     public bool CheckRange()
     {
-        var distanceToBook = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
+        var distanceToBook = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.Position);
         if (distanceToBook <= Globals.Inventory.CurrentWeapon.Range)
         {
             return true;
@@ -119,7 +119,7 @@ public class Book : Collidable
 
     private void GetEffect()
     {
-        Globals.Player.moveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10, Globals.World, Globals.TileManager);
+        Globals.Player.MoveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10);
         return;
     }
     

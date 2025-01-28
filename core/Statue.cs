@@ -122,7 +122,7 @@ public class Statue: Collidable
 
     public bool CheckRange()
     {
-        var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
+        var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.Position);
         if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range)
         {
             return true;
@@ -135,11 +135,11 @@ public class Statue: Collidable
     {
         if (lifePoints > 0)
         {
-            var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
+            var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.Position);
             if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range && Globals.Player.attacking)
             {
                 lifePoints = lifePoints - 10;
-                Console.WriteLine($"Statue attacked: life points {lifePoints}");
+                // Console.WriteLine($"Statue attacked: life points {lifePoints}");
                 LoadTexture();
             }
         }
@@ -166,7 +166,7 @@ public class Statue: Collidable
         spriteBatch.Draw(_texture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
 
-    public void Update(GameTime gameTime)
+    public void Update()
     {
         if (CheckRange())
         {

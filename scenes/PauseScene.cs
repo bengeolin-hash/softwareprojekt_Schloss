@@ -199,7 +199,7 @@ public class PauseScene
         _buttonSize.X = ScreenManager.buttonSize.X;
         _buttonSize.Y = ScreenManager.buttonSize.Y;
         _gapBetweenButtons = (int)(ScreenManager.gapBetweenButtons*2);
-        _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2;
+        _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2f;
         _positionOfFirstButton.Y = ScreenManager.currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
 
