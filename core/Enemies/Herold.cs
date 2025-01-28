@@ -73,7 +73,7 @@ public class Herold : Enemy
 
     public override void Draw()
     {
-        base.Update();
+        base.Draw();
         
         /*Globals.SpriteBatch.Draw(
             _portalTexture,
