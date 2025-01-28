@@ -463,7 +463,7 @@ namespace Schloss
 
         }
 
-        private static void Pause()
+        public static void Pause()
         {
             Globals.CurrentlyActiveScene.activeScene = Scenes.PAUSE;
         }
