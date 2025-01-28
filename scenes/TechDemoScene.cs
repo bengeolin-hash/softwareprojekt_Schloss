@@ -1,10 +1,15 @@
 using System.Collections.Generic;
-using System.Threading.Tasks;
+//using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
+
+public class StarPointer
+{
+    public AStar ap;
+}
 
 public class TechDemoScene : InGameScene
 {
@@ -12,6 +17,7 @@ public class TechDemoScene : InGameScene
     private Texture2D _backgroundTexture;
     private Floor _floor;
     private Color[] _floorColors;
+    private StarPointer _starPointer = new StarPointer();
 
     // Variablen für den Geist:
     public List<Ghost> _allGhosts;
@@ -61,7 +67,7 @@ public class TechDemoScene : InGameScene
         int i = 0;
         foreach (var ghost in _allGhosts)
         {
-            if (i++ >= 10) break;
+            if (i++ >= 1000) break;
             ghost.Mark();
         }
     }
@@ -72,8 +78,8 @@ public class TechDemoScene : InGameScene
         int num = _numberOfGhosts;
         for (int i = 0; i < num; i++)
         {
-            Vector2 v = new Vector2(i % 50 * 200, i / 50 * 200);
-            Rectangle r = new Rectangle((int)v.X, (int)v.Y, 200, 200);
+            Vector2 v = new Vector2(i % 50 * 150, i / 50 * 150);
+            Rectangle r = new Rectangle((int)v.X, (int)v.Y, 150, 150);
             if (Globals.TileManager.checkCollision(r, null)) { num++;  continue; }
             _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, v));
         }
@@ -86,18 +92,19 @@ public class TechDemoScene : InGameScene
         {
             foreach (var ghost in _allGhosts)
             {
-                ghost.CheckMouseAndHighlight(Globals.World);
+                ghost.CheckMouseAndHighlight(Globals.World, _starPointer);
             }
         }
     }
 
     public void UpdateAllGhosts()
     {
-        Rectangle roomSize = new Rectangle(0, 0, 50 * 200, 21 * 200); // == enough space for all ghosts // borders = new Rectangle(Left, Top, Right - Left, Bottom - Top);
-        Parallel.ForEach(_allGhosts, ghost =>
+        Rectangle roomSize = new Rectangle(0, 0, 50 * 150, 21 * 150); // == enough space for all ghosts // borders = new Rectangle(Left, Top, Right - Left, Bottom - Top);
+        //Parallel.ForEach(_allGhosts, ghost =>
+        foreach (var ghost in _allGhosts)
         {
-            ghost.Update(Globals.GameTime, Globals.World, roomSize);
-        });
+            ghost.Update(Globals.GameTime, Globals.World, roomSize, _starPointer);
+        }
     }
     
     public void CheckForEnemysInGhostReach()

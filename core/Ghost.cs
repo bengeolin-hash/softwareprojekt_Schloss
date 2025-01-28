@@ -103,7 +103,7 @@ public class Ghost : Collidable
         _pixel.SetData(new[] { Color.White });
     }
     
-    public void Update(GameTime gameTime, World world, Rectangle roomSize)
+    public void Update(GameTime gameTime, World world, Rectangle roomSize, StarPointer starPointer)
     {
         // Ghost macht nur Schaden in gewissen Zeitintervallen:
         _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
@@ -146,11 +146,17 @@ public class Ghost : Collidable
                             if (_path.Count == 0 && distance > 50)
                             {
                                 Stopwatch sw = new Stopwatch();
+                                if (starPointer.ap == null)
+                                {
+                                    sw.Start();
+                                    starPointer.ap = new AStar(roomSize, getWorldBBox(_position), Globals.TileManager, 1, null, null);
+                                    sw.Stop();
+                                    System.Diagnostics.Debug.WriteLine($"AStar braucht: {sw.ElapsedMilliseconds}, Edges : {starPointer.ap.getEdges()}, Nodes: {starPointer.ap.getNodes()}");
+                                }
                                 sw.Start();
-                                _path = new AStar(roomSize, getWorldBBox(_position), Globals.TileManager, this, null)
-                                .MakePath(_walkingtowards, _position);
+                                _path = starPointer.ap.MakePath(_walkingtowards, _position);
                                 sw.Stop();
-                                System.Diagnostics.Debug.WriteLine($"Astar braucht: {sw.ElapsedMilliseconds} path-Länage = {(_path == null ? -1 : _path.Count)}");
+                                System.Diagnostics.Debug.WriteLine($"MakePath braucht: {sw.ElapsedMilliseconds} path-Länage = {(_path == null ? -1 : _path.Count)}");
                             }
                             if (_path == null) return;
                             if (_path.Count == 0) return;
@@ -309,7 +315,7 @@ public class Ghost : Collidable
         return _position;
     }
 
-    public void CheckMouseAndHighlight(World world)
+    public void CheckMouseAndHighlight(World world, StarPointer starPointer)
     {
         Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
         Vector2 gp = new Vector2(_position.X + _spriteSheetWalking.Width  / 2 - world.position.X,
@@ -318,6 +324,7 @@ public class Ghost : Collidable
         if (dist <= _spriteSheetWalking.Width)
         {
             _highlighted = true;
+            starPointer.ap = null;
         } else if (dist > _spriteSheetWalking.Width && _highlighted)
         {
             _walkingtowards = world.position + mp;
@@ -331,6 +338,7 @@ public class Ghost : Collidable
     {
         _highlighted = true;
     }
+
     public bool Highlighted()
     {
         // Gibt zurück, ob der Geist angewählt ist:

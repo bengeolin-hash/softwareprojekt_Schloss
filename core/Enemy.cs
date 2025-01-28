@@ -133,7 +133,7 @@ public class Enemy : Entity
             {
                 if (_path.Count == 0)
                 {
-                    _path = new AStar(RoomArea, GetRealWorldBbox(), Globals.TileManager, this, Globals.Player)
+                    _path = new AStar(RoomArea, GetRealWorldBbox(), Globals.TileManager, 3, this, Globals.Player)
                     .MakePath(Globals.Player.GetWorldBBox().Location.ToVector2(), Position);
                     _lwp = Globals.World.position;
                 }
