@@ -28,13 +28,7 @@ public class Herold : Enemy
     public override void Update()
     {        
         base.Update();
-        SpecificUpdate();
-    }
-
-    
-    // Updates used for this Enemy only
-    private void SpecificUpdate()
-    {
+        
         // Update timers
         _teleportTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
         _rangedAttackTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
