@@ -13,6 +13,7 @@ namespace Schloss
 
         private Vector2 _originChange;
         private Rectangle sourceRectangle;
+        public float Speed { get; set; } = 1f;
         
         public Player()
             : base(4, 1, 0.1f)

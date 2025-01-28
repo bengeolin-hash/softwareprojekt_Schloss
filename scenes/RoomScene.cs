@@ -384,6 +384,8 @@ namespace Schloss
             
             // Draw Statue
             _statue.Draw(Globals.SpriteBatch);
+            
+            _book.Draw(Globals.SpriteBatch);
 
             // draw Enemies
             foreach (var enemyList in Enemies)

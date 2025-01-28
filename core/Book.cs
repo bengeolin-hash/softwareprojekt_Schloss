@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Timers;
@@ -28,7 +29,10 @@ public class Book : Collidable
     
     // Specific Properties
     public bool IsCollected = false;
-    private float _probability = 1f;
+    private float _effectDuration = 10f; // Dauer des Effekts in Sekunden
+    private float _effectTimer = 0f; // Zähler für den Effekt
+    private bool _effectActive = false; // Zustand des Effekts
+    private float _probability = 0.2f;
     
     
     public Book(ContentManager content, World world)
@@ -78,7 +82,8 @@ public class Book : Collidable
         {
             throw new ArgumentOutOfRangeException(nameof(_probability), "Probability must be between 0.0 and 1.0.");
         }
-        return _random.NextDouble() < _probability;
+
+        return _random.NextDouble() < _probability; // Wahrscheinlichkeit, dass Buch erscheint
     }
     
     public void InitializeRange(int top, int bottom, int left, int right)
@@ -91,7 +96,6 @@ public class Book : Collidable
    
     public void RandomizeBook()
     {
-        // list of possible pillar locations
         var locations = new List<Vector2>
         {
             new Vector2(150, 200),
@@ -99,45 +103,62 @@ public class Book : Collidable
             new Vector2(600, 250),
             new Vector2(450, 350)
         };
-        
-        // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
         position = locations[index] - _world.position;
-        
-        currentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * _scale, _bookTexture.Height * _scale);
     }
     
-    public bool CheckRange()
-    {
-        var distanceToBook = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
-        if (distanceToBook <= Globals.Inventory.CurrentWeapon.Range)
-        {
-            return true;
-        } 
-        return false;
-    }
-
-    private void GetEffect()
-    {
-        Globals.Player.moveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10, Globals.World, Globals.TileManager);
-        return;
-    }
-    
-    
-    public void Draw(SpriteBatch spriteBatch)
-    {
-        spriteBatch.Draw(_bookTexture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
-    }
-
     public void Update(GameTime gameTime)
     {
         // Hit-box
-        currentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * _scale, _bookTexture.Height * _scale);
-        
-        if (CheckRange())
+        currentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
+
+        if (IsCollected)
         {
-            GetEffect();            
+            // Wenn Effekt aktiv ist, Timer herunterzählen
+            if (_effectActive)
+            {
+                _effectTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                if (_effectTimer <= 0)
+                {
+                    DeactivateEffect();
+                }
+            }
+            return;
         }
-        
+        if (Globals.Player.getWorldBBox().Intersects(currentBbox))
+        {
+            Console.WriteLine("Buch wird eingesammelt.");
+            CollectBook();
+        }
+        void CollectBook()
+        {
+            IsCollected = true;
+            Console.WriteLine("Buch eingesammelt!");
+            ActivateEffect();
+        }
+
+        void ActivateEffect() 
+        {
+            _effectActive = true;
+            _effectTimer = _effectDuration; // Effektzeit zurücksetzen
+            Globals.Player.moveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10, Globals.World, Globals.TileManager);
+        }
+        void DeactivateEffect()
+        {
+            _effectActive = false;
+            Globals.Player.moveIfPossible(InGameScene._lmx * 1, InGameScene._lmy * 1, Globals.World, Globals.TileManager);
+        }
+    }
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        if (!IsCollected)
+        {
+            Texture2D debugTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
+            debugTexture.SetData(new[] { Color.Red });
+
+// Zeichne die Bounding Box für Debugging:
+            spriteBatch.Draw(debugTexture, currentBbox, Color.Red * 0.5f);
+            spriteBatch.Draw(_bookTexture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        }
     }
 }
