@@ -26,9 +26,9 @@ public abstract class Entity : Collidable
 
     protected const int RectangleSize = 50;
 
-    protected readonly int FrameColumns;
+    protected int FrameColumns;
     protected readonly int FrameRows;
-    protected readonly float FrameRate;
+    protected float FrameRate;
 
     protected StatusBar HealthBar;
 
