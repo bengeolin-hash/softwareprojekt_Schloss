@@ -341,7 +341,6 @@ namespace Schloss
             
             // SOUND
             Globals.SoundManager.Update();
-            
             // Szenen updaten
             switch (Globals.CurrentlyActiveScene.activeScene)
             {

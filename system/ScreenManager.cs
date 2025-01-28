@@ -39,7 +39,7 @@ public class ScreenManager
     
     
 
-    public static void  Update(int screenWidth, int screenHeight)
+    public static void Update(int screenWidth, int screenHeight)
     {
         // CURRENT SCREEN
         prevScreen = currentScreen;
@@ -83,6 +83,22 @@ public class ScreenManager
         menuHeadingPosition.Y = currentScreen.Y + buttonSize.Y / 2;
         // other positions
         
+        //SZENES
+        UpdateSzenes();
+    }
+
+    private static void UpdateSzenes()
+    {
+        /*
+        AchievementsScene.UpdateButtons();
+        Controls.UpdateButtons();
+        ExplanationScene.UpdateButtons();
+        GameOverScene.UpdateButtons();
+        MainMenuScene.UpdateButtons();
+        OptionsScene.UpdateButtons();
+        PauseScene.UpdateButtons();
+        StatisticsScene.UpdateButtons();
+        */
     }
 
     public static void ScreenWasAdjusted()

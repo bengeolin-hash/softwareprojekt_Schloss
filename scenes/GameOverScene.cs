@@ -16,6 +16,8 @@ namespace Schloss;
 
 public class GameOverScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
     
@@ -23,12 +25,12 @@ public class GameOverScene
     private readonly Texture2D _GameoverTexture;
     private float _stretchBackgroundBy;
 
-    private readonly Button _newGameButton;
-    private readonly Vector2 _newGameButtonPosition;
-    private readonly Texture2D _newgameTexture;
+    private Button _newGameButton;
+    private Vector2 _newGameButtonPosition;
+    private  Texture2D _newgameTexture;
     
-    private readonly Button _MainmenuButton;
-    private readonly Vector2 _MainmenuButtonPosition;
+    private Button _MainmenuButton;
+    private Vector2 _MainmenuButtonPosition;
     private readonly Texture2D _MainmenuTexture;
     
     private readonly SpriteFont _font;
@@ -44,43 +46,40 @@ public class GameOverScene
     {
         _font = Globals.Content.Load<SpriteFont>("font");
         _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
         
         // Hintergrundbild über gesamtes Fenster strecken
         _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
-        if (_GameOverBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
-        } else if (_GameOverBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_GameOverBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
+
 
 
         _newgameTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         _MainmenuTexture = Globals.Content.Load<Texture2D>("Hauptmenu");
+        UpdateButtons();
         
+       
+        _prevMouseState = Mouse.GetState();
+        SelectedGameOverOption = GameOverOptions.NothingSelected;
+    }
+
+    private void UpdateButtons()
+    {
+                _currentScreen = ScreenManager.currentScreen;
         // neues Spiel Button
-        _newGameButtonPosition = new Vector2(100, 100);
+        _newGameButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos4.Y);
         _newGameButton = new Button("Neues Spiel", _newgameTexture, _newGameButtonPosition,
             new Vector2(_newgameTexture.Width, _newgameTexture.Height) * 1f, () =>
             {
                 NewGame();
             });
         //Hauptmenü Button
-        _MainmenuButtonPosition = new Vector2(500, 100);
-        _MainmenuButton = new Button("Hauptmenu", _MainmenuTexture, _MainmenuButtonPosition,
+        _MainmenuButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos5.Y);
+        _MainmenuButton = new Button("Hauptmenü", _MainmenuTexture, _MainmenuButtonPosition,
             new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f, () =>
             {
                 ReturnToMainMenu();
             });
-        
-       
-        _prevMouseState = Mouse.GetState();
-        SelectedGameOverOption = GameOverOptions.NothingSelected;
     }
 
     public void Update()
@@ -95,6 +94,11 @@ public class GameOverScene
         {
             UpdateScene();
             _prevMouseState = mouseState;
+        }
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
+        {
+            UpdateButtons();
         }
     }
 
@@ -143,13 +147,13 @@ public class GameOverScene
         _MainmenuButton.Draw(spriteBatch);
         
         // TILE
-        spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
+       // spriteBatch.Draw(_GameoverTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
         // spriteBatch.Draw(_MainmenuTexture, new Vector2(500, 100), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
-        string title = "GAME OVER";
+        //string title = "GAME OVER";
         // Find the center of the string
-        Vector2 fontOrigin = _font.MeasureString(title) / 2;
+        //Vector2 fontOrigin = _font.MeasureString(title) / 2;
         // Draw the string
-        spriteBatch.DrawString(_font, title, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
+       // spriteBatch.DrawString(_font, title, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f, SpriteEffects.None, 0.5f);
 
     }
     

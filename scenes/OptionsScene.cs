@@ -19,6 +19,8 @@ namespace Schloss;
 
 public class OptionsScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
 
@@ -53,6 +55,9 @@ public class OptionsScene
 
     public OptionsScene()
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _currentView = OptionsSceneTypes.Graphics;
         _audioScene = new AudioOptionsScene();
         _graphicOptionsScene = new GraphicOptionsScene();
@@ -145,7 +150,8 @@ public class OptionsScene
         {
             _prevMouseState = mouseState;
         }
-        if (ScreenManager.currentScreen != ScreenManager.prevScreen)
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
         {
             UpdateButtons();
         }

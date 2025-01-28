@@ -15,6 +15,8 @@ namespace Schloss;
 
 public class PauseScene
 {
+    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
     
@@ -69,6 +71,9 @@ public class PauseScene
 
     public PauseScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
+        // Screen size anpassungen
+        _currentScreen = ScreenManager.currentScreen;
+        
         _font = content.Load<SpriteFont>("font");
         _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
 
@@ -116,6 +121,11 @@ public class PauseScene
         {
             UpdateScene();
             _prevMouseState = mouseState;
+        }
+        // make szene's screen fit the current screen
+        if (_currentScreen != ScreenManager.currentScreen)
+        {
+            UpdateButtons();
         }
     }
    
