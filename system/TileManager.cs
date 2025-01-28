@@ -8,7 +8,7 @@ namespace Schloss;
 
 public abstract class Collidable
 {
-    public Rectangle currentBbox;
+    public Rectangle CurrentBbox;
 }
 
 
@@ -73,8 +73,8 @@ public class TileManager
 
     public void Register(Collidable c)
     {
-        System.Diagnostics.Debug.Assert(!c.currentBbox.IsEmpty);
-        foreach (NumTile numTile in getNumTiles(c.currentBbox))
+        System.Diagnostics.Debug.Assert(!c.CurrentBbox.IsEmpty);
+        foreach (NumTile numTile in getNumTiles(c.CurrentBbox))
         {
             if (!_tiles.ContainsKey(numTile)) _tiles[numTile] = new Tile();
             _tiles[numTile].collidables.Add(c);
@@ -83,7 +83,7 @@ public class TileManager
 
     public void Unregister(Collidable c)
     {
-        foreach (NumTile numTile in getNumTiles(c.currentBbox))
+        foreach (NumTile numTile in getNumTiles(c.CurrentBbox))
         {
             if (!_tiles.ContainsKey(numTile)) continue;
             _tiles[numTile].collidables.Remove(c);
@@ -114,7 +114,7 @@ public class TileManager
             if (collidable == myself) continue;
             if (other != null && collidable == other) continue;
             Rectangle rme = r;
-            Rectangle rother = collidable.currentBbox;
+            Rectangle rother = collidable.CurrentBbox;
             if (rme.Intersects(rother))
             {
                 // System.Diagnostics.Debug.WriteLine(rme.ToString() + " " + rother.ToString());

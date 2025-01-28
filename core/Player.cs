@@ -37,7 +37,7 @@ namespace Schloss
         public void PlayerInitialize()
         {
             Initialize();
-            currentBbox = GetWorldBBox();
+            CurrentBbox = GetWorldBBox();
             Globals.TileManager.Register(this);
         }
 
@@ -60,20 +60,20 @@ namespace Schloss
             Position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
 
             spriteBatch.Draw(SpriteSheet, Position, sourceRectangle, Color.White, 0f, _originChange,
-                             Scale, GoLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+                             Scale, _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 
         public override void MoveBy(int dx, int dy)
         {
-            Globals.World.position.X += dx;
-            Globals.World.position.Y += dy;
-            if (dx != 0) GoLeft = dx < 0;
-            currentBbox = GetWorldBBox();
+            Globals.World.Position.X += dx;
+            Globals.World.Position.Y += dy;
+            if (dx != 0) _isFacingLeft = dx < 0;
+            CurrentBbox = GetWorldBBox();
         }
 
         public override Rectangle GetWorldBBox()
         {
-            Rectangle r = new Rectangle((int)(Position.X + Globals.World.position.X - FrameWidth * Scale / 2), (int)(Position.Y + Globals.World.position.Y - FrameHeight * Scale / 2), FrameWidth * Scale, FrameHeight * Scale);
+            Rectangle r = new Rectangle((int)(Position.X + Globals.World.Position.X - FrameWidth * Scale / 2), (int)(Position.Y + Globals.World.Position.Y - FrameHeight * Scale / 2), FrameWidth * Scale, FrameHeight * Scale);
             r.Y += 6 * Scale; // Helmfeder weg
             r.Height -= 7 * Scale;
             return r;

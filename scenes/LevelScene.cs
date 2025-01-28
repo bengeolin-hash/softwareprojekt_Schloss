@@ -106,7 +106,7 @@ namespace Schloss
         void CreateWall(SpriteBatch spriteBatch)
         {
             Rectangle wallTextureRect = new Rectangle(100, 100, 128, 128);
-            spriteBatch.Draw(spriteSheet, new Vector2(200, 200) - Globals.World.position, wallTextureRect, Color.White);
+            spriteBatch.Draw(spriteSheet, new Vector2(200, 200) - Globals.World.Position, wallTextureRect, Color.White);
         }
 
         private void CreateDoors()
@@ -163,7 +163,7 @@ namespace Schloss
 
     public Vector2 GetDoorPosition(Door door)
         {
-            return Globals.World.position - door.position;
+            return Globals.World.Position - door.position;
         }
 
         protected override void ChangeScene()
@@ -218,8 +218,8 @@ namespace Schloss
         private void LevelUp()
         {
             Rectangle r = _gate.getBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)Globals.World.position.X,
-                           r.Y - (int)Globals.World.position.Y, r.Width, r.Height);
+            Rectangle re = new Rectangle(r.X - (int)Globals.World.Position.X,
+                           r.Y - (int)Globals.World.Position.Y, r.Width, r.Height);
             Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
@@ -269,21 +269,21 @@ namespace Schloss
             // Zeichne die Türen
             foreach (var door in _doorList)
             {
-                door.Draw(spriteBatch, Globals.World.position);
+                door.Draw(spriteBatch, Globals.World.Position);
             }
-            if (_enterLevel < 60) _gate.Draw(spriteBatch, Globals.World.position);
+            if (_enterLevel < 60) _gate.Draw(spriteBatch, Globals.World.Position);
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
-            if (_enterLevel >= 60) _gate.Draw(spriteBatch, Globals.World.position);
+            if (_enterLevel >= 60) _gate.Draw(spriteBatch, Globals.World.Position);
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)
         {
             // Berechne sichtbare Tiles
-            int startX = (int)(Globals.World.position.X / _floor.tileSize) - _floor.viewDistance;
-            int endX = (int)(Globals.World.position.X / _floor.tileSize) + _floor.viewDistance;
-            int startY = (int)(Globals.World.position.Y / _floor.tileSize) - _floor.viewDistance;
-            int endY = (int)(Globals.World.position.Y / _floor.tileSize) + _floor.viewDistance;
+            int startX = (int)(Globals.World.Position.X / _floor.tileSize) - _floor.viewDistance;
+            int endX = (int)(Globals.World.Position.X / _floor.tileSize) + _floor.viewDistance;
+            int startY = (int)(Globals.World.Position.Y / _floor.tileSize) - _floor.viewDistance;
+            int endY = (int)(Globals.World.Position.Y / _floor.tileSize) + _floor.viewDistance;
 
             Color tileColor = Color.Green;
 
@@ -292,8 +292,8 @@ namespace Schloss
             {
                 for (int y = startY; y <= endY; y++)
                 {
-                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.position.X,
-                        y * _floor.tileSize - Globals.World.position.Y);
+                    Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.Position.X,
+                        y * _floor.tileSize - Globals.World.Position.Y);
                     spriteBatch.Draw(_floor.tile, tilePosition, tileColor);
                 }
             }
@@ -303,7 +303,7 @@ namespace Schloss
             {
                 for (int y = 0; y < Globals.Graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
                 {
-                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.position.X, y - Globals.World.position.Y),
+                    spriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.Position.X, y - Globals.World.Position.Y),
                         _floorColors[Globals.Level % 4]);
                 }
             }

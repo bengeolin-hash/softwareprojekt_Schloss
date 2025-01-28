@@ -9,6 +9,7 @@ namespace Schloss;
 public class Pillar: Collidable
 {
     private readonly Texture2D _texture;
+    private Rectangle _textureRect;
     public Vector2 _position;
     private Random _random;
     private World _world;
@@ -22,22 +23,28 @@ public class Pillar: Collidable
     private int _left;
     private int _right;
     
+    protected readonly Texture2D Pixel;
+
+    
     public Pillar(ContentManager content, Vector2 position, World world)
     {
-        _texture = content.Load<Texture2D>("Pillar");
+        _texture = content.Load<Texture2D>("allSprites");
+        _textureRect = new Rectangle(81, 84, 14, 32);
         _world = world;
-        _position = position - _world.position;
+        _position = position - _world.Position;
         _random = new Random();
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, (_texture.Height * _scale / 2));
-        /*currentBbox = new Rectangle(
-            (int)_position.X,
-            (int)(_position.Y - (_texture.Height * _scale)),
-            _texture.Width * _scale,
-            (_texture.Height * _scale)
-        );*/
-        
-        //Testing
+        Pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
+        Pixel.SetData([Color.White]);
+    }
 
+    private void DrawDebugBox()
+    {
+        if (false)
+        {
+            Rectangle r2 = CurrentBbox;
+            r2.Offset(-Globals.World.Position);
+            Globals.SpriteBatch.Draw(Pixel, r2, new Color(255, 0, 0, 128));
+        }
     }
 
     public void InitializeRange(int top, int bottom, int left, int right)
@@ -63,18 +70,14 @@ public class Pillar: Collidable
         int index = _random.Next(locations.Count);
         _position = locations[index];
 
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _texture.Width * _scale, (_texture.Height * _scale / 2));
-        /*currentBbox = new Rectangle(
-            (int)_position.X,
-            (int)(_position.Y - (_texture.Height * _scale)),
-            _texture.Width * _scale,
-            (_texture.Height * _scale)
-        );*/
+        CurrentBbox = new Rectangle((int)(_position.X), (int)(_position.Y), _textureRect.Width * _scale, _textureRect.Height * _scale);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_texture, _position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_texture, _position - _world.Position, _textureRect, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        CurrentBbox = new Rectangle((int)(_position.X + 15), (int)(_position.Y + 15), _textureRect.Width * _scale - 30, _textureRect.Height * _scale - 40);
+        DrawDebugBox();
         
         // Testing
         // Create a 1x1 pixel texture 

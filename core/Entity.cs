@@ -14,7 +14,7 @@ public abstract class Entity : Collidable
     protected int CurrentFrame;           // aktueller Frame
     protected double TimeCounter;         // Zeit f�r den Frame wechsel
     protected int TotalFrames;            // gesamtzahl der Frames im Sprite Sheet
-    public bool GoLeft = false;           // flip sprite if true
+    public bool _isFacingLeft = false;           // flip sprite if true
     protected const int Scale = 5;        // skalierung
     
     public int MaxLifePoints = 100;
@@ -79,7 +79,7 @@ public abstract class Entity : Collidable
             Globals.TileManager.Register(this);
         }
         else MoveBy(dx, dy);
-        System.Diagnostics.Debug.Assert(currentBbox == rNew);
+        System.Diagnostics.Debug.Assert(CurrentBbox == rNew);
         return true;
     }
 
@@ -94,10 +94,10 @@ public abstract class Entity : Collidable
 
     protected void DrawDebugBox()
     {
-        if (false)
+        if (true)
         {
-            Rectangle r2 = currentBbox;
-            r2.Offset(-Globals.World.position);
+            Rectangle r2 = CurrentBbox;
+            r2.Offset(-Globals.World.Position);
             Globals.SpriteBatch.Draw(Pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
         }
     }

@@ -277,7 +277,7 @@ namespace Schloss
             
             // Calculate the center of the range (player position adjusted for world position)
             if (object1 == null)
-                rangeCenter = Globals.Player.Position + Globals.World.position;
+                rangeCenter = Globals.Player.Position + Globals.World.Position;
             else
                 rangeCenter = (Vector2)object1;
             
@@ -356,7 +356,7 @@ namespace Schloss
             // Logic for attacking Trude specifically:
             if (Globals.Trude != null)
             {
-                var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.position + Globals.Player.Position);
+                var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.Position + Globals.Player.Position);
                 if (distanceToTrude <= Globals.Inventory.CurrentWeapon.Range && !Globals.Trude.CheckTrudeKO() &&
                     Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
@@ -388,7 +388,7 @@ namespace Schloss
             foreach (var enemy in ListOfEnemies.ToList())
             {
                 // Logic for attacking the enemy
-                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.currentBbox))
+                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox))
                     {
                         // play correct sound
                         Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
@@ -448,7 +448,7 @@ namespace Schloss
         {   
             // Zeichne gemeinsame Inhalte
             Globals.Player.Draw(spriteBatch);
-            if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
+            if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.Position);
             Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
 
             // DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentCast._range);
@@ -481,11 +481,11 @@ namespace Schloss
                 {
                     if (item is Weapon weapon)
                     {
-                        weapon.Draw(spriteBatch, position: (item.ItemPosition - Globals.World.position).ToNumerics());
+                        weapon.Draw(spriteBatch, position: (item.ItemPosition - Globals.World.Position).ToNumerics());
                     }
                     else
                     {
-                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.position, null, Color.White, 0f,
+                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
                             Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
                     }
                 }
@@ -500,7 +500,7 @@ namespace Schloss
                 Vector2 currentWeaponPosition = Globals.Player.Position;
                 Globals.Player.attacking = Globals.Inventory.CurrentWeapon.Attack(Globals.Player.attacking);   // change weapon properties according to attack stage
 
-                if (Globals.Player.GoLeft)
+                if (Globals.Player._isFacingLeft)
                 {
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 10, Globals.Inventory.CurrentWeapon.Position.Y - 10);
                 }
@@ -509,7 +509,7 @@ namespace Schloss
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 85, Globals.Inventory.CurrentWeapon.Position.Y - 10);;
                 }
                 
-                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player.GoLeft);
+                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player._isFacingLeft);
             }
         }
         
@@ -678,13 +678,13 @@ namespace Schloss
             if (Globals.Inventory.countOfTrudesKeys > 0)
             {
                 spriteBatch.Draw(_keysTexture,
-                    Globals.Trude.GetPosition() - Globals.World.position, null, Color.White, 0f, Vector2.Zero,
+                    Globals.Trude.GetPosition() - Globals.World.Position, null, Color.White, 0f, Vector2.Zero,
                     new Vector2(0.6f, 0.6f), SpriteEffects.None, 0f);
                 Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
                 // Anzahl der Schlüssel hinschreiben:
                 spriteBatch.DrawString(Font, Globals.Inventory.countOfTrudesKeys.ToString(), new Vector2(
-                    (Globals.Trude.GetPositionX() - Globals.World.position.X - textSizeTrude.X + 30),
-                    (Globals.Trude.GetPositionY() - Globals.World.position.Y + 5 + textSizeTrude.Y)), Color.Black);
+                    (Globals.Trude.GetPositionX() - Globals.World.Position.X - textSizeTrude.X + 30),
+                    (Globals.Trude.GetPositionY() - Globals.World.Position.Y + 5 + textSizeTrude.Y)), Color.Black);
             }
             
         }
@@ -707,7 +707,6 @@ namespace Schloss
         
         protected void ChangeScene(Door door)
         {
-            
             if (this is RoomScene room)
             {
                 if (room.Chest.ChestOpened)

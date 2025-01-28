@@ -105,13 +105,13 @@ public class Book : Collidable
 
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
-        position = locations[index] - _world.position;
+        position = locations[index] - _world.Position;
     }
     
     public void Update(GameTime gameTime)
     {
         // Hit-box
-        currentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
+        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
 
         if (IsCollected)
         {
@@ -126,7 +126,7 @@ public class Book : Collidable
             }
             return;
         }
-        if (Globals.Player.GetWorldBBox().Intersects(currentBbox))
+        if (Globals.Player.GetWorldBBox().Intersects(CurrentBbox))
         {
             Console.WriteLine("Buch wird eingesammelt.");
             CollectBook();
@@ -158,8 +158,8 @@ public class Book : Collidable
             debugTexture.SetData(new[] { Color.Red });
 
 // Zeichne die Bounding Box für Debugging:
-            spriteBatch.Draw(debugTexture, currentBbox, Color.Red * 0.5f);
-            spriteBatch.Draw(_bookTexture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(debugTexture, CurrentBbox, Color.Red * 0.5f);
+            spriteBatch.Draw(_bookTexture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
         
     }

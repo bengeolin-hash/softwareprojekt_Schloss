@@ -31,12 +31,12 @@ public class Schütze : Enemy
         bowTexture = Globals.Content.Load<Texture2D>("allSprites");
 
         MaxLifePoints = 50 * Globals.Level;
-        attackRange = 100;
-        _speed = 3;
-        _damage = 10;
-        attackCooldown = 0.5f;
-        _speed = 2;
-        attackRange = 100;
+        AttackRange = 100;
+        Speed = 3;
+        Damage = 10;
+        AttackCooldown = 0.5f;
+        Speed = 2;
+        AttackRange = 100;
         bowStatus = false;
         
         Initialize();
@@ -76,9 +76,13 @@ public class Schütze : Enemy
 
     private void Shoot()
     {
-        Arrow arrow = new Arrow(Position, new Vector2(1, 1), 10);
-        bowStatus = true;
-        _arrows.Add(arrow);
+        if (MathUtils.GetDistance(Globals.Player.Position, Position) <= 300)
+        {
+            Console.WriteLine("shooting");
+            Arrow arrow = new Arrow(Position, new Vector2(1, 1), 10);
+            bowStatus = true;
+            _arrows.Add(arrow);
+        }
     }
 
     public override void Draw()
@@ -87,7 +91,7 @@ public class Schütze : Enemy
         
         // Draw Bow
         currentBowRect = bowStatus ? _bowRects[0] : _bowRects[1];
-        Globals.SpriteBatch.Draw(bowTexture, Position - Globals.World.position, currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
+        Globals.SpriteBatch.Draw(bowTexture, Position - Globals.World.Position, currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
         
         foreach (var arrow in _arrows)
         {
@@ -111,7 +115,7 @@ public class Arrow : Collidable
         _position = position;
         _velocity = velocity;
         _damage = damage;
-        currentBbox = new Rectangle((int)_position.X, (int)_position.Y, _arrowRectangle.Width, _arrowRectangle.Height);
+        CurrentBbox = new Rectangle((int)_position.X, (int)_position.Y, _arrowRectangle.Width, _arrowRectangle.Height);
         CalculateRotation();
         Globals.TileManager.Register(this);
     }
@@ -119,7 +123,7 @@ public class Arrow : Collidable
     private void CalculateRotation()
     {
         // Calculate the direction to the player
-        Vector2 direction = Globals.Player.Position + Globals.World.position - _position;
+        Vector2 direction = Globals.Player.Position + Globals.World.Position - _position;
 
         // Normalize the direction vector
         if (direction != Vector2.Zero)
@@ -145,7 +149,7 @@ public class Arrow : Collidable
     {
         Globals.SpriteBatch.Draw(
             _texture,
-            _position - Globals.World.position,
+            _position - Globals.World.Position,
             _arrowRectangle,
             Color.White,
             -_rotation, // Apply rotation
@@ -158,7 +162,7 @@ public class Arrow : Collidable
 
     private void Colliding()
     {
-        if (Globals.TileManager.checkCollision(Globals.Player.currentBbox, this))
+        if (Globals.TileManager.checkCollision(Globals.Player.CurrentBbox, this))
         {
             Collided = true;
             Globals.Player.LifePoints -= _damage;

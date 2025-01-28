@@ -8,11 +8,11 @@ namespace Schloss;
 
 public class World
 {
-    public Vector2 position;
+    public Vector2 Position;
 
     public World(Vector2 position)
     {
-        this.position = position;
+        this.Position = position;
     }
 
     // Ben: I removed DrawObjectsToWorld because its easier to do world.position + xyWherToDraw

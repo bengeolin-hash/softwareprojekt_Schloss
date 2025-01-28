@@ -13,7 +13,6 @@ public class StarPointer
 
 public class TechDemoScene : InGameScene
 {
-
     private Texture2D _backgroundTexture;
     private Floor _floor;
     private Color[] _floorColors;
@@ -26,6 +25,7 @@ public class TechDemoScene : InGameScene
     
     public TechDemoScene() : base()
     {
+        Globals.TileManager = new TileManager(100);
         _backgroundTexture = Globals.Content.Load<Texture2D>("background");
         _floor = new Floor(10, _backgroundTexture);
         _floorColors = new Color[4];
@@ -137,7 +137,7 @@ public class TechDemoScene : InGameScene
         {
             foreach (var ghost in _allGhosts)
             {
-                ghost.Draw(Globals.GameTime, Globals.SpriteBatch, Globals.World.position);
+                ghost.Draw(Globals.GameTime, Globals.SpriteBatch, Globals.World.Position);
             }
         }
     }
@@ -145,10 +145,10 @@ public class TechDemoScene : InGameScene
     private void DrawFloor()
     {
         // Berechne sichtbare Tiles
-        int startX = (int)(Globals.World.position.X / _floor.tileSize) - _floor.viewDistance;
-        int endX = (int)(Globals.World.position.X / _floor.tileSize) + _floor.viewDistance;
-        int startY = (int)(Globals.World.position.Y / _floor.tileSize) - _floor.viewDistance;
-        int endY = (int)(Globals.World.position.Y / _floor.tileSize) + _floor.viewDistance;
+        int startX = (int)(Globals.World.Position.X / _floor.tileSize) - _floor.viewDistance;
+        int endX = (int)(Globals.World.Position.X / _floor.tileSize) + _floor.viewDistance;
+        int startY = (int)(Globals.World.Position.Y / _floor.tileSize) - _floor.viewDistance;
+        int endY = (int)(Globals.World.Position.Y / _floor.tileSize) + _floor.viewDistance;
 
         var tileColor = Color.Green;
 
@@ -157,8 +157,8 @@ public class TechDemoScene : InGameScene
         {
             for (int y = startY; y <= endY; y++)
             {
-                Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.position.X,
-                    y * _floor.tileSize - Globals.World.position.Y);
+                Vector2 tilePosition = new Vector2(x * _floor.tileSize - Globals.World.Position.X,
+                    y * _floor.tileSize - Globals.World.Position.Y);
                 Globals.SpriteBatch.Draw(_floor.tile, tilePosition, tileColor);
             }
         }
@@ -168,7 +168,7 @@ public class TechDemoScene : InGameScene
         {
             for (int y = 0; y < Globals.Graphics.PreferredBackBufferHeight; y += _backgroundTexture.Height)
             {
-                Globals.SpriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.position.X, y - Globals.World.position.Y),
+                Globals.SpriteBatch.Draw(_backgroundTexture, new Vector2(x - Globals.World.Position.X, y - Globals.World.Position.Y),
                     _floorColors[Globals.Level % 4]);
             }
         }

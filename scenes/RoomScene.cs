@@ -69,17 +69,51 @@ namespace Schloss
             
             Globals.TileManager.Register(_statue);
             
-            _roomArea = new Rectangle(Left, Top, Right - Left, Bottom - Top);
+            _roomArea = new Rectangle(Left, Top, Math.Max(1, Right - Left), Math.Max(1, Bottom - Top));
 
-            // Gegner Kreieren
-            // ListOfEnemies.Add(new Schütze(_roomArea));
-            //ListOfEnemies.Add(new Herold(_roomArea));
-            ListOfEnemies.Add(new Wächter(_roomArea));
+            for (int i = 0; i < 3; i++)
+                SpawnEnemy();
 
 
             Globals.Player.MoveIfPossible(0, 0);
             
             CreateWalls();
+        }
+
+        void SpawnEnemy()
+        {
+            _random = new Random();
+            var enemyType = _random.Next(2);
+            Enemy enemy;
+
+            switch (enemyType)
+            {
+                case 0:
+                    enemy = new Wächter(_roomArea);
+                    break;
+                case 1:
+                    enemy = new Schütze(_roomArea);
+                    break;
+                case 2:
+                    enemy = new Herold(_roomArea);
+                    break;
+                default:
+                    enemy = new Schütze(_roomArea);
+                    break;
+            }
+
+            foreach (var pillar in _pillars)
+            {
+                if (Globals.TileManager.checkCollision(enemy.CurrentBbox, pillar))
+                {
+                    SpawnEnemy();
+                    return;
+                }
+                else
+                {
+                    ListOfEnemies.Add(enemy);
+                }
+            }
         }
         
         public override void Update()
@@ -158,7 +192,7 @@ namespace Schloss
 
         private void UpdateEnemies()
         {
-            foreach (var enemy in ListOfEnemies)
+            foreach (var enemy in ListOfEnemies.ToList())
             {
                 enemy.Update();
             }
@@ -195,7 +229,7 @@ namespace Schloss
                 }
             }
 
-            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.currentBbox))
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.CurrentBbox))
             {
                 if (!SpeechBubbles[16].AlreadyShown)
                 {
@@ -278,14 +312,14 @@ namespace Schloss
         public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
         {
             return ListOfEnemies
-                .Where(enemy => MathUtils.GetDistance(enemy.Position, playerPosition + Globals.World.position) <= range)
+                .Where(enemy => MathUtils.GetDistance(enemy.Position, playerPosition + Globals.World.Position) <= range)
                 .ToList();
         }
 
         public void AdjustRoom(LevelScene levelScene, Door door)
         {
             Vector2 v = levelScene.GetDoorPosition(door);
-            Globals.World.position = v + _door.position;
+            Globals.World.Position = v + _door.position;
             Initialize(door);
             Chest = new Chest(Globals.Content, door.chestPosition, door.chestLoot, Globals.Inventory,
                 Globals.StatisticsScene); // position and loot of chest as arguments
@@ -295,8 +329,15 @@ namespace Schloss
         public Vector2 GetRandomPosition()
         {
             _random = new Random();
+
+            if (Left >= Right || Top >= Bottom)
+            {
+                throw new InvalidOperationException("Invalid room bounds: ensure Left < Right and Top < Bottom.");
+            }
+
             int randomX = _random.Next(Left, Right);
             int randomY = _random.Next(Top, Bottom);
+
             return new Vector2(randomX, randomY);
         }
 
@@ -340,7 +381,7 @@ namespace Schloss
         {
             _wallManager.DrawWalls(Left, Top, Right, Bottom);
             _wallManager.DrawFloor();
-            _door.Draw(spriteBatch, Globals.World.position);
+            _door.Draw(spriteBatch, Globals.World.Position);
             
             // Draw Pillar
             foreach (var pillar in _pillars)
@@ -360,7 +401,7 @@ namespace Schloss
             }
 
             // Draw Chest and all Items it dropped
-            Chest.Draw(spriteBatch, Globals.World.position);
+            Chest.Draw(spriteBatch, Globals.World.Position);
             
 
             // call draw of inGameSCene, draws player, inventory, etc.

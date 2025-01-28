@@ -1,4 +1,3 @@
-using System.Drawing;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Color = Microsoft.Xna.Framework.Color;
@@ -8,31 +7,34 @@ namespace Schloss;
 
 public class Wächter : Enemy
 {
-    private Texture2D _weaponTexture;
-    private Rectangle _wepaonRectangle;
+    private const float HittingInterval = 10f;
+    private const float AttackAnimationDuration = 0.2f;
+
+    private readonly Texture2D _weaponTexture;
+    private readonly Rectangle _weaponRectangle;
 
     private float _hittingTimer = 0f;
-    private float _hittingInterval = 2f;
-
+    private float _weaponRotation = 0f;
+    private bool _isAttacking = false;
+    private float _attackAnimationTimer = 0f;
     
-    private float _weaponRotation = 0f; // Current rotation of the weapon
-    private bool _isAttacking = false; // Whether the attack animation is active
-    private float _attackAnimationTimer = 0f; // Timer for attack animation
-    private readonly float _attackAnimationDuration = 0.5f; // Duration of attack animation (e.g., 0.5 seconds)
+    private Vector2 _previousPosition;
 
-    
     public Wächter(Rectangle roomArea) : base(roomArea)
     {
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyTroll");
         _weaponTexture = Globals.Content.Load<Texture2D>("allSprites");
 
-        _wepaonRectangle = new Rectangle(287, 195, 16, 24);
-        
-        MaxLifePoints = 150 * Globals.Level;
-        attackRange = 200;
-        _speed = 1;
-        _damage = 20;
-        attackCooldown = 3;
+        _weaponRectangle = new Rectangle(320, 40, 16, 24);
+
+        MaxLifePoints = Globals.Level > 1 ? 150 * (Globals.Level / 2) : 150;
+        AttackRange = 50;
+        Speed = 1;
+        Damage = 20;
+
+        // Initialisiere _previousPosition mit der Startposition
+        _previousPosition = Position;
+
         
         Initialize();
     }
@@ -40,48 +42,65 @@ public class Wächter : Enemy
     public override void Update()
     {
         base.Update();
+
+        // Vergleiche die aktuelle Position mit der vorherigen Position
+        if (Position.X < _previousPosition.X) // Bewegt sich nach links
+        {
+            _isFacingLeft = true;
+        }
+        else if (Position.X > _previousPosition.X) // Bewegt sich nach rechts
+        {
+            _isFacingLeft = false;
+        }
+
+        // Speichere die aktuelle Position für den nächsten Frame
+        _previousPosition = Position;
+
+        // Rest der Update-Logik (Angriff, Timer usw.)
         _hittingTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
 
-        if (_hittingTimer >= _hittingInterval)
+        if (_hittingTimer >= HittingInterval)
         {
-            Attack();
+            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position))
+            {
+                Attack();
+            }
             _hittingTimer = 0f;
         }
-        
-        // Handle attack animation
+
         if (_isAttacking)
         {
             _attackAnimationTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            _weaponRotation = MathHelper.Lerp(0f, MathHelper.PiOver4, _attackAnimationTimer / AttackAnimationDuration);
 
-            // Rotate the weapon during the attack
-            _weaponRotation = MathHelper.Lerp(0f, MathHelper.PiOver4, _attackAnimationTimer / _attackAnimationDuration);
-
-            if (_attackAnimationTimer >= _attackAnimationDuration)
+            if (_attackAnimationTimer >= AttackAnimationDuration)
             {
-                // Reset attack animation
                 _isAttacking = false;
                 _attackAnimationTimer = 0f;
                 _weaponRotation = 0f;
             }
         }
     }
-
-    void Attack()
+    
+    private void Attack()
     {
-        if (InGameScene.IsEnemyInRange(attackRange, Globals.Player.currentBbox, Position))
-        {
-            Globals.Player.LifePoints -= _damage;
-            _isAttacking = true; // Start the attack animation
-        }
+        Globals.Player.LifePoints -= Damage;
+        _isAttacking = true;
     }
 
     public override void Draw()
     {
         base.Draw();
-        
-        // Draw weapon of Akhi
-        _wepaonRectangle = new(323, 41, 14, 22);
-        var weaponPosition = new Vector2(Position.X - Globals.World.position.X + 45, Position.Y - Globals.World.position.Y + 90);
-        Globals.SpriteBatch.Draw(_weaponTexture, weaponPosition, _wepaonRectangle, Color.White, _weaponRotation, new (_wepaonRectangle.Width / 2f, _wepaonRectangle.Height - 2), 4f, SpriteEffects.None, 0f);
+
+        // Bestimme den SpriteEffect basierend auf der Bewegungsrichtung
+        SpriteEffects spriteEffect = _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+        // Zeichne den Wächter
+        // Globals.SpriteBatch.Draw(SpriteSheet, Position, null, Color.White, 0f, Vector2.Zero, 1f, spriteEffect, 0f);
+
+        // Zeichne die Waffe
+        var weaponPosition = new Vector2(Position.X - Globals.World.Position.X + 45, Position.Y - Globals.World.Position.Y + 90);
+        Globals.SpriteBatch.Draw(_weaponTexture, weaponPosition, _weaponRectangle, Color.White, -_weaponRotation,
+            new Vector2(_weaponRectangle.Width / 2f, _weaponRectangle.Height - 2), 4f, SpriteEffects.None, 0f);
     }
 }

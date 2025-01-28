@@ -99,7 +99,7 @@ public class Cast : Item
 
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
         {
-                if (InGameScene.IsEnemyInRange(_range, enemy.currentBbox))
+                if (InGameScene.IsEnemyInRange(_range, enemy.CurrentBbox))
                 {
                     isCastActive = true;    // Activate the ability
                     abilityTimer = CastDuration; // Start the ability duration time

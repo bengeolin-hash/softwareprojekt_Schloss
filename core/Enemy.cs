@@ -13,10 +13,10 @@ public class Enemy : Entity
 {
     public Texture2D _enemySpriteSheet;
     int _enemyType;
-    protected int _speed;
-    public int _damage;
-    public int attackRange = 100;
-    public float attackCooldown;
+    protected int Speed;
+    public int Damage;
+    public int AttackRange = 100;
+    public float AttackCooldown;
     public float attackTimer = 0f;
     protected int framesPerMove = 0;
     
@@ -41,7 +41,7 @@ public class Enemy : Entity
     protected Rectangle RoomArea;
 
     protected Enemy(Rectangle roomArea):
-        base( 4, 1, 0.2f)
+        base( 4, 1, 0.8f)
     {
         Type = EntityType.Enemy;
         RoomArea = roomArea;
@@ -52,8 +52,8 @@ public class Enemy : Entity
         // random position for enemy spawn
         Random random = new Random();
         
-        roomArea.Width -= FrameWidth * Scale;
-        roomArea.Height -= FrameHeight * Scale;
+        roomArea.Width -= FrameWidth * Scale - 10;
+        roomArea.Height -= FrameHeight * Scale - 10;
         
         int i = 0, x = 0, y = 0;
         while (i < 100)
@@ -120,12 +120,12 @@ public class Enemy : Entity
         
         if (framesPerMove-- < 0)
         {
-            if ((_lwp - Globals.World.position).Length() > 25) _path = new List<Vector2>();
+            if ((_lwp - Globals.World.Position).Length() > 25) _path = new List<Vector2>();
             framesPerMove = 2;
             if (_path == null)
             {
-                int dx = (Position.X < Globals.Player.Position.X + Globals.World.position.X) ? _speed : -_speed;
-                int dy = (Position.Y < Globals.Player.Position.Y + Globals.World.position.Y) ? _speed : -_speed;
+                int dx = (Position.X < Globals.Player.Position.X + Globals.World.Position.X) ? Speed : -Speed;
+                int dy = (Position.Y < Globals.Player.Position.Y + Globals.World.Position.Y) ? Speed : -Speed;
                 bool possible = MoveIfPossible(dx, dy);
                 if (!possible) _path = new List<Vector2>();
             }
@@ -135,12 +135,12 @@ public class Enemy : Entity
                 {
                     _path = new AStar(RoomArea, GetRealWorldBbox(), Globals.TileManager, 3, this, Globals.Player)
                     .MakePath(Globals.Player.GetWorldBBox().Location.ToVector2(), Position);
-                    _lwp = Globals.World.position;
+                    _lwp = Globals.World.Position;
                 }
                 if (_path == null) return;
                 if (_path.Count == 0) return;
                 Vector2 toMove = _path[0] - Position;
-                Vector2 step = Vector2.Normalize(toMove) * _speed;
+                Vector2 step = Vector2.Normalize(toMove) * Speed;
                 if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
                 {
                     step = toMove;
@@ -162,14 +162,14 @@ public class Enemy : Entity
         int column = CurrentFrame % columns;
 
         // Draw Healthbar
-        var healthBarPosition = new Vector2(Position.X - Globals.World.position.X, Position.Y - Globals.World.position.Y - 20);
+        var healthBarPosition = new Vector2(Position.X - Globals.World.Position.X, Position.Y - Globals.World.Position.Y - 20);
         HealthBar.Draw(LifePoints, MaxLifePoints, Color.Red, healthBarPosition);
         
         // bereich für aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
-        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.position, sourceRectangle, Color.White, 0f, Vector2.Zero, 
-                        Scale, GoLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.Position, sourceRectangle, Color.White, 0f, Vector2.Zero, 
+                        Scale, _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         
         // Draw Debug Info
         DrawDebugBox();
@@ -207,8 +207,8 @@ public class Enemy : Entity
         var r2 = ToRect(to, from);
         if (r2.Width == 0) r2.Width = 2;
         if (r2.Height == 0) r2.Height = 2;
-        r2.X -= (int) Globals.World.position.X;
-        r2.Y -= (int) Globals.World.position.Y;
+        r2.X -= (int) Globals.World.Position.X;
+        r2.Y -= (int) Globals.World.Position.Y;
         spriteBatch.Draw(Pixel, r2, new Color(200, 200, 0, 128));
     }
 
@@ -220,10 +220,10 @@ public class Enemy : Entity
         Position = p;
         if (dx != 0)
         {
-            GoLeft = dx < 0 && _lastMove < 0;
+            // GoLeft = dx < 0 && _lastMove < 0;
             _lastMove = dx;
         }
-        currentBbox = GetWorldBBox();
+        CurrentBbox = GetWorldBBox();
     }
 
     public override Rectangle GetWorldBBox()

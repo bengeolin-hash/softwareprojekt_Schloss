@@ -24,10 +24,10 @@ public class Herold : Enemy
         
         //Stats
         MaxLifePoints = 150 * Globals.Level;
-        _speed = 2;
-        _damage = 6;
-        attackRange = 200; // Demon has a ranged attack
-        attackCooldown = 0.25f;
+        Speed = 2;
+        Damage = 6;
+        AttackRange = 200; // Demon has a ranged attack
+        AttackCooldown = 0.25f;
         
         Initialize();
     }
