@@ -43,6 +43,7 @@ public class Gate
     // return position and size of Gate as Rectancle 
     public Rectangle getBoundingBox()
     {
+        if (Globals.Level == 5) return new Rectangle(0, 0, 0, 0);
         return new Rectangle((int)position.X, (int)position.Y, _gateTexture.Width * _scale, _gateTexture.Height * _scale);
     }
 
@@ -67,6 +68,7 @@ public class Gate
 
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
     {
+        if (Globals.Level == 1) return;
         int columns = _gateTexture.Width / _frameWidth;
         int row = _currentFrame / columns;
         int column = _currentFrame % columns;

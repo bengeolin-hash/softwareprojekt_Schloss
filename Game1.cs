@@ -348,7 +348,7 @@ namespace Schloss
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
 
-            if (Globals.Level == 2 && Globals.Trude.CheckTrudeKO())
+            if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
             }
