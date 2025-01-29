@@ -196,7 +196,7 @@ namespace Schloss
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
-                        Globals.SoundManager._environmentSoundEffects["door"].Play();
+                        // Globals.SoundManager._environmentSoundEffects["door"].Play();
                         ChangeScene(door);
                         break;
                     }
@@ -224,7 +224,7 @@ namespace Schloss
             bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                // Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
                 // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;

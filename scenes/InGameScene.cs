@@ -362,7 +362,7 @@ namespace Schloss
                 {
                     // Console.WriteLine("Trude in Range of Weapon.");
                     // play correct sound
-                    Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                    // Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                     if (Globals.Trude.lifePoints > 0)
                     {
                         // krit?

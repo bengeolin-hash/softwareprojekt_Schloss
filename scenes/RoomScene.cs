@@ -374,7 +374,7 @@ namespace Schloss
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                // Globals.SoundManager._environmentSoundEffects["door"].Play();
                 ChangeScene(_door);
                 _savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
             }

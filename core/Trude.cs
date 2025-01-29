@@ -269,7 +269,7 @@ public class Trude : CollidingObject
             if (lifePoints <= 0)
             {
                 _trudeState = TrudeState.KO;
-                if (!_soundPlayedOnce) Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
+                // if (!_soundPlayedOnce) Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
                 _soundPlayedOnce = true;
                 koNotNecessaryAnymore = true;
                 
@@ -399,7 +399,7 @@ public class Trude : CollidingObject
                         }
                     }
                     _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
-                    Globals.SoundManager._environmentSoundEffects["footstep"].Play();
+                    // Globals.SoundManager._environmentSoundEffects["footstep"].Play();
                     _trudeWalkingSpeed = 1f;
                     break;
                 case TrudeState.CHASINGENEMY:
@@ -464,7 +464,7 @@ public class Trude : CollidingObject
                         }
                     }
                     _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
-                    Globals.SoundManager._environmentSoundEffects["footstep"].Play();
+                    // Globals.SoundManager._environmentSoundEffects["footstep"].Play();
                     _trudeWalkingSpeed = 1f;
                     break;
                 case TrudeState.WALKING:
@@ -482,7 +482,7 @@ public class Trude : CollidingObject
                     float distance = _direction.Length();
                     if (distance > 0) _direction.Normalize();
                     _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
-                    Globals.SoundManager._environmentSoundEffects["footstep"].Play();
+                    // Globals.SoundManager._environmentSoundEffects["footstep"].Play();
 
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
@@ -590,7 +590,7 @@ public class Trude : CollidingObject
                         if (_distanceToWalkingtarget < _weaponRange)
                         {
                             Globals.Player.LifePoints -= _weaponDamage;
-                            Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
+                            // Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
                             // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
                             Globals.AchievementsScene.SetUnantastbarDidGetDamage();
                             // Statistics Schaden erlitten erhöhen:
@@ -606,7 +606,7 @@ public class Trude : CollidingObject
                             if (Enemy.LifePoints - _weaponDamage <= 0)
                             {
                                 Enemy.LifePoints -= _weaponDamage;
-                                Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
+                                // Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
                                 Enemy.IsDead = true;
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
                                 List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
@@ -615,7 +615,7 @@ public class Trude : CollidingObject
                             else
                             {
                                 Enemy.LifePoints -= _weaponDamage;
-                                Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
+                                // Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
                             }
                         }
                         // Auf jeden Fall Schaden am ursprünglichen Ziel:
@@ -720,7 +720,7 @@ public class Trude : CollidingObject
                     {
                         _trudeWalkingSpeed = 10f;
                         _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen.
-                        Globals.SoundManager._environmentSoundEffects["footstep"].Play();
+                        // Globals.SoundManager._environmentSoundEffects["footstep"].Play();
                         _trudeWalkingSpeed = 1f;
                     }
                     else
@@ -735,7 +735,7 @@ public class Trude : CollidingObject
                                 Vector2 randPos = new Vector2(_random.Next(-400, 400), _random.Next(-65, 65));
                                 _projectilesList.Add(new Projectile(Globals.World, _spriteSheetShootingProjectile,
                                     new Vector2(_position.X, _position.Y - 400) + randPos, Globals.Player.Position + Globals.World.Position + randPos, 3, 4f));
-                                Globals.SoundManager._environmentSoundEffects["magic"].Play();
+                                // Globals.SoundManager._environmentSoundEffects["magic"].Play();
                                 if (lifePoints + _projectileDamage <= maxLifePoints) lifePoints += _projectileDamage; // Trude heilt sich auch um eine gewisse Menge.
                             }
                             
@@ -793,7 +793,7 @@ public class Trude : CollidingObject
                     {
                         _trudeWalkingSpeed = 5f;
                         _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
-                        Globals.SoundManager._environmentSoundEffects["footstep"].Play();
+                        // Globals.SoundManager._environmentSoundEffects["footstep"].Play();
                         _trudeWalkingSpeed = 1f;
                     }
                     else
@@ -803,7 +803,7 @@ public class Trude : CollidingObject
                         {
                             // Heilung aufladen:
                             _currentHealingBalkenWidth += 1.92f;
-                            Globals.SoundManager._environmentSoundEffects["magic"].Play();
+                            // Globals.SoundManager._environmentSoundEffects["magic"].Play();
                         } else {
                             // Heilen:
                             if (lifePoints + _healingAmount > maxLifePoints)
@@ -836,7 +836,7 @@ public class Trude : CollidingObject
                     {
                         Console.WriteLine($"Projektil trifft player - remove and do damage! {_projectileDamage}");
                         Globals.Player.LifePoints -= _projectileDamage;
-                        Globals.SoundManager._environmentSoundEffects["fire"].Play();
+                        // Globals.SoundManager._environmentSoundEffects["fire"].Play();
                         projectile.IsActive = false;
                         // Statistics Schaden erlitten erhöhen:
                         Globals.StatisticsScene.RaiseStatistic(_projectileDamage, StatisticsScene.StatisticType.DmgTaken);
