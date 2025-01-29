@@ -106,12 +106,20 @@ public class GameOverScene
     {
         if (SelectedGameOverOption == GameOverOptions.NewGame)
         {
-            MainMenuChoice = MainMenuChoice.NEWGAME;
+            Globals.ResetInGameData();
+            Globals.LoadInGameData();
+            Globals.LevelScene = new LevelScene(3);
+            Globals.InGameScene = Globals.LevelScene;
+            Globals.RoomScene = new RoomScene();
+            Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             SelectedGameOverOption = GameOverOptions.NothingSelected;
+
         }
 
         if (SelectedGameOverOption == GameOverOptions.ReturnToMainMenu)
         {
+
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             SelectedGameOverOption = GameOverOptions.NothingSelected;
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;

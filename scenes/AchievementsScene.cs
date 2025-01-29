@@ -184,7 +184,9 @@ public class AchievementsScene
                 // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
                 Console.WriteLine("Back to Home Button pressed!");
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+                Console.WriteLine("main manu set");
                 Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
+                Console.WriteLine("mainmanu in menu setting");
                 
             });
         ScreenManager.ScreenWasAdjusted();

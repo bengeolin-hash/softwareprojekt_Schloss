@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -390,13 +391,15 @@ namespace Schloss
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
             }
-            
+            Console.WriteLine("here");
             // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
 
             if (Keyboard.GetState().IsKeyDown(Keys.R))
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.PUZZLE;
             }
+            Console.WriteLine($"active: {Globals.CurrentlyActiveScene.activeScene}");
+            Console.WriteLine($"mainmenu: {Globals.MainMenuScene.MainMenuChoice}");
 
             base.Update(gameTime);
         }
@@ -412,6 +415,7 @@ namespace Schloss
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
                 case Scenes.MAINMENU:
+                    Console.WriteLine("MAINMENU");
                     Globals.MainMenuScene.Draw(_spriteBatch);
                     break;
                 case Scenes.ACHIEVEMENTS:
