@@ -46,7 +46,7 @@ public class Book : Collidable
             throw new Exception("Texture für 'book' konnte nicht geladen werden. Überprüfe den Content-Pfad.");
         }
         _bookEffectTexture = content.Load<Texture2D>("bookEffect");
-        
+        RandomizeBook();
         IsCollected = SpawnBook();
     }
 
@@ -109,39 +109,33 @@ public class Book : Collidable
         int index = _random.Next(locations.Count);
         position = locations[index] - _world.Position;
         // QUICK FIX:
-        position = new Vector2(50, 150);
+        position = new Vector2(250, 250);
     }
     
     public void Update(GameTime gameTime)
     {
         // Hit-box
         CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
+        Console.WriteLine("Book BBox: " + CurrentBbox);
+        Console.WriteLine($"Player Pos: {Globals.Player.Position}, World Pos: {_world.Position}");
 
-        if (IsCollected)
-        {
-            // Wenn Effekt aktiv ist, Timer herunterzählen
-            if (_effectActive)
-            {
-                _effectTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-                if (_effectTimer <= 0)
-                {
-                    DeactivateEffect();
-                }
-            }
-            return;
-        }
-        if (Globals.Player.GetWorldBBox().Intersects(CurrentBbox))
+        // Spielerposition mit Buch vergleichen
+        var playerBBox = Globals.Player.GetWorldBBox();
+        Console.WriteLine("Player BBox: " + playerBBox);
+        var playerCenter = new Vector2(playerBBox.Center.X, playerBBox.Center.Y);
+        var bookCenter = new Vector2(CurrentBbox.Center.X, CurrentBbox.Center.Y);
+        Console.WriteLine($"Player Center: {playerCenter}, Book Center: {bookCenter}");
+
+        // Abstand berechnen
+        float distance = Vector2.Distance(playerCenter, bookCenter);
+        Console.WriteLine($"Distance to Book: {distance}");
+        
+        if (distance <= 30)
         {
             Console.WriteLine("Buch wird eingesammelt.");
-            CollectBook();
-        }
-        void CollectBook()
-        {
             IsCollected = true;
-            Console.WriteLine("Buch eingesammelt!");
             ActivateEffect();
         }
-
         void ActivateEffect() 
         {
             _effectActive = true;
@@ -156,18 +150,17 @@ public class Book : Collidable
     }
     public void Draw(SpriteBatch spriteBatch)
     {
-        if (!IsCollected)
+        Console.WriteLine($"IsCollected: {IsCollected}");
+        spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 1f);
+        if (IsCollected == false)
         {
-            Texture2D debugTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
-            debugTexture.SetData(new[] { Color.Red }); 
-            
-            debugTexture.SetData(new[] { Color.Red });
-
-            // Zeichne die Bounding Box für Debugging:
-            spriteBatch.Draw(debugTexture, CurrentBbox, Color.Red * 0.5f);
-            spriteBatch.Draw(_bookTexture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 1f);
+            // spriteBatch.Draw(_bookTexture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
-        // QUICK FIX:
-        spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        else
+        {
+            spriteBatch.Draw(_bookEffectTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 1f);
+        }
+        //spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
 }
