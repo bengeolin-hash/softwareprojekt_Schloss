@@ -92,7 +92,7 @@ public class MainMenuScene
 
     public void Update()
     {
-        Console.WriteLine("updating mm");
+        // Console.WriteLine("updating mm");
         Input();
         // make szene's screen fit the current screen
         if (_currentScreen != ScreenManager.currentScreen)

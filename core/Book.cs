@@ -115,19 +115,19 @@ public class Book : Collidable
     {
         // Hit-box
         CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
-        Console.WriteLine("Book BBox: " + CurrentBbox);
-        Console.WriteLine($"Player Pos: {Globals.Player.Position}, World Pos: {_world.Position}");
+        // Console.WriteLine("Book BBox: " + CurrentBbox);
+        // Console.WriteLine($"Player Pos: {Globals.Player.Position}, World Pos: {_world.Position}");
 
         // Spielerposition mit Buch vergleichen
         var playerBBox = Globals.Player.GetWorldBBox();
-        Console.WriteLine("Player BBox: " + playerBBox);
+        // Console.WriteLine("Player BBox: " + playerBBox);
         var playerCenter = new Vector2(playerBBox.Center.X, playerBBox.Center.Y);
         var bookCenter = new Vector2(CurrentBbox.Center.X, CurrentBbox.Center.Y);
-        Console.WriteLine($"Player Center: {playerCenter}, Book Center: {bookCenter}");
+        // Console.WriteLine($"Player Center: {playerCenter}, Book Center: {bookCenter}");
 
         // Abstand berechnen
         float distance = Vector2.Distance(playerCenter, bookCenter);
-        Console.WriteLine($"Distance to Book: {distance}");
+        // Console.WriteLine($"Distance to Book: {distance}");
         
         if (distance <= 30)
         {
