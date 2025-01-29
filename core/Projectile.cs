@@ -42,7 +42,7 @@ public class Projectile : Collidable
         
         if (Texture != null)
         {
-            currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
+            //currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
         }
     }
 
@@ -61,7 +61,7 @@ public class Projectile : Collidable
             Position -= _direction * _projectileSpeed; // Position Projektil aktualisieren
             if (Texture != null)
             {
-                currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
+                //currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
             }
             _distanceTraveled += _direction.Length(); // Zurückgelegte Distanz berechnen
 
