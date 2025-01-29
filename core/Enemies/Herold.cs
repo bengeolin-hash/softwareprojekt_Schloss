@@ -77,16 +77,16 @@ public class Herold : Enemy
 
     public void RangeAttack()
     {
-        _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.position, Globals.Player.Position, 1, 2f);
-        _projectile.currentBbox = new Rectangle((int)_projectile.Position.X, (int)_projectile.Position.Y, _projectile.Texture.Width * _projectile.Scaling, _projectile.Texture.Height * _projectile.Scaling);
+        _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.Position, Globals.Player.Position, 1, 2f);
+        //_projectile.currentBbox = new Rectangle((int)_projectile.Position.X, (int)_projectile.Position.Y, _projectile.Texture.Width * _projectile.Scaling, _projectile.Texture.Height * _projectile.Scaling);
         Globals.TileManager.Register(_projectile);
 
-        if (Globals.TileManager.checkCollision(Globals.Player.currentBbox, _projectile))
+        /*if (Globals.TileManager.checkCollision(Globals.Player.currentBbox, _projectile))
         {
-            Globals.Player.LifePoints -= _damage;
+            Globals.Player.LifePoints -= Damage;
             Globals.TileManager.Unregister(this);
             Console.WriteLine("Player Hit by Herold");
-        }
+        }*/
     }
 
     public override void Draw()
