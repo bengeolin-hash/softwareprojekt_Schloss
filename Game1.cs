@@ -125,7 +125,7 @@ namespace Schloss
             
             // Graphics
             SavedOptionsData.FullScreen = IsFullScreen;
-            SavedOptionsData.ScreenBrightness = ScreenBrightness;
+            SavedOptionsData.ScreenBrightness = 1;
             
             // Controlls
             SavedOptionsData.KeyBindings = InputHandler.KeyBindings;
@@ -202,6 +202,7 @@ namespace Schloss
             Globals.Content = Content;
             Globals.Content.RootDirectory = "Content";
             Globals.LoadOptionsData();
+            Globals.ScreenBrightness = Globals.SavedOptionsData.ScreenBrightness;
             IsMouseVisible = true;
             
             Globals.SoundManager = new SoundManager();
@@ -266,7 +267,6 @@ namespace Schloss
             Globals.LoadInGameData();
             Globals.LoadAchievements();
             Globals.SpriteBatch = _spriteBatch;
-
         } 
         protected override void UnloadContent()
         {
