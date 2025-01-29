@@ -71,8 +71,11 @@ namespace Schloss
             
             _roomArea = new Rectangle(Left, Top, Math.Max(1, Right - Left), Math.Max(1, Bottom - Top));
 
-            for (int i = 0; i < 3; i++)
-                SpawnEnemy();
+            /*for (int i = 0; i < 3; i++)
+                SpawnEnemy();*/
+
+            ListOfEnemies.Add(new Herold(_roomArea));
+            ListOfEnemies.Add(new Schütze(_roomArea));
 
 
             Globals.Player.MoveIfPossible(0, 0);

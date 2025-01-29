@@ -734,7 +734,7 @@ public class Trude : CollidingObject
                             {
                                 Vector2 randPos = new Vector2(_random.Next(-400, 400), _random.Next(-65, 65));
                                 _projectilesList.Add(new Projectile(Globals.World, _spriteSheetShootingProjectile,
-                                    new Vector2(_position.X, _position.Y - 400) + randPos, Globals.Player.Position + Globals.World.Position + randPos, 3f, 4f));
+                                    new Vector2(_position.X, _position.Y - 400) + randPos, Globals.Player.Position + Globals.World.Position + randPos, 3, 4f));
                                 Globals.SoundManager._environmentSoundEffects["magic"].Play();
                                 if (lifePoints + _projectileDamage <= maxLifePoints) lifePoints += _projectileDamage; // Trude heilt sich auch um eine gewisse Menge.
                             }

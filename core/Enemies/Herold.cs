@@ -8,16 +8,20 @@ namespace Schloss;
 public class Herold : Enemy
 {
     private Texture2D _portalTexture;
-    private float _teleportCooldown = 3f;     // Time between Teleports
+    private float _teleportCooldown = 5f;     // Time between Teleports
     private float _teleportTimer;
+    private bool _aboutToTeleport;
 
-    private float _rangedAttackCooldown;
+    private float _rangedAttackCooldown = 5f;
     private float _rangedAttackTimer;
+    private Projectile _projectile;
+    private Texture2D _projectileTexture;
 
     public Herold(Rectangle roomArea) : base(roomArea)
     {
         SpriteSheet = Globals.Content.Load<Texture2D>("enemySkeleton");
         _portalTexture = Globals.Content.Load<Texture2D>("portal");
+        _projectileTexture = Globals.Content.Load<Texture2D>("bone");
         
         FrameColumns = 8;
         FrameRate = 0.1f;
@@ -29,6 +33,8 @@ public class Herold : Enemy
         AttackRange = 200; // Demon has a ranged attack
         AttackCooldown = 0.25f;
         
+        LifePoints = MaxLifePoints;
+
         Initialize();
     }
 
@@ -46,11 +52,17 @@ public class Herold : Enemy
             Teleport(RoomArea);
             _teleportTimer = 0f;
         }
+
+        if (_projectile != null)
+        {
+            _projectile.Update(Globals.GameTime);
+        }
         
         // Perform ranged attack if the cooldown is over and the player is within range.
         if (_rangedAttackTimer >= _rangedAttackCooldown)
         {
-            //..
+            RangeAttack();
+            _rangedAttackTimer = 0f;
         }
     }
 
@@ -71,9 +83,29 @@ public class Herold : Enemy
         }
     }
 
+    public void RangeAttack()
+    {
+        _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.Position, Globals.Player.Position, 1, 2f);
+        _projectile.IsSpinning = true;
+        //_projectile.CurrentBbox = new Rectangle((int)Position.X, (int)Position.Y, _portalTexture.Width * _projectile.Scaling, _portalTexture.Height * _projectile.Scaling);
+        //Globals.TileManager.Register(_projectile);
+        
+        if (Globals.TileManager.checkCollision(Globals.Player.CurrentBbox, _projectile))
+        {
+            Globals.Player.LifePoints -= Damage;
+            Globals.TileManager.Unregister(this);
+            Console.WriteLine("Player Hit by Herold");
+        }
+    }
+
     public override void Draw()
     {
         base.Draw();
+
+        if (_projectile != null)
+        {
+            _projectile.Draw(Globals.SpriteBatch);
+        }
         
         /*Globals.SpriteBatch.Draw(
             _portalTexture,
