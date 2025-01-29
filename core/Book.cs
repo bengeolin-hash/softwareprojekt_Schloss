@@ -100,16 +100,15 @@ public class Book : Collidable
         var locations = new List<Vector2>
         {
             new Vector2(150, 200),
-            new Vector2(500, 500),
-            new Vector2(600, 250),
-            new Vector2(450, 350)
+            new Vector2(200, 350),
+            new Vector2(250, 250),
+            new Vector2(150, 150),
+            new Vector2(350, 350)
         };
 
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
         position = locations[index] - _world.Position;
-        // QUICK FIX:
-        position = new Vector2(250, 250);
     }
     
     public void Update(GameTime gameTime)
