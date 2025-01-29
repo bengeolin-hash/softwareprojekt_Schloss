@@ -66,7 +66,7 @@ public class Projectile
         if (IsActive)
         {
             // Zeichnet Projektil an aktuellen Position
-            spriteBatch.Draw(Texture, Position - _world.position, null, Color.White, 0f, Vector2.Zero, _scaling, SpriteEffects.None, 0f);
+            spriteBatch.Draw(Texture, Position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scaling, SpriteEffects.None, 0f);
         }
     }
     

@@ -13,61 +13,69 @@ namespace Schloss
 
         private Vector2 _originChange;
         private Rectangle sourceRectangle;
+        private readonly Texture2D _lifelineTexture;
+
         
         public Player()
             : base(4, 1, 0.1f)
         {
             Type = EntityType.Player;
             SpriteSheet = Globals.Content.Load<Texture2D>("playerSprites");
+            _lifelineTexture = Globals.Content.Load<Texture2D>("LifelineBackground");
+
             
             // TODO: Hier kann die Origin verschoben werden:
             // _originChange = new Vector2(SpriteSheet.Height / 2f, SpriteSheet.Height / 2f);
             _originChange = new Vector2(0, 0); // Erstmal noch nicht übernommen.
 
-            position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
+            Position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
 
-            healthBar = new StatusBar(100, 20);
+            HealthBar = new StatusBar(200, 20);
         }
 
         public void PlayerInitialize()
         {
             Initialize();
-            currentBbox = getWorldBBox();
+            CurrentBbox = GetWorldBBox();
             Globals.TileManager.Register(this);
         }
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            int columns = SpriteSheet.Width / frameWidth;
-            int row = currentFrame / columns;
-            int column = currentFrame % columns;
-            drawDebugBox();
-            healthBar.Draw(lifePoints, maxLifePoints, Color.LawnGreen, new (30, 20));
+            int columns = SpriteSheet.Width / FrameWidth;
+            int row = CurrentFrame / columns;
+            int column = CurrentFrame % columns;
+            DrawDebugBox();
+            // Hintergrund Leben
+            Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
+            spriteBatch.Draw(_lifelineTexture, lifelinePosition, null, Color.White, 0, Vector2.Zero, 1, 0, 0.1f);
+
+            HealthBar.Draw(LifePoints, MaxLifePoints, Color.LawnGreen, new (35, 50));
             
             // bereich f�r aktuellen Frame berechnen
-            sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+            sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
             _originChange = new (sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
             // Set the player's initial position to the center of the screen
-            position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
+            Position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
 
-            spriteBatch.Draw(SpriteSheet, position, sourceRectangle, Color.White, 0f, _originChange,
-                             scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+            spriteBatch.Draw(SpriteSheet, Position, sourceRectangle, Color.White, 0f, _originChange,
+                             Scale, _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 
-        public override void moveBy(int dx, int dy)
+        public override void MoveBy(int dx, int dy)
         {
-            Globals.World.position.X += dx;
-            Globals.World.position.Y += dy;
-            if (dx != 0) goLeft = dx < 0;
-            currentBbox = getWorldBBox();
+            Globals.World.Position.X += dx;
+            Globals.World.Position.Y += dy;
+            if (dx != 0) _isFacingLeft = dx < 0;
+            CurrentBbox = GetWorldBBox();
         }
 
-        public override Rectangle getWorldBBox()
+        public override Rectangle GetWorldBBox()
         {
-            Rectangle r = new Rectangle((int)(position.X + Globals.World.position.X - frameWidth * scale / 2), (int)(position.Y + Globals.World.position.Y - frameHeight * scale / 2), frameWidth * scale, frameHeight * scale);
-            r.Y += 6 * scale; // Helmfeder weg
-            r.Height -= 7 * scale;
+            Rectangle r = new Rectangle((int)(Position.X + Globals.World.Position.X - FrameWidth * Scale / 2), (int)(Position.Y + Globals.World.Position.Y - FrameHeight * Scale / 2), FrameWidth * Scale, FrameHeight * Scale);
+            r.Y += 6 * Scale; // Helmfeder weg
+            r.Height -= 7 * Scale;
             return r;
         }
     }

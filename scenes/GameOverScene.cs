@@ -36,23 +36,36 @@ public class GameOverScene
     private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
+    private bool _win;
     
     SavedOptionsData _optionsData;
     private const string Path = "savedData.json";
 
     public GameOverOptions SelectedGameOverOption;
 
-    public GameOverScene()
+    public GameOverScene(bool win = false)
     {
         _font = Globals.Content.Load<SpriteFont>("font");
         _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _win = win;
+
         // Screen size anpassungen
         _currentScreen = ScreenManager.currentScreen;
-        
+
         // Hintergrundbild über gesamtes Fenster strecken
-        _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
-
-
+        if (_win) _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameWonBackground");
+        else _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
+        if (_GameOverBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
+        {
+            _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
+        } else if (_GameOverBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
+        {
+            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_GameOverBackgroundTexture.Width;
+        }
+        else
+        {
+            _stretchBackgroundBy = 1;
+        }
 
         _newgameTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         _MainmenuTexture = Globals.Content.Load<Texture2D>("Hauptmenu");
@@ -131,6 +144,7 @@ public class GameOverScene
     private void NewGame()
     {
         SelectedGameOverOption = GameOverOptions.NewGame;
+        Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NEWGAME;
     }
 
     // Ending the game via changing Scene to Hauptmenü

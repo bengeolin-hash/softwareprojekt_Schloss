@@ -1,74 +1,173 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Timers;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
-public class BookGame : Game
+public class Book : Collidable
 {
-    private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
     private Texture2D _bookTexture;
-    private List<Vector2> _bookPosition;
-    private Vector2 _origin;
+    private Texture2D _bookEffectTexture;
+    public Vector2 position;
+    public static Rectangle Box;
+    private int _scale = 1;
     private Random _random;
-    private Rectangle _roomBounds;
+    private World _world;
+    private ContentManager _content;
+
+    // Fläche wo Buch spawnen kann
+    private int _top;
+    private int _bottom;
+    private int _left;
+    private int _right;
     
-    public BookGame()
+    // Specific Properties
+    public bool IsCollected = false;
+    private float _effectDuration = 10f; // Dauer des Effekts in Sekunden
+    private float _effectTimer = 0f; // Zähler für den Effekt
+    private bool _effectActive = false; // Zustand des Effekts
+    private float _probability = 0.2f;
+    
+    
+    public Book(ContentManager content, World world)
     {
-        _graphics = new GraphicsDeviceManager(this);
-        Content.RootDirectory = "Content";
-        IsMouseVisible = true;
-    }
-
-    protected override void Initialize()
-    {
-        base.Initialize();
-
-        // Raumgrenzen festlegen (ganze Fenstergröße)
-        _roomBounds = new Rectangle(0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+        _content = content;
+        _world = world;
         _random = new Random();
 
-        _bookPosition = new List<Vector2>();
-        for (int i = 0; i < 5; i++) // 5 Bücher
+        _bookTexture = _content.Load<Texture2D>("book");
+        if (_bookTexture == null)
         {
-            _bookPosition.Add(GetRandomPosition(_roomBounds));
+            throw new Exception("Texture für 'book' konnte nicht geladen werden. Überprüfe den Content-Pfad.");
+        }
+        _bookEffectTexture = content.Load<Texture2D>("bookEffect");
+        
+        IsCollected = SpawnBook();
+    }
+
+    /*public void bookPosition(Rectangle roomArea) 
+    {
+        // random x, y for book spawn
+        Random rnd = new Random();
+        if (roomArea == null)
+        {
+            throw new ArgumentNullException(nameof(roomArea), "Das roomArea-Rectangle wurde nicht initialisiert.");
+        }
+        roomArea.Width = Math.Max(0, roomArea.Width - _bookTexture.Width * _scale);
+        roomArea.Height = Math.Max(0, roomArea.Height - _bookTexture.Height * _scale);
+        int i = 0, x = 0, y = 0;
+        while (i < 100)
+        {
+            x = rnd.Next(roomArea.X, roomArea.Width / 2);
+            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
+            y = rnd.Next(roomArea.Y, roomArea.Height);
+            if (!Globals.TileManager.checkCollision(
+                    new Rectangle(x, y, _bookTexture.Width * _scale, _bookTexture.Height * _scale), this))
+                break;
+            i++;
+        }
+        position = new Vector2(x, y);
+        //System.Diagnostics.Debug.WriteLine("spawned at "+ x +", "+ y +" after "+ i +" attempts");
+    }*/
+    
+    public bool SpawnBook()
+    {
+        if (_probability < 0.0f || _probability > 1.0f)
+        {
+            throw new ArgumentOutOfRangeException(nameof(_probability), "Probability must be between 0.0 and 1.0.");
+        }
+        // QUICK FIX:
+        // return _random.NextDouble() < _probability;
+        return true;
+    }
+    
+    public void InitializeRange(int top, int bottom, int left, int right)
+    {
+        _top = top;
+        _bottom = bottom;
+        _left = left;
+        _right = right;
+    }
+
+    public void RandomizeBook()
+    {
+        // list of possible pillar locations
+        var locations = new List<Vector2>
+        {
+            new Vector2(150, 200),
+            new Vector2(500, 500),
+            new Vector2(600, 250),
+            new Vector2(450, 350)
+        };
+
+        // randomly choose a statue location from the list.
+        int index = _random.Next(locations.Count);
+        position = locations[index] - _world.Position;
+        // QUICK FIX:
+        position = new Vector2(50, 150);
+    }
+    
+    public void Update(GameTime gameTime)
+    {
+        // Hit-box
+        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width * 2, _bookTexture.Height * 2);
+
+        if (IsCollected)
+        {
+            // Wenn Effekt aktiv ist, Timer herunterzählen
+            if (_effectActive)
+            {
+                _effectTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                if (_effectTimer <= 0)
+                {
+                    DeactivateEffect();
+                }
+            }
+            return;
+        }
+        if (Globals.Player.GetWorldBBox().Intersects(CurrentBbox))
+        {
+            Console.WriteLine("Buch wird eingesammelt.");
+            CollectBook();
+        }
+        void CollectBook()
+        {
+            IsCollected = true;
+            Console.WriteLine("Buch eingesammelt!");
+            ActivateEffect();
+        }
+
+        void ActivateEffect() 
+        {
+            _effectActive = true;
+            _effectTimer = _effectDuration; // Effektzeit zurücksetzen
+            Globals.Player.MoveIfPossible(InGameScene._lmx * 10, InGameScene._lmy * 10);
+        }
+        void DeactivateEffect()
+        {
+            _effectActive = false;
+            Globals.Player.MoveIfPossible(InGameScene._lmx * 1, InGameScene._lmy * 1);
         }
     }
-
-    protected override void LoadContent()
+    public void Draw(SpriteBatch spriteBatch)
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-        // Buch-Textur laden
-        _bookTexture = Content.Load<Texture2D>("book");
-
-        // Ursprung für die Buch-Textur zentrieren
-        _origin = new Vector2(_bookTexture.Width / 2, _bookTexture.Height / 2);
-    }
-
-    private Vector2 GetRandomPosition(Rectangle roomBounds)
-    {
-        // Zufällige Position innerhalb der Raumgrenzen berechnen
-        int randomX = _random.Next(roomBounds.Left, roomBounds.Right);
-        int randomY = _random.Next(roomBounds.Top, roomBounds.Bottom);
-        return new Vector2(randomX, randomY);
-    }
-
-    protected override void Draw(GameTime gameTime)
-    {
-        GraphicsDevice.Clear(Color.CornflowerBlue);
-
-        _spriteBatch.Begin();
-
-        // Buch zeichnen
-        foreach (var position in _bookPosition)
+        if (!IsCollected)
         {
-            _spriteBatch.Draw(_bookTexture, position, null, Color.White, 0f, _origin, 1.0f, SpriteEffects.None, 0f);
-        }
+            Texture2D debugTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
+            debugTexture.SetData(new[] { Color.Red }); 
+            
+            debugTexture.SetData(new[] { Color.Red });
 
-        base.Draw(gameTime);
+            // Zeichne die Bounding Box für Debugging:
+            spriteBatch.Draw(debugTexture, CurrentBbox, Color.Red * 0.5f);
+            spriteBatch.Draw(_bookTexture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        }
+        // QUICK FIX:
+        spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
 }

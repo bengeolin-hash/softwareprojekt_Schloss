@@ -52,9 +52,8 @@ public class Statue: Collidable
         _cracked3Texture = content.Load<Texture2D>("StatueCracked3");
         _brokenTexture = content.Load<Texture2D>("StatueBroken");
         
-        
         // Hit-box
-        currentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
         
         // Setzt den Wert von True/False je nachdem was die Wahrscheinlichkeit ist.
         _isLoaded = LoadStatue();
@@ -116,19 +115,17 @@ public class Statue: Collidable
         
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
-        position = locations[index] - _world.position;
+        position = locations[index] - _world.Position;
         
-        currentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }
 
-    public bool CheckRange()
+    private bool CheckRange()
     {
-        var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
-        if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range)
+        if (InGameScene.IsEnemyInRange(60, CurrentBbox))
         {
             return true;
         } 
-        
         return false;
     }
     
@@ -136,11 +133,11 @@ public class Statue: Collidable
     {
         if (lifePoints > 0)
         {
-            var distanceToStatue = MathUtils.GetDistance(position, Globals.World.position + Globals.Player.position);
+            var distanceToStatue = MathUtils.GetDistance(position, Globals.World.Position + Globals.Player.Position);
             if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range && Globals.Player.attacking)
             {
                 lifePoints = lifePoints - 10;
-                Console.WriteLine($"Statue attacked: life points {lifePoints}");
+                // Console.WriteLine($"Statue attacked: life points {lifePoints}");
                 LoadTexture();
             }
         }
@@ -164,10 +161,10 @@ public class Statue: Collidable
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_texture, position - _world.position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_texture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
     }
 
-    public void Update(GameTime gameTime)
+    public void Update()
     {
         if (CheckRange())
         {

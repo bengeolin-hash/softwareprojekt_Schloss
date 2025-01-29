@@ -68,7 +68,7 @@ namespace Schloss
         {
             SavedInGameData ??= new SavedData();
             
-            SavedInGameData.PlayerHealth = Player.lifePoints;
+            SavedInGameData.PlayerHealth = Player.LifePoints;
             SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
             SavedInGameData.Level = Level;
             
@@ -89,7 +89,7 @@ namespace Schloss
                 SavedInGameData = JsonSerializer.Deserialize<SavedData>(fileContents);
                 
                 
-                Player.lifePoints = SavedInGameData.PlayerHealth;
+                Player.LifePoints = SavedInGameData.PlayerHealth;
                 Level = SavedInGameData.Level;
                 
                 // Inventar wird geladen
@@ -178,9 +178,11 @@ namespace Schloss
         
         private OptionsScene _optionsScene;
         private GameOverScene _gameOverScene;
+        private GameOverScene _gameWonScene;
         private Controls _controlsScene;
         private PauseScene _pauseScene;
-        private ExplanationScene _explanationScene; 
+        private ExplanationScene _explanationScene;
+        private Queue<Book> booksQueue = new Queue<Book>();
 
         private SpriteFont _font;
 
@@ -220,7 +222,7 @@ namespace Schloss
             // Inventory anlegen
             Globals.Inventory = new Inventory();
             Globals.Input = new InputHandler();
-
+            
             // Szenen initialisieren
             Globals.CurrentlyActiveScene = new ScenesClass(Scenes.MAINMENU);
             Globals.MainMenuScene = new MainMenuScene();
@@ -231,6 +233,7 @@ namespace Schloss
             _controlsScene = new Controls(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _pauseScene = new PauseScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _gameOverScene = new GameOverScene();
+            _gameWonScene = new GameOverScene(true);
 
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
@@ -257,6 +260,8 @@ namespace Schloss
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _font = Content.Load<SpriteFont>("font");
+            booksQueue.Enqueue(new Book(Content, Globals.World));  // Ein neues Buch zur Queue hinzufügen
+
             
             Globals.LoadInGameData();
             Globals.LoadAchievements();
@@ -279,6 +284,10 @@ namespace Schloss
             // check if game is running
             if (!IsActive) return;
             
+            foreach (var book in booksQueue)
+            {
+                book.Update(gameTime);  // Update jedes Buch
+            }
             
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.
@@ -339,6 +348,11 @@ namespace Schloss
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
+
+            if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            {
+                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
+            }
             
             // SOUND
             Globals.SoundManager.Update();
@@ -377,6 +391,9 @@ namespace Schloss
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
+                    break;
+                case Scenes.GAMEWON:
+                    _gameWonScene.Update();
                     break;
                 case Scenes.PUZZLE:
                     Globals.PuzzleScene.Update(gameTime);
@@ -440,6 +457,9 @@ namespace Schloss
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);
                     break;
+                case Scenes.GAMEWON:
+                    _gameWonScene.Draw(_spriteBatch);
+                    break;
                 case Scenes.PUZZLE:
                     Globals.PuzzleScene.Draw(_spriteBatch);
                     break;
@@ -456,6 +476,7 @@ namespace Schloss
                 new Rectangle(0, 0, Globals.Graphics.GraphicsDevice.Viewport.Width, Globals.Graphics.GraphicsDevice.Viewport.Height), 
                 Color.Black * (1 - Globals.ScreenBrightness) // (1 - brightness) reguliert die Helligkeit
             );
+            
             _spriteBatch.End();
             base.Draw(gameTime);
         }

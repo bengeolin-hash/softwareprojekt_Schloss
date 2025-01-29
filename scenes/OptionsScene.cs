@@ -107,6 +107,7 @@ public class OptionsScene
             new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
             {
                 Globals.ResetOptionsData();
+                Globals.LoadOptionsData();
             });
         /*VOLLBILSCHIRM AUCH ALS BUTTON
         

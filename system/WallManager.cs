@@ -42,13 +42,13 @@ namespace Schloss
 
         public void MakeWall(int left, int top, int width, int height)
         {
-            Wall wall = new Wall
+            var wall = new Wall
             {
-                currentBbox = new Rectangle(left, top, width, height)
+                CurrentBbox = new Rectangle(left, top, width, height)
             };
             Globals.TileManager.Register(wall);
         }
-
+        
         public void DrawWalls(int left, int top, int right, int bottom)
         {
             int wallWidth = 5 * _scale;
@@ -87,7 +87,7 @@ namespace Schloss
         private void DrawPiece(Texture2D piece, int x, int y)
         {
             Globals.SpriteBatch.Draw(piece,
-                new Vector2(x, y) - Globals.World.position,
+                new Vector2(x, y) - Globals.World.Position,
                 null,
                 Color.White,
                 0f,

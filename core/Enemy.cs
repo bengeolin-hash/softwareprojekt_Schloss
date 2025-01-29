@@ -13,92 +13,60 @@ public class Enemy : Entity
 {
     public Texture2D _enemySpriteSheet;
     int _enemyType;
-    int _speed;
-    public int _damage;
-    public int attackRange = 100;
-    public float attackCooldown;
+    protected int Speed;
+    public int Damage;
+    public int AttackRange = 100;
+    public float AttackCooldown;
     public float attackTimer = 0f;
-    private int framesPerMove = 0;
+    protected int framesPerMove = 0;
     
     public bool IsFrozen = false;
-    private float _freezeTimer = 0f;
+    protected float _freezeTimer = 0f;
     
     public bool IsBurning = false;
-    private float _timeSinceLastDamage = 0f;
-    private float _burnDuration = 0f;
-    private float _burnInterval = 0.5f;
-    private float _burnTimer = 0f;
+    protected float _timeSinceLastDamage = 0f;
+    protected float _burnDuration = 0f;
+    protected float _burnInterval = 0.5f;
+    protected float _burnTimer = 0f;
 
-    private int _burningDamage = 0;
+    protected int _burningDamage = 0;
     
     public bool IsDead = false;
     
-    private int _lastMove = 0;
-    private Vector2 _lwp = new Vector2();
-    private List<Vector2> _path = new List<Vector2>();
+    protected int _lastMove = 0;
+    protected Vector2 _lwp = new Vector2();
+    protected List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
-    public Enemy(Rectangle roomArea, int enemyType, int level):
-        base( 4, 1, 0.2f)
+    protected Rectangle RoomArea;
+
+    protected Enemy(Rectangle roomArea):
+        base( 4, 1, 0.8f)
     {
         Type = EntityType.Enemy;
-        _enemyType = enemyType;
-        switch (_enemyType)
-        {
-            case 0:
-                SpriteSheet = Globals.Content.Load<Texture2D>("enemySprites");
-                maxLifePoints = 100 * level;
-                _speed = 2;
-                attackRange = 100;
-                _damage = 9;
-                attackCooldown = 0.5f;
-                break;
-            case 1:
-                SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
-                maxLifePoints = 50 * level;
-                attackRange = 100;
-                _speed = 3;
-                _damage = 15;
-                attackCooldown = 0.5f;
-                break;
-            case 2:
-                SpriteSheet = Globals.Content.Load<Texture2D>("enemyDemon");
-                maxLifePoints = 150 * level;
-                _speed = 2;
-                attackRange = 100;
-                _damage = 6;
-                attackCooldown = 0.25f;
-                break;
-            case 3:
-                SpriteSheet = Globals.Content.Load<Texture2D>("enemyTroll");
-                maxLifePoints = 250 * level;
-                _speed = 1;
-                attackRange = 100;
-                _damage = 80;
-                attackCooldown = 1.5f;
-                break;
-        }
+        RoomArea = roomArea;
 
-        lifePoints = maxLifePoints;
-        healthBar = new StatusBar(50, 5);
+        LifePoints = MaxLifePoints;
+        HealthBar = new StatusBar(MaxLifePoints, 5);
         
-        Initialize();
-        // random x, y for enemy spawn
-        Random rnd = new Random();
-        roomArea.Width -= frameWidth * scale;
-        roomArea.Height -= frameHeight * scale;
+        // random position for enemy spawn
+        Random random = new Random();
+        
+        roomArea.Width -= FrameWidth * Scale - 10;
+        roomArea.Height -= FrameHeight * Scale - 10;
+        
         int i = 0, x = 0, y = 0;
         while (i < 100)
         {
-            x = rnd.Next(roomArea.X, roomArea.Width / 2);
-            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2;
-            y = rnd.Next(roomArea.Y, roomArea.Height);
-            if (!Globals.TileManager.checkCollision(new Rectangle(x, y, frameWidth * scale, frameHeight * scale),this))
+            x = random.Next(roomArea.X, roomArea.Width / 2 - 1);
+            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2 - 5;
+            y = random.Next(roomArea.Y, roomArea.Height);
+            if (!Globals.TileManager.checkCollision(new Rectangle(x, y, FrameWidth * Scale, FrameHeight * Scale),this))
                 break;
             i++;
         }
-        //System.Diagnostics.Debug.WriteLine("spawned at "+ x +", "+ y +" after "+ i +" attempts");
-        position = new Vector2(x, y);
+        
+        Position = new Vector2(x, y);
     }
 
     public void Freeze(float duration)
@@ -115,9 +83,9 @@ public class Enemy : Entity
         _burningDamage = damage;
     }
     
-    public void Update(TileManager tileManager, Rectangle roomRect)
+    public virtual void Update()
     {
-        if (lifePoints <= 0)
+        if (LifePoints <= 0)
         {
             IsDead = true;
             return;
@@ -129,9 +97,9 @@ public class Enemy : Entity
             _freezeTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
             if (_freezeTimer <= 0)
             {
-                IsFrozen = false; // Unfreeze after timer ends
+                IsFrozen = false; 
             }
-            return; // Skip normal updates if frozen
+            return; 
         }
 
         if (IsBurning)
@@ -140,8 +108,7 @@ public class Enemy : Entity
             _burnTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
             if (_timeSinceLastDamage >= _burnInterval)
             {
-                lifePoints -= _burningDamage;
-                Console.WriteLine("Burning");
+                LifePoints -= _burningDamage;
                 _timeSinceLastDamage = 0f;
             }
 
@@ -151,79 +118,74 @@ public class Enemy : Entity
             }
         }
         
-        base.Update();
         if (framesPerMove-- < 0)
         {
-            if ((_lwp - Globals.World.position).Length() > 25) _path = new List<Vector2>();
+            if ((_lwp - Globals.World.Position).Length() > 25) _path = new List<Vector2>();
             framesPerMove = 2;
             if (_path == null)
             {
-                int dx = (position.X < Globals.Player.position.X + Globals.World.position.X) ? _speed : -_speed;
-                int dy = (position.Y < Globals.Player.position.Y + Globals.World.position.Y) ? _speed : -_speed;
-                bool possible = moveIfPossible(dx, dy, Globals.World, tileManager);
+                int dx = (Position.X < Globals.Player.Position.X + Globals.World.Position.X) ? Speed : -Speed;
+                int dy = (Position.Y < Globals.Player.Position.Y + Globals.World.Position.Y) ? Speed : -Speed;
+                bool possible = MoveIfPossible(dx, dy);
                 if (!possible) _path = new List<Vector2>();
             }
             else
             {
                 if (_path.Count == 0)
                 {
-                    _path = new AStar(roomRect, getRealWorldBbox(), tileManager, this, Globals.Player)
-                    .MakePath(Globals.Player.getWorldBBox().Location.ToVector2(), position);
-                    _lwp = Globals.World.position;
+                    _path = new AStar(RoomArea, GetRealWorldBbox(), Globals.TileManager, 3, this, Globals.Player)
+                    .MakePath(Globals.Player.GetWorldBBox().Location.ToVector2(), Position);
+                    _lwp = Globals.World.Position;
                 }
                 if (_path == null) return;
                 if (_path.Count == 0) return;
-                Vector2 toMove = _path[0] - position;
-                Vector2 step = Vector2.Normalize(toMove) * _speed;
+                Vector2 toMove = _path[0] - Position;
+                Vector2 step = Vector2.Normalize(toMove) * Speed;
                 if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
                 {
                     step = toMove;
                     _path.RemoveAt(0);
                 }
-                bool possible = moveIfPossible((int)step.X, (int)step.Y, Globals.World, tileManager);
+                bool possible = MoveIfPossible((int)step.X, (int)step.Y);
                 if (!possible) _path = new List<Vector2>();
             }
         }
-    }
-
-    public bool AttackingThePlayer(Vector2 playerPosition)
-    {
-        if (MathUtils.GetDistance(playerPosition, position) < attackRange)
-        {
-            return false;
-        }
-
-        return false;
-    }
-
-    public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
-    {
-        int columns = SpriteSheet.Width / frameWidth;
-        int row = currentFrame / columns;
-        int column = currentFrame % columns;
-        drawDebugBox();
-
-        var healthBarPosition = new Vector2(position.X - Globals.World.position.X, position.Y - Globals.World.position.Y - 20);
-        healthBar.Draw(lifePoints, maxLifePoints, Color.Red, healthBarPosition);
         
-        // bereich f�r aktuellen Frame berechnen
-        Rectangle sourceRectangle = new Rectangle(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+        base.Update();
+    }
+
+    public virtual void Draw()
+    {
+        // Draw Enemy Texture
+        int columns = SpriteSheet.Width / FrameWidth;
+        int row = CurrentFrame / columns;
+        int column = CurrentFrame % columns;
+
+        // Draw Healthbar
+        var healthBarPosition = new Vector2(Position.X - Globals.World.Position.X, Position.Y - Globals.World.Position.Y - 20);
+        HealthBar.Draw(LifePoints, MaxLifePoints, Color.Red, healthBarPosition);
+        
+        // bereich für aktuellen Frame berechnen
+        Rectangle sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
-        spriteBatch.Draw(SpriteSheet, position - worldPosition, sourceRectangle, Color.White, 0f, Vector2.Zero, 
-                        scale, goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
-        // debug pathfinding
-        if (_path != null && _path.Count > 0)
+        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.Position, sourceRectangle, Color.White, 0f, Vector2.Zero, 
+                        Scale, _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+        
+        // Draw Debug Info
+        DrawDebugBox();
+        
+        if (_path is { Count: > 0 })
         {
-            Vector2 p = position;
+            Vector2 p = Position;
             foreach (Vector2 vec in _path)
             {
-                DrawLine(spriteBatch, p, vec);
+                DrawLine(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
         }
     }
 
-    private Rectangle toRect(Vector2 a, Vector2 b)
+    private Rectangle ToRect(Vector2 a, Vector2 b)
     {
         //we need to figure out the top left and bottom right coordinates
         //we need to account for the fact that a and b could be any two opposite points of a rectangle, not always coming into this method as topleft and bottomright already.
@@ -240,34 +202,33 @@ public class Enemy : Entity
         return new Rectangle(smallestX, smallestY, width, height);
     }
 
-    private void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
+    protected void DrawLine(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
     {
-        Rectangle r2;
-        r2 = toRect(to, from);
+        var r2 = ToRect(to, from);
         if (r2.Width == 0) r2.Width = 2;
         if (r2.Height == 0) r2.Height = 2;
-        r2.X -= (int) Globals.World.position.X;
-        r2.Y -= (int) Globals.World.position.Y;
-        spriteBatch.Draw(_pixel, r2, new Color(200, 200, 0, 128));
+        r2.X -= (int) Globals.World.Position.X;
+        r2.Y -= (int) Globals.World.Position.Y;
+        spriteBatch.Draw(Pixel, r2, new Color(200, 200, 0, 128));
     }
 
-    public override void moveBy(int dx, int dy)
+    public override void MoveBy(int dx, int dy)
     {
-        Vector2 p = position;
+        Vector2 p = Position;
         p.X += dx;
         p.Y += dy;
-        position = p;
+        Position = p;
         if (dx != 0)
         {
-            goLeft = dx < 0 && _lastMove < 0;
+            // GoLeft = dx < 0 && _lastMove < 0;
             _lastMove = dx;
         }
-        currentBbox = getWorldBBox();
+        CurrentBbox = GetWorldBBox();
     }
 
-    public override Rectangle getWorldBBox()
+    public override Rectangle GetWorldBBox()
     {
-        Rectangle r = new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale);
+        Rectangle r = new Rectangle((int)Position.X, (int)Position.Y, FrameWidth * Scale, FrameHeight * Scale);
         r.X += r.Width/10;
         r.Y += r.Height/10;
         r.Width -= r.Width/5;
@@ -275,5 +236,5 @@ public class Enemy : Entity
         return r;
     }
 
-    private Rectangle getRealWorldBbox() { return new Rectangle((int)position.X, (int)position.Y, frameWidth * scale, frameHeight * scale); }
+    protected Rectangle GetRealWorldBbox() { return new Rectangle((int)Position.X, (int)Position.Y, FrameWidth * Scale, FrameHeight * Scale); }
 }

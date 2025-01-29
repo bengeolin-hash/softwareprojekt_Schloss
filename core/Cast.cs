@@ -97,11 +97,9 @@ public class Cast : Item
         
         // Check if any enemy is in range
 
-        foreach (var enemyList in Globals.InGameScene.Enemies)
+        foreach (var enemy in Globals.InGameScene.ListOfEnemies)
         {
-            foreach (var enemy in enemyList)
-            {
-                if (InGameScene.IsEnemyInRange(_range, enemy.currentBbox))
+                if (InGameScene.IsEnemyInRange(_range, enemy.CurrentBbox))
                 {
                     isCastActive = true;    // Activate the ability
                     abilityTimer = CastDuration; // Start the ability duration time
@@ -115,7 +113,6 @@ public class Cast : Item
                         enemy.Freeze(CastDuration);
                     }
                 }
-            }
         }
     }
 
@@ -181,9 +178,9 @@ public class Cast : Item
     // Reduces the life points and returns the list of enemies that are dead.
     public int AttackFire(Enemy affectedEnemy)
     {   
-        Console.WriteLine($"Enemy at {affectedEnemy.position} took {_damage} Fire Damage");
-        affectedEnemy.lifePoints -= _damage;
-        return affectedEnemy.lifePoints;
+        Console.WriteLine($"Enemy at {affectedEnemy.Position} took {_damage} Fire Damage");
+        affectedEnemy.LifePoints -= _damage;
+        return affectedEnemy.LifePoints;
 
     }
 

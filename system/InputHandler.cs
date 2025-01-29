@@ -92,7 +92,7 @@ protected void ActionU()
     }
     protected void ActionL()
     {
-        Globals.Player.lifePoints -= 30;
+        Globals.Player.LifePoints -= 30;
         // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
         Globals.AchievementsScene.SetUnantastbarDidGetDamage();
     }
@@ -113,30 +113,30 @@ protected void ActionU()
         {
             Console.WriteLine("Sword switched to Dagger");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Dagger,
-                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
         }
         else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
         {
             Console.WriteLine("Dagger switched to Axe");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Axe,
-                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
         }
         else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
         {
             Console.WriteLine("Axe switched to Speer");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Speer,
-                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
         }
         else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
         {
             Console.WriteLine("Speer switched to Sword");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Sword,
-                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
         }            
         else
         {
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Sword,
-                new System.Numerics.Vector2(Globals.Player.position.X, Globals.Player.position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
         }
     }
 

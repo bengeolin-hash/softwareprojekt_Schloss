@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -45,14 +43,15 @@ namespace Schloss
         public bool LevelFinished = false;
         //
         protected bool EnemiesAreAllDead = false;
-        public List<List<Enemy>> Enemies; // list of lists of all enemy objects
-        protected readonly List<Explosion> ActiveExplosions;  // In der Liste sind alle active Explosions, die im Raum passier (wichtig für Class Cast).
-        protected readonly Texture2D FireExplosionTexture;
         private readonly Random _kritRnd = new Random();
         private int _kritCount = 0;
         private int _dash = 0;
-        private int _lmx, _lmy; // last move x/y
+        public static int _lmx; // last move x/y
+        public static int _lmy; // last move x/y
         protected StatisticsScene Statistics;
+        
+        public List<Enemy> ListOfEnemies;
+
         
         
         // dimensions of floor
@@ -137,16 +136,14 @@ namespace Schloss
             Random = new Random();
             
             // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
-        
-            ActiveExplosions = [];
-            FireExplosionTexture = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
             
-            Enemies = [];
             castCooldownBar = new StatusBar(80, 7);
 
+            ListOfEnemies = [];
+
             ToolTipActive = true;
-            Vector2 speechBubblePosition = new(Globals.Player.position.ToNumerics().X + 140,
-                Globals.Player.position.ToNumerics().Y - 40);
+            Vector2 speechBubblePosition = new(Globals.Player.Position.ToNumerics().X + 140,
+                Globals.Player.Position.ToNumerics().Y - 40);
             SpeechBubbles = [
                 new SpeechBubble("W / A / S / D drücken\nzum bewegen", speechBubblePosition.ToNumerics()), // 0
                 new SpeechBubble("Lauf zur Tür\nund\ndrück leerzeichen", speechBubblePosition.ToNumerics()), // 1
@@ -179,9 +176,9 @@ namespace Schloss
             var mouseState = Mouse.GetState();
             
             // PLAYER
-            if (Globals.Player.lifePoints <= 0)
+            if (Globals.Player.LifePoints <= 0)
             {
-                Globals.Player.lifePoints = 0;
+                Globals.Player.LifePoints = 0;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
                 return;
             }
@@ -189,8 +186,8 @@ namespace Schloss
             if (_dash > 0)
             {
                 _dash--;
-                Globals.Player.moveIfPossible(_lmx * 10, _lmy * 10, Globals.World, Globals.TileManager);   // actual dash: dash distance = _dash * 20
-                if (_dash == 0) { Globals.Player.vulnarable = true; _dash = -200; } // start cooldown for 200 frames
+                Globals.Player.MoveIfPossible(_lmx * 10, _lmy * 10);   // actual dash: dash distance = _dash * 20
+                if (_dash == 0) { Globals.Player.Vulnarable = true; _dash = -200; } // start cooldown for 200 frames
             }
             else
             {
@@ -204,10 +201,10 @@ namespace Schloss
                         SpeechBubbles[0].AlreadyShown = true;
                     }
                 }
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"])) Globals.Player.moveIfPossible(_lmx=0, _lmy=-3, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"])) Globals.Player.moveIfPossible(_lmx=0, _lmy=3, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"])) Globals.Player.moveIfPossible(_lmx=-3, _lmy=0, Globals.World, Globals.TileManager);
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"])) Globals.Player.moveIfPossible(_lmx=3, _lmy=0, Globals.World, Globals.TileManager);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"])) Globals.Player.MoveIfPossible(_lmx=0, _lmy=-3);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"])) Globals.Player.MoveIfPossible(_lmx=0, _lmy=3);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"])) Globals.Player.MoveIfPossible(_lmx=-3, _lmy=0);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"])) Globals.Player.MoveIfPossible(_lmx=3, _lmy=0);
                 if (_dash < 0) _dash++; // cooldown
             }
             
@@ -215,9 +212,6 @@ namespace Schloss
             if (this is not TechDemoScene)
                Globals.Trude.Update();
             
-            
-            // EXPLOSIONS
-            UpdateAllExplosions();
             
             // KEYBOARD
             //CheckAllKeyboardInputs(keyboardState);
@@ -229,7 +223,7 @@ namespace Schloss
                 Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 75; });
             }
 
-            Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.lifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
+            Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
             Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => Pause());                 // ins pause menü
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
@@ -249,30 +243,20 @@ namespace Schloss
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) Globals.Inventory.CurrentWeapon.Krit = false;
             
-            foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            
+            foreach (var enemy in ListOfEnemies.ToList()) 
             {
                 if (enemy.IsDead)
                 {
-                    enemyList.Remove(enemy);
+                    ListOfEnemies.Remove(enemy);
                     Globals.TileManager.Unregister(enemy);
                     // Statistik Gegner getötet erhöhen:
                     Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                 }
-                
-                enemy.attackTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
-
-                if (enemy.AttackingThePlayer(Globals.Player.position) && enemy.attackTimer <= 0f)
-                {
-                    Globals.Player.lifePoints -= enemy._damage; // Damage the player
-                    enemy.attackTimer = enemy.attackCooldown; // Reset the cooldown timer
-                        
-                    // Achievement 'Unantastbar' kann jetzt nicht mehr erreicht werden:
-                    Globals.AchievementsScene.SetUnantastbarDidGetDamage();
-                }
             }
             
             // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-            bool allEmpty = Enemies.All(innerList => !innerList.Any());
+            bool allEmpty = !ListOfEnemies.Any();
             if (allEmpty)
             {
                 EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
@@ -287,18 +271,24 @@ namespace Schloss
         }
         
         // Check if an enemy is within range
-        public static bool IsEnemyInRange(float range, Rectangle enemyBounds)
+        public static bool IsEnemyInRange(float range, Rectangle object2, Vector2? object1 = null)
         {
+            Vector2 rangeCenter;
+            
             // Calculate the center of the range (player position adjusted for world position)
-            Vector2 rangeCenter = Globals.Player.position + Globals.World.position;
+            if (object1 == null)
+                rangeCenter = Globals.Player.Position + Globals.World.Position;
+            else
+                rangeCenter = (Vector2)object1;
+            
 
             // Check each corner of the rectangle to see if it lies within the circle
             Vector2[] corners = new Vector2[]
             {
-                new Vector2(enemyBounds.Left, enemyBounds.Top),    // Top-left
-                new Vector2(enemyBounds.Right, enemyBounds.Top),   // Top-right
-                new Vector2(enemyBounds.Left, enemyBounds.Bottom), // Bottom-left
-                new Vector2(enemyBounds.Right, enemyBounds.Bottom) // Bottom-right
+                new Vector2(object2.Left, object2.Top),    // Top-left
+                new Vector2(object2.Right, object2.Top),   // Top-right
+                new Vector2(object2.Left, object2.Bottom), // Bottom-left
+                new Vector2(object2.Right, object2.Bottom) // Bottom-right
             };
 
             // Check if any corner is within the range
@@ -311,8 +301,8 @@ namespace Schloss
             }
 
             // Check if the circle overlaps the rectangle's edges or is completely inside the rectangle
-            if (rangeCenter.X >= enemyBounds.Left && rangeCenter.X <= enemyBounds.Right &&
-                rangeCenter.Y >= enemyBounds.Top && rangeCenter.Y <= enemyBounds.Bottom)
+            if (rangeCenter.X >= object2.Left && rangeCenter.X <= object2.Right &&
+                rangeCenter.Y >= object2.Top && rangeCenter.Y <= object2.Bottom)
             {
                 return true;
             }
@@ -358,17 +348,6 @@ namespace Schloss
             KillCounterPlayerAndTrude[1] = 0;
         }
         
-        private void UpdateAllExplosions()
-        {
-            for (int i = ActiveExplosions.Count - 1; i >= 0; i--)
-            {
-                ActiveExplosions[i].Update();
-                if (ActiveExplosions[i].IsFinished)
-                {
-                    ActiveExplosions.RemoveAt(i);
-                }
-            }
-        }
 
         private void Attacking()
         {
@@ -377,7 +356,7 @@ namespace Schloss
             // Logic for attacking Trude specifically:
             if (Globals.Trude != null)
             {
-                var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.position + Globals.Player.position);
+                var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.Position + Globals.Player.Position);
                 if (distanceToTrude <= Globals.Inventory.CurrentWeapon.Range && !Globals.Trude.CheckTrudeKO() &&
                     Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
@@ -406,14 +385,14 @@ namespace Schloss
                 }
             }
 
-            foreach (var enemyList in Enemies) foreach (var enemy in new List<Enemy>(enemyList))
+            foreach (var enemy in ListOfEnemies.ToList())
             {
                 // Logic for attacking the enemy
-                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.currentBbox))
+                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox))
                     {
                         // play correct sound
                         Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
-                        if (enemy.lifePoints > 0)
+                        if (enemy.LifePoints > 0)
                         {
                             // krit ???
                             int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
@@ -424,11 +403,11 @@ namespace Schloss
                             }
                             else Globals.Inventory.CurrentWeapon.Krit = false;
 
-                            enemy.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
+                            enemy.LifePoints -= Globals.Inventory.CurrentWeapon.Damage;
                             
                             // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
                             // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
-                            if (enemy.lifePoints <= 0)
+                            if (enemy.LifePoints <= 0)
                             {
                                 Globals.InGameScene.SetKillCounterPlayerTrude(0, 1);
                                 List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
@@ -460,7 +439,7 @@ namespace Schloss
         {
             if (_dash < 0) return;
             _dash = 10;
-            Globals.Player.vulnarable = false;
+            Globals.Player.Vulnarable = false;
         }
 
         protected virtual void ChangeScene() {}
@@ -469,14 +448,14 @@ namespace Schloss
         {   
             // Zeichne gemeinsame Inhalte
             Globals.Player.Draw(spriteBatch);
-            if (Globals.Trude != null) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.position);
+            if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.Position);
             Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
 
             // DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentCast._range);
 
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
-                DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentWeapon.Range);
+                DrawRangeIndicator(Globals.Player.Position, Globals.Inventory.CurrentWeapon.Range);
  
             
             
@@ -502,11 +481,11 @@ namespace Schloss
                 {
                     if (item is Weapon weapon)
                     {
-                        weapon.Draw(spriteBatch, position: (item.ItemPosition - Globals.World.position).ToNumerics());
+                        weapon.Draw(spriteBatch, position: (item.ItemPosition - Globals.World.Position).ToNumerics());
                     }
                     else
                     {
-                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.position, null, Color.White, 0f,
+                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
                             Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
                     }
                 }
@@ -518,10 +497,10 @@ namespace Schloss
             // Die aktuell im "Inventory" ausgerüstete Waffe auf der Spielfigur malen
             if (Globals.Inventory.CurrentWeapon != null)
             {
-                Vector2 currentWeaponPosition = Globals.Player.position;
+                Vector2 currentWeaponPosition = Globals.Player.Position;
                 Globals.Player.attacking = Globals.Inventory.CurrentWeapon.Attack(Globals.Player.attacking);   // change weapon properties according to attack stage
 
-                if (Globals.Player.goLeft)
+                if (Globals.Player._isFacingLeft)
                 {
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 10, Globals.Inventory.CurrentWeapon.Position.Y - 10);
                 }
@@ -530,7 +509,7 @@ namespace Schloss
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 85, Globals.Inventory.CurrentWeapon.Position.Y - 10);;
                 }
                 
-                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player.goLeft);
+                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player._isFacingLeft);
             }
         }
         
@@ -615,10 +594,6 @@ namespace Schloss
                 0f                    // Standard-Depth
             );            
             
-            // Hintergrund Leben
-            Vector2 lifelinePosition = new Vector2(10, 10); // Position des Banners
-            spriteBatch.Draw(_lifelineTexture, lifelinePosition, null, Color.White, 0, Vector2.Zero, 1, 0, 0.1f);
-
             
             
             
@@ -703,13 +678,13 @@ namespace Schloss
             if (Globals.Inventory.countOfTrudesKeys > 0)
             {
                 spriteBatch.Draw(_keysTexture,
-                    Globals.Trude.GetPosition() - Globals.World.position, null, Color.White, 0f, Vector2.Zero,
+                    Globals.Trude.GetPosition() - Globals.World.Position, null, Color.White, 0f, Vector2.Zero,
                     new Vector2(0.6f, 0.6f), SpriteEffects.None, 0f);
                 Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
                 // Anzahl der Schlüssel hinschreiben:
                 spriteBatch.DrawString(Font, Globals.Inventory.countOfTrudesKeys.ToString(), new Vector2(
-                    (Globals.Trude.GetPositionX() - Globals.World.position.X - textSizeTrude.X + 30),
-                    (Globals.Trude.GetPositionY() - Globals.World.position.Y + 5 + textSizeTrude.Y)), Color.Black);
+                    (Globals.Trude.GetPositionX() - Globals.World.Position.X - textSizeTrude.X + 30),
+                    (Globals.Trude.GetPositionY() - Globals.World.Position.Y + 5 + textSizeTrude.Y)), Color.Black);
             }
             
         }
@@ -732,10 +707,9 @@ namespace Schloss
         
         protected void ChangeScene(Door door)
         {
-            
             if (this is RoomScene room)
             {
-                if (room._chest.ChestOpened)
+                if (room.Chest.ChestOpened)
                 {
                     BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     Globals.CountdownTime = 0; // Timer stoppen

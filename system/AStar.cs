@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Schloss;
 
@@ -23,15 +25,15 @@ public class AStar
 
     private Vector2 _startGrid;
     private int _cols, _rows;
-    private Rectangle _roomRect, _patchRect;
+    private Rectangle _patchRect;
     private int[,] _grid;
 
-    public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, Collidable collidable, Player player)
+    public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, int gridsize, Collidable collidable, Player player)
     {
         // inizialize grid
         _patchRect = patchRect; // _ is der kleinere. (für genauere Wege)
-        _patchRect.Width /= 3;
-        _patchRect.Height /= 3;
+        _patchRect.Width /= gridsize;
+        _patchRect.Height /= gridsize;
         int leftOff = (_patchRect.X - roomRect.X) / _patchRect.Width;
         int topOff  = (_patchRect.Y - roomRect.Y) / _patchRect.Height;
         _cols = 1 + leftOff + (roomRect.Right  - _patchRect.Right)  / _patchRect.Width;
@@ -52,6 +54,9 @@ public class AStar
         } 
     }
 
+    public int getNodes() { return _cols * _rows; }
+    public int getEdges() { return _cols * (_rows - 1) + (_cols - 1) * _rows; }
+
     public List<Vector2> MakePath(Vector2 endPos, Vector2 startPos)
     {
         (int, int) startPoint, endPoint;
@@ -63,6 +68,7 @@ public class AStar
         endPoint.Item2 = (int) Math.Round((endPos.Y - _startGrid.Y) / _patchRect.Height);
         if (endPoint.Item2 < 0) endPoint.Item2 = 0;
         if (endPoint.Item2 >= _rows) endPoint.Item2 = _rows - 1;
+        if (_grid[startPoint.Item1, startPoint.Item2] == 1) _grid[startPoint.Item1, startPoint.Item2] = 0;
         if (_grid[endPoint.Item1, endPoint.Item2] == 1)
         {
             if      (endPoint.Item1 > 0         && _grid[endPoint.Item1 - 1, endPoint.Item2] == 0) endPoint.Item1 -= 1;
@@ -186,6 +192,7 @@ public class AStar
     }
 }
 
+/*
 public class Test
 {
     public static void Main()
@@ -220,3 +227,4 @@ public class Test
         }
     }
 }
+*/
