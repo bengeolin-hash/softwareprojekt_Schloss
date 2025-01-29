@@ -15,7 +15,7 @@ public class Projectile : Collidable
     public Texture2D Texture; // Bild des Projektils
     public bool IsActive; // Status des Projektils (aktiv oder inaktiv)
     
-    private  int Scaling = 1; // fit picture to wanted size (needed for use of  right Texture-Width etc)
+    public  int Scaling = 1; // fit picture to wanted size (needed for use of  right Texture-Width etc)
 
     private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled; // Bereits zurückgelegte Distanz
@@ -25,7 +25,7 @@ public class Projectile : Collidable
     
     public bool IsSpinning;   // Projektile können sich drehen. 
     private float _rotationAngle;  // Aktueller Rotationswinkel
-    private float _rotationSpeed = 0.1f;
+    private float _rotationSpeed = 0.15f;
 
     // Konstruktor der Klasse
     public Projectile(World world, Texture2D texture, Vector2 position, Vector2 targetPosition, int scaling, float projectileSpeed)
@@ -39,10 +39,15 @@ public class Projectile : Collidable
         _direction = new Vector2(Position.X, Position.Y) - new Vector2(TargetPosition.X, TargetPosition.Y);
         
         IsActive = true; // Projektil zu Beginn aktiv
-        
+
         if (Texture != null)
         {
-            //currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
+            CurrentBbox = new Rectangle(
+                (int)Position.X,
+                (int)Position.Y,
+                Texture.Width * Scaling,
+                Texture.Height * Scaling
+            );
         }
     }
 
@@ -58,11 +63,8 @@ public class Projectile : Collidable
         {
             float distance = _direction.Length();
             if (distance > 0) _direction.Normalize();
-            Position -= _direction * _projectileSpeed; // Position Projektil aktualisieren
-            if (Texture != null)
-            {
-                //currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
-            }
+            Position -= (_direction * _projectileSpeed); // Position Projektil aktualisieren
+            
             _distanceTraveled += _direction.Length(); // Zurückgelegte Distanz berechnen
 
             if (IsSpinning)
@@ -70,11 +72,18 @@ public class Projectile : Collidable
                 Spin();
             }
             
+            // Update bounding box
+            /*CurrentBbox = new Rectangle(
+                (int)Position.X,
+                (int)Position.Y,
+                Texture.Width * Scaling,
+                Texture.Height * Scaling
+            );*/
+            
             // Wenn maximale Distanz erreicht, Projektil deaktivieren
             if (_distanceTraveled >= _maxDistance)
             {
                 IsActive = false;
-                Globals.TileManager.Unregister(this);
             }
         }
     }
@@ -84,7 +93,7 @@ public class Projectile : Collidable
         if (IsActive)
         {
             // Zeichnet Projektil an aktuellen Position
-            spriteBatch.Draw(Texture, Position - Globals.World.Position, null, Color.White, 0f, Vector2.Zero, Scaling, SpriteEffects.None, 0f);
+            spriteBatch.Draw(Texture, Position - Globals.World.Position, null, Color.White, _rotationAngle, new Vector2(Texture.Width/2, Texture.Height/2), Scaling, SpriteEffects.None, 0f);
         }
     }
     
