@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 namespace Schloss;
 
 // Klasse für Projektile
-public class Projectile
+public class Projectile : Collidable
 {
     private World _world;
     public Vector2 Position; // Aktuelle Position Projektils
@@ -15,26 +15,35 @@ public class Projectile
     public Texture2D Texture; // Bild des Projektils
     public bool IsActive; // Status des Projektils (aktiv oder inaktiv)
     
-    private  float _scaling = 1f; // fit picture to wanted size (needed for use of  right Texture-Width etc)
+    private  int Scaling = 1; // fit picture to wanted size (needed for use of  right Texture-Width etc)
 
     private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
-    private float _distanceTraveled = 0f; // Bereits zurückgelegte Distanz
+    private float _distanceTraveled; // Bereits zurückgelegte Distanz
     
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
     private static float _cooldownTimer = 0f;
+    
+    public bool IsSpinning;   // Projektile können sich drehen. 
+    private float _rotationAngle;  // Aktueller Rotationswinkel
+    private float _rotationSpeed = 0.1f;
 
     // Konstruktor der Klasse
-    public Projectile(World world, Texture2D texture, Vector2 position, Vector2 targetPosition, float scaling, float projectileSpeed)
+    public Projectile(World world, Texture2D texture, Vector2 position, Vector2 targetPosition, int scaling, float projectileSpeed)
     {
         _world = world;
         Texture = texture;
         Position = position;
         TargetPosition = targetPosition;
-        _scaling = scaling;
+        Scaling = scaling;
         _projectileSpeed = projectileSpeed;
         _direction = new Vector2(Position.X, Position.Y) - new Vector2(TargetPosition.X, TargetPosition.Y);
         
         IsActive = true; // Projektil zu Beginn aktiv
+        
+        if (Texture != null)
+        {
+            //currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
+        }
     }
 
     // Cooldown Logik für Zauber/Projektile
@@ -50,13 +59,22 @@ public class Projectile
             float distance = _direction.Length();
             if (distance > 0) _direction.Normalize();
             Position -= _direction * _projectileSpeed; // Position Projektil aktualisieren
-
+            if (Texture != null)
+            {
+                //currentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
+            }
             _distanceTraveled += _direction.Length(); // Zurückgelegte Distanz berechnen
 
+            if (IsSpinning)
+            {
+                Spin();
+            }
+            
             // Wenn maximale Distanz erreicht, Projektil deaktivieren
             if (_distanceTraveled >= _maxDistance)
             {
                 IsActive = false;
+                Globals.TileManager.Unregister(this);
             }
         }
     }
@@ -66,14 +84,14 @@ public class Projectile
         if (IsActive)
         {
             // Zeichnet Projektil an aktuellen Position
-            spriteBatch.Draw(Texture, Position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scaling, SpriteEffects.None, 0f);
+            spriteBatch.Draw(Texture, Position - Globals.World.Position, null, Color.White, 0f, Vector2.Zero, Scaling, SpriteEffects.None, 0f);
         }
     }
     
     // Get the center of the object:
     public Vector2 GetCenter()
     {
-        return Position + new Vector2(Texture.Width * _scaling / 2f, Texture.Height * _scaling / 2f);
+        return Position + new Vector2(Texture.Width * Scaling/ 2f, Texture.Height * Scaling / 2f);
     }
 
     // Gibt die Breite des Projektils zurück:
@@ -84,31 +102,46 @@ public class Projectile
     
     public bool CheckCollisionWithWall(int width, int height)
     {
-        return ((this.Position.X <= (0- this.Texture.Width * _scaling)) || (this.Position.X > (width-  this.Texture.Width * _scaling))
-            || (this.Position.Y <= (0- this.Texture.Height * _scaling)) || this.Position.Y > (height-  this.Texture.Height * _scaling));
+        return ((this.Position.X <= (0- this.Texture.Width * Scaling)) || (this.Position.X > (width-  this.Texture.Width * Scaling))
+            || (this.Position.Y <= (0- this.Texture.Height * Scaling)) || this.Position.Y > (height-  this.Texture.Height * Scaling));
 
     }
 
     public float GetScaling()
     {
-        return _scaling;
+        return Scaling;
     }
     public bool CheckCollisionWithProjectile(Projectile other)
     {
         // Calculate the center of the current projectile
-        Vector2 thisCenter = Position + new Vector2(Texture.Width * _scaling / 2f, Texture.Height * _scaling / 2f);
+        Vector2 thisCenter = Position + new Vector2(Texture.Width * Scaling / 2f, Texture.Height * Scaling / 2f);
 
         // Calculate the center of the other projectile
-        Vector2 otherCenter = other.Position + new Vector2(other.Texture.Width * other._scaling / 2f, other.Texture.Height * other._scaling / 2f);
+        Vector2 otherCenter = other.Position + new Vector2(other.Texture.Width * other.Scaling / 2f, other.Texture.Height * other.Scaling / 2f);
 
         // Calculate the distance between the two centers
         float distance = Vector2.Distance(thisCenter, otherCenter);
 
         // Calculate the combined radius (approximation based on scaled width and height)
-        float thisRadius = (Texture.Width * _scaling + Texture.Height * _scaling) / 4f;
-        float otherRadius = (other.Texture.Width * other._scaling + other.Texture.Height * other._scaling) / 4f;
+        float thisRadius = (Texture.Width * Scaling + Texture.Height * Scaling) / 4f;
+        float otherRadius = (other.Texture.Width * other.Scaling + other.Texture.Height * other.Scaling) / 4f;
 
         // Check if the distance is less than the sum of the radii (indicating a collision)
         return distance < (thisRadius + otherRadius);
+    }
+
+    public void Spin()
+    {
+        _rotationAngle += _rotationSpeed;
+        
+        // Optional: Keep the angle within the range [0, 2π] for consistency
+        if (_rotationAngle >= MathHelper.TwoPi)
+        {
+            _rotationAngle -= MathHelper.TwoPi;
+        }
+        else if (_rotationAngle < 0)
+        {
+            _rotationAngle += MathHelper.TwoPi;
+        }
     }
 }

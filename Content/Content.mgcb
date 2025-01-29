@@ -103,6 +103,18 @@
 /processorParam:TextureFormat=Color
 /build:backgroundTile.png
 
+#begin bone.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:bone.png
+
 #begin book.png
 /importer:TextureImporter
 /processor:TextureProcessor
