@@ -102,6 +102,8 @@ namespace Schloss
             else
             {
                 SavedInGameData = new SavedData();
+                var serializedData = JsonSerializer.Serialize(SavedOptionsData);
+                File.WriteAllText("savedOptionsData.json", serializedData);
             }
         }
 
@@ -150,6 +152,8 @@ namespace Schloss
             else
             {
                 SavedOptionsData = new SavedOptionsData();
+                var serializedData = JsonSerializer.Serialize(SavedOptionsData);
+                File.WriteAllText("savedOptionsData.json", serializedData);
             }
         }
 
