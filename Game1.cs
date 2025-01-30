@@ -56,7 +56,7 @@ namespace Schloss
         
         public static TechDemoScene TechDemoScene;
 
-        // public static List<RoomScene> RoomScenesList; // Alle Räume werden innerhalb dieser Liste gespeichert.
+        public static Dictionary<int, Door> DoorDictionay; // Alle Doors (Räume) werden in diesem Dictionary gespeichert.
         public static RoomScene RoomScene;
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
@@ -348,6 +348,9 @@ namespace Schloss
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
             Globals.InGameScene = Globals.LevelScene;
+            
+            // Font laden:
+            _font = Content.Load<SpriteFont>("JerseyRegularFont");
 
             
             Song backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");

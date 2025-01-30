@@ -25,10 +25,14 @@ public class Door
     public int level;
     public int roomID; // Eine individuelle ID für diesen Raum - alle Räume im Spiel werden mit einem durchgängigen Zähler mit einer individuellen ID versehen.
 
+    private SpriteFont _font;
+    
     public Door(Vector2 pos)
     {
         _doorTexture = Globals.Content.Load<Texture2D>("door");
         position = pos;
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+
     }
 
     // return position and size of Door as Rectancle 
@@ -48,6 +52,11 @@ public class Door
                 _scale,
                 SpriteEffects.None,
                 0.1f);
+        
+        // Anzahl der Schlüssel hinschreiben:
+        spriteBatch.DrawString(_font, roomID.ToString(), new Vector2(
+            (position.X - Globals.World.Position.X),
+            (position.Y - Globals.World.Position.Y)), Color.Yellow);
     }
 
 }
