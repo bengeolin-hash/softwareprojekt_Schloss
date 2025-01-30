@@ -66,6 +66,7 @@ namespace Schloss
         // Trude
         public static Trude Trude;
         public static float TrudeKoTime;
+        public static bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
         
         public static Texture2D Pixel;
         

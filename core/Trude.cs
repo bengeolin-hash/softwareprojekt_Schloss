@@ -270,7 +270,7 @@ public class Trude : CollidingObject
                 _trudeState = TrudeState.KO;
                 // if (!_soundPlayedOnce) Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
                 _soundPlayedOnce = true;
-                koNotNecessaryAnymore = true;
+                Globals.koNotNecessaryAnymore = true;
                 
                 // Schlüssel, die Trude gerade besitzt auf Spielfigur übertragen:
                 if (Globals.Inventory.countOfTrudesKeys >= 0)
