@@ -131,7 +131,7 @@ public class Book : Collidable
         
         if (distance <= 30)
         {
-            Console.WriteLine("Buch wird eingesammelt.");
+            // Console.WriteLine("Buch wird eingesammelt.");
             IsCollected = true;
             ActivateEffect();
         }
