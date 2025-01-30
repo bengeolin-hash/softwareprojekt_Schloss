@@ -120,11 +120,11 @@ namespace Schloss
             //                            |  |  + dämon
             //                            |  |  |  + troll
             //                            |  |  |  |
-            armies[0] = new List<int>() { 1, 2, 0, 0 };
-            armies[1] = new List<int>() { 0, 0, 1, 1 };
+            armies[0] = new List<int>() { 2, 0, 0, 0 };
+            armies[1] = new List<int>() { 0, 2, 0, 0 };
             armies[2] = new List<int>() { 0, 0, 2, 0 };
-            armies[3] = new List<int>() { 1, 1, 1, 1 };
-            armies[4] = new List<int>() { 1, 0, 0, 1 };
+            armies[3] = new List<int>() { 0, 0, 0, 2 };
+            armies[4] = new List<int>() { 1, 1, 1, 1 };
 
             // probleme mit der loots > 0
             Vector4[] loots = new Vector4[5];
