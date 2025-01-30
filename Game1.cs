@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -101,6 +102,8 @@ namespace Schloss
             else
             {
                 SavedInGameData = new SavedData();
+                var serializedData = JsonSerializer.Serialize(SavedOptionsData);
+                File.WriteAllText("savedOptionsData.json", serializedData);
             }
         }
 
@@ -124,7 +127,7 @@ namespace Schloss
             
             // Graphics
             SavedOptionsData.FullScreen = IsFullScreen;
-            SavedOptionsData.ScreenBrightness = ScreenBrightness;
+            SavedOptionsData.ScreenBrightness = 1;
             
             // Controlls
             SavedOptionsData.KeyBindings = InputHandler.KeyBindings;
@@ -149,6 +152,8 @@ namespace Schloss
             else
             {
                 SavedOptionsData = new SavedOptionsData();
+                var serializedData = JsonSerializer.Serialize(SavedOptionsData);
+                File.WriteAllText("savedOptionsData.json", serializedData);
             }
         }
 
@@ -201,6 +206,7 @@ namespace Schloss
             Globals.Content = Content;
             Globals.Content.RootDirectory = "Content";
             Globals.LoadOptionsData();
+            Globals.ScreenBrightness = Globals.SavedOptionsData.ScreenBrightness;
             IsMouseVisible = true;
             
             Globals.SoundManager = new SoundManager();
@@ -265,7 +271,6 @@ namespace Schloss
             Globals.LoadInGameData();
             Globals.LoadAchievements();
             Globals.SpriteBatch = _spriteBatch;
-
         } 
         protected override void UnloadContent()
         {
@@ -407,13 +412,15 @@ namespace Schloss
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
             }
-            
+            // Console.WriteLine("here");
             // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
 
             if (Keyboard.GetState().IsKeyDown(Keys.R))
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.PUZZLE;
             }
+            // Console.WriteLine($"active: {Globals.CurrentlyActiveScene.activeScene}");
+            // Console.WriteLine($"mainmenu: {Globals.MainMenuScene.MainMenuChoice}");
 
             base.Update(gameTime);
         }
@@ -429,6 +436,7 @@ namespace Schloss
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
                 case Scenes.MAINMENU:
+                    // Console.WriteLine("MAINMENU");
                     Globals.MainMenuScene.Draw(_spriteBatch);
                     break;
                 case Scenes.ACHIEVEMENTS:

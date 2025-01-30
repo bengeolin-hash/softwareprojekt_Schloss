@@ -74,6 +74,9 @@ namespace Schloss
             for (int i = 0; i < 3; i++)
                 SpawnEnemy();
 
+            ListOfEnemies.Add(new Herold(_roomArea));
+            ListOfEnemies.Add(new Schütze(_roomArea));
+
 
             Globals.Player.MoveIfPossible(0, 0);
             
@@ -371,7 +374,7 @@ namespace Schloss
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                // Globals.SoundManager._environmentSoundEffects["door"].Play();
                 ChangeScene(_door);
                 _savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
             }
