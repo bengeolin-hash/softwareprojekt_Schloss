@@ -450,8 +450,11 @@ namespace Schloss
             Globals.SaveDictionaryToJson();
             Console.WriteLine("Dictionary erstellt.");
         }
-        
-        protected virtual void ChangeScene() {}
+
+        protected virtual void ChangeScene()
+        {
+            Globals.Player.Speed = Globals.Player.OriginalSpeed;
+        }
 
         public virtual void Draw(SpriteBatch spriteBatch)
         {   

@@ -7,10 +7,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +38,7 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Player.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Trude.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Trude.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/data/savedData.cs" root0="SKIP_HIGHLIGHTING" />
@@ -152,14 +154,6 @@
       <workItem from="1737755003360" duration="3397000" />
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
-    </task>
-    <task id="LOCAL-00006" summary="Fixed: Waffensounds wurden nicht gemuted">
-      <option name="closed" value="true" />
-      <created>1733496719270</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1733496719270</updated>
     </task>
     <task id="LOCAL-00007" summary="Truhen lassen jetzt zufällige Items fallen&#10;&#10;close #173">
       <option name="closed" value="true" />
@@ -545,7 +539,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738250073059</updated>
     </task>
-    <option name="localTasksCounter" value="55" />
+    <task id="LOCAL-00055" summary="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347">
+      <option name="closed" value="true" />
+      <created>1738251797862</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1738251797862</updated>
+    </task>
+    <option name="localTasksCounter" value="56" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -581,7 +583,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Paar Button Text Fixes #328" />
     <MESSAGE value="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324" />
     <MESSAGE value=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329" />
     <MESSAGE value="Items benutzen jetzt die selbe Funktion IsEnemyInRange.&#10;&#10;#330" />
@@ -606,6 +607,7 @@
     <MESSAGE value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
     <MESSAGE value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
     <MESSAGE value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
-    <option name="LAST_COMMIT_MESSAGE" value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
+    <MESSAGE value="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347" />
+    <option name="LAST_COMMIT_MESSAGE" value="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347" />
   </component>
 </project>

@@ -368,6 +368,7 @@ namespace Schloss
         
         protected override void ChangeScene()
         {
+            base.ChangeScene();
             // Trude wird erstmal im anderenRaum ausgeschaltet, wenn man den Raum verlässt, während sie K.O. ist:
             if (Globals.Trude.CheckTrudeKO() && Globals.Trude.CheckIfTrudeIsInSameRoom())
             {

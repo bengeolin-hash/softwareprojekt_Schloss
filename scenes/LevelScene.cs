@@ -183,7 +183,7 @@ namespace Schloss
 
         protected override void ChangeScene()
         {
-            
+         base.ChangeScene();   
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
             Console.WriteLine($"koNotNecessaryAnymore: {Globals.koNotNecessaryAnymore}");
