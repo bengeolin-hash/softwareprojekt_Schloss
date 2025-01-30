@@ -27,4 +27,5 @@ public class SavedData
     [JsonPropertyName("Current Potion")] public PotionType CurrentPotion  { get; set; }= PotionType.None;
     
     [JsonPropertyName("Current Cast")] public CastType CurrentCast  { get; set; } = CastType.None;
+
 }

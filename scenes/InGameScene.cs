@@ -224,7 +224,8 @@ namespace Schloss
                 Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 75; });
             }
 
-            Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
+            // Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
+            Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => ActionL());
             Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => Pause());                 // ins pause menü
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
@@ -443,6 +444,13 @@ namespace Schloss
             Globals.Player.Vulnarable = false;
         }
 
+        // Dictionary speichern (nur Testzwecke):
+        private void ActionL()
+        {
+            Globals.SaveDictionaryToJson();
+            Console.WriteLine("Dictionary erstellt.");
+        }
+        
         protected virtual void ChangeScene() {}
 
         public virtual void Draw(SpriteBatch spriteBatch)
