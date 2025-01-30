@@ -141,13 +141,20 @@ namespace Schloss
 
             ListOfEnemies = [];
             // Globals.Trude = new Trude(4, 1);
-
             ToolTipActive = true;
+            
+            UpdateSpeechBubble();
+        }
+
+        public void UpdateSpeechBubble()
+        {
+            
             Vector2 speechBubblePosition = new(Globals.Player.Position.ToNumerics().X + 140,
                 Globals.Player.Position.ToNumerics().Y - 40);
+            
             SpeechBubbles = [
-                new SpeechBubble("W / A / S / D drücken\nzum bewegen", speechBubblePosition.ToNumerics()), // 0
-                new SpeechBubble("Lauf zur Tür\nund\ndrück leerzeichen", speechBubblePosition.ToNumerics()), // 1
+                new SpeechBubble($"{InputHandler.KeyBindings["Nach oben"]} / {InputHandler.KeyBindings["Nach unten"]} / {InputHandler.KeyBindings["Nach links"]} / {InputHandler.KeyBindings["Nach rechts"]} drücken\nzum bewegen", speechBubblePosition.ToNumerics()), // 0
+                new SpeechBubble($"Lauf zur Tür\nund\ndrück {InputHandler.KeyBindings["Raum wechseln"]}", speechBubblePosition.ToNumerics()), // 1
                 new SpeechBubble("Trude bekämpfen", speechBubblePosition.ToNumerics()), // 2
                 new SpeechBubble("Lauf zur Tür\nund\ndrück leerzeichen", speechBubblePosition.ToNumerics()), // 3
 
@@ -155,21 +162,21 @@ namespace Schloss
                 
                 new SpeechBubble("Erledige alle Gegner", speechBubblePosition.ToNumerics()), // 5
                 new SpeechBubble("Zur Truhe laufen", speechBubblePosition.ToNumerics()), // 6
-                new SpeechBubble("Truhe mit E öffnen", speechBubblePosition.ToNumerics()), // 7
+                new SpeechBubble($"Truhe mit {InputHandler.KeyBindings["Truhe öffnen"]} öffnen", speechBubblePosition.ToNumerics()), // 7
                 new SpeechBubble("Schlüssel wurde zum Inventar hinzugefügt", speechBubblePosition.ToNumerics()), // 8
-                new SpeechBubble("Mit F\nrestliche Items\naufheben", speechBubblePosition.ToNumerics()), // 9
+                new SpeechBubble($"Mit {InputHandler.KeyBindings["Item aufheben"]}\nrestliche Items\naufheben", speechBubblePosition.ToNumerics()), // 9
                 new SpeechBubble("Kehre in\nden Hauptraum\nzurück", speechBubblePosition.ToNumerics()), // 10
                 
-                new SpeechBubble("Lauf zur\nGrößen Tür\nund\ndrücke E", speechBubblePosition.ToNumerics()), // 11
-                new SpeechBubble("F drücken, um eine Eben höher zu laufen", speechBubblePosition.ToNumerics()), // 12
+                new SpeechBubble($"Lauf zur\nGrößen Tür\nund\ndrücke {InputHandler.KeyBindings["Zum nächsten Level"]}", speechBubblePosition.ToNumerics()), // 11
+                new SpeechBubble($"{InputHandler.KeyBindings["Zum nächsten Level"]} drücken, um eine Eben höher zu laufen", speechBubblePosition.ToNumerics()), // 12
                 new SpeechBubble("Das ganze Wiederholen bis man zum höchsten Level kommt", speechBubblePosition.ToNumerics()), // 13
 
-                new SpeechBubble("H drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()), // 14
-                new SpeechBubble("C drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()), // 15
+                new SpeechBubble($"{InputHandler.KeyBindings["Heiltrank"]} drücken, um den Heiltrank zu nutzen", speechBubblePosition.ToNumerics()), // 14
+                new SpeechBubble($"{InputHandler.KeyBindings["Zauber"]} drücken, um Zauber zu nutzen", speechBubblePosition.ToNumerics()), // 15
                 
                 new SpeechBubble("Zerstöre die\nStatue Vielleicht lässt\nsie was fallen", speechBubblePosition.ToNumerics()), // 16
             ];
-        }
+        } 
 
         public virtual void Update()
         {

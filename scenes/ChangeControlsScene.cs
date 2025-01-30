@@ -74,6 +74,7 @@ public class ChangeControlsScene
                 {
                     InputHandler.KeyBindings[clickedBindingKey] = newKey; // Update the binding with the new key
                     Globals.SaveOptionData();
+                    Globals.InGameScene.UpdateSpeechBubble();
                 }
 
                 isWaitingForInput = false; // Stop waiting for input

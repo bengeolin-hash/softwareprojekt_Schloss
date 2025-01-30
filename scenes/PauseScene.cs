@@ -131,11 +131,13 @@ public class PauseScene
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
+            Globals.LastActiveScene = Scenes.PAUSE;
         }
         if (SelectedPauseSceneOption == PauseSceneOptions.Explanation)
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             Globals.CurrentlyActiveScene.activeScene = Scenes.EXPLANATION;
+            Globals.LastActiveScene = Scenes.PAUSE;
             Console.WriteLine("opened Explanation");
 
         }
@@ -143,11 +145,13 @@ public class PauseScene
         {
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
+            Globals.LastActiveScene = Scenes.PAUSE;
         }
 
         if (SelectedPauseSceneOption == PauseSceneOptions.SaveGame)
         {
-            //TODO: Save the game
+            Globals.LastActiveScene = Scenes.PAUSE;
+            Globals.SaveInGameData();
             MainMenuChoice = MainMenuChoice.NOTCHOSEN;
         }
 

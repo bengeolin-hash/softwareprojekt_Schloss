@@ -29,20 +29,7 @@ public class InputHandler
 
 
     Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
-    public static Dictionary<string, Keys> KeyBindings = new Dictionary<string, Keys>
-    {
-        { "Nach oben", Keys.W },
-        { "Nach unten", Keys.S },
-        { "Nach links", Keys.A },
-        { "Nach rechts", Keys.D },
-        { "Heiltrank", Keys.H },
-        { "Zauber", Keys.C },
-        { "Truhe öffnen", Keys.E },
-        { "Item aufheben", Keys.F },
-        { "Zum nächsten Level", Keys.E },
-        { "Dash", Keys.LeftControl },
-        { "Raum wechseln", Keys.Space}
-    };
+    public static Dictionary<string, Keys> KeyBindings;
 
 
     public InputHandler()
