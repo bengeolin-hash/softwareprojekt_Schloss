@@ -50,19 +50,60 @@ namespace Schloss
         public static StatisticsScene StatisticsScene;
         public static PuzzleScene PuzzleScene;
         
+        public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
+        public static int RoomIDCounter = 0;
+        
         public static TechDemoScene TechDemoScene;
         public static RoomScene RoomScene;
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
         public static LevelScene LevelScene;
         public static InGameScene InGameScene;   // pointer to either roomScene or levelScene
-
         
         public static Scenes LastActiveScene;
         
         // Trude
         public static Trude Trude;
 
+        /// <summary>
+        /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
+        /// </summary>
+        /// <returns>Neuste, höchste Room ID.</returns>
+        public static int RaiseAndReturnRoomIDCounter()
+        {
+            if (RoomIDCounter < 1)
+            {
+                RoomIDCounter += 1;
+                return 0;
+            }
+            else
+            {
+                RoomIDCounter += 1;
+                return RoomIDCounter;
+            }
+        }
+
+        /// <summary>
+        /// Manipuliert einen Eintrag im Value der Room ID.
+        /// </summary>
+        /// <param name="roomID"> ID des Raumes, dessen Zustand wir ändern wollen.</param>
+        /// <param name="itemToChange">0 = chest opened, 1 = statue broken, 2 = book taken</param>
+        /// <param name="newValue">0 = FALSE; 1 = TRUE. (Hier sind theoretisch auch andere int-Werte möglich. Das nutzen wir vielleicht noch spter.)</param>
+        /// <returns>Neuste, höchste Room ID.</returns>
+        public static void ChangeValueOfRoomID(int roomID, int itemToChange, int newValue)
+        {
+            if (DictionaryOfRooms.ContainsKey(roomID))
+            {
+                DictionaryOfRooms[roomID][itemToChange] = newValue;
+                Console.WriteLine($"Eintrag {itemToChange} für Room-ID {roomID} auf {newValue} geändert.");
+            }
+            else
+            {
+                Console.WriteLine($"Konnte Eintrag nicht ändern! Key {roomID} nicht vorhanden.");
+
+            }
+        }
+        
         // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind
         public static void SaveInGameData()
         {
@@ -227,6 +268,10 @@ namespace Schloss
             // Inventory anlegen
             Globals.Inventory = new Inventory();
             Globals.Input = new InputHandler();
+            
+            // Dictionary der Räume/Doors:
+            Globals.DictionaryOfRooms = new Dictionary<int, List<int>>();
+            Globals.RoomIDCounter = 0;
             
             // Szenen initialisieren
             Globals.CurrentlyActiveScene = new ScenesClass(Scenes.MAINMENU);

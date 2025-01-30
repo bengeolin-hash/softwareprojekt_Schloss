@@ -23,6 +23,7 @@ public class Door
     public Vector2 chestPosition;
     public Vector4 chestLoot;
     public int level;
+    public int roomID; // Eine individuelle ID für diesen Raum - alle Räume im Spiel werden mit einem durchgängigen Zähler mit einer individuellen ID versehen.
 
     public Door(Vector2 pos)
     {
