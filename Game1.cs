@@ -7,7 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Content;
-
+using System.Text.Json.Serialization;
 
 namespace Schloss
 {
@@ -50,6 +50,7 @@ namespace Schloss
         public static StatisticsScene StatisticsScene;
         public static PuzzleScene PuzzleScene;
         
+        public static string PATH = "savedDictionaryRoomID.json";
         public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
         public static int RoomIDCounter = 0;
         
@@ -113,6 +114,44 @@ namespace Schloss
             {
                 Console.WriteLine($"Konnte Eintrag nicht ändern! Key {roomID} nicht vorhanden.");
 
+            }
+        }
+        
+        // Dictionary in .json-Datei speichern:
+        public static void SaveDictionaryToJson()
+        {
+            // Serialisiere die Instanz in JSON und speichere sie in der Datei:
+            // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
+            string jsonString = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(PATH, jsonString);
+        }
+        
+        // Dictionary wieder laden:
+        public static void LoadDictionaryFromJson()
+        {
+            // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
+            if (!File.Exists(PATH))
+            {
+                SaveDictionaryToJson();
+            }
+            
+            // Überprüfen, ob die Datei existiert:
+            if (File.Exists(PATH))
+            {
+                // Lesen des JSON-Strings und zurückgeben in Dictionary:
+                string jsonString = File.ReadAllText(PATH);
+                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonString);
+            }
+        }
+        
+        // Dictionary zurücksetzen:
+        public static void ResetDictionaryOfRooms()
+        {
+            // Alle keys durchlaufen und löschen:
+            RoomIDCounter = 0;
+            foreach (var roomID in DictionaryOfRooms.Keys)
+            {
+                DictionaryOfRooms.Remove(roomID);
             }
         }
         
@@ -307,7 +346,7 @@ namespace Schloss
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
             Globals.RoomScene = new RoomScene();
-            Globals.LevelScene = new LevelScene( 4);
+            Globals.LevelScene = new LevelScene(4);
             Globals.Trude = new Trude(4, 1);
             Globals.Player.PlayerInitialize();
             
@@ -378,6 +417,7 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
+                Globals.ResetDictionaryOfRooms();
                 Globals.ResetInGameData();
                 Globals.LoadInGameData();
                 Globals.LevelScene = new LevelScene(3);
@@ -389,6 +429,7 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
+                Globals.LoadDictionaryFromJson();
                 Globals.LevelScene = new LevelScene(3);
                 Globals.InGameScene = Globals.LevelScene;
                 Globals.RoomScene = new RoomScene();

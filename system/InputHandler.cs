@@ -41,7 +41,7 @@ public class InputHandler
         { "Item aufheben", Keys.F },
         { "Zum nächsten Level", Keys.E },
         { "Dash", Keys.LeftControl },
-        { "Raum wechseln", Keys.Space},
+        { "Raum wechseln", Keys.Space}
     };
 
 
