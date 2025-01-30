@@ -17,7 +17,6 @@ public class SpeechBubble
     public SpeechBubble(String text, Vector2 position)
     {
         _text = text;
-        _position = position;
         
         _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         _speechBubbleTexture = Globals.Content.Load<Texture2D>("PixelSpeechBubble");
@@ -25,6 +24,7 @@ public class SpeechBubble
 
     public void Draw()
     {
+        _position = new Vector2(Globals.Player.Position.X + 80, Globals.Player.Position.Y - 70);
         Globals.SpriteBatch.Draw(_speechBubbleTexture, _position, null, Color.White, 0f, new (_speechBubbleTexture.Width / 2f, _speechBubbleTexture.Height / 2f), 0.03f, SpriteEffects.None, 0f);
         
         // Berechne die Größe des Textes
