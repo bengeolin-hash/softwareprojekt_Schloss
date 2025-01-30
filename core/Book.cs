@@ -149,7 +149,7 @@ public class Book : Collidable
     }
     public void Draw(SpriteBatch spriteBatch)
     {
-        Console.WriteLine($"IsCollected: {IsCollected}");
+        // Console.WriteLine($"IsCollected: {IsCollected}");
         spriteBatch.Draw(_bookTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 1f);
         // spriteBatch.Draw(_bookEffectTexture, position - _world.Position, new Rectangle((int)position.X, (int)position.Y, _bookTexture.Width, _bookTexture.Height), Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 1f);
         if (IsCollected == false)
