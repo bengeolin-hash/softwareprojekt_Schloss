@@ -71,11 +71,18 @@ namespace Schloss
             
             _roomArea = new Rectangle(Left, Top, Math.Max(1, Right - Left), Math.Max(1, Bottom - Top));
 
-            for (int i = 0; i < 3; i++)
+            // Erschafft zufällig Gegner in dem Raum:
+            /*
+            for (int i = 0; i < Globals.Level; i++)
+            {
                 SpawnEnemy();
+            }
+            */
 
+            // Einzelne Gegner erschaffen:
             ListOfEnemies.Add(new Herold(_roomArea));
             ListOfEnemies.Add(new Schütze(_roomArea));
+            ListOfEnemies.Add(new Wächter(_roomArea));
 
 
             Globals.Player.MoveIfPossible(0, 0);
@@ -86,7 +93,7 @@ namespace Schloss
         void SpawnEnemy()
         {
             _random = new Random();
-            var enemyType = _random.Next(2);
+            var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
             Enemy enemy;
 
             switch (enemyType)
