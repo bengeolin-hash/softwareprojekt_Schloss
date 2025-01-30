@@ -36,6 +36,7 @@ public class Statue: Collidable
     public int lifePoints = 100;
     public bool _isBroken = false;
     private bool _isLoaded = false;     //Ob es einen Heiltrank enthält
+    private bool _itemAlreadyDroped = false; // Ob bereits ein Trank ausgeworfen wurde.
     private float _probability = 0.4f;
     
     
@@ -148,11 +149,12 @@ public class Statue: Collidable
             LoadTexture();
             Globals.TileManager.Unregister(this);
 
-            if (_isLoaded)
+            if (_isLoaded && !_itemAlreadyDroped)
             {
                 var positionToSystemNumerics = MathUtils.ToSystemNumerics(position);
                 var potion = new Potion(PotionType.Healing, positionToSystemNumerics, ItemType.Potion);
                 Globals.Inventory.PickUpItem(potion: potion);
+                _itemAlreadyDroped = true; // Das Item wurde ausgeworfen - kein neuer Trank wird erschaffen/ausgegeben.
             }
             
             // Console.WriteLine($"Statue broken");
