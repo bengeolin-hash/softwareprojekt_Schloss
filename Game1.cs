@@ -11,7 +11,7 @@ using Microsoft.Xna.Framework.Content;
 
 namespace Schloss
 {
-    public static class Globals
+    public class Globals
     {
         public static int Level = 1;
         public static World World;
@@ -65,6 +65,17 @@ namespace Schloss
         // Trude
         public static Trude Trude;
         public static float TrudeKoTime;
+        
+        public static Texture2D Pixel;
+        
+        public static void DrawDebugBox(Rectangle boundingBox)
+        {
+            if (true)
+            {
+                boundingBox.Offset(-Globals.World.Position);
+                Globals.SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
+            }
+        }
 
         /// <summary>
         /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
@@ -234,8 +245,6 @@ namespace Schloss
         private Controls _controlsScene;
         private PauseScene _pauseScene;
         private ExplanationScene _explanationScene;
-        private Queue<Book> booksQueue = new Queue<Book>();
-
         private SpriteFont _font;
 
         private Texture2D _blackTexture;
@@ -272,6 +281,9 @@ namespace Schloss
             ScreenManager.Update(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
             this.Window.ClientSizeChanged += (s, e) => ScreenManager.Update(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
 
+            Globals.Pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
+            Globals.Pixel.SetData([Color.White]);
+            
             // Inventory anlegen
             Globals.Inventory = new Inventory();
             Globals.Input = new InputHandler();
@@ -317,8 +329,6 @@ namespace Schloss
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _font = Content.Load<SpriteFont>("JerseyRegularFont");
-            booksQueue.Enqueue(new Book(Content, Globals.World));  // Ein neues Buch zur Queue hinzufügen
-
             
             Globals.LoadInGameData();
             Globals.LoadAchievements();
@@ -339,11 +349,6 @@ namespace Schloss
             
             // check if game is running
             if (!IsActive) return;
-            
-            foreach (var book in booksQueue)
-            {
-                book.Update(gameTime);  // Update jedes Buch
-            }
             
             // Taste ESC: Verlässt das Spiel, wenn im Hauptmenü.
             // Sonst kehren wir ins Hauptmenü zurück.

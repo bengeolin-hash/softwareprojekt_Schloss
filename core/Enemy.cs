@@ -33,7 +33,7 @@ public class Enemy : Entity
     
     public bool IsDead = false;
     
-    protected int _lastMove = 0;
+    protected float _lastMove = 0;
     protected Vector2 _lwp = new Vector2();
     protected List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
@@ -172,7 +172,7 @@ public class Enemy : Entity
                         Scale, _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         
         // Draw Debug Info
-        DrawDebugBox();
+        Globals.DrawDebugBox(CurrentBbox);
         
         if (_path is { Count: > 0 })
         {
@@ -209,7 +209,7 @@ public class Enemy : Entity
         if (r2.Height == 0) r2.Height = 2;
         r2.X -= (int) Globals.World.Position.X;
         r2.Y -= (int) Globals.World.Position.Y;
-        spriteBatch.Draw(Pixel, r2, new Color(200, 200, 0, 128));
+        spriteBatch.Draw(Globals.Pixel, r2, new Color(200, 200, 0, 128));
     }
 
     public override void MoveBy(int dx, int dy)

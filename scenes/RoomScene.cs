@@ -49,9 +49,8 @@ namespace Schloss
             _statue = new Statue(Globals.Content, Globals.World);
             _statue.RandomizePosition();
             _statue.LoadStatue();
-            _book = new Book(Globals.Content, Globals.World);
+            _book = new Book();
             _book.RandomizeBook();
-            _book.SpawnBook();
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
@@ -80,9 +79,9 @@ namespace Schloss
             */
 
             // Einzelne Gegner erschaffen:
-            ListOfEnemies.Add(new Herold(_roomArea));
-            ListOfEnemies.Add(new Schütze(_roomArea));
-            ListOfEnemies.Add(new Wächter(_roomArea));
+            //ListOfEnemies.Add(new Herold(_roomArea));
+            //ListOfEnemies.Add(new Schütze(_roomArea));
+            // ListOfEnemies.Add(new Wächter(_roomArea));
 
 
             Globals.Player.MoveIfPossible(0, 0);
@@ -134,6 +133,8 @@ namespace Schloss
             UpdateStatue();
             HandlePuzzle();
             base.Update();
+            
+            _book.Update();
         }
 
         private void CreateWalls()

@@ -202,10 +202,10 @@ namespace Schloss
                         SpeechBubbles[0].AlreadyShown = true;
                     }
                 }
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"])) Globals.Player.MoveIfPossible(_lmx=0, _lmy=-3);
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"])) Globals.Player.MoveIfPossible(_lmx=0, _lmy=3);
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"])) Globals.Player.MoveIfPossible(_lmx=-3, _lmy=0);
-                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"])) Globals.Player.MoveIfPossible(_lmx=3, _lmy=0);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach oben"])) Globals.Player.MoveIfPossible(_lmx=0, _lmy=-Globals.Player.Speed);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach unten"])) Globals.Player.MoveIfPossible(_lmx=0, _lmy=Globals.Player.Speed);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach links"])) Globals.Player.MoveIfPossible(_lmx=-Globals.Player.Speed, _lmy=0);
+                if (keyboardState.IsKeyDown(InputHandler.KeyBindings["Nach rechts"])) Globals.Player.MoveIfPossible(_lmx=Globals.Player.Speed, _lmy=0);
                 if (_dash < 0) _dash++; // cooldown
             }
             
