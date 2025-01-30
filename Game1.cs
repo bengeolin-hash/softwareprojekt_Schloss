@@ -50,14 +50,16 @@ namespace Schloss
         public static StatisticsScene StatisticsScene;
         public static PuzzleScene PuzzleScene;
         
-        public static string PATH = "savedDictionaryRoomID.json";
-        public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
-        public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
-        
         public static TechDemoScene TechDemoScene;
-
-        public static Dictionary<int, Door> DoorDictionay; // Alle Doors (Räume) werden in diesem Dictionary gespeichert.
+        
+        // Variablen/Listen/Dictionaries, die sich um die Individualisierung der Räume kümmern:
+        public static string PATH = "savedDictionaryRoomID.json";
         public static RoomScene RoomScene;
+        public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
+        public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
+        public static Dictionary<int, Door> DictionaryOfDoors; // Alle Doors (Räume) werden in diesem Dictionary gespeichert.
+        
+        
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
         
@@ -327,6 +329,7 @@ namespace Schloss
             
             // Dictionary der Räume/Doors:
             Globals.DictionaryOfRooms = new Dictionary<int, List<int>>();
+            Globals.DictionaryOfDoors = new Dictionary<int, Door>();
             Globals.RoomIDCounter = 0;
             
             // Szenen initialisieren
@@ -343,7 +346,7 @@ namespace Schloss
 
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
-            Globals.RoomScene = new RoomScene();
+            Globals.RoomScene = new RoomScene(null);
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;

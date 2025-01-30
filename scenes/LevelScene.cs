@@ -164,7 +164,7 @@ namespace Schloss
                 door.roomID = Globals.RaiseAndReturnRoomIDCounter();
                 Globals.DictionaryOfRooms.Add(door.roomID, new List<int>{0, 0, 0, 0, 0});
                 // Door in die Liste aller Doors einfügen:
-                if (Globals.DoorDictionay != null) Globals.DoorDictionay.Add(door.roomID, door);
+                Globals.DictionaryOfDoors.Add(door.roomID, door);
                 // Testweise auslesen:
                 List<int> values;
                 if (Globals.DictionaryOfRooms.TryGetValue(door.roomID, out values))

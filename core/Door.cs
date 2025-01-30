@@ -53,7 +53,7 @@ public class Door
                 SpriteEffects.None,
                 0.1f);
         
-        // Anzahl der Schlüssel hinschreiben:
+        // RoomID neben die Türen schreiben:
         spriteBatch.DrawString(_font, roomID.ToString(), new Vector2(
             (position.X - Globals.World.Position.X),
             (position.Y - Globals.World.Position.Y)), Color.Yellow);

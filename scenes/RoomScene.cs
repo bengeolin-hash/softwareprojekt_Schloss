@@ -38,13 +38,24 @@ namespace Schloss
         
         WallManager _wallManager;
         
-        public RoomScene()
+        public RoomScene(Door door)
         {
             Globals.World = new World(new(0,0));
             
             EnemiesAreAllDead = false;
             AllItems = new List<Item>();
-            _door = new Door(new Vector2(375, -19 * Scale));
+            
+            //  Wenn eine Door mit reingegeben wird, wird diese übernommen.
+            // Sonst wird eine neue Door erstellt.
+            if (door != null)
+            {
+                _door = door;
+            }
+            else
+            {
+                _door = new Door(new Vector2(375, -19 * Scale));
+            }
+            
             _pillars = new List<Pillar>();
             _statue = new Statue(Globals.Content, Globals.World);
             _statue.RandomizePosition();
