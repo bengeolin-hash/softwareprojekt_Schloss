@@ -7,11 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Der Wächter wird jetzt mit einer Waffe gezeichnet und diese hat auch eine Animation #341">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362">
       <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/savedData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data/savedData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +24,7 @@
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schütze.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Wächter.cs" root0="SKIP_HIGHLIGHTING" />
@@ -135,14 +134,6 @@
       <workItem from="1737755003360" duration="3397000" />
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
-    </task>
-    <task id="LOCAL-00003" summary="Vollbildschrim jetzt an und ausschaltbar&#10;&#10;Wird auch lokal gespeichert, sodass, wenn man das Spiel neustartet, dass Spiel mit der gewollten Option gestartet wird&#10;&#10;#143">
-      <option name="closed" value="true" />
-      <created>1733327235447</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1733327235447</updated>
     </task>
     <task id="LOCAL-00004" summary="Kleiner Fix">
       <option name="closed" value="true" />
@@ -528,7 +519,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738089965997</updated>
     </task>
-    <option name="localTasksCounter" value="52" />
+    <task id="LOCAL-00052" summary="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362">
+      <option name="closed" value="true" />
+      <created>1738244790378</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1738244790378</updated>
+    </task>
+    <option name="localTasksCounter" value="53" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -564,7 +563,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Die Axt wird jetzt von unten in der Mitte gedreht und nicht von genau der Mitte der Textur" />
     <MESSAGE value="TechRoomScene weiter angepasst. Trude spawnt jetzt nur noch in levelscene und RoomScene&#10;&#10;#311" />
     <MESSAGE value="#328" />
     <MESSAGE value="Paar Button Text Fixes #328" />
@@ -589,6 +587,7 @@
     <MESSAGE value="Neuer Gegner Typ Wächter: #341&#10;&#10;+ Neues Spiel Starten, nachdem man gestorben ist funktioniert jetzt" />
     <MESSAGE value="Der Wächter wird jetzt mit einer Waffe angezeigt. Diese hat auch eine simple Animation" />
     <MESSAGE value="Der Wächter wird jetzt mit einer Waffe gezeichnet und diese hat auch eine Animation #341" />
-    <option name="LAST_COMMIT_MESSAGE" value="Der Wächter wird jetzt mit einer Waffe gezeichnet und diese hat auch eine Animation #341" />
+    <MESSAGE value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
+    <option name="LAST_COMMIT_MESSAGE" value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
   </component>
 </project>

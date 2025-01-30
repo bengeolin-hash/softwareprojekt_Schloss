@@ -64,6 +64,7 @@ namespace Schloss
         
         // Trude
         public static Trude Trude;
+        public static float TrudeKoTime;
 
         /// <summary>
         /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
@@ -349,7 +350,7 @@ namespace Schloss
             Globals.Input.HandleKeyInput(Keyboard.GetState(), Keys.Escape, () =>
             {
                 if (Globals.LastActiveScene == Scenes.MAINMENU &&
-                    Globals.CurrentlyActiveScene.activeScene != Scenes.LEVEL && Globals.CurrentlyActiveScene.activeScene != Scenes.PAUSE)
+                    Globals.CurrentlyActiveScene.activeScene != Scenes.LEVEL && Globals.CurrentlyActiveScene.activeScene != Scenes.PAUSE && Globals.CurrentlyActiveScene.activeScene != Scenes.ROOM)
                 {
                     Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
                 }

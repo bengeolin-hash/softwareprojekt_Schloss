@@ -137,7 +137,6 @@ public class Trude : CollidingObject
     
     // Trude K.O.
     private float _trudeKOTime = 15f;
-    private float _trudeKOTimeCountingDown = 15f;
     public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
@@ -500,12 +499,12 @@ public class Trude : CollidingObject
                     break;
                 case TrudeState.KO:
                     // Nach gewissen Sekunden wird Trude wiederbelebt:
-                    _trudeKOTimeCountingDown -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+                    Globals.TrudeKoTime -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;;
                     // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
-                    if (_trudeKOTimeCountingDown <= 0)
+                    if (Globals.TrudeKoTime <= 0)
                     {
                         lifePoints = maxLifePoints;
-                        _trudeKOTimeCountingDown = _trudeKOTime;
+                        Globals.TrudeKoTime = _trudeKOTime;
                         _attackingAndIgnoringDistance = false;
                         _soundPlayedOnce = false;
                     }
@@ -852,12 +851,12 @@ public class Trude : CollidingObject
             // Trudes K.O. Timer soll auch laufen, wenn Trude nicht im Raum ist:
             {
                 // Nach gewissen Sekunden wird Trude wiederbelebt:
-                _trudeKOTimeCountingDown -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+                Globals.TrudeKoTime -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;;
                 // Trude wiederbeleben, wenn der K.O. Timer abgelaufen ist:
-                if (_trudeKOTimeCountingDown <= 0)
+                if (Globals.TrudeKoTime <= 0)
                 {
                     lifePoints = maxLifePoints;
-                    _trudeKOTimeCountingDown = _trudeKOTime;
+                    Globals.TrudeKoTime = _trudeKOTime;
                     _attackingAndIgnoringDistance = false;
                     _trudeState = TrudeState.WALKING; // Trude läuft wieder
                     _isWherePlayerIs = true; // Trude in den Raum holen
@@ -869,7 +868,7 @@ public class Trude : CollidingObject
     public void Revive()
     {
         lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
-        _trudeKOTimeCountingDown = _trudeKOTime; // K.O.-Timer zurücksetzen
+        Globals.TrudeKoTime = _trudeKOTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _attackingAndIgnoringDistance = false;
         _currentHealingBalkenWidth = 0.0f;
@@ -1033,7 +1032,7 @@ public class Trude : CollidingObject
                     Rectangle koBarRectangle = new Rectangle((int)(_position.X - worldPosition.X), (int)(_position.Y - worldPosition.Y - 48), 150, 20);
                     spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
                     // Countdown für die K.O.-Zeit schreiben:
-                    spriteBatch.DrawString(_font, ($"K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)} Sekunden"), new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 48), Color.Black);
+                    spriteBatch.DrawString(_font, ($"K.O.: {Math.Ceiling(Globals.TrudeKoTime)} Sekunden"), new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - 48), Color.Black);
                     break;
                 case TrudeState.ATTACKING:
                     spriteBatch.Draw(_spriteSheetAttacking,
@@ -1087,7 +1086,7 @@ public class Trude : CollidingObject
             Rectangle koBarRectangle = new Rectangle(0, 0, 150, 20);
             spriteBatch.Draw(_whitePixel, koBarRectangle, Color.White);
             // Countdown für die K.O.-Zeit schreiben:
-            spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(_trudeKOTimeCountingDown)}s"), new Vector2(0, 0), Color.Black);
+            spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(Globals.TrudeKoTime)}s"), new Vector2(0, 0), Color.Black);
         }
     }
 
