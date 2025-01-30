@@ -113,6 +113,9 @@ namespace Schloss
             SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
             SavedInGameData.Level = Level;
             
+            // Trude Keys sollen gespeichert werden
+            SavedInGameData.TrudeKeyCount = Inventory.countOfTrudesKeys;
+            
             // Inventar Zeug soll gespeichert werden
             SavedInGameData.CurrentWeapon = Inventory.CurrentWeapon.WeaponType;
             SavedInGameData.CurrentPotion = Inventory.CurrentPotion.PotionType;
@@ -132,6 +135,9 @@ namespace Schloss
                 
                 Player.LifePoints = SavedInGameData.PlayerHealth;
                 Level = SavedInGameData.Level;
+                
+                // Trude Key count soll geladen werden
+                Inventory.countOfTrudesKeys = SavedInGameData.TrudeKeyCount;
                 
                 // Inventar wird geladen
                 Inventory.countOfCurrentKeys = SavedInGameData.KeyCount;

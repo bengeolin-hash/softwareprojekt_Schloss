@@ -140,6 +140,7 @@ namespace Schloss
             castCooldownBar = new StatusBar(80, 7);
 
             ListOfEnemies = [];
+            Globals.Trude = new Trude(4, 1);
 
             ToolTipActive = true;
             Vector2 speechBubblePosition = new(Globals.Player.Position.ToNumerics().X + 140,

@@ -17,10 +17,11 @@ public class SavedData
     
     [JsonPropertyName("Key Count")] public int KeyCount { get; set; } = 0;
     
+    [JsonPropertyName("Trude Key Count")] public int TrudeKeyCount { get; set; } = 0;
+    
     [JsonPropertyName("Player Health")] public int PlayerHealth { get; set; } = 100;
 
     // Inventar
-    
     [JsonPropertyName("Current Weapon")] public WeaponType CurrentWeapon  { get; set; }= WeaponType.Sword;
     
     [JsonPropertyName("Current Potion")] public PotionType CurrentPotion  { get; set; }= PotionType.None;
