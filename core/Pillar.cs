@@ -12,9 +12,7 @@ public class Pillar: Collidable
     private Rectangle _textureRect;
     public Vector2 _position;
     private Random _random;
-    private World _world;
     
-    protected GraphicsDeviceManager _graphics;
     private readonly int _scale = 4;
     
     // range parameters
@@ -30,8 +28,6 @@ public class Pillar: Collidable
     {
         _texture = content.Load<Texture2D>("allSprites");
         _textureRect = new Rectangle(81, 84, 14, 32);
-        _world = world;
-        _position = position - _world.Position;
         _random = new Random();
         Pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         Pixel.SetData([Color.White]);
@@ -75,7 +71,7 @@ public class Pillar: Collidable
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_texture, _position - _world.Position, _textureRect, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_texture, _position - Globals.World.Position, _textureRect, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         CurrentBbox = new Rectangle((int)(_position.X + 15), (int)(_position.Y + 15), _textureRect.Width * _scale - 30, _textureRect.Height * _scale - 40);
         DrawDebugBox();
         

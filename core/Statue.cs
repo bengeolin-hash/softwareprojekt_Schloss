@@ -23,8 +23,6 @@ public class Statue: Collidable
     public Rectangle Bbox;
     private int _scale = 2;
     private Random _random;
-    private World _world;
-    private ContentManager _content;
     
     // Fläche auf der die Statue vorkommen soll.
     private int _top;
@@ -42,11 +40,9 @@ public class Statue: Collidable
     
     public Statue(ContentManager content, World world)
     {
-        _content = content;
-        _world = world;
         _random = new Random();
 
-        _texture = _content.Load<Texture2D>("StatueSolid");
+        _texture = Globals.Content.Load<Texture2D>("StatueSolid");
         _solidTexture = content.Load<Texture2D>("StatueSolid");
         _cracked1Texture = content.Load<Texture2D>("StatueCracked1");
         _cracked2Texture = content.Load<Texture2D>("StatueCracked2");
@@ -116,7 +112,7 @@ public class Statue: Collidable
         
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
-        position = locations[index] - _world.Position;
+        position = locations[index];
         
         CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }
@@ -153,7 +149,7 @@ public class Statue: Collidable
         if (!_isBroken)
         {
             Globals.DrawDebugBox(CurrentBbox);
-            spriteBatch.Draw(_texture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(_texture, position - Globals.World.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
     }
 

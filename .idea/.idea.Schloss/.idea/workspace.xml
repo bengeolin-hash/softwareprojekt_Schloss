@@ -7,11 +7,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Bug gefixt wo die Geschwindigkeit vom Spieler wenn er über ein Buch gelaufen ist, nicht zurückgesetzt wird, wenn er den Raumwechselt">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Entity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Entity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Pillar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Pillar.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Statue.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Statue.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/World.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/World.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/ScreenManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/ScreenManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,6 +52,10 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/system/CollisonManager.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/system/InputHandler.cs" root0="SKIP_HIGHLIGHTING" />
@@ -154,14 +162,6 @@
       <workItem from="1737755003360" duration="3397000" />
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
-    </task>
-    <task id="LOCAL-00007" summary="Truhen lassen jetzt zufällige Items fallen&#10;&#10;close #173">
-      <option name="closed" value="true" />
-      <created>1734365637065</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1734365637065</updated>
     </task>
     <task id="LOCAL-00008" summary="Waffen werden jetzt richtig aufgehoben und fallen gelassen&#10;&#10;close #200">
       <option name="closed" value="true" />
@@ -547,7 +547,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738251797862</updated>
     </task>
-    <option name="localTasksCounter" value="56" />
+    <task id="LOCAL-00056" summary="Bug gefixt wo die Geschwindigkeit vom Spieler wenn er über ein Buch gelaufen ist, nicht zurückgesetzt wird, wenn er den Raumwechselt">
+      <option name="closed" value="true" />
+      <created>1738253113891</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1738253113891</updated>
+    </task>
+    <option name="localTasksCounter" value="57" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -583,7 +591,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324" />
     <MESSAGE value=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329" />
     <MESSAGE value="Items benutzen jetzt die selbe Funktion IsEnemyInRange.&#10;&#10;#330" />
     <MESSAGE value="Der Hauptraum hat jetzt richtige Texturen #323" />
@@ -608,6 +615,7 @@
     <MESSAGE value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
     <MESSAGE value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
     <MESSAGE value="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347" />
-    <option name="LAST_COMMIT_MESSAGE" value="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347" />
+    <MESSAGE value="Bug gefixt wo die Geschwindigkeit vom Spieler wenn er über ein Buch gelaufen ist, nicht zurückgesetzt wird, wenn er den Raumwechselt" />
+    <option name="LAST_COMMIT_MESSAGE" value="Bug gefixt wo die Geschwindigkeit vom Spieler wenn er über ein Buch gelaufen ist, nicht zurückgesetzt wird, wenn er den Raumwechselt" />
   </component>
 </project>

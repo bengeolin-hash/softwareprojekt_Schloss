@@ -422,6 +422,8 @@ namespace Schloss
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
             }
+            
+            Globals.World.Update();
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {

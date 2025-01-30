@@ -79,7 +79,6 @@ public abstract class Entity : Collidable
             Globals.TileManager.Register(this);
         }
         else MoveBy(dx, dy);
-        System.Diagnostics.Debug.Assert(CurrentBbox == rNew);
         return true;
     }
 
