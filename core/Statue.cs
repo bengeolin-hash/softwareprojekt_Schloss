@@ -121,24 +121,13 @@ public class Statue: Collidable
         CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }
 
-    private bool CheckRange()
-    {
-        if (InGameScene.IsEnemyInRange(60, CurrentBbox))
-        {
-            return true;
-        } 
-        return false;
-    }
-    
-    public void AttackStatue()
+    private void AttackStatue()
     {
         if (lifePoints > 0)
         {
-            var distanceToStatue = MathUtils.GetDistance(position, Globals.World.Position + Globals.Player.Position);
-            if (distanceToStatue <= Globals.Inventory.CurrentWeapon.Range && Globals.Player.attacking)
+            if (InGameScene.IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, CurrentBbox) && Globals.Player.attacking)
             {
-                lifePoints = lifePoints - 10;
-                // Console.WriteLine($"Statue attacked: life points {lifePoints}");
+                lifePoints -= 10;
                 LoadTexture();
             }
         }
@@ -156,22 +145,21 @@ public class Statue: Collidable
                 Globals.Inventory.PickUpItem(potion: potion);
                 _itemAlreadyDroped = true; // Das Item wurde ausgeworfen - kein neuer Trank wird erschaffen/ausgegeben.
             }
-            
-            // Console.WriteLine($"Statue broken");
         }
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_texture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        if (!_isBroken)
+        {
+            Globals.DrawDebugBox(CurrentBbox);
+            spriteBatch.Draw(_texture, position - _world.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        }
     }
 
     public void Update()
     {
-        if (CheckRange())
-        {
+        if (!_isBroken)
             AttackStatue();            
-        }
-        
     }
 }

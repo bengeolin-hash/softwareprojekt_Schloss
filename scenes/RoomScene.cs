@@ -68,7 +68,7 @@ namespace Schloss
             
             Globals.TileManager.Register(_statue);
             
-            _roomArea = new Rectangle(Left, Top, Math.Max(1, Right - Left), Math.Max(1, Bottom - Top));
+            _roomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
 
             // Erschafft zufällig Gegner in dem Raum:
             /*

@@ -57,8 +57,8 @@ namespace Schloss
         // dimensions of floor
         protected static int Left = 0;
         protected static int Top = 0;
-        protected static int Bottom = 600; // Raumhöhe
-        protected static int Right = 800;  // Raumweite
+        protected static int Bottom = 1200; // Raumhöhe
+        protected static int Right = 1600;  // Raumweite
         
         protected int Scale = 5;
         
