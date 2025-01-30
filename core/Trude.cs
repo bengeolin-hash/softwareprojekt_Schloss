@@ -295,7 +295,7 @@ public class Trude : CollidingObject
             else if (lifePoints <= maxLifePoints * 0.4f && !_healingJustUsed)
             {
                 // Eine Chance hier in den ShootingMode zu wechseln:
-                if (!_shootingJustDone && _randomAction > 50)
+                if (!_shootingJustDone && _randomAction > 50 && Globals.Level >= 5)
                 {
                     _shootingMode = true;
                 }
