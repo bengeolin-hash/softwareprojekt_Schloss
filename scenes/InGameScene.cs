@@ -140,7 +140,7 @@ namespace Schloss
             castCooldownBar = new StatusBar(80, 7);
 
             ListOfEnemies = [];
-            Globals.Trude = new Trude(4, 1);
+            // Globals.Trude = new Trude(4, 1);
 
             ToolTipActive = true;
             Vector2 speechBubblePosition = new(Globals.Player.Position.ToNumerics().X + 140,
@@ -687,7 +687,7 @@ namespace Schloss
                 , Color.Black);
             
             // Wenn Trude Schlüssel hat, malen wir die Anzahl direkt auf Trude:
-            if (Globals.Inventory.countOfTrudesKeys > 0)
+            if (Globals.Inventory.countOfTrudesKeys > 0 && Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
                 spriteBatch.Draw(_keysTexture,
                     Globals.Trude.GetPosition() - Globals.World.Position, null, Color.White, 0f, Vector2.Zero,

@@ -159,8 +159,10 @@ namespace Schloss
                 // List[0] = chest open = 0/1 False/True
                 // List[1] = statue alive = 0/1 False/True
                 // List[2] = book taken = 0/1 False/True
+                // List[3] = Position Trude X
+                // List[4] = Position Trude Y
                 door.roomID = Globals.RaiseAndReturnRoomIDCounter();
-                Globals.DictionaryOfRooms.Add(door.roomID, new List<int>{0, 0, 0});
+                Globals.DictionaryOfRooms.Add(door.roomID, new List<int>{0, 0, 0, 0, 0});
                 // Testweise auslesen:
                 List<int> values;
                 if (Globals.DictionaryOfRooms.TryGetValue(door.roomID, out values))
@@ -186,17 +188,13 @@ namespace Schloss
          base.ChangeScene();   
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            Console.WriteLine($"koNotNecessaryAnymore: {Globals.koNotNecessaryAnymore}");
-            if (Globals.Trude.CheckTrudeKO() || Globals.koNotNecessaryAnymore)
+            Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
+            if (Globals.Trude.CheckTrudeKO() || Globals.Trude.koNotNecessaryAnymore)
             {
-                if (Globals.Trude.CheckIfTrudeIsInSameRoom())
+                if (Globals.Trude.CheckTrudeKO()) // (Globals.Trude.CheckIfTrudeIsInSameRoom())
                 {
                     // Trude erstmal ausblenden, wenn sie im anderen Raum bereits K.O. war:
-                    Globals.Trude.KickTrudeOutOfRoom();
-                }
-                else
-                {
-                    
+                    if (Globals.Trude.CheckTrudeKO()) Globals.Trude.KickTrudeOutOfRoom();
                 }
                 
                 foreach (Door door in _doorList)
