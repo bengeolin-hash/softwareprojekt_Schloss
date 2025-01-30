@@ -52,12 +52,15 @@ namespace Schloss
         
         public static string PATH = "savedDictionaryRoomID.json";
         public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
-        public static int RoomIDCounter = 0;
+        public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
         
         public static TechDemoScene TechDemoScene;
+
+        // public static List<RoomScene> RoomScenesList; // Alle Räume werden innerhalb dieser Liste gespeichert.
         public static RoomScene RoomScene;
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
+        
         public static LevelScene LevelScene;
         public static InGameScene InGameScene;   // pointer to either roomScene or levelScene
         
@@ -66,7 +69,6 @@ namespace Schloss
         // Trude
         public static Trude Trude;
         public static float TrudeKoTime;
-        public static bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
         
         public static Texture2D Pixel;
         
@@ -85,23 +87,15 @@ namespace Schloss
         /// <returns>Neuste, höchste Room ID.</returns>
         public static int RaiseAndReturnRoomIDCounter()
         {
-            if (RoomIDCounter < 1)
-            {
-                RoomIDCounter += 1;
-                return 0;
-            }
-            else
-            {
-                RoomIDCounter += 1;
-                return RoomIDCounter;
-            }
+            RoomIDCounter += 1;
+            return RoomIDCounter;
         }
 
         /// <summary>
         /// Manipuliert einen Eintrag im Value der Room ID.
         /// </summary>
         /// <param name="roomID"> ID des Raumes, dessen Zustand wir ändern wollen.</param>
-        /// <param name="itemToChange">0 = chest opened, 1 = statue broken, 2 = book taken</param>
+        /// <param name="itemToChange">0 = chest opened, 1 = statue broken, 2 = book taken, 3 = Trudes Position X, 4 = Trudes Position Y</param>
         /// <param name="newValue">0 = FALSE; 1 = TRUE. (Hier sind theoretisch auch andere int-Werte möglich. Das nutzen wir vielleicht noch spter.)</param>
         /// <returns>Neuste, höchste Room ID.</returns>
         public static void ChangeValueOfRoomID(int roomID, int itemToChange, int newValue)
@@ -154,6 +148,7 @@ namespace Schloss
             {
                 DictionaryOfRooms.Remove(roomID);
             }
+            SaveDictionaryToJson();
         }
         
         // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind

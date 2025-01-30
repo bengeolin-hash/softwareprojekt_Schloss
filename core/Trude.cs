@@ -10,7 +10,6 @@ namespace Schloss;
 
 public class Trude : CollidingObject
 {
-    
     /*
      Öffentliche Funktionen/Methoden:
      (1) (void) 'ToggleIfTrudeIsWherePlayerIs()' schaltet Trude in dem Raum, in dem die Spielfirur sich befindet an oder aus.
@@ -25,25 +24,6 @@ public class Trude : CollidingObject
      Öffentliche Variablen:
      maxLifePoints (int) 
      lifePoints (int)
-    
-    // DER GROßE Trude REWORK:
-    
-    #271 - Trude Rework - Teil 1: Trude greift auch Gegner an:
-    [ ] Trude kämpft auch gegen Gegner.
-    
-    #272 - Trude Rework - Teil 2: Trude oder Spielfigur sammeln jetzt Schlüssel:
-    [ ] Wer mehr Gegner in einem Raum getötet hat - Trude oder die Spielfigur - bekommt einen Schlüssel.
-    
-    #273 - Trude Rework - Teil 3: Trude bekommt einen Nahkampfangriff:
-    [ ] Trude bekommt einen Nahkampfangriff, den sie (manchmal oder immer) ausführt, wenn sie nah an einem Gegner oder der Spielfigur ist.
-    
-    [ ] Trude kann nicht mehr aus dem Raum rennen.
-    [ ] Einfache Logik, die entscheidet, wann Trude was macht. Liste mit Aufgaben?
-    [ ] Fähigkeiten haben alle Cooldown 0 - Max.
-    [ ] Pathfinding nutzen, wenn sie sich bewegt.
-    ---optional---
-    [ ] Bilder ersetzen.
-    
      */
     
     // Verschiedenes:
@@ -55,13 +35,15 @@ public class Trude : CollidingObject
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
     private bool _trudeIsAllowedToSwitchStates = true; // Diese Variable steuert, ob Trude in einer Stellung verharren muss oder wechseln darf.
+    public int theRoomTrudeWentKOIn = -1; // In welchem Raum sich Trude beim K.O.-Gehen befunden hat. -1 = Hauptraum, 0 - n = Raum-ID.
+    // (Trudes Position innerhalb der Räume ist dann in Globals.DictionaryOfRooms gespeichert.)
 
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 500 + (50 * Globals.Level);
     public int lifePoints = 500;
     
     // K.O. Sound nur einmal abspielen:
-    private bool _soundPlayedOnce = false;
+    private bool _koActionDoneOnce = false;
     
     // Für Lebensanzeige:
     private Texture2D _whitePixel;
@@ -268,9 +250,17 @@ public class Trude : CollidingObject
             if (lifePoints <= 0)
             {
                 _trudeState = TrudeState.KO;
-                // if (!_soundPlayedOnce) Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
-                _soundPlayedOnce = true;
-                Globals.koNotNecessaryAnymore = true;
+                if (!_koActionDoneOnce)
+                {
+                    // Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
+                    
+                    // Speichert die Position, an der sich Trude beim K.O.-Gehen als letztes in dem Raum befunden hat:
+                    Globals.ChangeValueOfRoomID(Globals.RoomScene.GetRoomID(), 3, (int)_position.X);
+                    Globals.ChangeValueOfRoomID(Globals.RoomScene.GetRoomID(), 4, (int)_position.Y);
+                    Console.WriteLine($"In Raum-ID {Globals.RoomScene.GetRoomID()} ist Trudes Position ( {_position.X}, {_position.Y}).");
+                }
+                _koActionDoneOnce = true;
+                koNotNecessaryAnymore = true;
                 
                 // Schlüssel, die Trude gerade besitzt auf Spielfigur übertragen:
                 if (Globals.Inventory.countOfTrudesKeys >= 0)
@@ -506,7 +496,7 @@ public class Trude : CollidingObject
                         lifePoints = maxLifePoints;
                         Globals.TrudeKoTime = TrudeKoTime;
                         _attackingAndIgnoringDistance = false;
-                        _soundPlayedOnce = false;
+                        _koActionDoneOnce = false;
                     }
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;

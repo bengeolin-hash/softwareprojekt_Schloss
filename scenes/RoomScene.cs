@@ -79,8 +79,8 @@ namespace Schloss
             */
 
             // Einzelne Gegner erschaffen:
-            //ListOfEnemies.Add(new Herold(_roomArea));
-            //ListOfEnemies.Add(new Schütze(_roomArea));
+            // ListOfEnemies.Add(new Herold(_roomArea));
+            // ListOfEnemies.Add(new Schütze(_roomArea));
             // ListOfEnemies.Add(new Wächter(_roomArea));
 
 
@@ -89,6 +89,12 @@ namespace Schloss
             CreateWalls();
         }
 
+        // Gibt die ID dieses Raumes zurück, bzw. der Tür, die zu diesem Raum gehört:
+        public int GetRoomID()
+        {
+            return _door.roomID;
+        }
+        
         void SpawnEnemy()
         {
             _random = new Random();
