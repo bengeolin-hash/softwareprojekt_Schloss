@@ -211,6 +211,8 @@ namespace Schloss
             SavedInGameData = new SavedData();
             var serializedData = JsonSerializer.Serialize(SavedInGameData);
             File.WriteAllText("savedData.json", serializedData);
+            
+            LoadInGameData();
         }
 
         // Die Daten die für die Spieleinstellungen (z. B. Lautstäre, Fullscreen) zuständig sind
@@ -347,9 +349,6 @@ namespace Schloss
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
             Globals.RoomScene = new RoomScene();
-            Globals.LevelScene = new LevelScene(4);
-            Globals.Trude = new Trude(4, 1);
-            Globals.Player.PlayerInitialize();
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
@@ -384,7 +383,7 @@ namespace Schloss
         protected override void Update(GameTime gameTime){
 
             // Zähler, der die Zeit pro Level zählt (brauchen wir für Statistiken):
-            Globals.InGameScene.SecondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
+            if (Globals.InGameScene != null)Globals.InGameScene.SecondsPerLevel += gameTime.ElapsedGameTime.TotalSeconds;
             Globals.GameTime = gameTime;
             
             // check if game is running
@@ -418,25 +417,17 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
+                CreatingGame();
                 Globals.ResetDictionaryOfRooms();
                 Globals.ResetInGameData();
-                Globals.LoadInGameData();
-                Globals.LevelScene = new LevelScene(3);
-                Globals.InGameScene = Globals.LevelScene;
-                Globals.RoomScene = new RoomScene();
-                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+                Globals.SaveInGameData();
             }
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
+                CreatingGame();
                 Globals.LoadDictionaryFromJson();
-                Globals.LevelScene = new LevelScene(3);
-                Globals.InGameScene = Globals.LevelScene;
-                Globals.RoomScene = new RoomScene();
-                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                
-                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+                Globals.LoadInGameData();
             }
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.TECHDEMO)
@@ -481,16 +472,17 @@ namespace Schloss
                     _pauseScene.Update();
                     break;
                 case Scenes.LEVEL:
-                    if (Globals.InGameScene.LevelFinished)
+                    if (Globals.InGameScene != null && Globals.InGameScene.LevelFinished)
                     {
                         Globals.Level++;
                         Globals.LevelScene = new LevelScene(3);
                         Globals.InGameScene = Globals.LevelScene;
                     }
-                    Globals.InGameScene.Update();
+
+                    if (Globals.InGameScene != null) Globals.InGameScene.Update();
                     break;
                 case Scenes.ROOM:
-                    Globals.InGameScene.Update();
+                    if (Globals.InGameScene != null) Globals.InGameScene.Update();
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Update();
@@ -555,7 +547,7 @@ namespace Schloss
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
-                    Globals.InGameScene.Draw(_spriteBatch);
+                    if (Globals.InGameScene != null) Globals.InGameScene.Draw(_spriteBatch);
                     break;
                 case Scenes.GAMEOVER:
                     _gameOverScene.Draw(_spriteBatch);
@@ -584,11 +576,27 @@ namespace Schloss
             base.Draw(gameTime);
         }
 
+        private void CreatingGame()
+        {
+            Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            
+            Globals.LevelScene = new LevelScene(4);
+            Globals.InGameScene = Globals.LevelScene;
+
+            Globals.Trude = new Trude(4, 1);
+            Globals.TrudeKoTime = Globals.Trude.TrudeKoTime;
+            
+            Globals.Player = new Player();
+            Globals.Player.PlayerInitialize();
+
+            Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+        }
+
         //Switch between the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 
         public void GameOver()
         {
             Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
-
+            Globals.ResetInGameData();
         }
 
         public static void Pause()

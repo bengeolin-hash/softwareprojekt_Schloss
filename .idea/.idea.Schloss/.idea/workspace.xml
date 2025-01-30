@@ -7,11 +7,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Statue.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Statue.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,14 +152,6 @@
       <workItem from="1737755003360" duration="3397000" />
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
-    </task>
-    <task id="LOCAL-00005" summary="Man kann jetzt das Spiel stummschalten.&#10;&#10;Die Option die der Spieler auswählt wird lokal gepeichert.&#10;&#10;#143">
-      <option name="closed" value="true" />
-      <created>1733496268764</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1733496268764</updated>
     </task>
     <task id="LOCAL-00006" summary="Fixed: Waffensounds wurden nicht gemuted">
       <option name="closed" value="true" />
@@ -546,7 +537,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738249338882</updated>
     </task>
-    <option name="localTasksCounter" value="54" />
+    <task id="LOCAL-00054" summary="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367">
+      <option name="closed" value="true" />
+      <created>1738250073059</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1738250073059</updated>
+    </task>
+    <option name="localTasksCounter" value="55" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -582,7 +581,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="#328" />
     <MESSAGE value="Paar Button Text Fixes #328" />
     <MESSAGE value="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324" />
     <MESSAGE value=" Eine neue Funktion IsEnemyInRange() wurde geschrieben um zu schauen ob der Gegner in Reichweite vom Spieler ist.&#10;&#10;Jetzt wird geguckt, ob das Rectangle bzw die HitBox vom Gegner innerhalb vom Radius ist&#10;#329" />
@@ -607,6 +605,7 @@
     <MESSAGE value="Der Wächter wird jetzt mit einer Waffe gezeichnet und diese hat auch eine Animation #341" />
     <MESSAGE value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
     <MESSAGE value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
-    <option name="LAST_COMMIT_MESSAGE" value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
+    <MESSAGE value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
+    <option name="LAST_COMMIT_MESSAGE" value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
   </component>
 </project>

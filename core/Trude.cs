@@ -136,7 +136,7 @@ public class Trude : CollidingObject
     private Enemy _enemyAsTarget;
     
     // Trude K.O.
-    private float _trudeKOTime = 15f;
+    public float TrudeKoTime = 15f;
     public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
@@ -504,7 +504,7 @@ public class Trude : CollidingObject
                     if (Globals.TrudeKoTime <= 0)
                     {
                         lifePoints = maxLifePoints;
-                        Globals.TrudeKoTime = _trudeKOTime;
+                        Globals.TrudeKoTime = TrudeKoTime;
                         _attackingAndIgnoringDistance = false;
                         _soundPlayedOnce = false;
                     }
@@ -856,7 +856,7 @@ public class Trude : CollidingObject
                 if (Globals.TrudeKoTime <= 0)
                 {
                     lifePoints = maxLifePoints;
-                    Globals.TrudeKoTime = _trudeKOTime;
+                    Globals.TrudeKoTime = TrudeKoTime;
                     _attackingAndIgnoringDistance = false;
                     _trudeState = TrudeState.WALKING; // Trude läuft wieder
                     _isWherePlayerIs = true; // Trude in den Raum holen
@@ -868,7 +868,7 @@ public class Trude : CollidingObject
     public void Revive()
     {
         lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
-        Globals.TrudeKoTime = _trudeKOTime; // K.O.-Timer zurücksetzen
+        Globals.TrudeKoTime = TrudeKoTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
         _attackingAndIgnoringDistance = false;
         _currentHealingBalkenWidth = 0.0f;
