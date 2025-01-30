@@ -64,7 +64,7 @@ public class OptionsScene
         _changeControlsScene = new ChangeControlsScene();
         
         _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
-        _font = Globals.Content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
 
         // Hintergrundbild über gesamtes Fenster strecken

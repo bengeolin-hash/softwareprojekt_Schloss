@@ -71,7 +71,7 @@ public class MainMenuScene
     public MainMenuScene()
     {
         Globals.Content = Globals.Content;
-        _font = Globals.Content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         // Screen size anpassungen
         _currentScreen = ScreenManager.currentScreen;
         

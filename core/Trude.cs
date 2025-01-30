@@ -197,7 +197,7 @@ public class Trude : CollidingObject
         _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
         // Schrift für Text laden:
-        _font = Globals.Content.Load<SpriteFont>("Font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
         // Laufen und angreifen:
         _position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2 - RectangleSize / (float)2,

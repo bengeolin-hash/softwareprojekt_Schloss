@@ -74,7 +74,7 @@ public class PauseScene
         // Screen size anpassungen
         _currentScreen = ScreenManager.currentScreen;
         
-        _font = content.Load<SpriteFont>("font");
+        _font = content.Load<SpriteFont>("JerseyRegularFont");
         _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
 
         // Hintergrundbild über gesamtes Fenster strecken

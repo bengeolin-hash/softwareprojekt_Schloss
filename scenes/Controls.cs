@@ -44,7 +44,7 @@ public class Controls
         
         _graphics = graphics;
         _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
-        _font = content.Load<SpriteFont>("font");
+        _font = content.Load<SpriteFont>("JerseyRegularFont");
         _spaceBetweenTextLines = 10;
 
         _MainmenuTexture = content.Load<Texture2D>("Hauptmenu");

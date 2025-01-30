@@ -102,7 +102,7 @@ namespace Schloss
 
             _keysTexture = Globals.Content.Load<Texture2D>("keys");
             BannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-            Font = Globals.Content.Load<SpriteFont>("Font");
+            Font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
             if (this is TechDemoScene && Globals.Trude != null)
             {
@@ -602,7 +602,7 @@ namespace Schloss
             {
                 Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
-                spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("Font"), $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+                spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("JerseyRegularFont"), $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
             }
             
             // Zeichne HUD-Elemente (Items & Schlüssel):

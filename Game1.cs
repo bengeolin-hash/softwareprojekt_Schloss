@@ -264,7 +264,7 @@ namespace Schloss
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _font = Content.Load<SpriteFont>("font");
+            _font = Content.Load<SpriteFont>("JerseyRegularFont");
             booksQueue.Enqueue(new Book(Content, Globals.World));  // Ein neues Buch zur Queue hinzufügen
 
             

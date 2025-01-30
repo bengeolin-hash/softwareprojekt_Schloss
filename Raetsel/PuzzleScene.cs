@@ -61,7 +61,7 @@ public class PuzzleScene
         
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
         _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-        _font = content.Load<SpriteFont>("font");
+        _font = content.Load<SpriteFont>("JerseyRegularFont");
         _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
         _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);

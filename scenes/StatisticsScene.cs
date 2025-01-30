@@ -134,7 +134,7 @@ public class StatisticsScene
         _currentScreen = ScreenManager.currentScreen;
         
         // Schriftart laden + zugehörige Variablen:
-        _font = content.Load<SpriteFont>("font");
+        _font = content.Load<SpriteFont>("JerseyRegularFont");
         _spaceBetweenTextLines = 10;
 
         // Statistik-Variablen initialisieren:

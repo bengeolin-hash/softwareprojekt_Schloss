@@ -53,7 +53,7 @@ public class ExplanationScene
         _graphics = graphics;
         _activeScene = activeScene;
         _textPosition = new Vector2(100, 100);
-        _font = content.Load<SpriteFont>("font");
+        _font = content.Load<SpriteFont>("JerseyRegularFont");
         _ExplanationTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         

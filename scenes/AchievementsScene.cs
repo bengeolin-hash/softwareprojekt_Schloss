@@ -97,9 +97,9 @@ public class AchievementsScene
     {
         {0, "Lichtgeschwindigkeit: "},
         {1, "Unantastbar: "},
-        {2, "Raetselmeister I: "},
-        {3, "Raetselmeister II: "},
-        {4, "Raetselmeister III: "},
+        {2, "Rätselmeister I: "},
+        {3, "Rätselmeister II: "},
+        {4, "Rätselmeister III: "},
         {5, "Kampflustig: "},
         {6, "Geschwindigkeit ist alles: "},
         {7, "Champion: "}
@@ -144,7 +144,7 @@ public class AchievementsScene
         _roomTime = Globals.CountdownTime;
         
         // Schriftart laden + zugehörige Variablen:
-        _font = Globals.Content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         _spaceBetweenTextLines = 10;
 
         // Achievements-Variablen initialisieren:

@@ -45,7 +45,7 @@ public class GameOverScene
 
     public GameOverScene(bool win = false)
     {
-        _font = Globals.Content.Load<SpriteFont>("font");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _win = win;
 

@@ -88,7 +88,7 @@ public class Ghost : Collidable
         _whitePixel.SetData(new[] { Color.White });
 
         // Schrift für Text laden:
-        _font = _content.Load<SpriteFont>("Font");
+        _font = _content.Load<SpriteFont>("JerseyRegularFont");
         
         _random = new Random();
 

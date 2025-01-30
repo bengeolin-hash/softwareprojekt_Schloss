@@ -403,13 +403,6 @@
 /processorParam:TextureFormat=Color
 /build:FireCastExplosion_96x96.png
 
-#begin font.spritefont
-/importer:FontDescriptionImporter
-/processor:FontDescriptionProcessor
-/processorParam:PremultiplyAlpha=True
-/processorParam:TextureFormat=Compressed
-/build:font.spritefont
-
 #begin footstep_normal.mp3
 /importer:Mp3Importer
 /processor:SongProcessor
