@@ -81,11 +81,11 @@ public class PauseScene
         _PauseSceneBackgroundTexture = content.Load<Texture2D>("pauseMenu");
 
 
-        _continueTexture = content.Load<Texture2D>("ContinueButton");
-        _MainmenuTexture = content.Load<Texture2D>("HauptmenüButton");
-        _explanationTexture = content.Load<Texture2D>("AnleitungButton");
-        _optionMenuTexture = content.Load<Texture2D>("OptionenButton");
-        _saveGameTexture = content.Load<Texture2D>("SaveGameButton");
+        _continueTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _MainmenuTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _explanationTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _optionMenuTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
+        _saveGameTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
 
         UpdateButtons();
         
@@ -200,38 +200,31 @@ public class PauseScene
     {
         Console.WriteLine("Positioning buttons");
         // Positionierung der Buttons
-        _buttonSize.X = ScreenManager.buttonSize.X;
-        _buttonSize.Y = ScreenManager.buttonSize.Y;
         _gapBetweenButtons = (int)(ScreenManager.gapBetweenButtons*2);
         _positionOfFirstButton.X = ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2f;
         _positionOfFirstButton.Y = ScreenManager.currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
+        _buttonSize = ScreenManager.buttonSize;
+        
 
-        _continueButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X*scale), (int)(_buttonSize.Y));
-        _MainmenuButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 1 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
-        _explanationButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 2 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
-        _optionMenuButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 3 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
-        _saveGameButtonHittbox = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X),
-            (int)(_buttonSize.Y));
+        _continueButtonHittbox = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos4.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _MainmenuButtonHittbox = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos5.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _explanationButtonHittbox = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos6.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _optionMenuButtonHittbox = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos7.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _saveGameButtonHittbox = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos8.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        
+
 // continue Button
         _continueButtonPosition = new Vector2(_continueButtonHittbox.X, _continueButtonHittbox.Y);
         _continueButton = new Button("Fortsetzen", _continueTexture, _continueButtonPosition,
-            new Vector2(_continueTexture.Width, _continueTexture.Height) * 1f,
+            new Vector2(_continueTexture.Width, _continueTexture.Height) * 1f *scale,
             () => { SelectedPauseSceneOption = PauseSceneOptions.Continue; });
     
 
     //Hauptmenü Button
         _MainmenuButtonPosition = new Vector2(_MainmenuButtonHittbox.X, _MainmenuButtonHittbox.Y);
-        _MainmenuButton = new Button("Hauptmenu",_MainmenuTexture, _MainmenuButtonPosition,
-            new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f, () =>
+        _MainmenuButton = new Button("Hauptmenü",_MainmenuTexture, _MainmenuButtonPosition,
+            new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f*scale, () =>
             {
                 SelectedPauseSceneOption = PauseSceneOptions.ReturnToMainMenu;
             });
@@ -239,7 +232,7 @@ public class PauseScene
         //explanation Button
         _explanationButtonPosition = new Vector2(_explanationButtonHittbox.X, _explanationButtonHittbox.Y);
         _explanationButton = new Button("Erklärung", _explanationTexture, _explanationButtonPosition,
-            new Vector2(_explanationTexture.Width, _explanationTexture.Height) * 1f, () =>
+            new Vector2(_explanationTexture.Width, _explanationTexture.Height) * 1f*scale, () =>
             {
                 SelectedPauseSceneOption = PauseSceneOptions.Explanation;
             });
@@ -247,7 +240,7 @@ public class PauseScene
         //Otion menu Button
         _optionMenuPosition = new Vector2(_optionMenuButtonHittbox.X, _optionMenuButtonHittbox.Y);
         _optionMenuButton = new Button("Optionen", _optionMenuTexture, _optionMenuPosition,
-            new Vector2(_optionMenuTexture.Width, _optionMenuTexture.Height) * 1f, () =>
+            new Vector2(_optionMenuTexture.Width, _optionMenuTexture.Height) * 1f*scale, () =>
             {
                 SelectedPauseSceneOption = PauseSceneOptions.OptionMenu;
             });
@@ -255,8 +248,10 @@ public class PauseScene
         // Save game Button
         _saveGamePosition = new Vector2(_saveGameButtonHittbox.X, _saveGameButtonHittbox.Y);
         _saveGameButton = new Button("Spiel Speichern", _saveGameTexture, _saveGamePosition,
-            new Vector2(_saveGameTexture.Width, _saveGameTexture.Height) * 1f,
+            new Vector2(_saveGameTexture.Width, _saveGameTexture.Height) * 1f*scale,
             () => { SelectedPauseSceneOption = PauseSceneOptions.SaveGame; });
+
+
        
         ScreenManager.ScreenWasAdjusted();
        

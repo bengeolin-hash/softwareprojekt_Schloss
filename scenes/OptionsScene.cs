@@ -78,6 +78,7 @@ public class OptionsScene
     }
     public void UpdateButtons()
     {
+        float scale = ScreenManager.scaleFactor;
         // Optionen Zurücksetzen
         graphicsTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos4.Y);
         
@@ -90,13 +91,13 @@ public class OptionsScene
         audioTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos5.Y);;
 
         audioTabButton = new Button("Audio", _buttonTexture,audioTabButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f*scale, () =>
             {
                 _currentView = OptionsSceneTypes.Audio;
             });
         
         controlsTabButton = new Button("Steuerung", _buttonTexture,new (audioTabButtonPosition.X, audioTabButtonPosition.Y + 70),
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) *0.8f*scale, () =>
             {
                 _currentView = OptionsSceneTypes.Steuerung;
             });
@@ -104,7 +105,7 @@ public class OptionsScene
         _resetOptionsButtonPosition = ScreenManager.Pos8;
 
         _resetOptionsButton = new Button("Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
+            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f*scale, () =>
             {
                 Globals.ResetOptionsData();
                 Globals.LoadOptionsData();

@@ -61,7 +61,8 @@ public class ScreenManager
         currentCenter = new Vector2(currentScreen.X + currentScreen.Width / 2f, currentScreen.Y + currentScreen.Height / 2f);
         scaleFactor = (float)currentScreen.Width / 800f;
         Console.WriteLine($"scale factor: {scaleFactor}");
-        buttonSize = buttonSizeBase * scaleFactor;
+        buttonSize = (buttonSizeBase * scaleFactor);
+        Console.WriteLine($"scale factor: {buttonSize}");
         gapBetweenButtons = (int)(buttonSize.Y / 4);
         
 

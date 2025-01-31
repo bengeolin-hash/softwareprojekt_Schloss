@@ -76,16 +76,21 @@ public class Button
         }
     }
 
-    private void calcHitbox()
+    public System.Drawing.Rectangle UpdateHitbox(int x, int y)
     {
-        Rectangle screen = ScreenManager.currentScreen;
-        int x = Hitbox.X + screen.X;
-        int y = Hitbox.Y + screen.Y;
-        int w = Hitbox.Width; // * screen.Width/10;
-        int h = Hitbox.Height; // * screen.Height/10;
-        Hitbox = new Rectangle(x, y, w, h);
+        float scale = ScreenManager.scaleFactor;
+        Hitbox = new Rectangle(x, y, (int)(Hitbox.Width* scale), (int)(Hitbox.Height*scale));
+            // Beispiel: Mindestgröße sicherstellen
+            if (Hitbox.Width < 450 || Hitbox.Height < 150)
+                Hitbox = new Rectangle(x, y, 450, 150);
+            if (Hitbox.Width < 45 || Hitbox.Height < 15)
+                Hitbox = new Rectangle(x, y, 45, 15);
+            return new System.Drawing.Rectangle(Hitbox.X, Hitbox.Y, Hitbox.Width, Hitbox.Height);
+
 
     }
+    
+
 
     /// <summary>
     /// Zeichnet den Button auf den Bildschirm.
@@ -93,19 +98,9 @@ public class Button
     public void Draw(SpriteBatch spriteBatch)
     {
 
-        float scale = ScreenManager.scaleFactor;
-
-        // Create a scaled destination rectangle
-        Rectangle scaledHitbox = new Rectangle(
-            Hitbox.X,
-            Hitbox.Y,
-            (int)(Hitbox.Width * scale),
-            (int)(Hitbox.Height * scale)
-        );
-
         spriteBatch.Draw(
             Texture,
-            scaledHitbox, // Use the scaled destination rectangle
+            Hitbox, // Use the scaled destination rectangle
             null, // No source rectangle, draw the entire texture
             _currentColor, // Tint color
             0f, // No rotation
@@ -114,12 +109,12 @@ public class Button
             0f // Layer depth
         );
 
-
         Vector2 textSize = Font.MeasureString(Label);
         Vector2 textPosition = new Vector2(
-            scaledHitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
-            scaledHitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
+            Hitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
+            Hitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
         );
+
         spriteBatch.DrawString(Font, Label, textPosition, _fontColor, 0f, Vector2.Zero,
             1.2f * ScreenManager.scaleFactor, SpriteEffects.None, 0f);
     }

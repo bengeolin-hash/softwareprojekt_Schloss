@@ -106,12 +106,11 @@ public class MainMenuScene
         Console.WriteLine("Positioning buttons");
         _currentScreen = ScreenManager.currentScreen;
         // Positionierung der Buttons
-        _buttonSize.X = ScreenManager.buttonSize.X;
-        _buttonSize.Y = ScreenManager.buttonSize.Y;
         _gapBetweenButtons = ScreenManager.gapBetweenButtons;
         _positionOfFirstButton.X = _currentScreen.X + _currentScreen.Width / 2;
         _positionOfFirstButton.Y = _currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
+        _buttonSize = ScreenManager.buttonSize;
         
         /*_buttonHitboxButtonNeuesSpiel = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
             (int)_positionOfFirstButton.Y, (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
@@ -135,17 +134,18 @@ public class MainMenuScene
             (int)(_buttonSize.Y*scale));*/
         
                 
-        _buttonHitboxButtonNeuesSpiel = new Rectangle((int)(ScreenManager.Pos3.X), (int)(ScreenManager.Pos3.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonSpielLaden = new Rectangle((int)(ScreenManager.Pos4.X), (int)(ScreenManager.Pos4.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonAchievements = new Rectangle((int)(ScreenManager.Pos5.X), (int)(ScreenManager.Pos5.Y), (int)(_buttonSize.X*scale),  (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonStatistiken = new Rectangle((int)(ScreenManager.Pos6.X), (int)(ScreenManager.Pos6.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonOptionen = new Rectangle((int)(ScreenManager.Pos7.X), (int)(ScreenManager.Pos7.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonSpielBeenden = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonTechDemo = new Rectangle((int)(ScreenManager.Pos1.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
+        _buttonHitboxButtonNeuesSpiel = new Rectangle((int)(ScreenManager.Pos3.X), (int)(ScreenManager.Pos3.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _buttonHitboxButtonSpielLaden = new Rectangle((int)(ScreenManager.Pos4.X), (int)(ScreenManager.Pos4.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _buttonHitboxButtonAchievements = new Rectangle((int)(ScreenManager.Pos5.X), (int)(ScreenManager.Pos5.Y), (int)(_buttonSize.X),  (int)(_buttonSize.Y));
+        _buttonHitboxButtonStatistiken = new Rectangle((int)(ScreenManager.Pos6.X), (int)(ScreenManager.Pos6.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _buttonHitboxButtonOptionen = new Rectangle((int)(ScreenManager.Pos7.X), (int)(ScreenManager.Pos7.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _buttonHitboxButtonSpielBeenden = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _buttonHitboxButtonTechDemo = new Rectangle((int)(ScreenManager.Pos1.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+
         
         _newGameButtonPosition = new Vector2(_buttonHitboxButtonNeuesSpiel.X, _buttonHitboxButtonNeuesSpiel.Y);
         _newGameButton = new Button("Neues Spiel", _buttonTextureButtonNeuesSpiel, _newGameButtonPosition,
-            new Vector2(_buttonTextureButtonNeuesSpiel.Width, _buttonTextureButtonNeuesSpiel.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonNeuesSpiel.Width, _buttonTextureButtonNeuesSpiel.Height) * 1f*scale, () =>
             {
                 MainMenuChoice =
                     MainMenuChoice
@@ -155,7 +155,7 @@ public class MainMenuScene
             });
         _loadGameButtonPosition = new Vector2(_buttonHitboxButtonSpielLaden.X, _buttonHitboxButtonSpielLaden.Y);
         _loadGameButton = new Button("Spiel laden", _buttonTextureButtonSpielLaden, _loadGameButtonPosition,
-            new Vector2(_buttonTextureButtonSpielLaden.Width, _buttonTextureButtonSpielLaden.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonSpielLaden.Width, _buttonTextureButtonSpielLaden.Height) * 1f*scale, () =>
             {
                 MainMenuChoice =
                     MainMenuChoice
@@ -165,35 +165,35 @@ public class MainMenuScene
             });
         _achievementsButtonPosition = new Vector2(_buttonHitboxButtonAchievements.X, _buttonHitboxButtonAchievements.Y);
         _achievementsButton = new Button("Achievements", _buttonTextureButtonAchievements, _achievementsButtonPosition,
-            new Vector2(_buttonTextureButtonAchievements.Width, _buttonTextureButtonAchievements.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonAchievements.Width, _buttonTextureButtonAchievements.Height) * 1f*scale, () =>
             {
                 Globals.LastActiveScene = Scenes.MAINMENU;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ACHIEVEMENTS;
             });
         _statisticsButtonPosition = new Vector2(_buttonHitboxButtonStatistiken.X, _buttonHitboxButtonStatistiken.Y);
         _statisticsButton = new Button("Statistiken", _buttonTextureButtonStatistiken, _statisticsButtonPosition,
-            new Vector2(_buttonTextureButtonStatistiken.Width, _buttonTextureButtonStatistiken.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonStatistiken.Width, _buttonTextureButtonStatistiken.Height) * 1f*scale, () =>
             {
                 Globals.LastActiveScene = Scenes.MAINMENU;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.STATISTICS;
             });
         _optionsButtonPosition = new Vector2(_buttonHitboxButtonOptionen.X, _buttonHitboxButtonOptionen.Y);
         _optionsButton = new Button("Optionen", _buttonTextureButtonOptionen, _optionsButtonPosition,
-            new Vector2(_buttonTextureButtonOptionen.Width, _buttonTextureButtonOptionen.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonOptionen.Width, _buttonTextureButtonOptionen.Height) * 1f*scale, () =>
             {
                 Globals.LastActiveScene = Scenes.MAINMENU;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.OPTIONS;
             });
         _exitButtonPosition = new Vector2(_buttonHitboxButtonSpielBeenden.X, _buttonHitboxButtonSpielBeenden.Y);
         _exitButton = new Button("Exit", _buttonTextureButtonSpielBeenden, _exitButtonPosition,
-            new Vector2(_buttonTextureButtonSpielBeenden.Width, _buttonTextureButtonSpielBeenden.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonSpielBeenden.Width, _buttonTextureButtonSpielBeenden.Height) * 1f*scale, () =>
             {
                 Globals.LastActiveScene = Scenes.MAINMENU;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.EXIT;
             });
         _techDemoButtonPosition = new Vector2(_buttonHitboxButtonTechDemo.X, _buttonHitboxButtonTechDemo.Y);
         _techDemoButton = new Button("Tech Demo", _buttonTextureButtonTechDemo, _techDemoButtonPosition,
-            new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f, () =>
+            new Vector2(_buttonTextureButtonTechDemo.Width, _buttonTextureButtonTechDemo.Height) * 1f*scale, () =>
             {
                 Globals.LastActiveScene = Scenes.MAINMENU;
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.TECHDEMO;
