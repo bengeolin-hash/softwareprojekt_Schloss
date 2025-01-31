@@ -24,7 +24,7 @@ public class Herold : Enemy
         _projectileTexture = Globals.Content.Load<Texture2D>("bone");
         
         FrameColumns = 8;
-        FrameRate = 0.1f;
+        FrameRate = 0.2f;
         
         //Stats
         MaxLifePoints = 150 * Globals.Level;
@@ -87,15 +87,14 @@ public class Herold : Enemy
     {
         _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.Position, Globals.Player.Position, 1, 2f);
         _projectile.IsSpinning = true;
-        //_projectile.CurrentBbox = new Rectangle((int)Position.X, (int)Position.Y, _portalTexture.Width * _projectile.Scaling, _portalTexture.Height * _projectile.Scaling);
-        //Globals.TileManager.Register(_projectile);
         
-        if (Globals.TileManager.checkCollision(Globals.Player.CurrentBbox, _projectile))
+        if (_projectile.Collided)
         {
             Globals.Player.LifePoints -= Damage;
-            Globals.TileManager.Unregister(this);
+            Globals.TileManager.Unregister(_projectile);
             Console.WriteLine("Player Hit by Herold");
         }
+        
     }
 
     public override void Draw()

@@ -26,6 +26,7 @@ public class Projectile : Collidable
     public bool IsSpinning;   // Projektile können sich drehen. 
     private float _rotationAngle;  // Aktueller Rotationswinkel
     private float _rotationSpeed = 0.15f;
+    public bool Collided;
 
     // Konstruktor der Klasse
     public Projectile(World world, Texture2D texture, Vector2 position, Vector2 targetPosition, int scaling, float projectileSpeed)
@@ -64,6 +65,7 @@ public class Projectile : Collidable
             float distance = _direction.Length();
             if (distance > 0) _direction.Normalize();
             Position -= (_direction * _projectileSpeed); // Position Projektil aktualisieren
+            CurrentBbox = new Rectangle((int)Position.X, (int)Position.Y, Texture.Width * Scaling, Texture.Height * Scaling);
             
             _distanceTraveled += _direction.Length(); // Zurückgelegte Distanz berechnen
 
@@ -72,18 +74,23 @@ public class Projectile : Collidable
                 Spin();
             }
             
-            // Update bounding box
-            /*CurrentBbox = new Rectangle(
-                (int)Position.X,
-                (int)Position.Y,
-                Texture.Width * Scaling,
-                Texture.Height * Scaling
-            );*/
+
+            if (Globals.TileManager.checkCollision(this.CurrentBbox, Globals.Player))
+            {
+                Console.WriteLine("Collided");
+                Collided = true;
+            }
+            else
+            {
+                Collided = false;
+            }
             
             // Wenn maximale Distanz erreicht, Projektil deaktivieren
             if (_distanceTraveled >= _maxDistance)
             {
                 IsActive = false;
+                Globals.TileManager.Unregister(this);
+                Console.WriteLine("Unregistered Projectile");
             }
         }
     }

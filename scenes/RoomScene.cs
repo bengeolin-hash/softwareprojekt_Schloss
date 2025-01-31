@@ -82,10 +82,12 @@ namespace Schloss
             _roomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
 
             // Erschafft zufällig Gegner in dem Raum:
-            for (int i = 0; i < Globals.Level; i++)
+            /*for (int i = 0; i < Globals.Level; i++)
             {
                 SpawnEnemy();
-            }
+            }*/
+            
+            ListOfEnemies.Add(new Herold(_roomArea));
             
             Globals.Player.MoveIfPossible(0, 0);
             

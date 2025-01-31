@@ -118,8 +118,8 @@ public class Trude : CollidingObject
     private Enemy _enemyAsTarget;
     
     // Trude K.O.
-    public float TrudeKoTime = 15f;
-    public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
+    public float TrudeKoTime = 300f;
+    public bool koNotNecessaryAnymore = true; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
