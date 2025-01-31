@@ -96,7 +96,6 @@ public class Cast : Item
         // TODO: Check if Tude is in Range
         
         // Check if any enemy is in range
-
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
         {
                 if (InGameScene.IsEnemyInRange(_range, enemy.CurrentBbox))
@@ -112,23 +111,12 @@ public class Cast : Item
                     {
                         enemy.Freeze(CastDuration);
                     }
+                    else if (CastType == CastType.Bloodthirst)
+                    {
+                        Globals.Inventory.CurrentWeapon.BloodThirst(CastDuration);
+                    }
                 }
         }
-    }
-
-    void IceCast()
-    {
-        
-    }
-    
-    void FireCast()
-    {
-        
-    }
-
-    private void BloodthirstCast()
-    {
-        
     }
 
     private Rectangle GetCastRectangle()
@@ -155,43 +143,5 @@ public class Cast : Item
             default:
                 return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
         }
-    }
-    
-    // We might need this later.
-    /*public bool Attack(RoomScene roomScene)
-    {
-        switch (CastType)
-        {
-            case CastType.None:
-                return false;
-            case CastType.Fire:
-                return AttackFire(roomScene);
-            case CastType.Ice:
-                return AttackIce(roomScene);
-            case CastType.Ghost:
-                return AttackGhost();
-        }
-
-        return false;
-    }*/
-    
-    // Reduces the life points and returns the list of enemies that are dead.
-    public int AttackFire(Enemy affectedEnemy)
-    {   
-        Console.WriteLine($"Enemy at {affectedEnemy.Position} took {_damage} Fire Damage");
-        affectedEnemy.LifePoints -= _damage;
-        return affectedEnemy.LifePoints;
-
-    }
-
-    public void AttackIce(Enemy affectedEnemy, float duration)
-    {
-        affectedEnemy.Freeze(duration);
-    }
-    
-    public bool AttackGhost()
-    {
-        // erhöht die Krit der Waffe
-        return true;
     }
 }

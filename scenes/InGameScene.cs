@@ -247,8 +247,18 @@ namespace Schloss
 
             // MOUSE
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
-            Globals.Input.HandleMouseInputWithRepeat(mouseState, InputHandler.MouseButton.Left, Attacking, 5f);
+
+            Globals.Inventory.CurrentWeapon._timeSinceLastAttack +=
+                (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            if (Mouse.GetState().LeftButton == ButtonState.Pressed && Globals.Inventory.CurrentWeapon._timeSinceLastAttack >= Globals.Inventory.CurrentWeapon._attackCooldown)
+            {
+                Attacking();
+                Globals.Inventory.CurrentWeapon.DoCriticalDamage();
+                Globals.Inventory.CurrentWeapon._timeSinceLastAttack = 0;
+            }
+            
             if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
+            
             if (_kritCount > 0) _kritCount--;
             if (_kritCount == 0) Globals.Inventory.CurrentWeapon.Krit = false;
             
@@ -374,15 +384,6 @@ namespace Schloss
                     // Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                     if (Globals.Trude.lifePoints > 0)
                     {
-                        // krit?
-                        int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
-                        if (i > 8)
-                        {
-                            Globals.Inventory.CurrentWeapon.Krit = true;
-                            _kritCount = 90;
-                        }
-                        else Globals.Inventory.CurrentWeapon.Krit = false;
-
                         Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
                         // Statistik Schaden gemacht erhöhen:
                         // StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
@@ -403,14 +404,6 @@ namespace Schloss
                         Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                         if (enemy.LifePoints > 0)
                         {
-                            // krit ???
-                            int i = _kritRnd.Next(1, 10); // creates a number between 1 and 10
-                            if (i > 8)
-                            {
-                                Globals.Inventory.CurrentWeapon.Krit = true;
-                                _kritCount = 90;
-                            }
-                            else Globals.Inventory.CurrentWeapon.Krit = false;
 
                             enemy.LifePoints -= Globals.Inventory.CurrentWeapon.Damage;
                             

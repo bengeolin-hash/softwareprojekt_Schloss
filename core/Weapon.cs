@@ -14,15 +14,20 @@ public class Weapon : Item
     public WeaponType WeaponType;
     public float Angle = 0f;
     public Vector2 Position = new Vector2(0, 0);
-    private int __damage;
-    public int Damage { get { if (Krit) return __damage * 2; return __damage; } set { __damage = value; } }
+    public int Damage;
     public int Range;
     public bool Krit = false;
     public readonly AttackSpeed _attackSpeed;
+
+    public float _attackCooldown = 0.5f; // Cooldown time in seconds
+    public float _timeSinceLastAttack = 0.0f; // Time elapsed since last attack
+
     
-    private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
-    private static float _cooldownTimer = 0f;
     private bool _goLeft;
+    public int CriticalDamagePropability = 20;
+    public int criticalDamageMultiplier = 100;
+
+    private int originalDamage;
     
     
 
@@ -42,36 +47,36 @@ public class Weapon : Item
                 Damage = 0;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 0;
-                _cooldownTime = 0;
                 break;
             case WeaponType.Sword:
-                Damage = 3;
+                Damage = 20;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
-                _cooldownTime = 5f;
                 Position = new Vector2(48f, 32f);
+                _attackCooldown = 0.35f;
                 break;
             case WeaponType.Speer:
-                Damage = 5;
+                Damage = 25;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
-                _cooldownTime = 7f;
                 Position = new Vector2(80f, 30f);
                 Angle = 0.9f;
+                _attackCooldown = 0.6f;
                 break;
             case WeaponType.Dagger:
-                Damage = 3;
+                Damage = 13;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 100;
-                _cooldownTime = 2f;
-                Position = new Vector2(25f, 25f); 
+                Position = new Vector2(25f, 25f);
+                _attackCooldown = 0.1f;
                 break;
             case WeaponType.Axe:
-                Damage = 3;
+                Damage = 40;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 100;
                 Position = new Vector2(35f, 60f);
                 Angle = (float)(1.5*Math.PI);
+                _attackCooldown = 0.7f;
                 break;
         }
 
@@ -163,6 +168,19 @@ public class Weapon : Item
                 break;
         }
     }
+
+    public void DoCriticalDamage()
+    {
+        var random = new Random();
+        originalDamage = Damage;
+        
+        if (random.Next(1, 101) <= CriticalDamagePropability)
+        {
+            
+            Damage *= criticalDamageMultiplier;
+        }
+        Damage = originalDamage; 
+    }
     
     public void Draw(SpriteBatch spriteBatch, Vector2? position = null, float? rotation = null, Vector2? scale = null, bool effects = false)
     {
@@ -239,4 +257,9 @@ public class Weapon : Item
             stillAttacking = true;
         }
         return stillAttacking;    }
+
+    public void BloodThirst(float duration)
+    {
+        Krit = true;
+    }
 }
