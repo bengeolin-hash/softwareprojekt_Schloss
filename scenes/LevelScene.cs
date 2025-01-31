@@ -163,15 +163,21 @@ namespace Schloss
                 // List[4] = Position Trude Y
                 door.roomID = Globals.RaiseAndReturnRoomIDCounter();
                 Globals.DictionaryOfRooms.Add(door.roomID, new List<int>{0, 0, 0, 0, 0});
-                // Door in die Liste aller Doors einfügen:
-                Globals.DictionaryOfDoors.Add(door.roomID, door);
                 // Testweise auslesen:
                 List<int> values;
                 if (Globals.DictionaryOfRooms.TryGetValue(door.roomID, out values))
                 {
                     Console.WriteLine($"Room ID {door.roomID} hat Inhalt {values[0]}, {values[1]}, {values[2]}");
                 }
-
+                // Door in die Liste aller Doors einfügen:
+                Globals.DictionaryOfDoors.Add(door.roomID, door);
+                // Testweise auslesen:
+                Door valuesdoor;
+                if (Globals.DictionaryOfDoors.TryGetValue(door.roomID, out valuesdoor))
+                {
+                    Console.WriteLine($"Room ID in Door {door.roomID} hat Inhalt {valuesdoor}.");
+                }
+                
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];

@@ -53,7 +53,8 @@ namespace Schloss
         public static TechDemoScene TechDemoScene;
         
         // Variablen/Listen/Dictionaries, die sich um die Individualisierung der Räume kümmern:
-        public static string PATH = "savedDictionaryRoomID.json";
+        public static string PATHROOMS = "savedDictionaryRoomID.json";
+        public static string PATHDOORS = "savedDictionaryDoors.json";
         public static RoomScene RoomScene;
         public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
         public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
@@ -115,42 +116,64 @@ namespace Schloss
         }
         
         // Dictionary in .json-Datei speichern:
-        public static void SaveDictionaryToJson()
+        public static void SaveDictionariesToJson()
         {
             // Serialisiere die Instanz in JSON und speichere sie in der Datei:
             // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
-            string jsonString = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(PATH, jsonString);
+            string jsonStringRooms = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(PATHROOMS, jsonStringRooms);
+            
+            string jsonStringDoors = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(PATHDOORS, jsonStringDoors);
         }
         
         // Dictionary wieder laden:
-        public static void LoadDictionaryFromJson()
+        public static void LoadDictionariesFromJson()
         {
             // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
-            if (!File.Exists(PATH))
+            if (!File.Exists(PATHROOMS))
             {
-                SaveDictionaryToJson();
+                SaveDictionariesToJson();
             }
             
             // Überprüfen, ob die Datei existiert:
-            if (File.Exists(PATH))
+            if (File.Exists(PATHROOMS))
             {
                 // Lesen des JSON-Strings und zurückgeben in Dictionary:
-                string jsonString = File.ReadAllText(PATH);
-                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonString);
+                string jsonStringRooms = File.ReadAllText(PATHROOMS);
+                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringRooms);
+            }
+            
+            // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
+            if (!File.Exists(PATHDOORS))
+            {
+                SaveDictionariesToJson();
+            }
+            
+            // Überprüfen, ob die Datei existiert:
+            if (File.Exists(PATHDOORS))
+            {
+                // Lesen des JSON-Strings und zurückgeben in Dictionary:
+                string jsonStringDoors = File.ReadAllText(PATHDOORS);
+                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringDoors);
             }
         }
         
         // Dictionary zurücksetzen:
-        public static void ResetDictionaryOfRooms()
+        public static void ResetDictionaries()
         {
             // Alle keys durchlaufen und löschen:
             RoomIDCounter = 0;
-            foreach (var roomID in DictionaryOfRooms.Keys)
+            foreach (var roomIDRooms in DictionaryOfRooms.Keys)
             {
-                DictionaryOfRooms.Remove(roomID);
+                DictionaryOfRooms.Remove(roomIDRooms);
             }
-            SaveDictionaryToJson();
+            // Alle keys durchlaufen und löschen:
+            foreach (var roomID in DictionaryOfDoors.Keys)
+            {
+                DictionaryOfDoors.Remove(roomID);
+            }
+            SaveDictionariesToJson();
         }
         
         // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind
@@ -418,7 +441,7 @@ namespace Schloss
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
                 CreatingGame();
-                Globals.ResetDictionaryOfRooms();
+                Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
             }
@@ -428,7 +451,7 @@ namespace Schloss
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
                 CreatingGame();
-                Globals.LoadDictionaryFromJson();
+                Globals.LoadDictionariesFromJson();
                 Globals.LoadInGameData();
             }
 
