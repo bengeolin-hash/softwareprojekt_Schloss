@@ -24,6 +24,10 @@ public class Weapon : Item
     private static float _cooldownTimer = 0f;
     private bool _goLeft;
     
+    private Vector2 _originalPosition; // Store the initial position of weopon used for attack rn
+    private string _attackPhase = "Idle"; // "Idle", "Forward", "Backward"
+
+    
     
 
     public enum AttackSpeed
@@ -56,8 +60,8 @@ public class Weapon : Item
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
                 _cooldownTime = 7f;
-                Position = new Vector2(80f, 30f);
-                Angle = 0.9f;
+                Position = new Vector2(45f, 30f);
+                Angle = 1.6f;
                 break;
             case WeaponType.Dagger:
                 Damage = 3;
@@ -65,6 +69,7 @@ public class Weapon : Item
                 Range = 100;
                 _cooldownTime = 2f;
                 Position = new Vector2(25f, 25f); 
+                Angle = (float)(0.5*Math.PI);
                 break;
             case WeaponType.Axe:
                 Damage = 3;
@@ -106,6 +111,7 @@ public class Weapon : Item
     
     public bool Attack(bool attacking)
     {
+        _goLeft = Globals.Player._isFacingLeft;
         switch (WeaponType)
         {
             case WeaponType.None:
@@ -181,23 +187,85 @@ public class Weapon : Item
         ); 
     }
 
-    public bool AttackSpeer(bool attacking)
-    {
 
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && (_goLeft ? Position.X > 40f : Position.X < 120f))
+
+public bool AttackSpeer(bool attacking)
+{
+    bool stillAttacking = false;
+    float attackDistance = 60f; // Wie weit der Speer vorgeht
+    float attackSpeed = 4f;     // Bewegungsgeschwindigkeit
+    //Console.WriteLine($"go left: {_goLeft}");
+
+    // Angriff starten, wenn Button gedrückt wurde und wir nicht schon angreifen
+    if (attacking && _attackPhase == "Idle")
+    {
+        _originalPosition = Position;
+        _attackPhase = "Forward"; 
+    }
+
+    if (_attackPhase == "Forward")
+    {
+        // Speer nach vorne bewegen
+        if (_goLeft) // Wenn nach links, X erhöhen
         {
-            Position.X += _goLeft ? -2f : 2f;
-            stillAttacking = true;
+            if (Position.X < _originalPosition.X + attackDistance)
+            {
+                Position.X += attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                _attackPhase = "Backward"; // Turning Point erreicht
+            }
         }
-        else if (!attacking && (_goLeft ? Position.X < 80f : Position.X > 80f))
+        else // Wenn nach r, X verringern
         {
-            Position.X -= _goLeft ? 1.5f: -1.5f;
+            if (Position.X > _originalPosition.X - attackDistance)
+            {
+                Position.X -= attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                _attackPhase = "Backward"; // Turning Point erreicht
+            }
         }
-        return stillAttacking;
     }
     
+    if (_attackPhase == "Backward")
+    {
+        // Speer zurück zum Originalplatz
+        if (_goLeft) // Wenn nach l, X verringern
+        {
+            if (Position.X > _originalPosition.X)
+            {
+                Position.X -= attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                Position = _originalPosition;
+                _attackPhase = "Idle"; // Zurück zum Start
+            }
+        }
+        else // Wenn nach r, X erhöhen
+        {
+            if (Position.X < _originalPosition.X)
+            {
+                Position.X += attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                Position = _originalPosition;
+                _attackPhase = "Idle"; // Zurück zum Start
+            }
+        }
+    }
+
+    return stillAttacking;
+}
+
     public bool AttackDagger(bool attacking)
     {
         bool stillAttacking = false;
