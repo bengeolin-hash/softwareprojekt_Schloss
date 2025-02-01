@@ -54,12 +54,12 @@ namespace Schloss
         
         // Variablen/Listen/Dictionaries, die sich um die Individualisierung der Räume kümmern:
         public static string PATHROOMS = "savedDictionaryRoomID.json";
-        public static string PATHDOORS = "savedDictionaryDoors.json";
         public static RoomScene RoomScene;
         public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
-        public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
-        public static Dictionary<int, Door> DictionaryOfDoors; // Alle Doors (Räume) werden in diesem Dictionary gespeichert.
-        
+        // Jede Tür wird mit individueller ID in einem Dictionary gespeichert.
+        // Dieses Dictionary hält dann Informationen über den Inhalt hinter der Tür.
+        public static Dictionary<int, List<int>> DictionaryOfRooms;
+        public static int IDofLastUsedDoor;
         
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
@@ -122,9 +122,6 @@ namespace Schloss
             // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
             string jsonStringRooms = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(PATHROOMS, jsonStringRooms);
-            
-            string jsonStringDoors = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(PATHDOORS, jsonStringDoors);
         }
         
         // Dictionary wieder laden:
@@ -143,20 +140,6 @@ namespace Schloss
                 string jsonStringRooms = File.ReadAllText(PATHROOMS);
                 DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringRooms);
             }
-            
-            // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
-            if (!File.Exists(PATHDOORS))
-            {
-                SaveDictionariesToJson();
-            }
-            
-            // Überprüfen, ob die Datei existiert:
-            if (File.Exists(PATHDOORS))
-            {
-                // Lesen des JSON-Strings und zurückgeben in Dictionary:
-                string jsonStringDoors = File.ReadAllText(PATHDOORS);
-                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringDoors);
-            }
         }
         
         // Dictionary zurücksetzen:
@@ -167,11 +150,6 @@ namespace Schloss
             foreach (var roomIDRooms in DictionaryOfRooms.Keys)
             {
                 DictionaryOfRooms.Remove(roomIDRooms);
-            }
-            // Alle keys durchlaufen und löschen:
-            foreach (var roomID in DictionaryOfDoors.Keys)
-            {
-                DictionaryOfDoors.Remove(roomID);
             }
             SaveDictionariesToJson();
         }
@@ -352,7 +330,6 @@ namespace Schloss
             
             // Dictionary der Räume/Doors:
             Globals.DictionaryOfRooms = new Dictionary<int, List<int>>();
-            Globals.DictionaryOfDoors = new Dictionary<int, Door>();
             Globals.RoomIDCounter = 0;
             
             // Szenen initialisieren
@@ -369,7 +346,7 @@ namespace Schloss
 
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
-            Globals.RoomScene = new RoomScene(null);
+            Globals.RoomScene = new RoomScene();
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;

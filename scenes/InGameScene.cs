@@ -730,18 +730,7 @@ namespace Schloss
             }
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
             {
-                // Prüfen, ob Key enthalten.
-                // Falls nicht neuen Raum erstellen.
-                Door valueDoor;
-                if (Globals.DictionaryOfDoors.TryGetValue(door.roomID, out valueDoor))
-                {
-                    Console.WriteLine($"Existiert diese Door im Dictionary? {Globals.DictionaryOfDoors[door.roomID]}");
-                    Globals.RoomScene = new RoomScene(Globals.DictionaryOfDoors[door.roomID]);
-                }
-                else
-                {
-                    Globals.RoomScene = new RoomScene(null);
-                }
+                Globals.RoomScene = new RoomScene();
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ROOM;
                 Globals.InGameScene = Globals.RoomScene;

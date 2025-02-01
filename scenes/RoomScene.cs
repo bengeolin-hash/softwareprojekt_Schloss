@@ -21,7 +21,7 @@ namespace Schloss
     {
 
         public Chest Chest;
-        private readonly Door _door;
+        private readonly Door _doorInRoom;
         private readonly List<Pillar> _pillars; // Liste aller Säule im Raum.
         private static Random _random;
         private readonly int _numberOfPillars = 4;
@@ -38,23 +38,14 @@ namespace Schloss
         
         WallManager _wallManager;
         
-        public RoomScene(Door door)
+        public RoomScene()
         {
             Globals.World = new World(new(0,0));
             
             EnemiesAreAllDead = false;
             AllItems = new List<Item>();
             
-            //  Wenn eine Door mit reingegeben wird, wird diese übernommen.
-            // Sonst wird eine neue Door erstellt.
-            if (door != null)
-            {
-                _door = door;
-            }
-            else
-            {
-                _door = new Door(new Vector2(375, -19 * Scale));
-            }
+            _doorInRoom = new Door(new Vector2(375, -19 * Scale), Globals.IDofLastUsedDoor);
             
             _pillars = new List<Pillar>();
             _statue = new Statue(Globals.Content, Globals.World);
@@ -97,7 +88,7 @@ namespace Schloss
         // Gibt die ID dieses Raumes zurück, bzw. der Tür, die zu diesem Raum gehört:
         public int GetRoomID()
         {
-            return _door.roomID;
+            return _doorInRoom.GetRoomID();
         }
         
         void SpawnEnemy()
@@ -155,8 +146,8 @@ namespace Schloss
             _wallManager.MakeWall(Left - 1, Top, 1, Bottom - Top);
             _wallManager.MakeWall(Right,    Top, 1, Bottom - Top);
             _wallManager.MakeWall(Left, Top - 1, 375 - Left, 1);
-            _wallManager.MakeWall(375 + _door.getBoundingBox().Width, Top - 1, Right - (375 + _door.getBoundingBox().Width), 1);
-            _wallManager.MakeWall(375, -19  * Scale - 1, _door.getBoundingBox().Width, 1);
+            _wallManager.MakeWall(375 + _doorInRoom.getBoundingBox().Width, Top - 1, Right - (375 + _doorInRoom.getBoundingBox().Width), 1);
+            _wallManager.MakeWall(375, -19  * Scale - 1, _doorInRoom.getBoundingBox().Width, 1);
             _wallManager.MakeWall(Left, Bottom    , Right - Left, 1);
         }
         
@@ -270,8 +261,8 @@ namespace Schloss
             if (EnemiesAreAllDead && IsEnemyInRange(MinimumDistanceToPickUpItem, Chest.ChestRectangle))
             {
                 Chest.OpenChest();
-                Globals.ChangeValueOfRoomID(_door.roomID, 0, 1);
-                // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {_door.roomID} = {Globals.DictionaryOfRooms[_door.roomID][0]}");
+                Globals.ChangeValueOfRoomID(_doorInRoom.GetRoomID(), 0, 1);
+                // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {_doorInRoom.roomID} = {Globals.DictionaryOfRooms[_doorInRoom.roomID][0]}");
                 AllItems.AddRange(Chest.ItemsToDrop);
                 Chest.ItemsToDrop.Clear();
                 
@@ -343,7 +334,7 @@ namespace Schloss
         public void AdjustRoom(LevelScene levelScene, Door door)
         {
             Vector2 v = levelScene.GetDoorPosition(door);
-            Globals.World.Position = v + _door.position;
+            Globals.World.Position = v + _doorInRoom.position;
             Initialize(door);
             Chest = new Chest(Globals.Content, door.chestPosition, door.chestLoot, Globals.Inventory,
                 Globals.StatisticsScene); // position and loot of chest as arguments
@@ -391,13 +382,13 @@ namespace Schloss
              * 2: transfer _doors Rectancle in same Coordinatespace as player
              * 3: for this copy of r is needed to be modified without changing the original
              */
-            Rectangle r = _door.getBoundingBox();
+            Rectangle r = _doorInRoom.getBoundingBox();
             Rectangle pr = Globals.Player.GetWorldBBox();
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
                 // Globals.SoundManager._environmentSoundEffects["door"].Play();
-                ChangeScene(_door);
+                ChangeScene(_doorInRoom);
                 _savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
             }
         }
@@ -406,7 +397,7 @@ namespace Schloss
         {
             _wallManager.DrawWalls(Left, Top, Right, Bottom);
             _wallManager.DrawFloor();
-            _door.Draw(spriteBatch, Globals.World.Position);
+            _doorInRoom.Draw(spriteBatch, Globals.World.Position);
             
             // Draw Pillar
             foreach (var pillar in _pillars)
