@@ -45,7 +45,7 @@ public class Pillar: Collidable
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_texture, Position - Globals.World.Position, _textureRect, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
-        int hitboxSize = _textureRect.Width * Scale;
-        CurrentBbox = new Rectangle((int)(Position.X), (int)(Position.Y + (_textureRect.Height * Scale) - 30), hitboxSize, hitboxSize - 90);
+        CurrentBbox = new Rectangle((int)(Position.X), (int)(Position.Y) + (_textureRect.Height * Scale / 2), _textureRect.Width * Scale, _textureRect.Height * Scale / 2);
+        Globals.DrawDebugBox(CurrentBbox);
     }
 }
