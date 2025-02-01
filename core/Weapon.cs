@@ -79,7 +79,7 @@ public class Weapon : Item
                 Damage = 40;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 100;
-                Position = new Vector2(35f, 60f);
+                Position = new Vector2(45f, 30f);
                 Angle = (float)(1.5*Math.PI);
                 _attackCooldown = 0.7f;
                 break;
@@ -336,31 +336,41 @@ public bool AttackDagger(bool attacking)
 
     // Wende Blickrichtung (_goLeft) an
     Position = _goLeft
-        ? new Vector2(48f - offsetX, 32f - offsetY) // Linksschlag: Spiegeln um Y-Achse
+        ? new Vector2(48f - offsetX, 32f - offsetY) // Linksschlag: spiegeln um Y-Achse
         : new Vector2(48f + offsetX, 32f - offsetY); 
     return stillAttacking;
 }
 
 
-    public bool AttackAxe(bool attacking)
+public bool AttackAxe(bool attacking)
+{
+    float speed = (float)(0.07 * Math.PI); // rotation geschw
+    bool stillAttacking = false;
+    float fullRotation = 2 * MathF.PI; 
+
+    if (attacking && _attackPhase == "Idle")
     {
-        float speed = 0f;
-        if (_attackSpeed is AttackSpeed.Fast)
-        {
-            speed = (float)(0.05 * Math.PI);
-        }
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && Angle > 2 * Math.PI)
-        {
-            Angle = 0;
-        }
-        else if (attacking)
+        _attackPhase = "Forward"; // start
+        Angle = 0; // 
+    }
+
+    if (_attackPhase == "Forward")
+    {
+        if (Angle < fullRotation)
         {
             Angle += speed;
             stillAttacking = true;
         }
-        return stillAttacking;    }
+        else
+        {
+            Angle = 0; // after full surrounding
+            _attackPhase = "Idle"; // attack finish
+        }
+    }
+
+    return stillAttacking;
+}
+
 
     public void BloodThirst(float duration)
     {

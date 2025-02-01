@@ -19,7 +19,6 @@ public class Projectile : Collidable
 
     private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled; // Bereits zurückgelegte Distanz
-    
     private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
     private static float _cooldownTimer = 0f;
     
