@@ -110,9 +110,32 @@ namespace Schloss
             }
             else
             {
-                Console.WriteLine($"Konnte Eintrag nicht ändern! Key {roomID} nicht vorhanden.");
-
+                DictionaryOfRooms.Add(roomID, new List<int>{0, 0, 0, 0});
+                ChangeValueOfRoomID(roomID, itemToChange, newValue);
+                Console.WriteLine($"Key {roomID} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
             }
+            
+            // Dictionary nach dieser Änderung noch speichern:
+            SaveDictionariesToJson();
+        }
+
+        public static bool TestIfRoomIDChestWasOpened(int roomIDtoCheck)
+        {
+            // Gibt zurück, ob der Raum unter der ID bereits durchgespielt wurde:
+            if (DictionaryOfRooms.TryGetValue(roomIDtoCheck, out var value))
+            {
+                // Den Eintrag für Truhe überprüfen:
+                if (value[0] == 1)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            Console.WriteLine($"Room ID {roomIDtoCheck} nicht in Dictionary gefunden!");
+            return false;
         }
         
         // Dictionary in .json-Datei speichern:
@@ -122,6 +145,7 @@ namespace Schloss
             // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
             string jsonStringRooms = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(PATHROOMS, jsonStringRooms);
+            Console.WriteLine("DictionaryOfRooms in .json-Datei gespeichert.");
         }
         
         // Dictionary wieder laden:

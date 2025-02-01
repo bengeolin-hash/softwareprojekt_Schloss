@@ -448,7 +448,7 @@ namespace Schloss
         private void ActionL()
         {
             Globals.SaveDictionariesToJson();
-            Console.WriteLine("Dictionaries erstellt.");
+            Console.WriteLine("Dictionariy über Tastendruck erstellt.");
         }
 
         protected virtual void ChangeScene()
@@ -730,6 +730,11 @@ namespace Schloss
             }
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
             {
+                Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
+                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.IDofLastUsedDoor}");
+                // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
+                if (Globals.TestIfRoomIDChestWasOpened(Globals.IDofLastUsedDoor)) return;
+                
                 Globals.RoomScene = new RoomScene();
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ROOM;

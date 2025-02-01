@@ -261,8 +261,9 @@ namespace Schloss
             if (EnemiesAreAllDead && IsEnemyInRange(MinimumDistanceToPickUpItem, Chest.ChestRectangle))
             {
                 Chest.OpenChest();
-                Globals.ChangeValueOfRoomID(_doorInRoom.GetRoomID(), 0, 1);
-                // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {_doorInRoom.roomID} = {Globals.DictionaryOfRooms[_doorInRoom.roomID][0]}");
+                Globals.ChangeValueOfRoomID(Globals.IDofLastUsedDoor, 0, 1);
+                // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor} = {Globals.DictionaryOfRooms[Globals.IDofLastUsedDoor][0]}");
+                Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor}.");
                 AllItems.AddRange(Chest.ItemsToDrop);
                 Chest.ItemsToDrop.Clear();
                 
