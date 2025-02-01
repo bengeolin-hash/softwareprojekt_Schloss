@@ -65,8 +65,8 @@ public class Enemy : Entity
                 break;
             i++;
         }
-        
         Position = new Vector2(x, y);
+        CurrentBbox = GetWorldBBox();
     }
 
     public void Freeze(float duration)

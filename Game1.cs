@@ -53,12 +53,13 @@ namespace Schloss
         public static TechDemoScene TechDemoScene;
         
         // Variablen/Listen/Dictionaries, die sich um die Individualisierung der Räume kümmern:
-        public static string PATH = "savedDictionaryRoomID.json";
+        public static string PATHROOMS = "savedDictionaryRoomID.json";
         public static RoomScene RoomScene;
         public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
-        public static Dictionary<int, List<int>> DictionaryOfRooms; // Jeder Raum/jede Tür wird mit individueller ID in einem Dictionary gespeichert.
-        public static Dictionary<int, Door> DictionaryOfDoors; // Alle Doors (Räume) werden in diesem Dictionary gespeichert.
-        
+        // Jede Tür wird mit individueller ID in einem Dictionary gespeichert.
+        // Dieses Dictionary hält dann Informationen über den Inhalt hinter der Tür.
+        public static Dictionary<int, List<int>> DictionaryOfRooms;
+        public static int IDofLastUsedDoor;
         
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
@@ -109,48 +110,72 @@ namespace Schloss
             }
             else
             {
-                Console.WriteLine($"Konnte Eintrag nicht ändern! Key {roomID} nicht vorhanden.");
-
+                DictionaryOfRooms.Add(roomID, new List<int>{0, 0, 0, 0});
+                ChangeValueOfRoomID(roomID, itemToChange, newValue);
+                Console.WriteLine($"Key {roomID} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
             }
+            
+            // Dictionary nach dieser Änderung noch speichern:
+            SaveDictionariesToJson();
+        }
+
+        public static bool TestIfRoomIDChestWasOpened(int roomIDtoCheck)
+        {
+            // Gibt zurück, ob der Raum unter der ID bereits durchgespielt wurde:
+            if (DictionaryOfRooms.TryGetValue(roomIDtoCheck, out var value))
+            {
+                // Den Eintrag für Truhe überprüfen:
+                if (value[0] == 1)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            // Console.WriteLine($"Room ID {roomIDtoCheck} nicht in Dictionary gefunden!");
+            return false;
         }
         
         // Dictionary in .json-Datei speichern:
-        public static void SaveDictionaryToJson()
+        public static void SaveDictionariesToJson()
         {
             // Serialisiere die Instanz in JSON und speichere sie in der Datei:
             // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
-            string jsonString = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(PATH, jsonString);
+            string jsonStringRooms = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(PATHROOMS, jsonStringRooms);
+            Console.WriteLine("DictionaryOfRooms in .json-Datei gespeichert.");
         }
         
         // Dictionary wieder laden:
-        public static void LoadDictionaryFromJson()
+        public static void LoadDictionariesFromJson()
         {
             // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
-            if (!File.Exists(PATH))
+            if (!File.Exists(PATHROOMS))
             {
-                SaveDictionaryToJson();
+                SaveDictionariesToJson();
             }
             
             // Überprüfen, ob die Datei existiert:
-            if (File.Exists(PATH))
+            if (File.Exists(PATHROOMS))
             {
                 // Lesen des JSON-Strings und zurückgeben in Dictionary:
-                string jsonString = File.ReadAllText(PATH);
-                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonString);
+                string jsonStringRooms = File.ReadAllText(PATHROOMS);
+                DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringRooms);
             }
         }
         
         // Dictionary zurücksetzen:
-        public static void ResetDictionaryOfRooms()
+        public static void ResetDictionaries()
         {
             // Alle keys durchlaufen und löschen:
             RoomIDCounter = 0;
-            foreach (var roomID in DictionaryOfRooms.Keys)
+            foreach (var roomIDRooms in DictionaryOfRooms.Keys)
             {
-                DictionaryOfRooms.Remove(roomID);
+                DictionaryOfRooms.Remove(roomIDRooms);
             }
-            SaveDictionaryToJson();
+            SaveDictionariesToJson();
         }
         
         // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind
@@ -329,7 +354,6 @@ namespace Schloss
             
             // Dictionary der Räume/Doors:
             Globals.DictionaryOfRooms = new Dictionary<int, List<int>>();
-            Globals.DictionaryOfDoors = new Dictionary<int, Door>();
             Globals.RoomIDCounter = 0;
             
             // Szenen initialisieren
@@ -346,7 +370,7 @@ namespace Schloss
 
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
-            Globals.RoomScene = new RoomScene(null);
+            Globals.RoomScene = new RoomScene();
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
@@ -418,7 +442,7 @@ namespace Schloss
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
                 CreatingGame();
-                Globals.ResetDictionaryOfRooms();
+                Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
             }
@@ -428,7 +452,7 @@ namespace Schloss
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
                 CreatingGame();
-                Globals.LoadDictionaryFromJson();
+                Globals.LoadDictionariesFromJson();
                 Globals.LoadInGameData();
             }
 

@@ -23,22 +23,34 @@ public class Door
     public Vector2 chestPosition;
     public Vector4 chestLoot;
     public int level;
-    public int roomID; // Eine individuelle ID für diesen Raum - alle Räume im Spiel werden mit einem durchgängigen Zähler mit einer individuellen ID versehen.
+    private int _roomID; // Eine individuelle ID für diesen Raum - alle Räume im Spiel werden mit einem durchgängigen Zähler mit einer individuellen ID versehen.
 
     private SpriteFont _font;
     
-    public Door(Vector2 pos)
+    public Door(Vector2 pos, int roomID)
     {
         _doorTexture = Globals.Content.Load<Texture2D>("door");
         position = pos;
         _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-
+        _roomID = roomID;
     }
 
     // return position and size of Door as Rectancle 
     public Rectangle getBoundingBox()
     {
         return new Rectangle((int)position.X, (int)position.Y, _doorTexture.Width * _scale, _doorTexture.Height * _scale);
+    }
+
+    // Gibt die _roomID dieser Tür zurück:
+    public int GetRoomID()
+    {
+        return _roomID;
+    }
+    
+    // Set _roomID:
+    public void SetRoomID(int newRoomID)
+    {
+        _roomID = newRoomID;
     }
 
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
@@ -54,9 +66,19 @@ public class Door
                 0.1f);
         
         // RoomID neben die Türen schreiben:
-        spriteBatch.DrawString(_font, roomID.ToString(), new Vector2(
-            (position.X - Globals.World.Position.X),
-            (position.Y - Globals.World.Position.Y)), Color.Yellow);
+        if (!Globals.TestIfRoomIDChestWasOpened(_roomID))
+        {
+            spriteBatch.DrawString(_font, _roomID.ToString(), new Vector2(
+                (position.X - Globals.World.Position.X),
+                (position.Y - Globals.World.Position.Y)), Color.Yellow);
+        }
+        else
+        {
+            string textOnDoor = ($"{_roomID.ToString()} ERLEDIGT");
+            spriteBatch.DrawString(_font, textOnDoor, new Vector2(
+                (position.X - Globals.World.Position.X),
+                (position.Y - Globals.World.Position.Y)), Color.Yellow);
+        }
     }
 
 }

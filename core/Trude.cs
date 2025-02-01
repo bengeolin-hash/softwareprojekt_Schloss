@@ -39,8 +39,8 @@ public class Trude : CollidingObject
     // (Trudes Position innerhalb der Räume ist dann in Globals.DictionaryOfRooms gespeichert.)
 
     // Leben von Trude (öffentlich zugreifbar):
-    public int maxLifePoints = 500 + (50 * Globals.Level);
-    public int lifePoints = 500;
+    public int maxLifePoints = 200 + (50 * Globals.Level);
+    public int lifePoints;
     
     // K.O. Sound nur einmal abspielen:
     private bool _koActionDoneOnce = false;
@@ -71,7 +71,7 @@ public class Trude : CollidingObject
     private float _attackRadiusMax = 50;
     private float _attackRotation = 0f;
     private double _attackLoadTime = 1.5;
-    private int _attackDamage = 25;
+    private int _attackDamage = 10;
     private Texture2D _attackCircleTextureLoading;
     private Texture2D _attackCircleTexturePreview;
     private float _distanceToWalkingtarget;
@@ -84,7 +84,7 @@ public class Trude : CollidingObject
     private double _weaponRotationCurrent = 180f;
     private double _weaponScaleMax = 3f;
     private double _weaponScaleCurrent = 1f;
-    private int _weaponDamage = 70;
+    private int _weaponDamage = 10;
     private int _weaponRange = 70;
     private Texture2D _weaponTexture;
     private bool _trudeIsNowHitting = false; // Führt Trude gerade einen Schlag aus?
@@ -104,7 +104,7 @@ public class Trude : CollidingObject
     private bool _shootingMode = false;
     
     // Variablen für Trudes HEALING:
-    private int _healingAmount = 300;
+    private int _healingAmount = 75;
     private double _healingLoadTime = 1.5;
     private bool _healingInProgress = false;
     private float _currentHealingBalkenWidth = 0;
@@ -118,8 +118,8 @@ public class Trude : CollidingObject
     private Enemy _enemyAsTarget;
     
     // Trude K.O.
-    public float TrudeKoTime = 15f;
-    public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
+    public float TrudeKoTime = 300f;
+    public bool koNotNecessaryAnymore = true; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
@@ -193,6 +193,7 @@ public class Trude : CollidingObject
         _projectilesList = new List<Projectile>(_maxProjectiles);
         
         Initialize();
+        CalculateMaxLifePointsTrude();
     }
 
     protected void Initialize()
@@ -207,7 +208,7 @@ public class Trude : CollidingObject
     public void CalculateMaxLifePointsTrude()
     {
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
-        maxLifePoints = 500 + (50 * Globals.Level);
+        maxLifePoints = 100 + (50 * Globals.Level);
     }
     
     public void SetLifepoints(int points)

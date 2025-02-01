@@ -31,6 +31,7 @@ public class Pillar: Collidable
         _random = new Random();
         Pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         Pixel.SetData([Color.White]);
+        CurrentBbox = new Rectangle((int)(_position.X), (int)(_position.Y), _textureRect.Width * _scale, _textureRect.Height * _scale);
     }
 
     private void DrawDebugBox()

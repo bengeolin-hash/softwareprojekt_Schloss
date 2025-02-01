@@ -152,26 +152,9 @@ namespace Schloss
 
             for (int i = 0; i < maxDoors; i++)
             {
-                Door door = new Door(doorPos[i]);
+                // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:
+                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIDCounter());
                 
-                // Room ID vergeben und Daten im Dictionary vorbereiten:
-                // key = ID; value = List<int>
-                // List[0] = chest open = 0/1 False/True
-                // List[1] = statue alive = 0/1 False/True
-                // List[2] = book taken = 0/1 False/True
-                // List[3] = Position Trude X
-                // List[4] = Position Trude Y
-                door.roomID = Globals.RaiseAndReturnRoomIDCounter();
-                Globals.DictionaryOfRooms.Add(door.roomID, new List<int>{0, 0, 0, 0, 0});
-                // Door in die Liste aller Doors einfügen:
-                Globals.DictionaryOfDoors.Add(door.roomID, door);
-                // Testweise auslesen:
-                List<int> values;
-                if (Globals.DictionaryOfRooms.TryGetValue(door.roomID, out values))
-                {
-                    Console.WriteLine($"Room ID {door.roomID} hat Inhalt {values[0]}, {values[1]}, {values[2]}");
-                }
-
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];

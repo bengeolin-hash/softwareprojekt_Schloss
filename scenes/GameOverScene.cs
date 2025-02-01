@@ -123,7 +123,7 @@ public class GameOverScene
             Globals.LoadInGameData();
             Globals.LevelScene = new LevelScene(3);
             Globals.InGameScene = Globals.LevelScene;
-            Globals.RoomScene = new RoomScene(null);
+            Globals.RoomScene = new RoomScene();
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             SelectedGameOverOption = GameOverOptions.NothingSelected;
