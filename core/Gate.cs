@@ -44,7 +44,7 @@ public class Gate
     public Rectangle getBoundingBox()
     {
         if (Globals.Level == 5) return new Rectangle(0, 0, 0, 0);
-        return new Rectangle((int)position.X, (int)position.Y, _gateTexture.Width * _scale, _gateTexture.Height * _scale);
+        return new Rectangle((int)position.X, (int)position.Y, _frameWidth * _scale, _frameHeight * _scale);
     }
 
     private void Initialize()

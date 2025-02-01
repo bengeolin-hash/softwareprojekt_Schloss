@@ -501,7 +501,9 @@ namespace Schloss
                     if (Globals.InGameScene != null && Globals.InGameScene.LevelFinished)
                     {
                         Globals.Level++;
+                        World oldWorld = Globals.World;
                         Globals.LevelScene = new LevelScene(3);
+                        Globals.World = oldWorld;
                         Globals.InGameScene = Globals.LevelScene;
                     }
 
