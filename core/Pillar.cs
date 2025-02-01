@@ -9,50 +9,22 @@ namespace Schloss;
 public class Pillar: Collidable
 {
     private readonly Texture2D _texture;
-    private Rectangle _textureRect;
-    public Vector2 _position;
-    private Random _random;
-    
-    private readonly int _scale = 4;
-    
-    // range parameters
-    private int _top;
-    private int _bottom;
-    private int _left;
-    private int _right;
-    
-    protected readonly Texture2D Pixel;
+    private readonly Rectangle _textureRect;
+    public Vector2 Position;
+    private readonly Random _random;
 
-    
-    public Pillar(ContentManager content, Vector2 position, World world)
+    private const int Scale = 4;
+
+
+    public Pillar(ContentManager content)
     {
         _texture = content.Load<Texture2D>("allSprites");
         _textureRect = new Rectangle(81, 84, 14, 32);
         _random = new Random();
-        Pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
-        Pixel.SetData([Color.White]);
-        CurrentBbox = new Rectangle((int)(_position.X), (int)(_position.Y), _textureRect.Width * _scale, _textureRect.Height * _scale);
+        CurrentBbox = new Rectangle((int)(Position.X), (int)(Position.Y), _textureRect.Width * Scale, _textureRect.Height * Scale);
     }
-
-    private void DrawDebugBox()
-    {
-        if (false)
-        {
-            Rectangle r2 = CurrentBbox;
-            r2.Offset(-Globals.World.Position);
-            Globals.SpriteBatch.Draw(Pixel, r2, new Color(255, 0, 0, 128));
-        }
-    }
-
-    public void InitializeRange(int top, int bottom, int left, int right)
-    {
-        _top = top;
-        _bottom = bottom;
-        _left = left;
-        _right = right;
-    }
-
-    public void RandomizePosition()
+    
+   public void RandomizePosition()
     {
         // list of possible pillar locations
         var locations = new List<Vector2>
@@ -65,24 +37,15 @@ public class Pillar: Collidable
 
         // randomly choose a pillar location from the list.
         int index = _random.Next(locations.Count);
-        _position = locations[index];
+        Position = locations[index];
 
-        CurrentBbox = new Rectangle((int)(_position.X), (int)(_position.Y), _textureRect.Width * _scale, _textureRect.Height * _scale);
+        CurrentBbox = new Rectangle((int)(Position.X), (int)(Position.Y), _textureRect.Width * Scale, _textureRect.Height * Scale);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_texture, _position - Globals.World.Position, _textureRect, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
-        int hitboxSize = _textureRect.Width * _scale;
-        CurrentBbox = new Rectangle((int)(_position.X), (int)(_position.Y + (_textureRect.Height * _scale) - 30), hitboxSize, hitboxSize - 90);
-        DrawDebugBox();
-        
-        // Testing
-        // Create a 1x1 pixel texture 
-        /*var dotTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
-        dotTexture.SetData(new[] { Color.White });
-        spriteBatch.Draw(dotTexture, _position-_world.position, Color.Red);*/
+        spriteBatch.Draw(_texture, Position - Globals.World.Position, _textureRect, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
+        int hitboxSize = _textureRect.Width * Scale;
+        CurrentBbox = new Rectangle((int)(Position.X), (int)(Position.Y + (_textureRect.Height * Scale) - 30), hitboxSize, hitboxSize - 90);
     }
-    
-    
 }
