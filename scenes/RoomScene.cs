@@ -195,7 +195,8 @@ namespace Schloss
             // If puzzle is solved, switch to level scene.
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE && Globals.PuzzleScene.PuzzleIsSolved)
             {
-                Globals.LevelScene.AdjustLevel();
+                Globals.TileManager = new TileManager(100);
+                //Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
                 BonusTime += Globals.CountdownTime;
@@ -334,8 +335,8 @@ namespace Schloss
 
         public void AdjustRoom(LevelScene levelScene, Door door)
         {
-            Vector2 v = levelScene.GetDoorPosition(door);
-            Globals.World.Position = v + _doorInRoom.position;
+            Vector2 v = _doorInRoom.getBoundingBox().Center.ToVector2();
+            Globals.World.Position = v - Globals.Player.GetBoundingBox().Center.ToVector2();
             Initialize(door);
             Chest = new Chest(Globals.Content, door.chestPosition, door.chestLoot, Globals.Inventory,
                 Globals.StatisticsScene); // position and loot of chest as arguments

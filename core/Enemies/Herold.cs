@@ -70,6 +70,9 @@ public class Herold : Enemy
     {
         Random rnd = new Random();
 
+        roomArea.Width -= FrameWidth * Scale;
+        roomArea.Height -= FrameHeight * Scale;
+
         for (int i = 0; i < 100; i++)
         {
             int x = rnd.Next(roomArea.X, roomArea.Width);

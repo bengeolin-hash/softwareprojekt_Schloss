@@ -42,6 +42,8 @@ namespace Schloss
         //
         public bool LevelFinished = false;
         //
+        private Door _enterDoor;
+
         protected bool EnemiesAreAllDead = false;
         private readonly Random _kritRnd = new Random();
         private int _kritCount = 0;
@@ -730,6 +732,7 @@ namespace Schloss
             }
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
             {
+                _enterDoor = door;
                 Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
                 Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.IDofLastUsedDoor}");
                 // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
@@ -744,7 +747,7 @@ namespace Schloss
             }
             else if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM)
             {
-                Globals.LevelScene.AdjustLevel();
+                Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
                 BonusTime += Globals.CountdownTime;

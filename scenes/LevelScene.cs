@@ -45,7 +45,7 @@ namespace Schloss
             _floorColors[2] = Color.BlanchedAlmond;
             _floorColors[3] = Color.Firebrick;
             CreateDoors();
-            AdjustLevel();
+            Globals.TileManager = new TileManager(100);
             
             // ... andere Initialisierungen ...
             _wallManager = new WallManager(
@@ -251,8 +251,10 @@ namespace Schloss
             
         }
 
-        public void AdjustLevel()
+        public void AdjustLevel(Door door)
         {
+            Vector2 v = door.getBoundingBox().Center.ToVector2();
+            Globals.World.Position = v - Globals.Player.GetBoundingBox().Center.ToVector2();
             Globals.TileManager = new TileManager(100);
         }
 
