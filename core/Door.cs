@@ -66,9 +66,19 @@ public class Door
                 0.1f);
         
         // RoomID neben die Türen schreiben:
-        spriteBatch.DrawString(_font, _roomID.ToString(), new Vector2(
-            (position.X - Globals.World.Position.X),
-            (position.Y - Globals.World.Position.Y)), Color.Yellow);
+        if (!Globals.TestIfRoomIDChestWasOpened(_roomID))
+        {
+            spriteBatch.DrawString(_font, _roomID.ToString(), new Vector2(
+                (position.X - Globals.World.Position.X),
+                (position.Y - Globals.World.Position.Y)), Color.Yellow);
+        }
+        else
+        {
+            string textOnDoor = ($"{_roomID.ToString()} ERLEDIGT");
+            spriteBatch.DrawString(_font, textOnDoor, new Vector2(
+                (position.X - Globals.World.Position.X),
+                (position.Y - Globals.World.Position.Y)), Color.Yellow);
+        }
     }
 
 }
