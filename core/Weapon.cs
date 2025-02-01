@@ -29,6 +29,10 @@ public class Weapon : Item
 
     private int originalDamage;
     
+    private Vector2 _originalPosition; // Store the initial position of weopon used for attack rn
+    private string _attackPhase = "Idle"; // "Idle", "Forward", "Backward"
+
+    
     
 
     public enum AttackSpeed
@@ -47,6 +51,7 @@ public class Weapon : Item
                 Damage = 0;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 0;
+                _attackCooldown = 0;
                 break;
             case WeaponType.Sword:
                 Damage = 20;
@@ -59,8 +64,8 @@ public class Weapon : Item
                 Damage = 25;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
-                Position = new Vector2(80f, 30f);
-                Angle = 0.9f;
+                Position = new Vector2(45f, 30f);
+                Angle = 1.6f;
                 _attackCooldown = 0.6f;
                 break;
             case WeaponType.Dagger:
@@ -111,6 +116,7 @@ public class Weapon : Item
     
     public bool Attack(bool attacking)
     {
+        _goLeft = Globals.Player._isFacingLeft;
         switch (WeaponType)
         {
             case WeaponType.None:
@@ -199,44 +205,142 @@ public class Weapon : Item
         ); 
     }
 
-    public bool AttackSpeer(bool attacking)
-    {
 
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && (_goLeft ? Position.X > 40f : Position.X < 120f))
+
+public bool AttackSpeer(bool attacking)
+{
+    bool stillAttacking = false;
+    float attackDistance = 60f; // Wie weit der Speer vorgeht
+    float attackSpeed = 4f;     // Bewegungsgeschwindigkeit
+    //Console.WriteLine($"go left: {_goLeft}");
+
+    // Angriff starten, wenn Button gedrückt wurde und wir nicht schon angreifen
+    if (attacking && _attackPhase == "Idle")
+    {
+        _originalPosition = Position;
+        _attackPhase = "Forward"; 
+    }
+
+    if (_attackPhase == "Forward")
+    {
+        // Speer nach vorne bewegen
+        if (_goLeft) // Wenn nach links, X erhöhen
         {
-            Position.X += _goLeft ? -2f : 2f;
-            stillAttacking = true;
+            if (Position.X < _originalPosition.X + attackDistance)
+            {
+                Position.X += attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                _attackPhase = "Backward"; // Turning Point erreicht
+            }
         }
-        else if (!attacking && (_goLeft ? Position.X < 80f : Position.X > 80f))
+        else // Wenn nach r, X verringern
         {
-            Position.X -= _goLeft ? 1.5f: -1.5f;
+            if (Position.X > _originalPosition.X - attackDistance)
+            {
+                Position.X -= attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                _attackPhase = "Backward"; // Turning Point erreicht
+            }
         }
-        return stillAttacking;
     }
     
-    public bool AttackDagger(bool attacking)
+    if (_attackPhase == "Backward")
     {
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && Angle < 1.0f)
+        // Speer zurück zum Originalplatz
+        if (_goLeft) // Wenn nach l, X verringern
         {
-            Angle += 0.1f;
+            if (Position.X > _originalPosition.X)
+            {
+                Position.X -= attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                Position = _originalPosition;
+                _attackPhase = "Idle"; // Zurück zum Start
+            }
+        }
+        else // Wenn nach r, X erhöhen
+        {
+            if (Position.X < _originalPosition.X)
+            {
+                Position.X += attackSpeed;
+                stillAttacking = true;
+            }
+            else
+            {
+                Position = _originalPosition;
+                _attackPhase = "Idle"; // Zurück zum Start
+            }
+        }
+    }
+
+    return stillAttacking;
+}
+
+
+
+public bool AttackDagger(bool attacking)
+{
+    bool stillAttacking = false;
+
+    // Geschwindigkeit 
+    float attackSpeed = 0.1f; // 
+    float maxAngle = MathF.PI / 2; // 90 Grad (Viertelkreis)
+    float radius = 50f; // Rad
+
+    // Angriff starten, wenn Taste gedrückt 
+    if (attacking && _attackPhase == "Idle")
+    {
+        _attackPhase = "Forward";
+        _originalPosition = Position; // Startposition 
+    }
+
+    if (_attackPhase == "Forward")
+    {
+        if (Angle < maxAngle)
+        {
+            Angle += attackSpeed;
             stillAttacking = true;
         }
-        else if (!attacking && Angle > 0f)
+        else
         {
-            Angle -= 0.1f;
-
+            _attackPhase = "Backward"; // Schlag abgeschlossen, jetzt zurück
         }
-
-        float offsetX = 80 * Angle;
-        Position = _goLeft 
-            ? new Vector2(48f - offsetX, 32f) // Bewegung nach links
-            : new Vector2(48f + offsetX, 32f); // Bewegung nach rechts
-        return stillAttacking;
     }
+
+    if (_attackPhase == "Backward")
+    {
+        if (Angle > 0f)
+        {
+            Angle -= attackSpeed;
+            stillAttacking = true;
+        }
+        else
+        {
+            Angle = 0f;
+            Position = _originalPosition; //
+            _attackPhase = "Idle"; // Ruhezustand
+        }
+    }
+
+    //  neue X- und Y-Position 
+    float offsetX = radius * MathF.Cos(Angle);
+    float offsetY = radius * MathF.Sin(Angle);
+
+    // Wende Blickrichtung (_goLeft) an
+    Position = _goLeft
+        ? new Vector2(48f - offsetX, 32f - offsetY) // Linksschlag: Spiegeln um Y-Achse
+        : new Vector2(48f + offsetX, 32f - offsetY); 
+    return stillAttacking;
+}
+
 
     public bool AttackAxe(bool attacking)
     {
