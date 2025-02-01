@@ -157,7 +157,7 @@ namespace Schloss
             {
                 // make sure the new pillars are being created at unique locations.
                 bool locationIsUnique;
-                Pillar pillar = new Pillar(Globals.Content, new Vector2(0, 0), Globals.World);
+                Pillar pillar = new Pillar(Globals.Content);
                 do
                 {
                     //_pillar.InitializeRange(_top, _bot, _left, _right);
@@ -167,7 +167,7 @@ namespace Schloss
 
                     foreach (var existingPillar in _pillars)
                     {
-                        if (existingPillar._position == pillar._position)
+                        if (existingPillar.Position == pillar.Position)
                         {
                             locationIsUnique = false;
                             break;
