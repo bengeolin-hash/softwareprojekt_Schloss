@@ -284,27 +284,63 @@ public bool AttackSpeer(bool attacking)
     return stillAttacking;
 }
 
-    public bool AttackDagger(bool attacking)
+
+
+public bool AttackDagger(bool attacking)
+{
+    bool stillAttacking = false;
+
+    // Geschwindigkeit 
+    float attackSpeed = 0.1f; // 
+    float maxAngle = MathF.PI / 2; // 90 Grad (Viertelkreis)
+    float radius = 50f; // Rad
+
+    // Angriff starten, wenn Taste gedrückt 
+    if (attacking && _attackPhase == "Idle")
     {
-        bool stillAttacking = false;
-        // change angle and return if still executing an attack
-        if (attacking && Angle < 1.0f)
+        _attackPhase = "Forward";
+        _originalPosition = Position; // Startposition 
+    }
+
+    if (_attackPhase == "Forward")
+    {
+        if (Angle < maxAngle)
         {
-            Angle += 0.1f;
+            Angle += attackSpeed;
             stillAttacking = true;
         }
-        else if (!attacking && Angle > 0f)
+        else
         {
-            Angle -= 0.1f;
-
+            _attackPhase = "Backward"; // Schlag abgeschlossen, jetzt zurück
         }
-
-        float offsetX = 80 * Angle;
-        Position = _goLeft 
-            ? new Vector2(48f - offsetX, 32f) // Bewegung nach links
-            : new Vector2(48f + offsetX, 32f); // Bewegung nach rechts
-        return stillAttacking;
     }
+
+    if (_attackPhase == "Backward")
+    {
+        if (Angle > 0f)
+        {
+            Angle -= attackSpeed;
+            stillAttacking = true;
+        }
+        else
+        {
+            Angle = 0f;
+            Position = _originalPosition; //
+            _attackPhase = "Idle"; // Ruhezustand
+        }
+    }
+
+    //  neue X- und Y-Position 
+    float offsetX = radius * MathF.Cos(Angle);
+    float offsetY = radius * MathF.Sin(Angle);
+
+    // Wende Blickrichtung (_goLeft) an
+    Position = _goLeft
+        ? new Vector2(48f - offsetX, 32f - offsetY) // Linksschlag: Spiegeln um Y-Achse
+        : new Vector2(48f + offsetX, 32f - offsetY); 
+    return stillAttacking;
+}
+
 
     public bool AttackAxe(bool attacking)
     {
