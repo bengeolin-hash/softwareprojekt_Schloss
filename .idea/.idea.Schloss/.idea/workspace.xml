@@ -9,9 +9,9 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemies/Schütze.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Schuetze.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemies/Wächter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Waechter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Door.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Door.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -132,23 +132,8 @@
       <workItem from="1737755003360" duration="3397000" />
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
-      <workItem from="1738516475858" duration="354000" />
-    </task>
-    <task id="LOCAL-00011" summary="Man kann jetzt im Hauptraum kämpfen #230">
-      <option name="closed" value="true" />
-      <created>1736260491024</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1736260491024</updated>
-    </task>
-    <task id="LOCAL-00012" summary="fix">
-      <option name="closed" value="true" />
-      <created>1736333433455</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1736333433455</updated>
+      <workItem from="1738516475858" duration="1382000" />
+      <workItem from="1738531968631" duration="1716000" />
     </task>
     <task id="LOCAL-00013" summary="Die Item HUD wird jetzt an den richtigen Positionen gezeichnet, im Vollbild und vcie versa #267">
       <option name="closed" value="true" />
@@ -526,7 +511,23 @@
       <option name="project" value="LOCAL" />
       <updated>1738418023539</updated>
     </task>
-    <option name="localTasksCounter" value="60" />
+    <task id="LOCAL-00060" summary="Schütze fixen&#10;- Man kann jetzt die Pfeile sehen&#10;- Er schießt jetzt langsamer&#10;- Die Datei wurde jetzt ue statt ü geschrieben&#10; &#10; Was ihm fehlt:&#10; - Auf distanz bleiben; Er soll nicht zu nah den spieler kommen sondern von weitem aus schießen&#10; - Er soll erst ab einer bestimmten Distanz schießen können">
+      <option name="closed" value="true" />
+      <created>1738516956193</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1738516956194</updated>
+    </task>
+    <task id="LOCAL-00061" summary="fix">
+      <option name="closed" value="true" />
+      <created>1738516995842</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1738516995842</updated>
+    </task>
+    <option name="localTasksCounter" value="62" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -562,8 +563,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="#323" />
-    <MESSAGE value="Zauber haben jetzt einen Cooldown. Der Cooldown wird unten über den Zauberslot im Inventar angezeigt #324" />
     <MESSAGE value="#324" />
     <MESSAGE value="Neue SpeechBubble.cs Klasse, welche eine Sprachblase über den Spieler platziert, und einen beliebigen Text anzeigt" />
     <MESSAGE value="Neue Sprachblasen wurden hinzugefügt, welche dem Spieler anzeigen, was er Schritte er machen muss.&#10;&#10;Ist man mit dem ersten Level fertig, dann wird einem keine Sprechblasen mehr angezeigt. &#10;&#10;Sprechblasen wurden bis jetzt nur zur LevelScene hinzugefügt. RoomScene coming soon #325" />
@@ -587,6 +586,8 @@
     <MESSAGE value="Die Raummaße werden der Spieler postion entsprechend angepasst #361" />
     <MESSAGE value="Sprechblasen postion wurde angepasst" />
     <MESSAGE value="." />
-    <option name="LAST_COMMIT_MESSAGE" value="." />
+    <MESSAGE value="Schütze fixen&#10;- Man kann jetzt die Pfeile sehen&#10;- Er schießt jetzt langsamer&#10;- Die Datei wurde jetzt ue statt ü geschrieben&#10; &#10; Was ihm fehlt:&#10; - Auf distanz bleiben; Er soll nicht zu nah den spieler kommen sondern von weitem aus schießen&#10; - Er soll erst ab einer bestimmten Distanz schießen können" />
+    <MESSAGE value="fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix" />
   </component>
 </project>

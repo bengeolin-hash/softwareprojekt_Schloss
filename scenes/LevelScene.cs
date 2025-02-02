@@ -45,7 +45,6 @@ namespace Schloss
             _floorColors[2] = Color.BlanchedAlmond;
             _floorColors[3] = Color.Firebrick;
             CreateDoors();
-            Globals.TileManager = new TileManager(100);
             
             // ... andere Initialisierungen ...
             _wallManager = new WallManager(
@@ -144,10 +143,10 @@ namespace Schloss
             int div = maxDoors - 1;
 
             Vector2[] doorPos = new Vector2[5];
-            doorPos[0] = new Vector2((right + (div - 1) * left) / div - 100, top - 95);
-            doorPos[1] = new Vector2(((div - 1) * right + left) / div - 100, top - 95);
-            doorPos[2] = new Vector2(right - 100    , (top + bottom) / 2 - 75);
-            doorPos[3] = new Vector2(left  - 100, (top + bottom) / 2 - 75);
+            doorPos[0] = new Vector2((right + (div - 1) * left) / div - 100, top);
+            doorPos[1] = new Vector2(((div - 1) * right + left) / div - 100, top);
+            doorPos[2] = new Vector2(right - 153, (top + bottom) / 2 );
+            doorPos[3] = new Vector2(left, (top + bottom) / 2);
             doorPos[4] = new Vector2((right + left) / 2 - 100, top - 95);
 
             for (int i = 0; i < maxDoors; i++)
@@ -255,7 +254,6 @@ namespace Schloss
         {
             Vector2 v = door.getBoundingBox().Center.ToVector2();
             Globals.World.Position = v - Globals.Player.GetBoundingBox().Center.ToVector2();
-            Globals.TileManager = new TileManager(100);
         }
 
         public override void Draw(SpriteBatch spriteBatch)

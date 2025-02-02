@@ -57,8 +57,6 @@ namespace Schloss
 
         private void Initialize(Door door)
         {
-            Globals.TileManager = new TileManager(100);
-            
             CreatePillars();
             foreach (var pillar in _pillars)
             {
@@ -75,14 +73,11 @@ namespace Schloss
                 SpawnEnemy();
             }
             
-            ListOfEnemies.Add(new Herold(_roomArea));
-            ListOfEnemies.Add(new Schurke(_roomArea));
-            ListOfEnemies.Add(new Schuetze(_roomArea));
-            ListOfEnemies.Add(new Waechter(_roomArea));
-            
             Globals.Player.MoveIfPossible(0, 0);
             
             CreateWalls();
+            Globals.World.Position = new (_doorInRoom.position.X - Globals.Player.Position.X + _doorInRoom._doorRectangleOpen.Width / 2f * Scale  , _doorInRoom.position.Y - Globals.Player.Position.Y + _doorInRoom._doorRectangleOpen.Height / 2f * Scale);
+
         }
 
         // Gibt die ID dieses Raumes zurück, bzw. der Tür, die zu diesem Raum gehört:
@@ -196,7 +191,6 @@ namespace Schloss
             // If puzzle is solved, switch to level scene.
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE && Globals.PuzzleScene.PuzzleIsSolved)
             {
-                Globals.TileManager = new TileManager(100);
                 //Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
