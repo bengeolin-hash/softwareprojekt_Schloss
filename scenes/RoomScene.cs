@@ -78,8 +78,10 @@ namespace Schloss
                 SpawnEnemy();
             }*/
             
-            //ListOfEnemies.Add(new Herold(_roomArea));
+            ListOfEnemies.Add(new Herold(_roomArea));
             ListOfEnemies.Add(new Schurke(_roomArea));
+            ListOfEnemies.Add(new Schütze(_roomArea));
+            ListOfEnemies.Add(new Wächter(_roomArea));
             
             Globals.Player.MoveIfPossible(0, 0);
             
