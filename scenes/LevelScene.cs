@@ -53,6 +53,8 @@ namespace Schloss
             
             CreateRoom();
             CurrentSpeechBubble = SpeechBubbles[0];
+            Globals.World.Position = new (right / 2f - Globals.Player.Position.X, bottom / 2f - Globals.Player.Position.Y);
+
         }
 
         public void CreateRoom()
@@ -70,6 +72,7 @@ namespace Schloss
         {
             var keyboardState = Keyboard.GetState();
             
+
             // LEVEL
             _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
