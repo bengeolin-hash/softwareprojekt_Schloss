@@ -80,7 +80,7 @@ namespace Schloss
             if (true)
             {
                 boundingBox.Offset(-Globals.World.Position);
-                Globals.SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
+                SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
             }
         }
 

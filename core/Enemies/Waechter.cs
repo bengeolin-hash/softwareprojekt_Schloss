@@ -5,7 +5,7 @@ using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace Schloss;
 
-public class Wächter : Enemy
+public class Waechter : Enemy
 {
     private const float HittingInterval = 10f;
     private const float AttackAnimationDuration = 0.2f;
@@ -20,7 +20,7 @@ public class Wächter : Enemy
     
     private Vector2 _previousPosition;
 
-    public Wächter(Rectangle roomArea) : base(roomArea)
+    public Waechter(Rectangle roomArea) : base(roomArea)
     {
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyTroll");
         _weaponTexture = Globals.Content.Load<Texture2D>("allSprites");

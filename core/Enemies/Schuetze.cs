@@ -5,10 +5,10 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss;
 
-public class Schütze : Enemy
+public class Schuetze : Enemy
 {
     private float _shootTimer = 0f;
-    private readonly float _shootInterval = 2f;
+    private readonly float _shootInterval = 5f;
     private readonly List<Arrow> _arrows = new List<Arrow>();
     private readonly Texture2D bowTexture;
     private bool bowStatus;
@@ -25,7 +25,7 @@ public class Schütze : Enemy
 
     private Rectangle currentBowRect;
     
-    public Schütze(Rectangle roomArea) : base(roomArea)
+    public Schuetze(Rectangle roomArea) : base(roomArea)
     {
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
         bowTexture = Globals.Content.Load<Texture2D>("allSprites");
@@ -76,13 +76,9 @@ public class Schütze : Enemy
 
     private void Shoot()
     {
-        if (MathUtils.GetDistance(Globals.Player.Position, Position) <= 300)
-        {
-            Console.WriteLine("shooting");
-            Arrow arrow = new Arrow(Position, new Vector2(1, 1), 10);
-            bowStatus = true;
-            _arrows.Add(arrow);
-        }
+        Arrow arrow = new Arrow(Position, new Vector2(1, 1), 10);
+        bowStatus = true;
+        _arrows.Add(arrow);
     }
 
     public override void Draw()
@@ -123,7 +119,7 @@ public class Arrow : Collidable
     private void CalculateRotation()
     {
         // Calculate the direction to the player
-        Vector2 direction = Globals.Player.Position + Globals.World.Position - _position;
+        Vector2 direction = Globals.Player.Position +  Globals.World.Position - _position;
 
         // Normalize the direction vector
         if (direction != Vector2.Zero)
@@ -162,7 +158,7 @@ public class Arrow : Collidable
 
     private void Colliding()
     {
-        if (Globals.TileManager.checkCollision(Globals.Player.CurrentBbox, this))
+        if (InGameScene.IsEnemyInRange(1, Globals.Player.CurrentBbox, _position))
         {
             Collided = true;
             Globals.Player.LifePoints -= _damage;

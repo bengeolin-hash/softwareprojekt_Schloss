@@ -7,9 +7,6 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-
-
-
 namespace Schloss
 {
     /* RoomScene is a Class for "Nebenräume" that holds their Information and deals with room-logic
@@ -73,15 +70,15 @@ namespace Schloss
             _roomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
 
             // Erschafft zufällig Gegner in dem Raum:
-            /*for (int i = 0; i < Globals.Level; i++)
+            for (int i = 0; i < Globals.Level; i++)
             {
                 SpawnEnemy();
-            }*/
+            }
             
             ListOfEnemies.Add(new Herold(_roomArea));
             ListOfEnemies.Add(new Schurke(_roomArea));
-            ListOfEnemies.Add(new Schütze(_roomArea));
-            ListOfEnemies.Add(new Wächter(_roomArea));
+            ListOfEnemies.Add(new Schuetze(_roomArea));
+            ListOfEnemies.Add(new Waechter(_roomArea));
             
             Globals.Player.MoveIfPossible(0, 0);
             
@@ -89,7 +86,7 @@ namespace Schloss
         }
 
         // Gibt die ID dieses Raumes zurück, bzw. der Tür, die zu diesem Raum gehört:
-        public int GetRoomID()
+        public int GetRoomId()
         {
             return _doorInRoom.GetRoomID();
         }
@@ -98,21 +95,22 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
+            enemyType = 1;
             Enemy enemy;
 
             switch (enemyType)
             {
                 case 0:
-                    enemy = new Wächter(_roomArea);
+                    enemy = new Waechter(_roomArea);
                     break;
                 case 1:
-                    enemy = new Schütze(_roomArea);
+                    enemy = new Schuetze(_roomArea);
                     break;
                 case 2:
                     enemy = new Herold(_roomArea);
                     break;
                 default:
-                    enemy = new Schütze(_roomArea);
+                    enemy = new Schuetze(_roomArea);
                     break;
             }
 
