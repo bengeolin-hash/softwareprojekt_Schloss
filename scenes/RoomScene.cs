@@ -24,7 +24,7 @@ namespace Schloss
         private readonly Door _doorInRoom;
         private readonly List<Pillar> _pillars; // Liste aller Säule im Raum.
         private static Random _random;
-        private readonly int _numberOfPillars = 4;
+        private readonly int _numberOfPillars = 5;
         private readonly Statue _statue;
         private Rectangle _roomArea;
 
