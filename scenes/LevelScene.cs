@@ -54,7 +54,6 @@ namespace Schloss
             CreateRoom();
             CurrentSpeechBubble = SpeechBubbles[0];
             Globals.World.Position = new (right / 2f - Globals.Player.Position.X, bottom / 2f - Globals.Player.Position.Y);
-
         }
 
         public void CreateRoom()
@@ -71,7 +70,6 @@ namespace Schloss
         public override void Update()
         {
             var keyboardState = Keyboard.GetState();
-            
 
             // LEVEL
             _gate.Update(Globals.GameTime, _enterLevel);
@@ -104,13 +102,7 @@ namespace Schloss
             base.Update();
 
         }
-
-        void CreateWall(SpriteBatch spriteBatch)
-        {
-            Rectangle wallTextureRect = new Rectangle(100, 100, 128, 128);
-            spriteBatch.Draw(spriteSheet, new Vector2(200, 200) - Globals.World.Position, wallTextureRect, Color.White);
-        }
-
+        
         private void CreateDoors()
         {
             _doorList = new List<Door>();
@@ -160,7 +152,6 @@ namespace Schloss
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                door.level = Globals.Level;
                 _doorList.Add(door);
             }
         }
@@ -172,10 +163,10 @@ namespace Schloss
 
         protected override void ChangeScene()
         {
-         base.ChangeScene();   
+            base.ChangeScene();   
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
+            // Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
             if (Globals.Trude.CheckTrudeKO() || Globals.Trude.koNotNecessaryAnymore)
             {
                 if (Globals.Trude.CheckTrudeKO()) // (Globals.Trude.CheckIfTrudeIsInSameRoom())

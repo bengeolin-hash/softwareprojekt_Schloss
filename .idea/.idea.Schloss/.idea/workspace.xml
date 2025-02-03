@@ -7,8 +7,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Gegner sollten jetzt immer innerhalb vom Raum spawnen.">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="fix">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Door.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Door.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Enemies/Schuetze.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Schuetze.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -24,8 +28,14 @@
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/15/f0bd3dec/Vector2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/16/0282d8ce/Game.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
@@ -126,15 +136,7 @@
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
       <workItem from="1738516475858" duration="1382000" />
-      <workItem from="1738531968631" duration="3883000" />
-    </task>
-    <task id="LOCAL-00016" summary="Die Gegner können jetzt dem Spieler schaden zufügen und etc. #284">
-      <option name="closed" value="true" />
-      <created>1736895280119</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1736895280119</updated>
+      <workItem from="1738531968631" duration="6555000" />
     </task>
     <task id="LOCAL-00017" summary="Fix #283">
       <option name="closed" value="true" />
@@ -520,7 +522,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738587160032</updated>
     </task>
-    <option name="localTasksCounter" value="65" />
+    <task id="LOCAL-00065" summary="fix">
+      <option name="closed" value="true" />
+      <created>1738587808886</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1738587808886</updated>
+    </task>
+    <option name="localTasksCounter" value="66" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -577,10 +587,10 @@
     <MESSAGE value="Sprechblasen postion wurde angepasst" />
     <MESSAGE value="." />
     <MESSAGE value="Schütze fixen&#10;- Man kann jetzt die Pfeile sehen&#10;- Er schießt jetzt langsamer&#10;- Die Datei wurde jetzt ue statt ü geschrieben&#10; &#10; Was ihm fehlt:&#10; - Auf distanz bleiben; Er soll nicht zu nah den spieler kommen sondern von weitem aus schießen&#10; - Er soll erst ab einer bestimmten Distanz schießen können" />
-    <MESSAGE value="fix" />
     <MESSAGE value="Türen haben jetzt verschiedene Texturen je nachdem ob der Raum durchgespielt wurde oder nicht #371&#10;&#10;Der Spieler spawnt jetzt jedesmal bei der Tür, wenn er einen Raum betritt. #372" />
     <MESSAGE value="Der Spieler Spawnt jetzt im levelscene immer mitten im Raum #372" />
     <MESSAGE value="Gegner sollten jetzt immer innerhalb vom Raum spawnen." />
-    <option name="LAST_COMMIT_MESSAGE" value="Gegner sollten jetzt immer innerhalb vom Raum spawnen." />
+    <MESSAGE value="fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix" />
   </component>
 </project>

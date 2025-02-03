@@ -33,6 +33,12 @@ namespace Schloss
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static double countdownTime = 60;
         
+        // dimensions of floor
+        protected static int Left = 0;
+        protected static int Top = 0;
+        protected static int Bottom = 1200; // Raumhöhe
+        protected static int Right = 1600;  // Raumweite
+        
         WallManager _wallManager;
         
         public RoomScene()

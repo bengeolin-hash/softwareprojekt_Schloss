@@ -10,11 +10,11 @@ public class Schuetze : Enemy
     private float _shootTimer = 0f;
     private readonly float _shootInterval = 5f;
     private readonly List<Arrow> _arrows = new List<Arrow>();
-    private readonly Texture2D bowTexture;
-    private bool bowStatus;
+    private readonly Texture2D _bowTexture;
+    private bool _bowStatus;
 
     private float _shootingAnimationTimer = 0f;
-    private float _shootingAnimationDuration = 1f;
+    private readonly float _shootingAnimationDuration = 1f;
 
     
     private List<Rectangle> _bowRects =
@@ -28,7 +28,7 @@ public class Schuetze : Enemy
     public Schuetze(Rectangle roomArea) : base(roomArea)
     {
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
-        bowTexture = Globals.Content.Load<Texture2D>("allSprites");
+        _bowTexture = Globals.Content.Load<Texture2D>("allSprites");
 
         MaxLifePoints = 50 * Globals.Level;
         AttackRange = 100;
@@ -37,7 +37,7 @@ public class Schuetze : Enemy
         AttackCooldown = 0.5f;
         Speed = 2;
         AttackRange = 100;
-        bowStatus = false;
+        _bowStatus = false;
         
         Initialize();
     }
@@ -46,38 +46,46 @@ public class Schuetze : Enemy
     public override void Update()
     {
         base.Update();
+    
+        // Mindest- und Maximaldistanz
+        float minDistance = 400f; // Nicht näher als 200 Pixel
+        float maxDistance = 400f; // Falls er weiter als 400 Pixel weg ist, bewegt er sich wieder
+    
+        // Berechne die Entfernung zum Spieler
+        float distanceToPlayer = Vector2.Distance(Position, Globals.Player.Position + Globals.World.Position);
+    
+        // Falls er zu nah dran ist, stoppt er die Bewegung
+        if (distanceToPlayer < minDistance)
+        {
+            Speed = 0;
+        }
+        else if (distanceToPlayer > maxDistance)
+        {
+            Speed = 2; // Setze normale Geschwindigkeit wieder
+        }
+
         _shootTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
 
-        // Check if it's time to shoot
+        // Schießen nur nach Intervall
         if (_shootTimer >= _shootInterval)
         {
-            Shoot(); // Trigger shooting logic
-            _shootTimer = 0f; // Reset the timer
+            if (InGameScene.IsEnemyInRange(minDistance, CurrentBbox))
+                Shoot();
+            _shootTimer = 0f;
         }
-        
-        // Handle bow texture reset after animation duration
-        if (bowStatus)
-        {
-            _shootingAnimationTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
-            if (_shootingAnimationTimer >= _shootingAnimationDuration)
-            {
-                bowStatus = false;
-                _shootingAnimationTimer = 0f; // Reset the animation timer
-            }
-        }
-        
+
         foreach (var arrow in _arrows)
         {
             arrow.Update();
         }
-        
+
         _arrows.RemoveAll(arrow => arrow.Collided == true);
     }
-
+    
     private void Shoot()
     {
         Arrow arrow = new Arrow(Position, new Vector2(1, 1), 10);
-        bowStatus = true;
+        _bowStatus = true;
         _arrows.Add(arrow);
     }
 
@@ -86,8 +94,8 @@ public class Schuetze : Enemy
         base.Draw();
         
         // Draw Bow
-        currentBowRect = bowStatus ? _bowRects[0] : _bowRects[1];
-        Globals.SpriteBatch.Draw(bowTexture, Position - Globals.World.Position, currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
+        currentBowRect = _bowStatus ? _bowRects[0] : _bowRects[1];
+        Globals.SpriteBatch.Draw(_bowTexture, Position - Globals.World.Position, currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
         
         foreach (var arrow in _arrows)
         {
@@ -111,8 +119,9 @@ public class Arrow : Collidable
         _position = position;
         _velocity = velocity;
         _damage = damage;
-        CurrentBbox = new Rectangle((int)_position.X, (int)_position.Y, _arrowRectangle.Width, _arrowRectangle.Height);
         CalculateRotation();
+        CurrentBbox = new Rectangle((int)_position.X, (int)_position.Y, _arrowRectangle.Width, _arrowRectangle.Height);
+
         Globals.TileManager.Register(this);
     }
 
@@ -121,9 +130,25 @@ public class Arrow : Collidable
         // Calculate the direction to the player
         Vector2 direction = Globals.Player.Position +  Globals.World.Position - _position;
 
-        // Normalize the direction vector
+        var random = new Random(); // Zufallsgenerator nur einmal erstellen
+
+        // 20 Grad abweichung, wenn man versucht zu treffen
+        var abweichungsWinkel = MathHelper.ToRadians((float)random.NextDouble() * 40f - 20f); 
+
+        // Normalisiere die Richtung
         if (direction != Vector2.Zero)
+        {
             direction.Normalize();
+
+            // Drehe die Richtung zufällig nach links oder rechts
+            float cos = (float)Math.Cos(abweichungsWinkel);
+            float sin = (float)Math.Sin(abweichungsWinkel);
+        
+            direction = new Vector2(
+                direction.X * cos - direction.Y * sin,
+                direction.X * sin + direction.Y * cos
+            );
+        }
 
         // Set velocity based on the normalized direction
         _velocity = direction;
@@ -136,7 +161,8 @@ public class Arrow : Collidable
     {
         // Move the arrow
         _position += _velocity * (float)Globals.GameTime.ElapsedGameTime.TotalSeconds * 600f; // Adjust speed multiplier as needed
-
+        CurrentBbox = new Rectangle((int)_position.X, (int)_position.Y, _arrowRectangle.Width, _arrowRectangle.Height);
+        
         // Check for collisions
         Colliding();
     }
@@ -158,13 +184,11 @@ public class Arrow : Collidable
 
     private void Colliding()
     {
-        if (InGameScene.IsEnemyInRange(1, Globals.Player.CurrentBbox, _position))
+        if (CollisonManager.CheckCollisionRectangle(CurrentBbox, Globals.Player.CurrentBbox))
         {
             Collided = true;
             Globals.Player.LifePoints -= _damage;
             Globals.TileManager.Unregister(this);
         }
-
-        // TODO: Check collision with walls and pillars
     }
 }

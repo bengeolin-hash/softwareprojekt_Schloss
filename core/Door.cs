@@ -24,7 +24,6 @@ public class Door
     public List<int> army;
     public Vector2 chestPosition;
     public Vector4 chestLoot;
-    public int level;
     private int _roomID; // Eine individuelle ID für diesen Raum - alle Räume im Spiel werden mit einem durchgängigen Zähler mit einer individuellen ID versehen.
 
     private SpriteFont _font;

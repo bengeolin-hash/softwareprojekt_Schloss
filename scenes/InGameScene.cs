@@ -53,14 +53,7 @@ namespace Schloss
         protected StatisticsScene Statistics;
         
         public List<Enemy> ListOfEnemies;
-
         
-        
-        // dimensions of floor
-        protected static int Left = 0;
-        protected static int Top = 0;
-        protected static int Bottom = 1200; // Raumhöhe
-        protected static int Right = 1600;  // Raumweite
         
         protected int Scale = 5;
         
