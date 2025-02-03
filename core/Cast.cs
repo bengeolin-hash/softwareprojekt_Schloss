@@ -114,11 +114,15 @@ public class Cast : Item
                     {
                         enemy.Freeze(CastDuration);
                     }
-                    else if (CastType == CastType.Bloodthirst)
-                    {
-                        Globals.Inventory.CurrentWeapon.BloodThirst(CastDuration);
-                    }
                 }
+        }
+        
+        // Bloodthirst soll auch funktionieren, wenn die Gegner nicht in der nähe sind
+        if (CastType == CastType.Bloodthirst)
+        {
+            isCastActive = true;    // Activate the ability
+            abilityTimer = CastDuration; // Start the ability duration time
+            Globals.Inventory.CurrentWeapon.BloodThirst(CastDuration);
         }
     }
 

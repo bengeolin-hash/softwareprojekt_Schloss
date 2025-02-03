@@ -101,7 +101,7 @@ public class Chest
             new System.Numerics.Vector2(_chestposition.X + 64, _chestposition.Y + 64), ItemType.Potion));
         
         // Cast
-        randomNumber = random.Next(0, 2);
+        randomNumber = random.Next(0, 3);
         
         CastType castTypeToDrop = CastType.None;
 
@@ -117,7 +117,7 @@ public class Chest
                 castTypeToDrop = CastType.Bloodthirst;
                 break;
         }
-        
+
         ItemsToDrop.Add(new Cast(castTypeToDrop,
             new System.Numerics.Vector2(_chestposition.X, _chestposition.Y + 64), ItemType.Cast));
     }
@@ -131,7 +131,6 @@ public class Chest
         else
         {
             spriteBatch.Draw(_chestTextureClosed, _chestposition - worldposition, null, Color.White, 0f, Vector2.Zero, 4f, SpriteEffects.None, 0f);
-
         }
     }
 }
