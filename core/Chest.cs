@@ -63,7 +63,7 @@ public class Chest
             
         // Waffe
         Random random = new Random();
-        var randomNumber = random.Next(1, 4); // Generates a random number between 1 (inclusive) and 5 (exclusive)
+        var randomNumber = random.Next(1, 5); // Generates a random number between 1 (inclusive) and 5 (exclusive)
         
         WeaponType weaponTypeToDrop = WeaponType.None;
         
