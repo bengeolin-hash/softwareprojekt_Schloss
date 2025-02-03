@@ -493,8 +493,17 @@ namespace Schloss
                     }
                     else
                     {
-                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
-                            Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
+                        if (item is Cast cast && cast.CastType == CastType.Bloodthirst)
+                        {
+                            spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
+                                Vector2.Zero, 5f, SpriteEffects.None, 0f);
+                        }
+                        else
+                        {
+                            spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
+                                Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
+                        }
+                        
                     }
                 }
             }
@@ -590,6 +599,7 @@ namespace Schloss
                 castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
+            
             spriteBatch.Draw(
                 _itemBackgroundTexture,
                 slotCenterPosition,   // Position der Textur
@@ -636,15 +646,17 @@ namespace Schloss
                 castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
+
+            
             // Zeichnen des Zaubers zentriert im Slot
             spriteBatch.Draw(
                 Globals.Inventory.CurrentCast.ItemTexture,
-                slotCenter,              
+                Globals.Inventory.CurrentCast.CastType == CastType.Bloodthirst ? new Vector2(slotCenter.X + 4, slotCenter.Y + 15) : slotCenter,              
                 null,             
                 Color.White,  
                 0f,    
                 itemOrigin,
-                new Vector2(1.5f, 1.5f),
+                Globals.Inventory.CurrentCast.CastType == CastType.Bloodthirst ? new Vector2(6, 6) : new Vector2(1.5f, 1.5f),
                 SpriteEffects.None,
                 0f  
             );

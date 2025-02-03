@@ -7,10 +7,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="fix">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Der Speer kann jetzt auch von der Truhe gedroppt werden">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Weapon.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -27,11 +27,15 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
@@ -140,23 +144,7 @@
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
       <workItem from="1738516475858" duration="1382000" />
-      <workItem from="1738531968631" duration="9937000" />
-    </task>
-    <task id="LOCAL-00020" summary="Waffentexturen der aktuellen Waffe, so wie der Waffentextur im HUD sind jetzt aktualisiert #292">
-      <option name="closed" value="true" />
-      <created>1737369353992</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1737369353992</updated>
-    </task>
-    <task id="LOCAL-00021" summary="kleiner fix, da zwei waffen übereinander gezeichnet wurden, einmal mit der alten und einaml mit der neuen Textur #292">
-      <option name="closed" value="true" />
-      <created>1737369627305</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1737369627305</updated>
+      <workItem from="1738531968631" duration="10692000" />
     </task>
     <task id="LOCAL-00022" summary="Waffen aus Truhen werden jetzt auch mit der Textur aus dem Spritesheet gezeichnet #292">
       <option name="closed" value="true" />
@@ -534,7 +522,23 @@
       <option name="project" value="LOCAL" />
       <updated>1738593061035</updated>
     </task>
-    <option name="localTasksCounter" value="69" />
+    <task id="LOCAL-00069" summary="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366">
+      <option name="closed" value="true" />
+      <created>1738594006770</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1738594006770</updated>
+    </task>
+    <task id="LOCAL-00070" summary="Der Speer kann jetzt auch von der Truhe gedroppt werden">
+      <option name="closed" value="true" />
+      <created>1738594040709</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1738594040709</updated>
+    </task>
+    <option name="localTasksCounter" value="71" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -570,8 +574,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Neue Sprechblasentextur hinzugefügt #325" />
-    <MESSAGE value="Bei der Statue wird jetzt ein Tool-Tip abgeben, was den Spieler darauf hinweist, dass er sie zerstören kann #325" />
     <MESSAGE value="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326" />
     <MESSAGE value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
     <MESSAGE value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
@@ -595,6 +597,8 @@
     <MESSAGE value="Der Schütze wurde jetzt verbessert #373&#10;&#10;- Er schießt jetzt erst ab einer bestimmten Distanz&#10;- Er bleibt jetzt immer ab einer bestimmten Distanz zum Spieler stehen&#10;- Wenn der Spieler wegläuft, dann folgt ihm der Schütze&#10;- Der Schütze trifft jetzt nicht mehr alle seine Schüsse" />
     <MESSAGE value="Allgemeiner Bug fix" />
     <MESSAGE value="fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix" />
+    <MESSAGE value="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366" />
+    <MESSAGE value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
+    <option name="LAST_COMMIT_MESSAGE" value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
   </component>
 </project>

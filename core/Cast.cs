@@ -143,7 +143,7 @@ public class Cast : Item
         {
             CastType.Fire => Globals.Content.Load<Texture2D>("Projektil"),
             CastType.Ice => Globals.Content.Load<Texture2D>("castIce"),
-            CastType.Bloodthirst => Globals.Content.Load<Texture2D>("BloodthirstCast"),
+            CastType.Bloodthirst => Globals.Content.Load<Texture2D>("potionBloodThirst"),
             _ => Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder")
         };
     }
