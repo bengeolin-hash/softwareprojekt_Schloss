@@ -96,7 +96,6 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
-            enemyType = 1;
 
             Enemy enemy = enemyType switch
             {
