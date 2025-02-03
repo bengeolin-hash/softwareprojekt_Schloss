@@ -108,7 +108,7 @@ namespace Schloss
 
             foreach (var pillar in _pillars)
             {
-                if (IsEnemyInRange(10, enemy.CurrentBbox, pillar.CurrentBbox.Center.ToVector2()))
+                if (CollisonManager.CheckCollisionRectangle(pillar.CurrentBbox, enemy.CurrentBbox))
                 {
                     SpawnEnemy();
                     return;

@@ -374,6 +374,6 @@ public bool AttackAxe(bool attacking)
 
     public void BloodThirst(float duration)
     {
-        Krit = true;
+        Console.WriteLine("Bloodthirst");
     }
 }

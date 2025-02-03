@@ -18,6 +18,9 @@ public class Cast : Item
     public int _range;
     
     // 
+    Rectangle bloodthirstRectangle;
+    
+    
     public float CastDuration = 2f;
     public int _cooldown = 4; // Cooldown duration in seconds
     
@@ -121,27 +124,23 @@ public class Cast : Item
 
     private Rectangle GetCastRectangle()
     {
-        switch (CastType)
+        return CastType switch
         {
-            case CastType.Fire: 
-                return new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height);
-            case CastType.Ice:
-                return new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height);
-            default:
-                return new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height);
-        }
-    } 
-    
-    public Texture2D GetCastTexture()
+            CastType.Fire => new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height),
+            CastType.Ice => new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height),
+            CastType.Bloodthirst => new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height),
+            _ => new Rectangle(0, 0, ItemTexture.Width, ItemTexture.Height)
+        };
+    }
+
+    private Texture2D GetCastTexture()
     {
-        switch (CastType)
+        return CastType switch
         {
-            case CastType.Fire:
-                return Globals.Content.Load<Texture2D>("Projektil");
-            case CastType.Ice:
-                return Globals.Content.Load<Texture2D>("castIce");
-            default:
-                return Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder");
-        }
+            CastType.Fire => Globals.Content.Load<Texture2D>("Projektil"),
+            CastType.Ice => Globals.Content.Load<Texture2D>("castIce"),
+            CastType.Bloodthirst => Globals.Content.Load<Texture2D>("BloodthirstCast"),
+            _ => Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder")
+        };
     }
 }

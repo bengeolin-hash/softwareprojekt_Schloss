@@ -719,12 +719,20 @@ namespace Schloss
             {
                 if (room.Chest.ChestOpened)
                 {
+                    Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
+                    Globals.LevelScene = new LevelScene(4);
+                    Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+                    Globals.InGameScene = Globals.LevelScene;
+                    BonusTime += Globals.CountdownTime;
+                
+                    ResetTimer();
+                    
                     BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                 }
             }
-            if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
+            else if (this is LevelScene)
             {
                 _enterDoor = door;
                 Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
@@ -739,15 +747,6 @@ namespace Schloss
                 Globals.CountdownTime += BonusTime;
                 ResetTimer();
             }
-            else if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM)
-            {
-                Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
-                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
-                Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
-                ResetTimer();
-            }
-
             Globals.SaveInGameData();
         }
 

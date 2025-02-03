@@ -740,7 +740,7 @@
 /processorParam:TextureFormat=Color
 /build:potionBackground.png
 
-#begin potionBloodThirst.png
+#begin BloodthirstCast.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -750,7 +750,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:potionBloodThirst.png
+/build:BloodthirstCast.png
 
 #begin potionFlame.png
 /importer:TextureImporter
