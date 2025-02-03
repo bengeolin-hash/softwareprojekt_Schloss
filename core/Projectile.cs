@@ -76,7 +76,7 @@ public class Projectile : Collidable
 
             if (Globals.TileManager.checkCollision(this.CurrentBbox, Globals.Player))
             {
-                Console.WriteLine("Collided");
+                //Console.WriteLine("Collided");
                 Collided = true;
             }
             else

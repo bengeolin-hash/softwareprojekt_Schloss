@@ -146,6 +146,7 @@ namespace Schloss
             ToolTipActive = true;
             
             UpdateSpeechBubble();
+            Globals.TileManager = new TileManager(100);
         }
 
         public void UpdateSpeechBubble()

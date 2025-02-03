@@ -16,6 +16,8 @@ public class Door
 {
     public Vector2 position;
     private Texture2D _doorTexture;
+    public Rectangle _doorRectangleOpen;
+    private Rectangle _doorRectangleClosed;
     private const int _scale = 5;
 
     // rooms differ in these
@@ -29,7 +31,9 @@ public class Door
     
     public Door(Vector2 pos, int roomID)
     {
-        _doorTexture = Globals.Content.Load<Texture2D>("door");
+        _doorTexture = Globals.Content.Load<Texture2D>("allSprites");
+        _doorRectangleClosed = new Rectangle(27, 237, 42, 35);
+        _doorRectangleOpen = new Rectangle(80, 240, 34, 32);
         position = pos;
         _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         _roomID = roomID;
@@ -54,10 +58,12 @@ public class Door
     }
 
     public void Draw(SpriteBatch spriteBatch, Vector2 worldPosition)
-    {
+    {        
+        _doorRectangleClosed = new Rectangle(31, 240, 34, 35);
+
         spriteBatch.Draw(_doorTexture,
                 position - worldPosition,
-                null,
+                Globals.TestIfRoomIDChestWasOpened(_roomID) ? _doorRectangleOpen : _doorRectangleClosed,
                 Color.White,
                 0f,
                 Vector2.Zero,

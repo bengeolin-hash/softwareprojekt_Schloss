@@ -12,10 +12,11 @@ public class Herold : Enemy
     private float _teleportTimer;
     private bool _aboutToTeleport;
 
-    private float _rangedAttackCooldown = 5f;
+    private float _rangedAttackCooldown = 3f;
     private float _rangedAttackTimer;
     private Projectile _projectile;
     private Texture2D _projectileTexture;
+    private bool _attacked;
 
     public Herold(Rectangle roomArea) : base(roomArea)
     {
@@ -45,6 +46,16 @@ public class Herold : Enemy
         // Update timers
         _teleportTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
         _rangedAttackTimer += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+        
+        // Check Collision with projectile
+
+        if (checkCollision() && _attacked is false)
+        {
+            Globals.Player.LifePoints -= Damage;
+            if (_projectile != null){Globals.TileManager.Unregister(_projectile);}
+            _attacked = true;   // verhindert, dass man von dem selben projektil mehrmals getroffen wird.
+            Console.WriteLine("Player Hit by Herold");
+        }
         
         // Teleport if the Cooldown is over
         if (_teleportTimer >= _teleportCooldown)
@@ -90,14 +101,16 @@ public class Herold : Enemy
     {
         _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.Position, Globals.Player.Position, 1, 2f);
         _projectile.IsSpinning = true;
-        
-        if (_projectile.Collided)
+        _attacked = false;
+    }
+
+    public bool checkCollision()
+    {
+        if (_projectile != null)
         {
-            Globals.Player.LifePoints -= Damage;
-            Globals.TileManager.Unregister(_projectile);
-            Console.WriteLine("Player Hit by Herold");
+            return InGameScene.IsEnemyInRange(10, Globals.Player.CurrentBbox, _projectile.Position);
         }
-        
+        else return false;
     }
 
     public override void Draw()

@@ -7,9 +7,6 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-
-
-
 namespace Schloss
 {
     /* RoomScene is a Class for "Nebenräume" that holds their Information and deals with room-logic
@@ -24,7 +21,7 @@ namespace Schloss
         private readonly Door _doorInRoom;
         private readonly List<Pillar> _pillars; // Liste aller Säule im Raum.
         private static Random _random;
-        private readonly int _numberOfPillars = 4;
+        private readonly int _numberOfPillars = 5;
         private readonly Statue _statue;
         private Rectangle _roomArea;
 
@@ -60,8 +57,6 @@ namespace Schloss
 
         private void Initialize(Door door)
         {
-            Globals.TileManager = new TileManager(100);
-            
             CreatePillars();
             foreach (var pillar in _pillars)
             {
@@ -73,21 +68,20 @@ namespace Schloss
             _roomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
 
             // Erschafft zufällig Gegner in dem Raum:
-            /*for (int i = 0; i < Globals.Level; i++)
+            for (int i = 0; i < Globals.Level; i++)
             {
                 SpawnEnemy();
-            }*/
-            
-            //ListOfEnemies.Add(new Herold(_roomArea));
-            ListOfEnemies.Add(new Schurke(_roomArea));
+            }
             
             Globals.Player.MoveIfPossible(0, 0);
             
             CreateWalls();
+            Globals.World.Position = new (_doorInRoom.position.X - Globals.Player.Position.X + _doorInRoom._doorRectangleOpen.Width / 2f * Scale  , _doorInRoom.position.Y - Globals.Player.Position.Y + _doorInRoom._doorRectangleOpen.Height / 2f * Scale);
+
         }
 
         // Gibt die ID dieses Raumes zurück, bzw. der Tür, die zu diesem Raum gehört:
-        public int GetRoomID()
+        public int GetRoomId()
         {
             return _doorInRoom.GetRoomID();
         }
@@ -96,21 +90,22 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
+            enemyType = 1;
             Enemy enemy;
 
             switch (enemyType)
             {
                 case 0:
-                    enemy = new Wächter(_roomArea);
+                    enemy = new Waechter(_roomArea);
                     break;
                 case 1:
-                    enemy = new Schütze(_roomArea);
+                    enemy = new Schuetze(_roomArea);
                     break;
                 case 2:
                     enemy = new Herold(_roomArea);
                     break;
                 default:
-                    enemy = new Schütze(_roomArea);
+                    enemy = new Schuetze(_roomArea);
                     break;
             }
 
@@ -196,7 +191,6 @@ namespace Schloss
             // If puzzle is solved, switch to level scene.
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE && Globals.PuzzleScene.PuzzleIsSolved)
             {
-                Globals.TileManager = new TileManager(100);
                 //Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
