@@ -21,6 +21,9 @@ public class OptionsScene
 {
     private Microsoft. Xna. Framework.Rectangle  _currentScreen;
 
+    // Positionierung und Größe der Buttons
+    private Vector2 _buttonSize;
+    
     private Texture2D optionsBackground;
     private float _stretchBackgroundBy;
 
@@ -42,16 +45,31 @@ public class OptionsScene
     private SavedOptionsData _optionsData;
     private const string Path = "savedOptionsData.json";
 
-    private Button graphicsTabButton;
-    private Button audioTabButton;    
-    private Button controlsTabButton;
+    private Button _graphicsTabButton;
+    private Button _audioTabButton;    
+    private Button _controlsTabButton;
+    private Button _fullScreenButton;
 
-    private Vector2 audioTabButtonPosition;
-    private Vector2 graphicsTabButtonPosition;
+    private Vector2 _audioTabButtonPosition;
+    private Vector2 _graphicsTabButtonPosition;
     private Vector2 fontPositionGraphics;
     private Vector2 fontPositionAudio;
     private Vector2 fontPositionOptionsreseten;
+    private Vector2 _controlsTabButtonPosition;
+    private Vector2 _fullScreenButtonPosition;
 
+    private Rectangle _buttonHitboxGraphics;
+    private Rectangle _buttonHitboxAudio;
+    private Rectangle _buttonHitboxControls;
+    private Rectangle _buttonHitboxResetOptions;
+    private Rectangle _buttonHitboxFullScreen;
+    
+    // SLIDERS
+    private Vector2 _brightnessSliderPosition;
+    private SliderView _brightnessSlider;
+    private Vector2 _brightnessSliderButtonPosition;
+    private Vector2 _brightnessSliderTextPosition;
+    
 
     public OptionsScene()
     {
@@ -69,6 +87,10 @@ public class OptionsScene
 
         // Hintergrundbild über gesamtes Fenster strecken
         optionsBackground = Globals.Content.Load<Texture2D>("optionsBackground");
+        
+        // Slider 
+        _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
+
 
 
         
@@ -76,60 +98,84 @@ public class OptionsScene
         _prevMouseState = Mouse.GetState();
         
     }
-    public void UpdateButtons()
-    {
-        float scale = ScreenManager.scaleFactor;
-        // Optionen Zurücksetzen
-        graphicsTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos4.Y);
-        
-        graphicsTabButton = new Button("Grafik", _buttonTexture,graphicsTabButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
-            {
-                _currentView = OptionsSceneTypes.Graphics;
-            });
-        
-        audioTabButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos5.Y);;
-
-        audioTabButton = new Button("Audio", _buttonTexture,audioTabButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f*scale, () =>
-            {
-                _currentView = OptionsSceneTypes.Audio;
-            });
-        
-        controlsTabButton = new Button("Steuerung", _buttonTexture,new (audioTabButtonPosition.X, audioTabButtonPosition.Y + 70),
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) *0.8f*scale, () =>
-            {
-                _currentView = OptionsSceneTypes.Steuerung;
-            });
-
-        _resetOptionsButtonPosition = ScreenManager.Pos8;
-
-        _resetOptionsButton = new Button("Optionen zurücksetzen", _buttonTexture,_resetOptionsButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f*scale, () =>
-            {
-                Globals.ResetOptionsData();
-                Globals.LoadOptionsData();
-            });
-        /*VOLLBILSCHIRM AUCH ALS BUTTON
-        
-        _fullScreenButton = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos6.Y);;
-        _fullScreenButton = new Button("Vollbildschirm", _buttonTexture,_resetOptionsButtonPosition,
-            new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f, () =>
-            {
-                Globals.ResetOptionsData();
-            });
-            */
-        ScreenManager.ScreenWasAdjusted();
-        
-
+    
+    private void ChangeFullscreenState()
+    {  
+        Globals.IsFullScreen = !Globals.IsFullScreen;
+        Globals.Graphics.IsFullScreen = Globals.IsFullScreen;
+        Globals.SaveOptionData();
+        Globals.Graphics.ApplyChanges();
     }
+public void UpdateButtons()
+{
+    Console.WriteLine("Positioning buttons");
+    _currentScreen = ScreenManager.currentScreen;
+    
+    // Positionierung der Buttons
+    float scale = ScreenManager.scaleFactor;
+    _buttonSize = ScreenManager.buttonSize;
+    
+    _buttonHitboxGraphics = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos4.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+    _buttonHitboxAudio = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos5.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+    _buttonHitboxControls = new Rectangle((int)(ScreenManager.Pos2.X), (int)(ScreenManager.Pos6.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+    _buttonHitboxResetOptions = new Rectangle((int)(ScreenManager.Pos8.X), (int)(ScreenManager.Pos8.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+    _buttonHitboxFullScreen = new Rectangle((int)(ScreenManager.Pos3.X), (int)(ScreenManager.Pos4.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+    
+    _graphicsTabButtonPosition = new Vector2(_buttonHitboxGraphics.X, _buttonHitboxGraphics.Y);
+    _graphicsTabButton = new Button("Grafik", _buttonTexture, _graphicsTabButtonPosition,
+        new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f * scale, () =>
+        {
+            _currentView = OptionsSceneTypes.Graphics;
+        });
+    
+    _audioTabButtonPosition = new Vector2(_buttonHitboxAudio.X, _buttonHitboxAudio.Y);
+    _audioTabButton = new Button("Audio", _buttonTexture, _audioTabButtonPosition,
+        new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f * scale, () =>
+        {
+            _currentView = OptionsSceneTypes.Audio;
+        });
+    
+    _controlsTabButtonPosition = new Vector2(_buttonHitboxControls.X, _buttonHitboxControls.Y);
+    _controlsTabButton = new Button("Steuerung", _buttonTexture, _controlsTabButtonPosition,
+        new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f * scale, () =>
+        {
+            _currentView = OptionsSceneTypes.Steuerung;
+        });
+    
+    _resetOptionsButtonPosition = new Vector2(_buttonHitboxResetOptions.X, _buttonHitboxResetOptions.Y);
+    _resetOptionsButton = new Button("Optionen zurücksetzen", _buttonTexture, _resetOptionsButtonPosition,
+        new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f * scale, () =>
+        {
+            Globals.ResetOptionsData();
+            Globals.LoadOptionsData();
+        });
+    
+    _fullScreenButtonPosition = new Vector2(_buttonHitboxFullScreen.X, _buttonHitboxFullScreen.Y);
+    _fullScreenButton = new Button("Vollbildschirm", _buttonTexture, _fullScreenButtonPosition,
+        new Vector2(_buttonTexture.Width, _buttonTexture.Height) * 0.8f * scale,ChangeFullscreenState);
+    
+    // SLIDERS
+    // Helligkeit anpassen
+    _brightnessSliderButtonPosition = new Vector2(ScreenManager.Pos1.X, ScreenManager.Pos5.Y);
+    _brightnessSliderTextPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos5.Y + _buttonSize.Y/4);
+    _brightnessSliderPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos5.Y +(int)(_buttonSize.Y/1.5));
+    _brightnessSlider = new SliderView(_brightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
+    {
+        SliderValue = Globals.SavedOptionsData.MusicVolume
+    };
+
+    
+    ScreenManager.ScreenWasAdjusted();
+}
+
     public void Update()
     {
         var mouseState = Mouse.GetState();
         
-        graphicsTabButton.Update(mouseState, _prevMouseState);
-        audioTabButton.Update(mouseState, _prevMouseState);
-        controlsTabButton.Update(mouseState, _prevMouseState);
+        _graphicsTabButton.Update(mouseState, _prevMouseState);
+        _audioTabButton.Update(mouseState, _prevMouseState);
+        _controlsTabButton.Update(mouseState, _prevMouseState);
+        _fullScreenButton.Update(mouseState, _prevMouseState);
         
         switch (_currentView)
         {
@@ -137,7 +183,17 @@ public class OptionsScene
                 _changeControlsScene.Update();
                 break;
             case OptionsSceneTypes.Graphics:
-                _graphicOptionsScene.Update(mouseState, _prevMouseState);
+                _brightnessSlider.Update(mouseState);
+        
+                if (_brightnessSlider.IsDragging)
+                {
+                    Globals.ScreenBrightness = _brightnessSlider.SliderValue / 100f;
+                    if (Globals.ScreenBrightness < 0.1)
+                    {
+                        Globals.ScreenBrightness = 0.1f;
+                    }
+                    Globals.SaveOptionData();
+                }
                 break;
             case OptionsSceneTypes.Audio:
                 _audioScene.Update(mouseState, _prevMouseState);
@@ -152,6 +208,7 @@ public class OptionsScene
         {
             _prevMouseState = mouseState;
         }
+        
         // make szene's screen fit the current screen
         if (_currentScreen != ScreenManager.currentScreen)
         {
@@ -172,10 +229,11 @@ public class OptionsScene
         spriteBatch.Draw(optionsBackground, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
         //spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
-        graphicsTabButton.Draw(spriteBatch);
-        audioTabButton.Draw(spriteBatch);
-        controlsTabButton.Draw(spriteBatch);
-        
+        _graphicsTabButton.Draw(spriteBatch);
+        _audioTabButton.Draw(spriteBatch);
+        _controlsTabButton.Draw(spriteBatch);
+        _resetOptionsButton.Draw(spriteBatch);
+
         
         switch (_currentView)
         {
@@ -183,13 +241,15 @@ public class OptionsScene
                 _changeControlsScene.Draw();
                 break;
             case OptionsSceneTypes.Graphics:
-                _graphicOptionsScene.Draw(spriteBatch);
+                spriteBatch.Draw(_buttonTexture, _brightnessSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                spriteBatch.DrawString(_font, $"Bildschirm Helligkeit: {Globals.ScreenBrightness}",_brightnessSliderTextPosition , Color.Black);
+                _brightnessSlider.Draw(spriteBatch);                
+                _fullScreenButton.Draw(spriteBatch);
                 break;
             case OptionsSceneTypes.Audio:
                 _audioScene.Draw(spriteBatch);
                 break;
         }
         
-        _resetOptionsButton.Draw(spriteBatch);
     }
 }

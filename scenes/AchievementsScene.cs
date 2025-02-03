@@ -31,6 +31,9 @@ namespace Schloss;
 
 public class AchievementsScene
 {
+    // Positionierung und Größe der Buttons
+    private Vector2 _buttonSize;
+
     private double _roomTime;
     private int _currentLevel;
     private Microsoft. Xna. Framework.Rectangle  _currentScreen;
@@ -51,10 +54,14 @@ public class AchievementsScene
     private Button _resetButton;
     private Vector2 _resetButtonPosition;
     private Texture2D _resetButtonTexture;
+    private Rectangle _resetHitbox;
+
     private Button _mainMenuButton;
     private Vector2 _mainMenuButtonPosition;
     private Texture2D _mainMenuButtonTexture;
     private MouseState _prevMouseState;
+    private Rectangle _mainMenuHitbox;
+
 
     // Achievements Variablen:
     private bool _lichtgeschwDone; // Ob bereits eine Ebene abgeschlossen wurde, ohne einmal zu wenig Zeit gehabt zu haben.
@@ -166,10 +173,10 @@ public class AchievementsScene
         _achievementsToShowBannerList = new List<string>();
         
         // Reset Button :
-        _resetButtonTexture = Globals.Content.Load<Texture2D>("ResetAchievements");
+        _resetButtonTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
 
         // Back to Main Menu Button anlegen:
-        _mainMenuButtonTexture = Globals.Content.Load<Texture2D>("ZumHauptmenu");
+        _mainMenuButtonTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         UpdateButtons();
         _prevMouseState = Mouse.GetState();
         
@@ -197,31 +204,36 @@ public class AchievementsScene
 
     public void UpdateButtons()
     {
-      
-        // Buttons
-        //_resetButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - 3*ScreenManager.buttonSize.Y );
-        _resetButtonPosition = ScreenManager.Pos8;
+        Console.WriteLine("Positioning buttons");
+        _currentScreen = ScreenManager.currentScreen;
+    
+        // Positionierung der Buttons
+        float scale = ScreenManager.scaleFactor;
+        _buttonSize = ScreenManager.buttonSize;
+    
+        _resetHitbox = new Rectangle((int)(ScreenManager.Pos8.X), (int)(ScreenManager.Pos8.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _mainMenuHitbox = new Rectangle((int)(ScreenManager.Pos9.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+
+        _resetButtonPosition = new Vector2(_resetHitbox.X, _resetHitbox.Y);
         _resetButton = new Button("Reset Achievements", _resetButtonTexture, _resetButtonPosition,
-            new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
+            new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height) * 1f * scale, () =>
             {
                 ResetAllAchievements(); // Reset json-Data.
                 Console.WriteLine("Achievements Reset Button pressed!");
             });
-        //_mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
-        _mainMenuButtonPosition = ScreenManager.Pos9;
+    
+        _mainMenuButtonPosition = new Vector2(_mainMenuHitbox.X, _mainMenuHitbox.Y);
         _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
-            new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
+            new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height) * 1f * scale, () =>
             {
-                // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
                 Console.WriteLine("Back to Home Button pressed!");
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
-                Console.WriteLine("main manu set");
+                Console.WriteLine("main menu set");
                 Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
-                Console.WriteLine("mainmanu in menu setting");
-                
+                Console.WriteLine("main menu in menu setting");
             });
+    
         ScreenManager.ScreenWasAdjusted();
-
     }
 
    
