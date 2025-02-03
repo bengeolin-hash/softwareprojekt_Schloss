@@ -7,7 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Vector2 = System.Numerics.Vector2;
-
+/*
 namespace Schloss;
 
 public class AudioOptionsScene
@@ -70,4 +70,4 @@ public class AudioOptionsScene
         _musicSlider.Draw(spriteBatch);
 
     }
-}
+}*/
