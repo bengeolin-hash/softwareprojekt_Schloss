@@ -17,6 +17,9 @@ namespace Schloss;
 public class ExplanationScene
 {
     private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+    
+    // für Button Positionierung
+    private Vector2 _buttonSize;
 
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
@@ -31,6 +34,7 @@ public class ExplanationScene
     private Button _closeButton;
     private Vector2 _closeButtonPosition;
     private readonly Texture2D _closeTexture;
+    private Rectangle _buttonHitboxClose;
   
     private readonly string _explanationText;
     private readonly Vector2 _textPosition;
@@ -61,7 +65,7 @@ public class ExplanationScene
         _ExplanationBackgroundTexture = content.Load<Texture2D>("GameOverMenu_Background");
 
 
-        _closeTexture = content.Load<Texture2D>("closeButton");
+        _closeTexture = content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
 
 
         UpdateButtons();
@@ -69,7 +73,7 @@ public class ExplanationScene
         _prevMouseState = Mouse.GetState();
         SelectedGameOverOption = GameOverOptions.NothingSelected;
 
-        _explanationText = "Schnell! Dein Bruder wurde entführ und befindet sich ganz oben in diesem Schloss! \n " +
+        _explanationText = "Schnell! Dein Bruder wurde entführt und befindet sich ganz oben in diesem Schloss! \n " +
                            "Befreie ihn!\n" +
                            "In jeder Etage musst du in den Räumen Schlüssel sammeln, um durch die große Tür \n " +
                            "in die nächste Etage zu gelangen. Läuft die Zeit in den Räumen ab, kann die Tür \n" +
@@ -83,11 +87,20 @@ public class ExplanationScene
 
     private void UpdateButtons()
     {
+        Console.WriteLine("Positioning buttons");
         _currentScreen = ScreenManager.currentScreen;
+    
+        // Positionierung der Buttons
+        float scale = ScreenManager.scaleFactor;
+        _buttonSize = ScreenManager.buttonSize;
+        
         // close Explanation Button
-        _closeButtonPosition = ScreenManager.Pos9;
-        _closeButton = new Button("close", _closeTexture, _closeButtonPosition,
-            new Vector2(_closeTexture.Width, _closeTexture.Height) * 1f, () =>
+        _buttonHitboxClose = new Rectangle((int)(ScreenManager.Pos9.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+
+
+        _closeButtonPosition = new Vector2(_buttonHitboxClose.X, _buttonHitboxClose.Y);
+        _closeButton = new Button("zurück", _closeTexture, _closeButtonPosition,
+            new Vector2(_closeTexture.Width, _closeTexture.Height) * 1f* scale, () =>
             {
                 _closeExplanation = true;
             });

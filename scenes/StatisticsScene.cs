@@ -69,6 +69,8 @@ public class StatisticsScene
 {
     private Microsoft. Xna. Framework.Rectangle  _currentScreen;
 
+    private Vector2 _buttonSize;
+
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
     private float _stretchBackgroundBy;
@@ -77,9 +79,11 @@ public class StatisticsScene
     private Button _resetButton;
     private Vector2 _resetButtonPosition;
     private Texture2D _resetButtonTexture;
+    private Rectangle _resetHitbox;
     private Button _mainMenuButton;
     private Vector2 _mainMenuButtonPosition;
     private Texture2D _mainMenuButtonTexture;
+    private Rectangle _mainMenuHitbox;
     private MouseState _prevMouseState;
     
     // Statistike-Variablen (float und int getrennt in Listen):
@@ -163,28 +167,36 @@ public class StatisticsScene
     }
     public void UpdateButtons()
     {
-        // update reset Button 
-        _resetButtonPosition = ScreenManager.Pos8;
+        Console.WriteLine("Positioning buttons");
+        _currentScreen = ScreenManager.currentScreen;
+    
+        // Positionierung der Buttons
+        float scale = ScreenManager.scaleFactor;
+        _buttonSize = ScreenManager.buttonSize;
+    
+        _resetHitbox = new Rectangle((int)(ScreenManager.Pos8.X), (int)(ScreenManager.Pos8.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+        _mainMenuHitbox = new Rectangle((int)(ScreenManager.Pos9.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
+
+        _resetButtonPosition = new Vector2(_resetHitbox.X, _resetHitbox.Y);
         _resetButton = new Button("Reset Statistics", _resetButtonTexture, _resetButtonPosition,
-            new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height), () =>
+            new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height) * 1f * scale, () =>
             {
                 ResetAllStatistics();
                 Console.WriteLine("Statistics Reset Button pressed!");
             });
-        //_mainMenuButtonPosition = new Vector2( lowerRightCorner.X - (int)( 1.5*ScreenManager.buttonSize.X) , lowerRightCorner.Y - (int)(1.5*ScreenManager.buttonSize.Y ));
-        _mainMenuButtonPosition = ScreenManager.Pos9;
+    
+        _mainMenuButtonPosition = new Vector2(_mainMenuHitbox.X, _mainMenuHitbox.Y);
         _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
-            new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height), () =>
+            new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height) * 1f * scale, () =>
             {
-                // Hier noch die Funktionalität, dass man ins Hauptmenü kommt.
                 Console.WriteLine("Back to Home Button pressed!");
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
-                
             });
+    
         ScreenManager.ScreenWasAdjusted();
-
     }
+
     public void Update()
     {
         // Abfragen, ob der Reset-Button gedrückt wurde:

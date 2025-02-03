@@ -106,33 +106,8 @@ public class MainMenuScene
         Console.WriteLine("Positioning buttons");
         _currentScreen = ScreenManager.currentScreen;
         // Positionierung der Buttons
-        _gapBetweenButtons = ScreenManager.gapBetweenButtons;
-        _positionOfFirstButton.X = _currentScreen.X + _currentScreen.Width / 2;
-        _positionOfFirstButton.Y = _currentScreen.Y + _gapBetweenButtons;
         float scale = ScreenManager.scaleFactor;
         _buttonSize = ScreenManager.buttonSize;
-        
-        /*_buttonHitboxButtonNeuesSpiel = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y, (int)(_buttonSize.X*scale), (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonSpielLaden = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 1 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonAchievements = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 2 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonStatistiken = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 3 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonOptionen = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 4 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonSpielBeenden = new Rectangle((int)_positionOfFirstButton.X + (int)_buttonSize.X / 2,
-            (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));
-        _buttonHitboxButtonTechDemo = new Rectangle((int)_positionOfFirstButton.X - (int)_buttonSize.X,
-            (int)_positionOfFirstButton.Y + 6 * (_gapBetweenButtons + (int)_buttonSize.Y), (int)(_buttonSize.X*scale),
-            (int)(_buttonSize.Y*scale));*/
-        
                 
         _buttonHitboxButtonNeuesSpiel = new Rectangle((int)(ScreenManager.Pos3.X), (int)(ScreenManager.Pos3.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
         _buttonHitboxButtonSpielLaden = new Rectangle((int)(ScreenManager.Pos4.X), (int)(ScreenManager.Pos4.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
