@@ -91,27 +91,18 @@ namespace Schloss
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
             enemyType = 1;
-            Enemy enemy;
 
-            switch (enemyType)
+            Enemy enemy = enemyType switch
             {
-                case 0:
-                    enemy = new Waechter(_roomArea);
-                    break;
-                case 1:
-                    enemy = new Schuetze(_roomArea);
-                    break;
-                case 2:
-                    enemy = new Herold(_roomArea);
-                    break;
-                default:
-                    enemy = new Schuetze(_roomArea);
-                    break;
-            }
+                0 => new Waechter(_roomArea),
+                1 => new Schuetze(_roomArea),
+                2 => new Herold(_roomArea),
+                _ => new Schuetze(_roomArea)
+            };
 
             foreach (var pillar in _pillars)
             {
-                if (Globals.TileManager.checkCollision(enemy.CurrentBbox, pillar))
+                if (IsEnemyInRange(10, enemy.CurrentBbox, pillar.CurrentBbox.Center.ToVector2()))
                 {
                     SpawnEnemy();
                     return;
