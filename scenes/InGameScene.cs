@@ -811,10 +811,10 @@ namespace Schloss
             else if (this is LevelScene)
             {
                 _enterDoor = door;
-                Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
-                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.IDofLastUsedDoor}");
+                Globals.DofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
+                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
                 // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
-                if (Globals.TestIfRoomIDChestWasOpened(Globals.IDofLastUsedDoor)) return;
+                if (Globals.TestIfRoomIdChestWasOpened(Globals.DofLastUsedDoor)) return;
                 
                 Globals.RoomScene = new RoomScene();
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);

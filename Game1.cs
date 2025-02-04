@@ -7,11 +7,10 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Content;
-using System.Text.Json.Serialization;
 
 namespace Schloss
 {
-    public class Globals
+    public abstract class Globals
     {
         public static int Level = 1;
         public static World World;
@@ -53,20 +52,20 @@ namespace Schloss
         public static TechDemoScene TechDemoScene;
         
         // Variablen/Listen/Dictionaries, die sich um die Individualisierung der Räume kümmern:
-        public static string PATHROOMS = "savedDictionaryRoomID.json";
+        public static string Pathrooms = "savedDictionaryRoomID.json";
         public static RoomScene RoomScene;
-        public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
+        public static int RoomIdCounter = 0; // Raum 0 ist der Hauptraum.
         // Jede Tür wird mit individueller ID in einem Dictionary gespeichert.
         // Dieses Dictionary hält dann Informationen über den Inhalt hinter der Tür.
         public static Dictionary<int, List<int>> DictionaryOfRooms;
-        public static int IDofLastUsedDoor;
+        public static int DofLastUsedDoor;
         
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
         
         public static LevelScene LevelScene;
-        public static int lastLevel; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
-        public static List<Door> doorList;
+        public static int LastLevel; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
+        public static List<Door> DoorList;
         public static InGameScene InGameScene;   // pointer to either roomScene or levelScene
         
         public static Scenes LastActiveScene;
@@ -90,38 +89,38 @@ namespace Schloss
         /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
         /// </summary>
         /// <returns>Neuste, höchste Room ID.</returns>
-        public static int RaiseAndReturnRoomIDCounter()
+        public static int RaiseAndReturnRoomIdCounter()
         {
-            RoomIDCounter += 1;
-            return RoomIDCounter;
+            RoomIdCounter += 1;
+            return RoomIdCounter;
         }
 
         /// <summary>
         /// Manipuliert einen Eintrag im Value der Room ID.
         /// </summary>
-        /// <param name="roomID"> ID des Raumes, dessen Zustand wir ändern wollen.</param>
+        /// <param name="roomId"> ID des Raumes, dessen Zustand wir ändern wollen.</param>
         /// <param name="itemToChange">0 = chest opened, 1 = statue broken, 2 = book taken, 3 = Trudes Position X, 4 = Trudes Position Y</param>
         /// <param name="newValue">0 = FALSE; 1 = TRUE. (Hier sind theoretisch auch andere int-Werte möglich. Das nutzen wir vielleicht noch spter.)</param>
         /// <returns>Neuste, höchste Room ID.</returns>
-        public static void ChangeValueOfRoomID(int roomID, int itemToChange, int newValue)
+        public static void ChangeValueOfRoomId(int roomId, int itemToChange, int newValue)
         {
-            if (DictionaryOfRooms.ContainsKey(roomID))
+            if (DictionaryOfRooms.ContainsKey(roomId))
             {
-                DictionaryOfRooms[roomID][itemToChange] = newValue;
-                Console.WriteLine($"Eintrag {itemToChange} für Room-ID {roomID} auf {newValue} geändert.");
+                DictionaryOfRooms[roomId][itemToChange] = newValue;
+                Console.WriteLine($"Eintrag {itemToChange} für Room-ID {roomId} auf {newValue} geändert.");
             }
             else
             {
-                DictionaryOfRooms.Add(roomID, [0, 0, 0, 0, 0]);
-                ChangeValueOfRoomID(roomID, itemToChange, newValue);
-                Console.WriteLine($"Key {roomID} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
+                DictionaryOfRooms.Add(roomId, [0, 0, 0, 0, 0]);
+                ChangeValueOfRoomId(roomId, itemToChange, newValue);
+                Console.WriteLine($"Key {roomId} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
             }
             
             // Dictionary nach dieser Änderung noch speichern:
             SaveDictionariesToJson();
         }
 
-        public static bool TestIfRoomIDChestWasOpened(int roomIDtoCheck)
+        public static bool TestIfRoomIdChestWasOpened(int roomIDtoCheck)
         {
             // Gibt zurück, ob der Raum unter der ID bereits durchgespielt wurde:
             if (DictionaryOfRooms.TryGetValue(roomIDtoCheck, out var value))
@@ -146,7 +145,7 @@ namespace Schloss
             // Serialisiere die Instanz in JSON und speichere sie in der Datei:
             // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
             string jsonStringRooms = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(PATHROOMS, jsonStringRooms);
+            File.WriteAllText(Pathrooms, jsonStringRooms);
             Console.WriteLine("DictionaryOfRooms in .json-Datei gespeichert.");
         }
         
@@ -154,16 +153,16 @@ namespace Schloss
         public static void LoadDictionariesFromJson()
         {
             // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
-            if (!File.Exists(PATHROOMS))
+            if (!File.Exists(Pathrooms))
             {
                 SaveDictionariesToJson();
             }
             
             // Überprüfen, ob die Datei existiert:
-            if (File.Exists(PATHROOMS))
+            if (File.Exists(Pathrooms))
             {
                 // Lesen des JSON-Strings und zurückgeben in Dictionary:
-                string jsonStringRooms = File.ReadAllText(PATHROOMS);
+                string jsonStringRooms = File.ReadAllText(Pathrooms);
                 DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringRooms);
             }
         }
@@ -172,10 +171,10 @@ namespace Schloss
         public static void ResetDictionaries()
         {
             // Alle keys durchlaufen und löschen:
-            RoomIDCounter = 0;
-            foreach (var roomIDRooms in DictionaryOfRooms.Keys)
+            RoomIdCounter = 0;
+            foreach (var roomIdRooms in DictionaryOfRooms.Keys)
             {
-                DictionaryOfRooms.Remove(roomIDRooms);
+                DictionaryOfRooms.Remove(roomIdRooms);
             }
             SaveDictionariesToJson();
         }
@@ -316,11 +315,8 @@ namespace Schloss
         private Texture2D _blackTexture;
         
         SavedOptionsData _optionsData;
-        private const string PATH = "savedOptionsData.json";
-
-        private bool _allSoundMuted;
-        private bool _musicMuted;
-        
+        private const string Path = "savedOptionsData.json";
+       
 
         // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
@@ -356,7 +352,7 @@ namespace Schloss
             
             // Dictionary der Räume/Doors:
             Globals.DictionaryOfRooms = new Dictionary<int, List<int>>();
-            Globals.RoomIDCounter = 0;
+            Globals.RoomIdCounter = 0;
             
             // Szenen initialisieren
             Globals.CurrentlyActiveScene = new ScenesClass(Scenes.MAINMENU);
@@ -528,7 +524,7 @@ namespace Schloss
                     _controlsScene.Update();
                     break;
                 case Scenes.TECHDEMO:
-                    Globals.InGameScene.Update();
+                    if (Globals.InGameScene != null) Globals.InGameScene.Update();
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
@@ -613,8 +609,8 @@ namespace Schloss
             
             Globals.LevelScene = new LevelScene(4); // Hauptraum ursprünglich initialisieren.
             Globals.InGameScene = Globals.LevelScene;
-            Globals.lastLevel = 0; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
-            if (Globals.doorList == null) Globals.doorList = new List<Door>(); // Door List wird eigentlich in LevelScene zuerst initialisiert - hier nur für den Notfall.
+            Globals.LastLevel = 0; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
+            if (Globals.DoorList == null) Globals.DoorList = new List<Door>(); // Door List wird eigentlich in LevelScene zuerst initialisiert - hier nur für den Notfall.
 
             Globals.Trude = new Trude(4, 1);
             Globals.TrudeKoTime = Globals.Trude.TrudeKoTime;

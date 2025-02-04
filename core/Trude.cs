@@ -256,9 +256,9 @@ public class Trude : CollidingObject
                     Globals.SoundManager._weaponSoundEffects[WeaponType.Speer].Play();
                     
                     // Speichert die Position, an der sich Trude beim K.O.-Gehen als letztes in dem Raum befunden hat:
-                    Globals.ChangeValueOfRoomID(Globals.IDofLastUsedDoor, 3, (int)_position.X);
-                    Globals.ChangeValueOfRoomID(Globals.IDofLastUsedDoor, 4, (int)_position.Y);
-                    Console.WriteLine($"In Raum-ID {Globals.IDofLastUsedDoor} ist Trudes Position ( {_position.X}, {_position.Y}).");
+                    Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 3, (int)_position.X);
+                    Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 4, (int)_position.Y);
+                    Console.WriteLine($"In Raum-ID {Globals.DofLastUsedDoor} ist Trudes Position ( {_position.X}, {_position.Y}).");
                 }
                 _koActionDoneOnce = true;
                 koNotNecessaryAnymore = true;

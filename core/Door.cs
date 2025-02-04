@@ -62,7 +62,7 @@ public class Door
 
         spriteBatch.Draw(_doorTexture,
                 position - worldPosition,
-                Globals.TestIfRoomIDChestWasOpened(_roomID) ? _doorRectangleOpen : _doorRectangleClosed,
+                Globals.TestIfRoomIdChestWasOpened(_roomID) ? _doorRectangleOpen : _doorRectangleClosed,
                 Color.White,
                 0f,
                 Vector2.Zero,
@@ -71,7 +71,7 @@ public class Door
                 0.1f);
         
         // RoomID neben die Türen schreiben:
-        if (!Globals.TestIfRoomIDChestWasOpened(_roomID))
+        if (!Globals.TestIfRoomIdChestWasOpened(_roomID))
         {
             spriteBatch.DrawString(_font, _roomID.ToString(), new Vector2(
                 (position.X - Globals.World.Position.X),

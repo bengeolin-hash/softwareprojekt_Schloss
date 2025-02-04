@@ -47,10 +47,10 @@ namespace Schloss
             _floorColors[3] = Color.Firebrick;
 
             // Wenn wir seit dem letzten Mal ein Level aufgestiegen sind, werden neue Türen erschaffen:
-            if(Globals.Level > Globals.lastLevel)
+            if(Globals.Level > Globals.LastLevel)
             {
                 CreateDoors();
-                Globals.lastLevel = Globals.Level;
+                Globals.LastLevel = Globals.Level;
                 Console.WriteLine($"Neue Türen erschaffen, weil neues Level erreicht.");
             }
             
@@ -136,7 +136,7 @@ namespace Schloss
         
         private void CreateDoors()
         {
-            Globals.doorList = new List<Door>();
+            Globals.DoorList = new List<Door>();
             if (Globals.Level == 5) return;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
@@ -178,12 +178,12 @@ namespace Schloss
             for (int i = 0; i < maxDoors; i++)
             {
                 // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:
-                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIDCounter());
+                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIdCounter());
                 
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                Globals.doorList.Add(door);
+                Globals.DoorList.Add(door);
                 Console.WriteLine($"Neue Door erschaffen: {door.GetRoomID()}");
             }
         }
@@ -207,7 +207,7 @@ namespace Schloss
                     if (Globals.Trude.CheckTrudeKO()) Globals.Trude.KickTrudeOutOfRoom();
                 }
                 
-                foreach (Door door in Globals.doorList)
+                foreach (Door door in Globals.DoorList)
                 {
                     /* check if player and door overlap for this we need to do:
                     * 1: use realScene to access correct door and correct world.position
@@ -254,7 +254,7 @@ namespace Schloss
                            r.Y - (int)Globals.World.Position.Y, r.Width, r.Height);
             Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
-            if (isColliding && Globals.doorList.Count <= Globals.Inventory.countOfCurrentKeys)
+            if (isColliding && Globals.DoorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
@@ -300,7 +300,7 @@ namespace Schloss
             // Zeichne den Boden
             // DrawFloor(spriteBatch);
             // Zeichne die Türen
-            foreach (var door in Globals.doorList)
+            foreach (var door in Globals.DoorList)
             {
                 door.Draw(spriteBatch, Globals.World.Position);
             }
