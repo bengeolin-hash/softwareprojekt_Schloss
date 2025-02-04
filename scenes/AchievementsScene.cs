@@ -151,8 +151,7 @@ public class AchievementsScene
         _roomTime = Globals.CountdownTime;
         
         // Schriftart laden + zugehörige Variablen:
-        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-        _spaceBetweenTextLines = 10;
+        _font = Globals.CurrentFont;
 
         // Achievements-Variablen initialisieren:
         _boolAchievements = new List<bool> {false, false, false, false, false, false, false, false};
@@ -204,6 +203,10 @@ public class AchievementsScene
 
     public void UpdateButtons()
     {
+        _font = Globals.CurrentFont;
+
+        _spaceBetweenTextLines = (int)(_font.MeasureString("A").Y);
+
         Console.WriteLine("Positioning buttons");
         _currentScreen = ScreenManager.currentScreen;
     
@@ -478,7 +481,7 @@ public class AchievementsScene
             {
                 Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
                 Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 50, 0);
-                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
                 //spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 // Kleines Kästchen in grün dazu malen:
                 // Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y, FontHeight, FontHeight);
@@ -488,9 +491,9 @@ public class AchievementsScene
             }
             else // Sonst weißer Text.
             {
-                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (_spaceBetweenTextLines));
 
-                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                spriteBatch.DrawString(Globals.CurrentFont, LineText, PositionOfLine, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 
                 //spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
             }
@@ -498,7 +501,7 @@ public class AchievementsScene
             linesPrintedCounter += 1;
         }
 
-        spriteBatch.DrawString(_font, currentExplanation, ScreenManager.Pos4, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(_font, currentExplanation, ScreenManager.Pos4, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         
         // Button(s):
         _resetButton.Draw(spriteBatch);
@@ -508,7 +511,7 @@ public class AchievementsScene
     {
         currentExplanation = "";
         //Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
-        if (ScreenManager.Pos1.X + ScreenManager.currentScreen.X <= x &&
+        if (ScreenManager.Pos1.X <= x &&
             ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2 > x)
         {
             //ex1

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Mime;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,6 +15,12 @@ namespace Schloss
     {
         public static int Level = 1;
         public static World World;
+        public static SpriteFont fontSmall;
+        public static SpriteFont fontMedium;
+        public static SpriteFont fontLarge;
+        public static SpriteFont CurrentFont;
+
+        
         
         public static GameTime GameTime;
         public static Rectangle CurrentScreen;
@@ -78,6 +85,7 @@ namespace Schloss
         public static float TrudeKoTime;
         
         public static Texture2D Pixel;
+        
         
         public static void DrawDebugBox(Rectangle boundingBox)
         {
@@ -331,6 +339,12 @@ namespace Schloss
                 }
             }
         }
+        public static void AdjustFont()
+        {
+            CurrentFont = ScreenManager.scaleFactor < 1.5f ? fontSmall :
+                ScreenManager.scaleFactor < 2.5f ? fontMedium :
+                fontLarge;
+        }
     }
     
     public class Game1 : Game
@@ -364,10 +378,20 @@ namespace Schloss
             
             Globals.SoundManager = new SoundManager();
             Globals.Graphics.IsFullScreen = Globals.IsFullScreen;
+            
+
         }
 
         protected override void Initialize()
         {
+            // Font laden:
+            Globals.fontSmall = Globals.Content.Load<SpriteFont>("FontSmall");
+            Globals.fontMedium = Globals.Content.Load<SpriteFont>("FontMedium");
+            Globals.fontLarge = Globals.Content.Load<SpriteFont>("FontLarge");
+            _font = Content.Load<SpriteFont>("JerseyRegularFont");
+            
+            // set font
+            Globals.AdjustFont();
             // PLAYER
             Globals.Player = new Player();
             
@@ -409,14 +433,14 @@ namespace Schloss
             Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["puzzle"];
             Globals.InGameScene = Globals.LevelScene;
             
-            // Font laden:
-            _font = Content.Load<SpriteFont>("JerseyRegularFont");
+
             
             _blackTexture = new Texture2D(GraphicsDevice, 1, 1);
             _blackTexture.SetData(new[] { Color.Black });
 
             // Play Music:
             Globals.PlayMusicFittingTheScene();
+            
             
             base.Initialize();
         }

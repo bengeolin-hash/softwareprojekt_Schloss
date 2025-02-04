@@ -9,14 +9,10 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Man kann wieder Räume verlassen ohne die Kisten zu öffnen">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Ghost.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Ghost.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/SavedOptionsData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data/SavedOptionsData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/TechDemoScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/TechDemoScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/AchievementsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/AchievementsScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/system/ScreenManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/ScreenManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +20,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="firstShow" value="false" />
+    <option name="autoShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
