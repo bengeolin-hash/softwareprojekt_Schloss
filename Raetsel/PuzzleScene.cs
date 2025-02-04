@@ -9,7 +9,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
-public class PuzzleScene
+public class PuzzleScene: InGameScene
 {
     private readonly GraphicsDeviceManager _graphics;
     private readonly ContentManager _content;
@@ -236,7 +236,16 @@ public class PuzzleScene
     public void Update(GameTime gameTime)
     {
         // Stops updating if the puzzle is complete.
-        if (PuzzleIsSolved || _isGameOver) return;
+        //if (PuzzleIsSolved || _isGameOver) return;
+        
+        if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE && Globals.PuzzleScene.PuzzleIsSolved)
+        {
+            //Globals.LevelScene.AdjustLevel();
+            Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+            Globals.InGameScene = Globals.LevelScene;
+            BonusTime += Globals.CountdownTime;
+            ResetTimer();
+        }
         
         // Decrement timer
         _timeRemaining -= (float)gameTime.ElapsedGameTime.TotalSeconds;
