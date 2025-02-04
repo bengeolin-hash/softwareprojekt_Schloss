@@ -51,21 +51,24 @@ public class Enemy : Entity
         
         // random position for enemy spawn
         Random random = new Random();
+        int padding = 50;
         
-        roomArea.Width -= FrameWidth * Scale - 10;
-        roomArea.Height -= FrameHeight * Scale - 10;
+        // Define the spawn bounds with padding
+        int minX = RoomArea.X + padding;
+        int maxX = RoomArea.X + RoomArea.Width - padding;
+        int minY = RoomArea.Y + padding;
+        int maxY = RoomArea.Y + RoomArea.Height - padding;
         
-        int i = 0, x = 0, y = 0;
-        while (i < 100)
+        // Ensure the spawn area is valid
+        if (maxX > minX && maxY > minY)
         {
-            x = random.Next(roomArea.X, roomArea.Width / 2 - 1);
-            if (x > (roomArea.X + roomArea.Width) / 4) x += roomArea.Width / 2 - 5;
-            y = random.Next(roomArea.Y, roomArea.Height);
-            if (!Globals.TileManager.checkCollision(new Rectangle(x, y, FrameWidth * Scale, FrameHeight * Scale),this))
-                break;
-            i++;
+            int spawnX = random.Next(minX, maxX);
+            int spawnY = random.Next(minY, maxY);
+
+            // Set enemy position
+            Position = new Vector2(spawnX, spawnY);
         }
-        Position = new Vector2(x, y);
+        
         CurrentBbox = GetWorldBBox();
     }
 

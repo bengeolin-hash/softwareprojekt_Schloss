@@ -25,7 +25,9 @@ namespace Schloss
         int top = 0;
         int right = 800;  // Raumweite
         int bottom = 600; // Raumhöhe
-
+        
+        // Random Generator:
+        private static Random _random;
 
         // just for demonstration purposes
         private Color[] _floorColors;
@@ -54,7 +56,6 @@ namespace Schloss
             CreateRoom();
             CurrentSpeechBubble = SpeechBubbles[0];
             Globals.World.Position = new (right / 2f - Globals.Player.Position.X, bottom / 2f - Globals.Player.Position.Y);
-
         }
 
         public void CreateRoom()
@@ -67,11 +68,30 @@ namespace Schloss
             
             // _wallManager.DrawFloor();
         }
+
+        /// <summary>
+        /// Gibt zufällige XY-Koordinaten aus dem Hauptraum aus.
+        /// </summary>
+        /// <returns>Vector2(x, y)</returns>
+        public Vector2 GetRandomPosition()
+        {
+            _random = new Random();
+
+            if (left >= right || top >= bottom)
+            {
+                throw new InvalidOperationException("Invalid room bounds: ensure Left < Right and Top < Bottom.");
+            }
+
+            int randomX = _random.Next(left, right);
+            int randomY = _random.Next(top, bottom);
+
+            return new Vector2(randomX, randomY);
+        }
+
         
         public override void Update()
         {
             var keyboardState = Keyboard.GetState();
-            
 
             // LEVEL
             _gate.Update(Globals.GameTime, _enterLevel);
@@ -104,13 +124,7 @@ namespace Schloss
             base.Update();
 
         }
-
-        void CreateWall(SpriteBatch spriteBatch)
-        {
-            Rectangle wallTextureRect = new Rectangle(100, 100, 128, 128);
-            spriteBatch.Draw(spriteSheet, new Vector2(200, 200) - Globals.World.Position, wallTextureRect, Color.White);
-        }
-
+        
         private void CreateDoors()
         {
             _doorList = new List<Door>();
@@ -160,7 +174,6 @@ namespace Schloss
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                door.level = Globals.Level;
                 _doorList.Add(door);
             }
         }
@@ -172,10 +185,10 @@ namespace Schloss
 
         protected override void ChangeScene()
         {
-         base.ChangeScene();   
+            base.ChangeScene();   
             // Console.WriteLine($"Trude wird auf KO getestet: {Globals.Trude.CheckTrudeKO()}");
             // Nur den Raum wecheln, wenn Trude auch K.O. ist:
-            Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
+            // Console.WriteLine($"koNotNecessaryAnymore: {Globals.Trude.koNotNecessaryAnymore}");
             if (Globals.Trude.CheckTrudeKO() || Globals.Trude.koNotNecessaryAnymore)
             {
                 if (Globals.Trude.CheckTrudeKO()) // (Globals.Trude.CheckIfTrudeIsInSameRoom())
@@ -196,7 +209,7 @@ namespace Schloss
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
-                        // Globals.SoundManager._environmentSoundEffects["door"].Play();
+                        Globals.SoundManager._environmentSoundEffects["door"].Play();
                         ChangeScene(door);
                         break;
                     }
@@ -224,7 +237,7 @@ namespace Schloss
             bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
-                // Globals.SoundManager._environmentSoundEffects["door"].Play();
+                Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
                 // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;

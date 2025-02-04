@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -24,8 +25,14 @@ public class Weapon : Item
 
     
     private bool _goLeft;
+    
     public int CriticalDamagePropability = 20;
     public int criticalDamageMultiplier = 100;
+    
+
+    private int originalCriticalDamageProbability;
+    private float bloodthirstTimer = 0f;
+    private bool isBloodthirstActive = false;
 
     private int originalDamage;
     
@@ -372,8 +379,20 @@ public bool AttackAxe(bool attacking)
 }
 
 
-    public void BloodThirst(float duration)
+public void BloodThirst(float duration)
+{
+    Console.WriteLine("Bloodthirst aktiviert!");
+
+    int originalCriticalDamagePropability = CriticalDamagePropability; // Speichere den ursprünglichen Wert
+
+    CriticalDamagePropability = 100; // Setze auf 100%
+
+    // Nach Ablauf der Dauer wieder zurücksetzen
+    Task.Run(async () =>
     {
-        Krit = true;
-    }
+        await Task.Delay((int)(duration * 1000)); // Warte die angegebene Dauer (in Millisekunden)
+        CriticalDamagePropability = originalCriticalDamagePropability; // Setze den ursprünglichen Wert zurück
+        Console.WriteLine("Bloodthirst beendet!");
+    });
+}
 }

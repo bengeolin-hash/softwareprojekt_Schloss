@@ -53,14 +53,7 @@ namespace Schloss
         protected StatisticsScene Statistics;
         
         public List<Enemy> ListOfEnemies;
-
         
-        
-        // dimensions of floor
-        protected static int Left = 0;
-        protected static int Top = 0;
-        protected static int Bottom = 1200; // Raumhöhe
-        protected static int Right = 1600;  // Raumweite
         
         protected int Scale = 5;
         
@@ -384,7 +377,7 @@ namespace Schloss
                 {
                     // Console.WriteLine("Trude in Range of Weapon.");
                     // play correct sound
-                    // Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                    Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                     if (Globals.Trude.lifePoints > 0)
                     {
                         Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
@@ -500,8 +493,17 @@ namespace Schloss
                     }
                     else
                     {
-                        spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
-                            Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
+                        if (item is Cast cast && cast.CastType == CastType.Bloodthirst)
+                        {
+                            spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
+                                Vector2.Zero, 5f, SpriteEffects.None, 0f);
+                        }
+                        else
+                        {
+                            spriteBatch.Draw(item.ItemTexture, item.ItemPosition - Globals.World.Position, null, Color.White, 0f,
+                                Vector2.Zero, 1.5f, SpriteEffects.None, 0f);
+                        }
+                        
                     }
                 }
             }
@@ -597,6 +599,7 @@ namespace Schloss
                 castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
+            
             spriteBatch.Draw(
                 _itemBackgroundTexture,
                 slotCenterPosition,   // Position der Textur
@@ -643,15 +646,17 @@ namespace Schloss
                 castSlotHudPosition.Y + _itemBackgroundTexture.Height / 2f
             );
             
+
+            
             // Zeichnen des Zaubers zentriert im Slot
             spriteBatch.Draw(
                 Globals.Inventory.CurrentCast.ItemTexture,
-                slotCenter,              
+                Globals.Inventory.CurrentCast.CastType == CastType.Bloodthirst ? new Vector2(slotCenter.X + 4, slotCenter.Y + 15) : slotCenter,              
                 null,             
                 Color.White,  
                 0f,    
                 itemOrigin,
-                new Vector2(1.5f, 1.5f),
+                Globals.Inventory.CurrentCast.CastType == CastType.Bloodthirst ? new Vector2(6, 6) : new Vector2(1.5f, 1.5f),
                 SpriteEffects.None,
                 0f  
             );
@@ -726,12 +731,20 @@ namespace Schloss
             {
                 if (room.Chest.ChestOpened)
                 {
+                    ResetTimer();
+                    
                     BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                 }
+                
+                Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
+                Globals.LevelScene = new LevelScene(4);
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+                Globals.InGameScene = Globals.LevelScene;
+                BonusTime += Globals.CountdownTime;
             }
-            if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
+            else if (this is LevelScene)
             {
                 _enterDoor = door;
                 Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
@@ -746,15 +759,6 @@ namespace Schloss
                 Globals.CountdownTime += BonusTime;
                 ResetTimer();
             }
-            else if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM)
-            {
-                Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
-                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
-                Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
-                ResetTimer();
-            }
-
             Globals.SaveInGameData();
         }
 

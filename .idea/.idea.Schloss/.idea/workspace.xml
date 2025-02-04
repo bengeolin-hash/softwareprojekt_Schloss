@@ -7,10 +7,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Türen haben jetzt verschiedene Texturen je nachdem ob der Raum durchgespielt wurde oder nicht #371&#10;&#10;Der Spieler spawnt jetzt jedesmal bei der Tür, wenn er einen Raum betritt. #372">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/SliderView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/SliderView.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,17 +23,31 @@
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Projectile.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/albawani/Documents/sopra01/core/Trude.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/LevelScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/RoomScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/15/f0bd3dec/Vector2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/16/0282d8ce/Game.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/12777fc8c60ccaa6418271ef2ea6562485b67c10b3799e4e6062947118bf65/Object.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e747192abb38e2df82cbdb37e721567726f559914a7b81f8b26ba537de632f4/List.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://diff.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -131,80 +143,7 @@
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
       <workItem from="1738516475858" duration="1382000" />
-      <workItem from="1738531968631" duration="2024000" />
-      <workItem from="1738676494628" duration="527000" />
-    </task>
-    <task id="LOCAL-00014" summary="Das Escape drücken funktioniert jetzt richtig">
-      <option name="closed" value="true" />
-      <created>1736883470007</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1736883470007</updated>
-    </task>
-    <task id="LOCAL-00015" summary="Das Escape drücken funktioniert jetzt richtig&#10;&#10;#283">
-      <option name="closed" value="true" />
-      <created>1736883522746</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1736883522746</updated>
-    </task>
-    <task id="LOCAL-00016" summary="Die Gegner können jetzt dem Spieler schaden zufügen und etc. #284">
-      <option name="closed" value="true" />
-      <created>1736895280119</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1736895280119</updated>
-    </task>
-    <task id="LOCAL-00017" summary="Fix #283">
-      <option name="closed" value="true" />
-      <created>1736895815197</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1736895815197</updated>
-    </task>
-    <task id="LOCAL-00018" summary="Die Schlüsselanzeige oben rechts wird jetzt ebenfalls richtig angezeigt&#10;&#10;#267">
-      <option name="closed" value="true" />
-      <created>1736898136742</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1736898136742</updated>
-    </task>
-    <task id="LOCAL-00019" summary="Items im Inventar werden jetzt richtig gespeichert und geladen&#10;&#10;#256">
-      <option name="closed" value="true" />
-      <created>1736903173612</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1736903173612</updated>
-    </task>
-    <task id="LOCAL-00020" summary="Waffentexturen der aktuellen Waffe, so wie der Waffentextur im HUD sind jetzt aktualisiert #292">
-      <option name="closed" value="true" />
-      <created>1737369353992</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1737369353992</updated>
-    </task>
-    <task id="LOCAL-00021" summary="kleiner fix, da zwei waffen übereinander gezeichnet wurden, einmal mit der alten und einaml mit der neuen Textur #292">
-      <option name="closed" value="true" />
-      <created>1737369627305</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1737369627305</updated>
-    </task>
-    <task id="LOCAL-00022" summary="Waffen aus Truhen werden jetzt auch mit der Textur aus dem Spritesheet gezeichnet #292">
-      <option name="closed" value="true" />
-      <created>1737372607047</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1737372607047</updated>
+      <workItem from="1738531968631" duration="12636000" />
     </task>
     <task id="LOCAL-00023" summary="Viele Sachen die Global benutzt werden wurden in die Globals Klasse übertragen #307&#10;&#10;unter anderem:&#10;- level &#10;- GameTime&#10;- Alle gepeicherten Sachen&#10;- Inventar&#10;- Spieler&#10;- Trude&#10;- Input &#10;- Graphics&#10;- Content&#10;- MainmenuScene&#10;- AchievementsScene&#10;- StatisticsScene&#10;etc.&#10;&#10;Damit wurde auch das &quot;Neue Spiel&quot; erstellen gefixt #305">
       <option name="closed" value="true" />
@@ -526,7 +465,79 @@
       <option name="project" value="LOCAL" />
       <updated>1738533760733</updated>
     </task>
-    <option name="localTasksCounter" value="63" />
+    <task id="LOCAL-00063" summary="Der Spieler Spawnt jetzt im levelscene immer mitten im Raum #372">
+      <option name="closed" value="true" />
+      <created>1738534174532</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1738534174532</updated>
+    </task>
+    <task id="LOCAL-00064" summary="Gegner sollten jetzt immer innerhalb vom Raum spawnen.">
+      <option name="closed" value="true" />
+      <created>1738587160032</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1738587160032</updated>
+    </task>
+    <task id="LOCAL-00065" summary="fix">
+      <option name="closed" value="true" />
+      <created>1738587808886</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1738587808886</updated>
+    </task>
+    <task id="LOCAL-00066" summary="Der Schütze wurde jetzt verbessert #373&#10;&#10;- Er schießt jetzt erst ab einer bestimmten Distanz&#10;- Er bleibt jetzt immer ab einer bestimmten Distanz zum Spieler stehen&#10;- Wenn der Spieler wegläuft, dann folgt ihm der Schütze&#10;- Der Schütze trifft jetzt nicht mehr alle seine Schüsse">
+      <option name="closed" value="true" />
+      <created>1738590315838</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1738590315838</updated>
+    </task>
+    <task id="LOCAL-00067" summary="Allgemeiner Bug fix">
+      <option name="closed" value="true" />
+      <created>1738592975980</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1738592975980</updated>
+    </task>
+    <task id="LOCAL-00068" summary="fix">
+      <option name="closed" value="true" />
+      <created>1738593061035</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1738593061035</updated>
+    </task>
+    <task id="LOCAL-00069" summary="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366">
+      <option name="closed" value="true" />
+      <created>1738594006770</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1738594006770</updated>
+    </task>
+    <task id="LOCAL-00070" summary="Der Speer kann jetzt auch von der Truhe gedroppt werden">
+      <option name="closed" value="true" />
+      <created>1738594040709</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1738594040709</updated>
+    </task>
+    <task id="LOCAL-00071" summary="Neue Textur für den Blutdurstzauber">
+      <option name="closed" value="true" />
+      <created>1738594599695</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1738594599695</updated>
+    </task>
+    <option name="localTasksCounter" value="72" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -562,13 +573,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Neue SpeechBubble.cs Klasse, welche eine Sprachblase über den Spieler platziert, und einen beliebigen Text anzeigt" />
-    <MESSAGE value="Neue Sprachblasen wurden hinzugefügt, welche dem Spieler anzeigen, was er Schritte er machen muss.&#10;&#10;Ist man mit dem ersten Level fertig, dann wird einem keine Sprechblasen mehr angezeigt. &#10;&#10;Sprechblasen wurden bis jetzt nur zur LevelScene hinzugefügt. RoomScene coming soon #325" />
-    <MESSAGE value="Die Tool-Tipps für die Room Scene wurden jetzt hinzugefügt #325" />
-    <MESSAGE value="Fullscreen wurde nie richtig gepsiechert. Jetzt schon. #307" />
-    <MESSAGE value="Neue Sprechblasentextur hinzugefügt #325" />
-    <MESSAGE value="Bei der Statue wird jetzt ein Tool-Tip abgeben, was den Spieler darauf hinweist, dass er sie zerstören kann #325" />
-    <MESSAGE value="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326" />
     <MESSAGE value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
     <MESSAGE value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
     <MESSAGE value="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317" />
@@ -585,8 +589,15 @@
     <MESSAGE value="Sprechblasen postion wurde angepasst" />
     <MESSAGE value="." />
     <MESSAGE value="Schütze fixen&#10;- Man kann jetzt die Pfeile sehen&#10;- Er schießt jetzt langsamer&#10;- Die Datei wurde jetzt ue statt ü geschrieben&#10; &#10; Was ihm fehlt:&#10; - Auf distanz bleiben; Er soll nicht zu nah den spieler kommen sondern von weitem aus schießen&#10; - Er soll erst ab einer bestimmten Distanz schießen können" />
-    <MESSAGE value="fix" />
     <MESSAGE value="Türen haben jetzt verschiedene Texturen je nachdem ob der Raum durchgespielt wurde oder nicht #371&#10;&#10;Der Spieler spawnt jetzt jedesmal bei der Tür, wenn er einen Raum betritt. #372" />
-    <option name="LAST_COMMIT_MESSAGE" value="Türen haben jetzt verschiedene Texturen je nachdem ob der Raum durchgespielt wurde oder nicht #371&#10;&#10;Der Spieler spawnt jetzt jedesmal bei der Tür, wenn er einen Raum betritt. #372" />
+    <MESSAGE value="Der Spieler Spawnt jetzt im levelscene immer mitten im Raum #372" />
+    <MESSAGE value="Gegner sollten jetzt immer innerhalb vom Raum spawnen." />
+    <MESSAGE value="Der Schütze wurde jetzt verbessert #373&#10;&#10;- Er schießt jetzt erst ab einer bestimmten Distanz&#10;- Er bleibt jetzt immer ab einer bestimmten Distanz zum Spieler stehen&#10;- Wenn der Spieler wegläuft, dann folgt ihm der Schütze&#10;- Der Schütze trifft jetzt nicht mehr alle seine Schüsse" />
+    <MESSAGE value="Allgemeiner Bug fix" />
+    <MESSAGE value="fix" />
+    <MESSAGE value="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366" />
+    <MESSAGE value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
+    <MESSAGE value="Neue Textur für den Blutdurstzauber" />
+    <option name="LAST_COMMIT_MESSAGE" value="Neue Textur für den Blutdurstzauber" />
   </component>
 </project>
