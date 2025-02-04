@@ -49,7 +49,7 @@ public class Herold : Enemy
         
         // Check Collision with projectile
 
-        if (checkCollision() && _attacked is false)
+        if (CheckCollision() && _attacked is false)
         {
             Globals.Player.LifePoints -= Damage;
             if (_projectile != null){Globals.TileManager.Unregister(_projectile);}
@@ -104,7 +104,7 @@ public class Herold : Enemy
         _attacked = false;
     }
 
-    public bool checkCollision()
+    public bool CheckCollision()
     {
         if (_projectile != null)
         {

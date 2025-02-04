@@ -123,7 +123,7 @@ public class Weapon : Item
     
     public bool Attack(bool attacking)
     {
-        _goLeft = Globals.Player._isFacingLeft;
+        _goLeft = Globals.Player.IsFacingLeft;
         switch (WeaponType)
         {
             case WeaponType.None:
@@ -200,7 +200,7 @@ public class Weapon : Item
         
         
         spriteBatch.Draw(
-            spriteSheet,
+            SpriteSheet,
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
             GetWeaponRectangle(),
             Krit ? Color.Red : Color.White,

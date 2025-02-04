@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input;
-
 
 namespace Schloss;
 /*
@@ -15,26 +12,22 @@ namespace Schloss;
  */
 // Spiel speichern
 public class InputHandler
-{
-    private static bool _cooldown = false;
-    private static double _cooldownTimer = 0;
-
-    // 
+{ 
     KeyboardState _currentKeyboardState;
 
     // create directory with key and mouse function assignemnts
-    Dictionary<Keys, Action> actions;
-    private Dictionary<Keys, bool> keyStates = new();
+    Dictionary<Keys, Action> _actions;
+    private Dictionary<Keys, bool> _keyStates = new();
     private Dictionary<Keys, bool> _prevKeyStates = new();
 
 
-    Dictionary<MouseButton, bool> mouseButtonStates = new Dictionary<MouseButton, bool>();
+    Dictionary<MouseButton, bool> _mouseButtonStates = new Dictionary<MouseButton, bool>();
     public static Dictionary<string, Keys> KeyBindings;
 
 
     public InputHandler()
     {
-        actions = new Dictionary<Keys, Action>
+        _actions = new Dictionary<Keys, Action>
         {
             { Keys.Z, ActionZ }, // Swich between Weapons anytime (demo use)
             { Keys.L, ActionL }, // -30 LP from player
@@ -143,10 +136,10 @@ protected void ActionU()
             {
                 _prevKeyStates.Add(key, false);
             }
-            if (!_prevKeyStates[key]&&actions.ContainsKey(key))
+            if (!_prevKeyStates[key]&&_actions.ContainsKey(key))
             {
                 _prevKeyStates[key] = true;
-                actions[key]();
+                _actions[key]();
                 Console.WriteLine($"Action key: {key}");                
             }
         }
@@ -162,15 +155,15 @@ protected void ActionU()
 
     public void HandleKeyInput(KeyboardState keyboardState, Keys key, Action action)
     {
-        if (!keyStates.ContainsKey(key)) keyStates[key] = false;
+        if (!_keyStates.ContainsKey(key)) _keyStates[key] = false;
 
         if (keyboardState.IsKeyDown(key))
         {
-            keyStates[key] = true;
+            _keyStates[key] = true;
         }
-        else if (keyStates[key])
+        else if (_keyStates[key])
         {
-            keyStates[key] = false;
+            _keyStates[key] = false;
             action.Invoke();
         }
     }
@@ -178,18 +171,18 @@ protected void ActionU()
     
     protected void HandleMouseInput(MouseState mouseState, MouseButton button, Action action)
     {
-        if (!mouseButtonStates.ContainsKey(button)) 
-            mouseButtonStates[button] = false;
+        if (!_mouseButtonStates.ContainsKey(button)) 
+            _mouseButtonStates[button] = false;
 
         bool isButtonDown = IsMouseButtonDown(mouseState, button);
 
         if (isButtonDown)
         {
-            mouseButtonStates[button] = true;
+            _mouseButtonStates[button] = true;
         }
-        else if (mouseButtonStates[button]) // Losgelassen
+        else if (_mouseButtonStates[button]) // Losgelassen
         {
-            mouseButtonStates[button] = false;
+            _mouseButtonStates[button] = false;
             action.Invoke();
         }
     }
@@ -206,37 +199,37 @@ protected void ActionU()
         };
     }
 
-    Dictionary<MouseButton, float> mouseButtonTimers = new Dictionary<MouseButton, float>();
+    Dictionary<MouseButton, float> _mouseButtonTimers = new Dictionary<MouseButton, float>();
 
     public void HandleMouseInputWithRepeat(MouseState mouseState, MouseButton button, Action action, float repeatInterval)
     {
-        if (!mouseButtonStates.ContainsKey(button)) mouseButtonStates[button] = false;
-        if (!mouseButtonTimers.ContainsKey(button)) mouseButtonTimers[button] = 0f;
+        if (!_mouseButtonStates.ContainsKey(button)) _mouseButtonStates[button] = false;
+        if (!_mouseButtonTimers.ContainsKey(button)) _mouseButtonTimers[button] = 0f;
 
         bool isButtonDown = IsMouseButtonDown(mouseState, button);
 
         if (isButtonDown)
         {
-            if (!mouseButtonStates[button]) // Taste wurde gerade gedrückt
+            if (!_mouseButtonStates[button]) // Taste wurde gerade gedrückt
             {
-                mouseButtonTimers[button] = 0f; // Timer zurücksetzen
+                _mouseButtonTimers[button] = 0f; // Timer zurücksetzen
                 action.Invoke(); // Sofortige Aktion bei erstmaligem Drücken
             }
             else
             {
-                mouseButtonStates[button] = true;
-                mouseButtonTimers[button] += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
-                if (mouseButtonTimers[button] >= repeatInterval) // Aktion bei Intervall auslösen
+                _mouseButtonStates[button] = true;
+                _mouseButtonTimers[button] += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                if (_mouseButtonTimers[button] >= repeatInterval) // Aktion bei Intervall auslösen
                 {
-                    mouseButtonTimers[button] -= repeatInterval; // Timer anpassen
+                    _mouseButtonTimers[button] -= repeatInterval; // Timer anpassen
                     action.Invoke();
                 }
             }
         }
-        else if (mouseButtonStates[button]) // Taste wurde losgelassen
+        else if (_mouseButtonStates[button]) // Taste wurde losgelassen
         {
-            mouseButtonStates[button] = false;
-            mouseButtonTimers[button] = 0f; // Timer zurücksetzen
+            _mouseButtonStates[button] = false;
+            _mouseButtonTimers[button] = 0f; // Timer zurücksetzen
         }
     }
 

@@ -6,14 +6,14 @@ namespace Schloss;
 
 public class Explosion
 {
-    private Texture2D _spriteSheet;
-    private Vector2 _position;
-    private int _frameWidth, _frameHeight;    // Dimension of each frame in the Sprite Sheet
-    private int _totalFrames;
+    private readonly Texture2D _spriteSheet;
+    private readonly Vector2 _position;
+    private readonly int _frameWidth, _frameHeight;    // Dimension of each frame in the Sprite Sheet
+    private readonly int _totalFrames;
     private int _currentFrame;
-    private float _frameDuration;
+    private readonly float _frameDuration;
     private float _elapsedTime;
-    private float _maxRadius;        //Current Radius of the explosion (used for scaling)
+    private readonly float _maxRadius;        //Current Radius of the explosion (used for scaling)
     private float _currentRadius;
     private bool _isFinished;
 

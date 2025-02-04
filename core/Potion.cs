@@ -53,17 +53,17 @@ public class Potion : Item
         }
     }
 
-    public Microsoft.Xna.Framework.Rectangle getPotionRectangle()
+    public Rectangle getPotionRectangle()
     {
-        Microsoft.Xna.Framework.Rectangle potionRectangle;
+        Rectangle potionRectangle;
 
         switch (this.PotionType)
         {
             case PotionType.None:
-                potionRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, 0, 0);
+                potionRectangle = new Rectangle(0, 0, 0, 0);
                 break;
             default:
-                potionRectangle = new Microsoft.Xna.Framework.Rectangle(291, 339, 10, 11);
+                potionRectangle = new Rectangle(291, 339, 10, 11);
                 break;
         }
         
@@ -75,7 +75,7 @@ public class Potion : Item
         Vector2? scale = null, float? rotation = null, bool effects = false)
     {
         spriteBatch.Draw(
-            spriteSheet,
+            SpriteSheet,
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
             getPotionRectangle(),
             Color.White,

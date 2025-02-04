@@ -15,7 +15,7 @@ namespace Schloss;
 
 public class PauseScene
 {
-    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
+    private Rectangle  _currentScreen;
 
     // vars for the instances of the needed classes
     public MainMenuChoice MainMenuChoice;
@@ -32,11 +32,8 @@ public class PauseScene
     private Rectangle _buttonHitboxExplanation;
     private Rectangle _buttonHitboxSaveGame;
 
-     
-    
     private Texture2D _PauseSceneBackgroundTexture;
     private readonly Texture2D _PauseSceneTexture;
-    private float _stretchBackgroundBy;
 
     private Button _continueButton;
     private Vector2 _continueButtonPosition;

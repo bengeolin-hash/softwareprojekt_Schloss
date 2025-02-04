@@ -3,10 +3,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using Microsoft.Xna.Framework.Content;
-using System.Transactions;
-
 
 namespace Schloss
 {
@@ -119,7 +115,7 @@ namespace Schloss
                 }
             }
 
-            if (Globals.Inventory.countOfCurrentKeys > 0)
+            if (Globals.Inventory.CountOfCurrentKeys > 0)
             {
                 // Trude ist jetzt K.O, also sagt die Sprechblase: "Lauf zur Tür und drücke Leertaste"
                 if (!SpeechBubbles[3].AlreadyShown)
@@ -228,7 +224,7 @@ namespace Schloss
                     Console.WriteLine($"Abstand zu Tür {door.GetRoomID()} = {dist}.");
                     if (dist < 150)
                     {
-                        Globals.SoundManager._environmentSoundEffects["door"].Play();
+                        Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                         ChangeScene(door);
                         break;
                     }
@@ -249,17 +245,17 @@ namespace Schloss
 
         private void LevelUp()
         {
-            Rectangle r = _gate.getBoundingBox();
+            Rectangle r = _gate.GetBoundingBox();
             Rectangle re = new Rectangle(r.X - (int)Globals.World.Position.X,
                            r.Y - (int)Globals.World.Position.Y, r.Width, r.Height);
             Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
-            if (isColliding && Globals.DoorList.Count <= Globals.Inventory.countOfCurrentKeys)
+            if (isColliding && Globals.DoorList.Count <= Globals.Inventory.CountOfCurrentKeys)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                 
                 // Anzahl Schlüssel zurücksetzen:
-                Globals.Inventory.countOfCurrentKeys = 0;
+                Globals.Inventory.CountOfCurrentKeys = 0;
                 
                 // Ein paar von Trudes Zählern zurücksetzen:
                 // (Damit z.B. der Schlag wieder von vorne beginnt, nach dem Wechsel ins neue Level.)

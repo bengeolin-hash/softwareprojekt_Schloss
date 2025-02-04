@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Timers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 
 namespace Schloss;
 
@@ -18,21 +15,15 @@ public class Statue: Collidable
     private Texture2D _cracked3Texture;
     private Texture2D _brokenTexture;
     
-    public Vector2 position;
+    public Vector2 Position;
     private Texture2D _texture;
     public Rectangle Bbox;
     private int _scale = 2;
     private Random _random;
     
-    // Fläche auf der die Statue vorkommen soll.
-    private int _top;
-    private int _bottom;
-    private int _left;
-    private int _right;
-    
     // Specific Properties
-    public int lifePoints = 100;
-    public bool _isBroken = false;
+    public int LifePoints = 100;
+    public bool IsBroken = false;
     private bool _isLoaded = false;     //Ob es einen Heiltrank enthält
     private bool _itemAlreadyDroped = false; // Ob bereits ein Trank ausgeworfen wurde.
     private float _probability = 0.4f;
@@ -50,7 +41,7 @@ public class Statue: Collidable
         _brokenTexture = content.Load<Texture2D>("StatueBroken");
         
         // Hit-box
-        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        CurrentBbox = new Rectangle((int)Position.X, (int)Position.Y, _texture.Width * _scale, _texture.Height * _scale);
         
         // Setzt den Wert von True/False je nachdem was die Wahrscheinlichkeit ist.
         _isLoaded = LoadStatue();
@@ -58,19 +49,19 @@ public class Statue: Collidable
 
     public void LoadTexture()
     {
-        if (_isBroken)
+        if (IsBroken)
         {
             _texture = _brokenTexture;
         }
-        else if (lifePoints == 100)
+        else if (LifePoints == 100)
         {
             _texture = _solidTexture;
         }
-        else if (lifePoints >= 75)
+        else if (LifePoints >= 75)
         {
             _texture = _cracked1Texture;
         }
-        else if (lifePoints >= 50)
+        else if (LifePoints >= 50)
         {
             _texture = _cracked2Texture;
         }
@@ -90,15 +81,6 @@ public class Statue: Collidable
         return _random.NextDouble() < _probability;
     }
     
-    // Make sure this is initialized with the wall coordinates, before generating Statues.
-    public void InitializeRange(int top, int bottom, int left, int right)
-    {
-        _top = top;
-        _bottom = bottom;
-        _left = left;
-        _right = right;
-    }
-    
     public void RandomizePosition()
     {
         // list of possible pillar locations
@@ -106,37 +88,37 @@ public class Statue: Collidable
         {
             new Vector2(250, 250),
             new Vector2(600, 500),
-            new Vector2(600, 150), //
+            new Vector2(600, 150),
             new Vector2(500, 400)
         };
         
         // randomly choose a statue location from the list.
         int index = _random.Next(locations.Count);
-        position = locations[index];
+        Position = locations[index];
         
-        CurrentBbox = new Rectangle((int)position.X, (int)position.Y, _texture.Width * _scale, _texture.Height * _scale);
+        CurrentBbox = new Rectangle((int)Position.X, (int)Position.Y, _texture.Width * _scale, _texture.Height * _scale);
     }
 
     private void AttackStatue()
     {
-        if (lifePoints > 0)
+        if (LifePoints > 0)
         {
             if (InGameScene.IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, CurrentBbox) && Globals.Player.attacking)
             {
-                lifePoints -= 10;
+                LifePoints -= 10;
                 LoadTexture();
             }
         }
 
-        else if (lifePoints <= 0)
+        else if (LifePoints <= 0)
         {
-            _isBroken = true;
+            IsBroken = true;
             LoadTexture();
             Globals.TileManager.Unregister(this);
 
             if (_isLoaded && !_itemAlreadyDroped)
             {
-                var positionToSystemNumerics = MathUtils.ToSystemNumerics(position);
+                var positionToSystemNumerics = MathUtils.ToSystemNumerics(Position);
                 var potion = new Potion(PotionType.Healing, positionToSystemNumerics, ItemType.Potion);
                 Globals.Inventory.PickUpItem(potion: potion);
                 _itemAlreadyDroped = true; // Das Item wurde ausgeworfen - kein neuer Trank wird erschaffen/ausgegeben.
@@ -146,16 +128,16 @@ public class Statue: Collidable
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        if (!_isBroken)
+        if (!IsBroken)
         {
             Globals.DrawDebugBox(CurrentBbox);
-            spriteBatch.Draw(_texture, position - Globals.World.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(_texture, Position - Globals.World.Position, null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
     }
 
     public void Update()
     {
-        if (!_isBroken)
+        if (!IsBroken)
             AttackStatue();            
     }
 }

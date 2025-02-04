@@ -15,16 +15,14 @@ public class Projectile : Collidable
     public Texture2D Texture; // Bild des Projektils
     public bool IsActive; // Status des Projektils (aktiv oder inaktiv)
     
-    public  int Scaling = 1; // fit picture to wanted size (needed for use of  right Texture-Width etc)
+    public readonly int Scaling = 1; // fit picture to wanted size (needed for use of  right Texture-Width etc)
 
-    private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
+    private readonly float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled; // Bereits zurückgelegte Distanz
-    private static float _cooldownTime = 5f; // Cooldown-Zeit für alle Zauber in Sekunden
-    private static float _cooldownTimer = 0f;
     
     public bool IsSpinning;   // Projektile können sich drehen. 
     private float _rotationAngle;  // Aktueller Rotationswinkel
-    private float _rotationSpeed = 0.15f;
+    private readonly float _rotationSpeed = 0.15f;
     public bool Collided;
 
     // Konstruktor der Klasse

@@ -188,11 +188,11 @@ namespace Schloss
             SavedInGameData ??= new SavedData();
             
             SavedInGameData.PlayerHealth = Player.LifePoints;
-            SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
+            SavedInGameData.KeyCount = Inventory.CountOfCurrentKeys;
             SavedInGameData.Level = Level;
             
             // Trude Keys sollen gespeichert werden
-            SavedInGameData.TrudeKeyCount = Inventory.countOfTrudesKeys;
+            SavedInGameData.TrudeKeyCount = Inventory.CountOfTrudesKeys;
             
             // Inventar Zeug soll gespeichert werden
             SavedInGameData.CurrentWeapon = Inventory.CurrentWeapon.WeaponType;
@@ -215,10 +215,10 @@ namespace Schloss
                 Level = SavedInGameData.Level;
                 
                 // Trude Key count soll geladen werden
-                Inventory.countOfTrudesKeys = SavedInGameData.TrudeKeyCount;
+                Inventory.CountOfTrudesKeys = SavedInGameData.TrudeKeyCount;
                 
                 // Inventar wird geladen
-                Inventory.countOfCurrentKeys = SavedInGameData.KeyCount;
+                Inventory.CountOfCurrentKeys = SavedInGameData.KeyCount;
                 Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon);
                 Inventory.CurrentCast = new Cast(SavedInGameData.CurrentCast, new(0,0), ItemType.Cast);
                 Inventory.CurrentPotion = new Potion(SavedInGameData.CurrentPotion, new(0,0), ItemType.Potion);
@@ -316,18 +316,18 @@ namespace Schloss
                 // (Nur wenn der Song gerade noch nicht spielt.)
                 if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
                 {
-                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager._songsDictionary["puzzle"]) MediaPlayer.Play(Globals.SoundManager._songsDictionary["puzzle"]);
-                    Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["puzzle"];
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["puzzle"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["puzzle"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["puzzle"];
                 }
                 else if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
                 {
-                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager._songsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager._songsDictionary["ambient"]);
-                    Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
                 }
                 else
                 {
-                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager._songsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager._songsDictionary["ambient"]);
-                    Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
                 }
             }
         }
@@ -406,7 +406,7 @@ namespace Schloss
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
             Globals.LastScene = new ScenesClass(Scenes.MAINMENU);
             Globals.LastScene.activeScene = Scenes.MAINMENU;
-            Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
+            Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
             Globals.InGameScene = Globals.LevelScene;
             
             // Font laden:
@@ -499,7 +499,7 @@ namespace Schloss
                 Globals.InGameScene = Globals.TechDemoScene;
             }
             
-            if (!Globals.Player.isAlive() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            if (!Globals.Player.IsAlive() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }

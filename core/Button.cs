@@ -14,7 +14,7 @@ public class Button
 
     public SpriteFont Font { get; }
 
-    public float scale { get; set; }
+    public float Scale { get; set; }
 
     private Color _defaultColor = Color.White; // Standardfarbe
     private Color _hoverColor = Color.LightGray; // Farbe beim Hover
@@ -39,7 +39,7 @@ public class Button
         OnClick = onClick;
         _isEnabled = true; // Standardmäßig aktiviert
         _currentColor = _defaultColor;
-        scale = texture.Height / size.Y;
+        Scale = texture.Height / size.Y;
         Font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
     }
