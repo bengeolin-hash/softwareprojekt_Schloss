@@ -908,6 +908,12 @@
 /processorParam:Quality=Best
 /build:Sounds/MagicProjectile.wav
 
+#begin Sounds/music_puzzlegame.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:Sounds/music_puzzlegame.mp3
+
 #begin Sounds/openDoor.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor

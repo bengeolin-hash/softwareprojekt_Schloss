@@ -11,6 +11,7 @@ public class SoundManager
 {
     public readonly Dictionary<string, SoundEffectInstance> _environmentSoundEffects;
     public readonly Dictionary<WeaponType, SoundEffectInstance> _weaponSoundEffects;
+    public readonly Dictionary<string, Song> _songsDictionary;
     public static Song _backgroundMusic;
 
     public SoundManager()
@@ -22,6 +23,12 @@ public class SoundManager
             { "fire", Globals.Content.Load<SoundEffect>("Sounds/fire").CreateInstance() },
             { "magic", Globals.Content.Load<SoundEffect>("Sounds/MagicProjectile").CreateInstance() },
             { "footstep", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
+        };
+
+        _songsDictionary = new Dictionary<string, Song>
+        {
+            { "puzzle", Globals.Content.Load<Song>("Sounds/music_puzzlegame") },
+            { "ambient", Globals.Content.Load<Song>("backgroundMusic") }
         };
 
         _weaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>

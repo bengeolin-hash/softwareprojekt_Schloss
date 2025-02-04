@@ -35,6 +35,8 @@ namespace Schloss
         
         // Optionen
         public static SoundManager SoundManager;
+        public static ScenesClass LastScene;
+        public static Song SongCurrentlyPlaying;
         
         public static int MusicVolume;
         public static int InGameSoundVolume;
@@ -298,6 +300,37 @@ namespace Schloss
         {
             
         }
+        
+        /// <summary>
+        /// Spielt die Musik entsprechend der aktuellen Scene.
+        /// </summary>
+        /// <returns>Void.</returns>
+        public static void PlayMusicFittingTheScene()
+        {
+            // Wenn die Scene sich von der vorherigen unterscheidet, wird die Musik abgespielt:
+            if (Globals.CurrentlyActiveScene.activeScene != Globals.LastScene.activeScene)
+            {
+                Globals.LastScene.activeScene = Globals.CurrentlyActiveScene.activeScene; // LastScene sichern.
+                
+                // Music entsprechend der Scene abspielen:
+                // (Nur wenn der Song gerade noch nicht spielt.)
+                if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager._songsDictionary["puzzle"]) MediaPlayer.Play(Globals.SoundManager._songsDictionary["puzzle"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["puzzle"];
+                }
+                else if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager._songsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager._songsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
+                }
+                else
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager._songsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager._songsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
+                }
+            }
+        }
     }
     
     public class Game1 : Game
@@ -335,7 +368,6 @@ namespace Schloss
 
         protected override void Initialize()
         {
-          
             // PLAYER
             Globals.Player = new Player();
             
@@ -372,18 +404,20 @@ namespace Schloss
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
+            Globals.LastScene = new ScenesClass(Scenes.MAINMENU);
+            Globals.LastScene.activeScene = Scenes.MAINMENU;
+            Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
             Globals.InGameScene = Globals.LevelScene;
             
             // Font laden:
             _font = Content.Load<SpriteFont>("JerseyRegularFont");
-
-            
-            Song backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");
-            MediaPlayer.Play(backgroundMusic);
             
             _blackTexture = new Texture2D(GraphicsDevice, 1, 1);
             _blackTexture.SetData(new[] { Color.Black });
 
+            // Play Music:
+            Globals.PlayMusicFittingTheScene();
+            
             base.Initialize();
         }
 
@@ -403,7 +437,8 @@ namespace Schloss
             base.UnloadContent();
         }
 
-        protected override void Update(GameTime gameTime){
+        protected override void Update(GameTime gameTime)
+        {
             // check if game is running
             if (!IsActive) return;
             
@@ -531,16 +566,17 @@ namespace Schloss
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
             }
-            // Console.WriteLine("here");
+            
             // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
-
             if (Keyboard.GetState().IsKeyDown(Keys.R))
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.PUZZLE;
             }
             // Console.WriteLine($"active: {Globals.CurrentlyActiveScene.activeScene}");
             // Console.WriteLine($"mainmenu: {Globals.MainMenuScene.MainMenuChoice}");
-
+            
+            Globals.PlayMusicFittingTheScene(); // Musik bei jedem Update auf neue Scene testen und dementsprechend abspielen.
+            
             base.Update(gameTime);
         }
         
@@ -603,7 +639,7 @@ namespace Schloss
             _spriteBatch.End();
             base.Draw(gameTime);
         }
-
+        
         private void CreatingGame()
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
@@ -621,6 +657,8 @@ namespace Schloss
 
             Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             InGameScene.BonusTime = 0;
+            
+            Globals.PlayMusicFittingTheScene(); // Musik abspielen.
         }
 
         //Switch between the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 

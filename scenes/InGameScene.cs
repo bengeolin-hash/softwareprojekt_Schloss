@@ -830,6 +830,9 @@ namespace Schloss
             Globals.SaveInGameData();
             // Debugging log after update
             Console.WriteLine($"[After] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+            
+            // Musik abspielen entsprechend der neuen Scene:
+            
         }
 
         protected void ResetTimer()
