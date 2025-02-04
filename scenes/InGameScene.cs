@@ -79,7 +79,7 @@ namespace Schloss
         private int _fps = 0;
         
         // Level Time und Bonuszeit Variablen
-        protected static double BonusTime;
+        public static double BonusTime;
         protected readonly Texture2D BannerTexture;
         
         // Sprechblasen
