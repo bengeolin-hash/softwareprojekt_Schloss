@@ -56,6 +56,7 @@ namespace Schloss
             _statue.LoadStatue();
             _book = new Book();
             _book.RandomizeBook();
+            countdownTime = Globals.CountdownTime;
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
@@ -121,6 +122,7 @@ namespace Schloss
         
         public override void Update()
         {
+            Globals.CountdownTime -= Globals.GameTime.ElapsedGameTime.TotalSeconds;
             HandleSpeechBubbleUpdates();
             UpdateEnemies();
             HandlePlayerActions();
