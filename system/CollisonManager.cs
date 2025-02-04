@@ -14,7 +14,14 @@ public class CollisonManager
         if (r1.Intersects(r2)) {return true;}
         return false;
     }
-// just checking whether colliding (no concequences implemented here)
+
+    public static float CheckDistance(Vector2 vector1, Vector2 vector2)
+    {
+        Vector2 dist = vector1 - vector2;
+        return dist.Length();
+    }
+    
+    // just checking whether colliding (no concequences implemented here)
     public static bool IsColliding(CollidingObject object1, CollidingObject object2)
     {
         // handle exeption Type == null?

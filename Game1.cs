@@ -65,6 +65,8 @@ namespace Schloss
         public static double CountdownTime = InitialCountdownTime;
         
         public static LevelScene LevelScene;
+        public static int lastLevel; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
+        public static List<Door> doorList;
         public static InGameScene InGameScene;   // pointer to either roomScene or levelScene
         
         public static Scenes LastActiveScene;
@@ -503,7 +505,7 @@ namespace Schloss
                     {
                         Globals.Level++;
                         World oldWorld = Globals.World;
-                        Globals.LevelScene = new LevelScene(3);
+                        Globals.LevelScene = new LevelScene(4); // Neuer Hauptraum nach Level durchgespielt.
                         Globals.World = oldWorld;
                         Globals.InGameScene = Globals.LevelScene;
                     }
@@ -609,8 +611,10 @@ namespace Schloss
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             
-            Globals.LevelScene = new LevelScene(4);
+            Globals.LevelScene = new LevelScene(4); // Hauptraum ursprünglich initialisieren.
             Globals.InGameScene = Globals.LevelScene;
+            Globals.lastLevel = 0; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
+            if (Globals.doorList == null) Globals.doorList = new List<Door>(); // Door List wird eigentlich in LevelScene zuerst initialisiert - hier nur für den Notfall.
 
             Globals.Trude = new Trude(4, 1);
             Globals.TrudeKoTime = Globals.Trude.TrudeKoTime;

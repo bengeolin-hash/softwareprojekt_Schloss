@@ -493,8 +493,7 @@ namespace Schloss
         // Dictionary speichern (nur Testzwecke):
         private void ActionL()
         {
-            Globals.SaveDictionariesToJson();
-            Console.WriteLine("Dictionariy über Tastendruck erstellt.");
+            Globals.Inventory.countOfCurrentKeys = 5;
         }
 
         protected virtual void ChangeScene()
@@ -519,6 +518,7 @@ namespace Schloss
             {
                 _helperGhost.Draw();
             }
+            
             
             DrawItems(spriteBatch);
             DrawSpeechBubble();
@@ -665,15 +665,15 @@ namespace Schloss
                 0f                    // Standard-Depth
             );            
             
-            
-            
-            
-            // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
+            // LevelTimer + aktuelles Level malen (eingefügt im Zuge des Sammeln der Statistiken):
             if (Globals.CurrentlyActiveScene.activeScene != Scenes.TECHDEMO)
             {
-                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
+                SpriteFont font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+                
+                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0, 250, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
-                spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("JerseyRegularFont"), $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+                spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Color.Red);
             }
             
             // Zeichne HUD-Elemente (Items & Schlüssel):
@@ -792,7 +792,7 @@ namespace Schloss
                 }
                 
                 Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
-                Globals.LevelScene = new LevelScene(4);
+                Globals.LevelScene = new LevelScene(4); // Hier darf eigentlich kein neuer Hauptraum erschaffen werden.
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
                 BonusTime += Globals.CountdownTime;
