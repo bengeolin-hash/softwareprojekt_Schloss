@@ -406,7 +406,7 @@ namespace Schloss
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
             Globals.LastScene = new ScenesClass(Scenes.MAINMENU);
             Globals.LastScene.activeScene = Scenes.MAINMENU;
-            Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["ambient"];
+            Globals.SongCurrentlyPlaying = Globals.SoundManager._songsDictionary["puzzle"];
             Globals.InGameScene = Globals.LevelScene;
             
             // Font laden:
