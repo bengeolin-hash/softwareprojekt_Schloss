@@ -489,10 +489,11 @@ namespace Schloss
             Globals.Player.Vulnarable = false;
         }
 
-        // Dictionary speichern (nur Testzwecke):
+        // Key für Testzwecke:
         private void ActionL()
         {
             Globals.Inventory.countOfCurrentKeys = 5;
+            Globals.Level = 4;
         }
 
         protected virtual void ChangeScene()
