@@ -7,11 +7,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Der Speer kann jetzt auch von der Truhe gedroppt werden">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Content.mgcb" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Content.mgcb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +25,7 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Chest.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Door.cs" root0="SKIP_HIGHLIGHTING" />
@@ -35,6 +33,7 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/scenes/InGameScene.cs" root0="SKIP_HIGHLIGHTING" />
@@ -144,15 +143,7 @@
       <workItem from="1737801351597" duration="14829000" />
       <workItem from="1737903655459" duration="4606000" />
       <workItem from="1738516475858" duration="1382000" />
-      <workItem from="1738531968631" duration="10692000" />
-    </task>
-    <task id="LOCAL-00022" summary="Waffen aus Truhen werden jetzt auch mit der Textur aus dem Spritesheet gezeichnet #292">
-      <option name="closed" value="true" />
-      <created>1737372607047</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1737372607047</updated>
+      <workItem from="1738531968631" duration="12636000" />
     </task>
     <task id="LOCAL-00023" summary="Viele Sachen die Global benutzt werden wurden in die Globals Klasse übertragen #307&#10;&#10;unter anderem:&#10;- level &#10;- GameTime&#10;- Alle gepeicherten Sachen&#10;- Inventar&#10;- Spieler&#10;- Trude&#10;- Input &#10;- Graphics&#10;- Content&#10;- MainmenuScene&#10;- AchievementsScene&#10;- StatisticsScene&#10;etc.&#10;&#10;Damit wurde auch das &quot;Neue Spiel&quot; erstellen gefixt #305">
       <option name="closed" value="true" />
@@ -538,7 +529,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738594040709</updated>
     </task>
-    <option name="localTasksCounter" value="71" />
+    <task id="LOCAL-00071" summary="Neue Textur für den Blutdurstzauber">
+      <option name="closed" value="true" />
+      <created>1738594599695</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1738594599695</updated>
+    </task>
+    <option name="localTasksCounter" value="72" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -574,7 +573,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326" />
     <MESSAGE value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
     <MESSAGE value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
     <MESSAGE value="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317" />
@@ -599,6 +597,7 @@
     <MESSAGE value="fix" />
     <MESSAGE value="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366" />
     <MESSAGE value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
-    <option name="LAST_COMMIT_MESSAGE" value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
+    <MESSAGE value="Neue Textur für den Blutdurstzauber" />
+    <option name="LAST_COMMIT_MESSAGE" value="Neue Textur für den Blutdurstzauber" />
   </component>
 </project>

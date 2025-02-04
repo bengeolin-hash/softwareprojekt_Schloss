@@ -731,18 +731,18 @@ namespace Schloss
             {
                 if (room.Chest.ChestOpened)
                 {
-                    Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
-                    Globals.LevelScene = new LevelScene(4);
-                    Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
-                    Globals.InGameScene = Globals.LevelScene;
-                    BonusTime += Globals.CountdownTime;
-                
                     ResetTimer();
                     
                     BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                 }
+                
+                Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
+                Globals.LevelScene = new LevelScene(4);
+                Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+                Globals.InGameScene = Globals.LevelScene;
+                BonusTime += Globals.CountdownTime;
             }
             else if (this is LevelScene)
             {
