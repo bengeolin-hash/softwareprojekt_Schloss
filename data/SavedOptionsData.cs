@@ -31,6 +31,7 @@ public class SavedOptionsData
         { "Zum nächsten Level", Keys.E },
         { "Dash", Keys.LeftControl },
         { "Raum wechseln", Keys.Space},
+        { "Geist rufen", Keys.G }
     };
  
 

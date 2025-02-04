@@ -97,6 +97,9 @@ namespace Schloss
             _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
             
+            RoomArea = new Rectangle(left, top, right - left,  bottom - top);
+
+            
             // KEYBOARD
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zum nächsten Level"], () => LevelUp());
             

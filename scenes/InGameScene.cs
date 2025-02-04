@@ -89,6 +89,15 @@ namespace Schloss
         protected SpeechBubble CurrentSpeechBubble;
         public bool FirstPlaytrough = true;
         
+        // Geist
+        private Ghost _helperGhost;
+        private bool _ghostCalled = false;
+        private StarPointer _starPointer = new StarPointer();
+
+        
+        protected Rectangle RoomArea;
+
+        
 
         // base is the input handler
         protected InGameScene() 
@@ -140,6 +149,8 @@ namespace Schloss
             
             UpdateSpeechBubble();
             Globals.TileManager = new TileManager(100);
+
+            _helperGhost = new Ghost(Globals.Player.Position + Globals.World.Position + new Vector2(300, 200));
         }
 
         public void UpdateSpeechBubble()
@@ -228,14 +239,36 @@ namespace Schloss
             }
 
             // Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
-            Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => ActionL());
-            Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => Pause());                 // ins pause menü
+            Globals.Input.HandleKeyInput(keyboardState, Keys.L, ActionL);
+            Globals.Input.HandleKeyInput(keyboardState, Keys.P, Pause);                 // ins pause menü
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Heiltrank"], HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zauber"], HandleCasts);
+            Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Geist rufen"], CallGhost);            // zwischen Level und Room wechseln
+
             Globals.Inventory.CurrentCast.Update();
+
+            if (_ghostCalled)
+            {
+                _helperGhost.Update(RoomArea, _starPointer);
+                float deltaTime = (float)Globals.GameTime.ElapsedGameTime.TotalSeconds; // Vergangene Zeit seit dem letzten Update in Sekunden
+                _damageTimer += deltaTime;
+                // Überprüfen, ob 2 Sekunden vergangen sind
+                if (_damageTimer >= DamageInterval)
+                {
+                    GhostFight(); // Schaden anwenden
+                    _damageTimer = 0f; // Timer zurücksetzen
+                }
+                
+                // Prüfe alle Geister, ob sie angeklickt wurden...
+                if (mouseState.LeftButton == ButtonState.Pressed)
+                {
+                    _helperGhost.CheckMouseAndHighlight(_starPointer);
+                }
+            }
+            
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
@@ -278,6 +311,23 @@ namespace Schloss
             }
  
             CalculateFPS();
+        }
+
+        private void CallGhost()
+        {
+            _ghostCalled = !_ghostCalled;
+        }
+        
+        
+        private float _damageTimer = 0f; // Timer, um die vergangene Zeit zu speichern
+        private const float DamageInterval = 0.75f; // Intervall in Sekunden (alle 2 Sekunden)
+        
+        public void GhostFight()
+        {
+            foreach (var enemy in ListOfEnemies.Where(enemy => CollisonManager.CheckCollisionRectangle(_helperGhost.CurrentBbox, enemy.CurrentBbox)))
+            {
+                enemy.LifePoints -= _helperGhost.GetDamageValue();
+            }
         }
 
         private void Pause()
@@ -464,8 +514,11 @@ namespace Schloss
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
                 DrawRangeIndicator(Globals.Player.Position, Globals.Inventory.CurrentWeapon.Range);
- 
-            
+
+            if (_ghostCalled)
+            {
+                _helperGhost.Draw();
+            }
             
             DrawItems(spriteBatch);
             DrawSpeechBubble();

@@ -23,8 +23,8 @@ namespace Schloss
         private static Random _random;
         private readonly int _numberOfPillars = 5;
         private readonly Statue _statue;
-        private Rectangle _roomArea;
 
+        
         private double _savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static readonly double CountdownTime = 60;
         private Book _book;
@@ -49,6 +49,8 @@ namespace Schloss
             AllItems = new List<Item>();
             
             _doorInRoom = new Door(new Vector2(375, -19 * Scale), Globals.IDofLastUsedDoor);
+            RoomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
+
             
             _pillars = new List<Pillar>();
             _statue = new Statue(Globals.Content, Globals.World);
@@ -72,8 +74,6 @@ namespace Schloss
             
             Globals.TileManager.Register(_statue);
             
-            _roomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
-
             // Erschafft zufällig Gegner in dem Raum:
             for (int i = 0; i < Globals.Level; i++)
             {
@@ -100,10 +100,10 @@ namespace Schloss
 
             Enemy enemy = enemyType switch
             {
-                0 => new Waechter(_roomArea),
-                1 => new Schuetze(_roomArea),
-                2 => new Herold(_roomArea),
-                _ => new Schuetze(_roomArea)
+                0 => new Waechter(RoomArea),
+                1 => new Schuetze(RoomArea),
+                2 => new Herold(RoomArea),
+                _ => new Schuetze(RoomArea)
             };
 
             foreach (var pillar in _pillars)

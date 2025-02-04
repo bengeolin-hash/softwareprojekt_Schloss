@@ -23,10 +23,6 @@ public class Ghost : Collidable
     
     // Verschiedenes:
     public EntityType Type { get; set; }
-    private GraphicsDeviceManager _graphics;
-    private Player _player;
-    private ContentManager _content;
-
     // Für Lebensanzeige:
     private Texture2D _whitePixel;
     public SpriteFont _font;
@@ -43,7 +39,7 @@ public class Ghost : Collidable
     private Color _currentColor = Color.White;
 
     // Variablen für den Angriff:
-    private int _damageAmount = 50;
+    private int _damageAmount = 10;
     private int _damageAmountMax = 50;
     private float _damageIntervallTimeDamage = 0.15f;
     private float _damageIntervallTimeBetween = 1.0f;
@@ -67,13 +63,11 @@ public class Ghost : Collidable
     private List<Vector2> _path = new List<Vector2>();
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
+
+    private int speed = 1;
     
-    public Ghost(ContentManager content, GraphicsDeviceManager graphics, Player player, Vector2 startposition)
+    public Ghost(Vector2 startposition)
     {
-        
-        _content = content;
-        _graphics = graphics;
-        _player = player;
         _position = startposition;
         
         _ghostState = GhostState.STANDING;
@@ -81,18 +75,18 @@ public class Ghost : Collidable
         Type = EntityType.Ghost;
 
         // Bilder:
-        _spriteSheetWalking = _content.Load<Texture2D>("Ghost");
+        _spriteSheetWalking = Globals.Content.Load<Texture2D>("Ghost");
         
         // Weißes Pixel erstellen für Lebensbalken und Balken:
-        _whitePixel = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _whitePixel.SetData(new[] { Color.White });
 
         // Schrift für Text laden:
-        _font = _content.Load<SpriteFont>("JerseyRegularFont");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         
         _random = new Random();
 
-        _walkingtowards = new Vector2(graphics.PreferredBackBufferWidth / (float)2, graphics.PreferredBackBufferHeight / (float)2);
+        _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
         CurrentBbox = getWorldBBox(_position);
         Globals.TileManager.Register(this);
@@ -113,11 +107,11 @@ public class Ghost : Collidable
         }
     }
     
-    public void Update(GameTime gameTime, World world, Rectangle roomSize, StarPointer starPointer)
+    public void Update(Rectangle roomSize, StarPointer starPointer)
     {
         
         // Ghost macht nur Schaden in gewissen Zeitintervallen:
-        _runtimeAction += gameTime.ElapsedGameTime.TotalSeconds;
+        _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
         if (_runtimeAction <= _damageIntervallTimeBetween)
         {
             _damageAmount = 0;
@@ -193,35 +187,69 @@ public class Ghost : Collidable
 
     private bool moveIfPossible()
     {
-        Rectangle r = getWorldBBox(_position);
-        Vector2 pNew = _position + _direction * _walkingSpeed;
-        Rectangle rNew = getWorldBBox(pNew);
-        if (Globals.TileManager.checkCollision(rNew, this)) return false;
-        if (Globals.TileManager.NeedRegister(r, rNew))
+        if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)
         {
-            Globals.TileManager.Unregister(this);
-            _position += _direction * _walkingSpeed; // Gheist laufen lassen
-            CurrentBbox = getWorldBBox(_position);
-            Globals.TileManager.Register(this);
+            Rectangle r = getWorldBBox(_position);
+            Vector2 pNew = _position + _direction * _walkingSpeed;
+            Rectangle rNew = getWorldBBox(pNew);
+            if (Globals.TileManager.checkCollision(rNew, this)) return false;
+            if (Globals.TileManager.NeedRegister(r, rNew))
+            {
+                Globals.TileManager.Unregister(this);
+                _position += _direction * _walkingSpeed; // Gheist laufen lassen
+                CurrentBbox = getWorldBBox(_position);
+                Globals.TileManager.Register(this);
+            }
+            else { _position += _direction * _walkingSpeed; CurrentBbox = getWorldBBox(_position); }
+            System.Diagnostics.Debug.Assert(CurrentBbox == rNew);
+            return true;
         }
-        else { _position += _direction * _walkingSpeed; CurrentBbox = getWorldBBox(_position); }
-        System.Diagnostics.Debug.Assert(CurrentBbox == rNew);
-        return true;
-    }
+        else
+        {
+            Vector2 direction = _walkingtowards - _position;
+            
+            if (direction != Vector2.Zero)
+            {
+                direction.Normalize();
+            }
+            
+            _position += direction * speed;
 
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
+            float distanceToTarget = Vector2.Distance(_position, _walkingtowards);
+
+            if (distanceToTarget < speed)
+            {
+                // Object has reached (or is very close to) the target
+                _position = _walkingtowards;
+            }
+            else
+            {
+                // Move the object
+                _position += direction * speed;
+            }
+
+            CurrentBbox = getWorldBBox(_position);
+            return true;
+        }
+
+    }
+    
+    
+    public void Draw()
     {   
         //  bugBox();
         // Bereich für aktuellen Frame berechnen:
         Rectangle sourceRectangle = new Rectangle(0, 0, _spriteSheetWalking.Width, _spriteSheetWalking.Height);
+        
+        Globals.DrawDebugBox(CurrentBbox);
 
         // debug pathfinding
-        if (_path != null && _path.Count > 0)
+        if (_path != null && _path.Count > 0 && Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)
         {
             Vector2 p = _position;
             foreach (Vector2 vec in _path)
             {
-                DrawPath(spriteBatch, p, vec);
+                DrawPath(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
         }
@@ -233,8 +261,8 @@ public class Ghost : Collidable
             case GhostState.WALKINGHIGHLIGHTED:
                 if (!_highlighted)
                 {
-                    spriteBatch.Draw(_spriteSheetWalking,
-                        _position - worldPosition,
+                    Globals.SpriteBatch.Draw(_spriteSheetWalking,
+                        _position - Globals.World.Position,
                         sourceRectangle,
                         _currentColor,
                         0f,
@@ -247,8 +275,8 @@ public class Ghost : Collidable
                 }
                 else
                 {
-                    spriteBatch.Draw(_spriteSheetWalking,
-                        _position - worldPosition,
+                    Globals.SpriteBatch.Draw(_spriteSheetWalking,
+                        _position - Globals.World.Position,
                         sourceRectangle,
                         Color.Blue,
                         0f,
@@ -282,7 +310,7 @@ public class Ghost : Collidable
         float angle = (float)Math.Atan2(end.Y - start.Y, end.X - start.X);
 
         // Erstelle eine Textur für die Linie
-        Texture2D lineTexture = CreateLineTexture(_graphics.GraphicsDevice, thickness);
+        Texture2D lineTexture = CreateLineTexture(Globals.Graphics.GraphicsDevice, thickness);
 
         // Zeichne die Linie
         spriteBatch.Draw(lineTexture, start, null, color, angle, Vector2.Zero, new Vector2(length / lineTexture.Width, 1), SpriteEffects.None, 0);
@@ -327,11 +355,11 @@ public class Ghost : Collidable
         return _position;
     }
 
-    public void CheckMouseAndHighlight(World world, StarPointer starPointer)
+    public void CheckMouseAndHighlight(StarPointer starPointer)
     {
         Vector2 mp = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
-        Vector2 gp = new Vector2(_position.X + _spriteSheetWalking.Width  / 2 - world.Position.X,
-                                 _position.Y + _spriteSheetWalking.Height / 2 - world.Position.Y);
+        Vector2 gp = new Vector2(_position.X + _spriteSheetWalking.Width  / 2 - Globals.World.Position.X,
+                                 _position.Y + _spriteSheetWalking.Height / 2 - Globals.World.Position.Y);
         float dist = MathUtils.GetDistance(mp, gp);
         if (dist <= _spriteSheetWalking.Width)
         {
@@ -339,8 +367,8 @@ public class Ghost : Collidable
             starPointer.ap = null;
         } else if (dist > _spriteSheetWalking.Width && _highlighted)
         {
-            _walkingtowards = world.Position + mp;
-            _path = new List<Vector2>();
+            _walkingtowards = Globals.World.Position + mp;
+            if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)_path = new List<Vector2>();
             _ghostState = GhostState.WALKING;
             _highlighted = false;
         }

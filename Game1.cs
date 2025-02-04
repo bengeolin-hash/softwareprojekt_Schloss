@@ -361,7 +361,6 @@ namespace Schloss
             Globals.MainMenuScene = new MainMenuScene();
             Globals.AchievementsScene = new AchievementsScene();
             Globals.StatisticsScene = new StatisticsScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
-            Globals.TechDemoScene = new TechDemoScene();
             Globals.PuzzleScene = new PuzzleScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene, Globals.StatisticsScene, Globals.AchievementsScene, this);
             _controlsScene = new Controls(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _pauseScene = new PauseScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
@@ -459,6 +458,8 @@ namespace Schloss
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.TECHDEMO)
             {
                 Globals.TechDemoScene = new TechDemoScene();
+                Globals.Player = new Player();
+                Globals.Player.PlayerInitialize();
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.TECHDEMO;
                 Globals.InGameScene = Globals.TechDemoScene;
