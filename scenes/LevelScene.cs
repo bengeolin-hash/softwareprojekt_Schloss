@@ -25,7 +25,9 @@ namespace Schloss
         int top = 0;
         int right = 800;  // Raumweite
         int bottom = 600; // Raumhöhe
-
+        
+        // Random Generator:
+        private static Random _random;
 
         // just for demonstration purposes
         private Color[] _floorColors;
@@ -66,6 +68,26 @@ namespace Schloss
             
             // _wallManager.DrawFloor();
         }
+
+        /// <summary>
+        /// Gibt zufällige XY-Koordinaten aus dem Hauptraum aus.
+        /// </summary>
+        /// <returns>Vector2(x, y)</returns>
+        public Vector2 GetRandomPosition()
+        {
+            _random = new Random();
+
+            if (left >= right || top >= bottom)
+            {
+                throw new InvalidOperationException("Invalid room bounds: ensure Left < Right and Top < Bottom.");
+            }
+
+            int randomX = _random.Next(left, right);
+            int randomY = _random.Next(top, bottom);
+
+            return new Vector2(randomX, randomY);
+        }
+
         
         public override void Update()
         {
@@ -187,7 +209,7 @@ namespace Schloss
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
                     if (isColliding)
                     {
-                        // Globals.SoundManager._environmentSoundEffects["door"].Play();
+                        Globals.SoundManager._environmentSoundEffects["door"].Play();
                         ChangeScene(door);
                         break;
                     }
@@ -215,7 +237,7 @@ namespace Schloss
             bool isColliding = re.Contains(pr.Center);
             if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
-                // Globals.SoundManager._environmentSoundEffects["door"].Play();
+                Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
                 // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.countOfCurrentKeys = 0;
