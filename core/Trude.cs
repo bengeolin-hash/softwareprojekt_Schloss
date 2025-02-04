@@ -38,6 +38,9 @@ public class Trude : CollidingObject
     public int theRoomTrudeWentKOIn = -1; // In welchem Raum sich Trude beim K.O.-Gehen befunden hat. -1 = Hauptraum, 0 - n = Raum-ID.
     // (Trudes Position innerhalb der Räume ist dann in Globals.DictionaryOfRooms gespeichert.)
 
+    // End Fight:
+    private int _endFightDifficulty = 1; // 1 = easy, 2 = normal, 3 = very hard.
+    
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 200 + (50 * Globals.Level);
     public int lifePoints;
@@ -205,10 +208,28 @@ public class Trude : CollidingObject
         lifePoints = maxLifePoints;
     }
 
+    
+    /// <summary>
+    /// Die Schwierigkeit des Endkampfes einstellen.
+    /// </summary>
+    /// <param name="difficulty">1 = easy, 2 = normal, 3 = very hard</param>
+    /// <returns>Void.</returns>
+    public void SetEndFightDifficulty(int difficulty)
+    {
+        _endFightDifficulty = Math.Clamp(difficulty, 1, 3);
+    }
+
     public void CalculateMaxLifePointsTrude()
     {
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
-        maxLifePoints = 100 + (50 * Globals.Level);
+        if (Globals.Level >= 5)
+        {
+            maxLifePoints = 1000 * _endFightDifficulty;
+        }
+        else
+        {
+            maxLifePoints = 100 + (50 * Globals.Level);
+        }
     }
     
     public void SetLifepoints(int points)
