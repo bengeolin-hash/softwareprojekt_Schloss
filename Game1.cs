@@ -110,7 +110,7 @@ namespace Schloss
             }
             else
             {
-                DictionaryOfRooms.Add(roomID, new List<int>{0, 0, 0, 0});
+                DictionaryOfRooms.Add(roomID, [0, 0, 0, 0, 0]);
                 ChangeValueOfRoomID(roomID, itemToChange, newValue);
                 Console.WriteLine($"Key {roomID} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
             }
