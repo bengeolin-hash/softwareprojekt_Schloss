@@ -1,11 +1,9 @@
-using System.IO;
-using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Vector2 = System.Numerics.Vector2;
 
-/*namespace Schloss;
+namespace Schloss;
 
 public class GraphicOptionsScene
 {
@@ -59,6 +57,4 @@ public class GraphicOptionsScene
         
     }
     
-
-
-}*/
+}

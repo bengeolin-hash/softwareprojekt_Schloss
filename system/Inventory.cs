@@ -1,21 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Linq;
-using System.Net.Mime;
-using System.Numerics;
-using System.Text.Json;
-using Schloss;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
-
-
-namespace Schloss;
+﻿namespace Schloss;
 
 /*
  Dieses Inventar hält Informationen über die aktuell gehaltene Waffe, Trank und die Anzahl der gehaltenen Schlüssel.
@@ -48,14 +31,14 @@ namespace Schloss;
 public class Inventory
 {
     // Von außen erreichbar:
-    public int countOfCurrentKeys;
-    public int countOfTrudesKeys;
+    public int CountOfCurrentKeys;
+    public int CountOfTrudesKeys;
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
-    public int _currentWeaponSlot;
-    public int _currentCastSlot;
-    public int _currentPotionSlot;
+    public int CurrentWeaponSlot;
+    public int CurrentCastSlot;
+    public int CurrentPotionSlot;
 
     
     // Intern:

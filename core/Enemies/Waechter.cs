@@ -46,11 +46,11 @@ public class Waechter : Enemy
         // Vergleiche die aktuelle Position mit der vorherigen Position
         if (Position.X < _previousPosition.X) // Bewegt sich nach links
         {
-            _isFacingLeft = true;
+            IsFacingLeft = true;
         }
         else if (Position.X > _previousPosition.X) // Bewegt sich nach rechts
         {
-            _isFacingLeft = false;
+            IsFacingLeft = false;
         }
 
         // Speichere die aktuelle Position für den nächsten Frame
@@ -93,7 +93,7 @@ public class Waechter : Enemy
         base.Draw();
 
         // Bestimme den SpriteEffect basierend auf der Bewegungsrichtung
-        SpriteEffects spriteEffect = _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+        SpriteEffects spriteEffect = IsFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
         // Zeichne den Wächter
         // Globals.SpriteBatch.Draw(SpriteSheet, Position, null, Color.White, 0f, Vector2.Zero, 1f, spriteEffect, 0f);

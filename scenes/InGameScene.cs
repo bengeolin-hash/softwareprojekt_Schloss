@@ -426,7 +426,7 @@ namespace Schloss
                 {
                     // Console.WriteLine("Trude in Range of Weapon.");
                     // play correct sound
-                    Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                    Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                     if (Globals.Trude.lifePoints > 0)
                     {
                         Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
@@ -446,7 +446,7 @@ namespace Schloss
                     if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox))
                     {
                         // play correct sound
-                        Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                        Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                         if (enemy.LifePoints > 0)
                         {
 
@@ -492,7 +492,7 @@ namespace Schloss
         // Key für Testzwecke:
         private void ActionL()
         {
-            Globals.Inventory.countOfCurrentKeys = 5;
+            Globals.Inventory.CountOfCurrentKeys = 5;
             Globals.Level = 4;
         }
 
@@ -570,7 +570,7 @@ namespace Schloss
                 Vector2 currentWeaponPosition = Globals.Player.Position;
                 Globals.Player.attacking = Globals.Inventory.CurrentWeapon.Attack(Globals.Player.attacking);   // change weapon properties according to attack stage
 
-                if (Globals.Player._isFacingLeft)
+                if (Globals.Player.IsFacingLeft)
                 {
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 10, Globals.Inventory.CurrentWeapon.Position.Y - 10);
                 }
@@ -579,7 +579,7 @@ namespace Schloss
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 85, Globals.Inventory.CurrentWeapon.Position.Y - 10);;
                 }
                 
-                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player._isFacingLeft);
+                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player.IsFacingLeft);
             }
         }
         
@@ -652,7 +652,7 @@ namespace Schloss
             
             // Hintergrund Cast
             if (Globals.Inventory.CurrentCast.CastType != CastType.None)
-                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.cooldownTimer, Globals.Inventory.CurrentCast._cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.Cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
 
             
             Vector2 castSlotHudPosition = new Vector2(0 , Globals.Graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners
@@ -749,23 +749,23 @@ namespace Schloss
             spriteBatch.Draw(_keysTexture,
                 new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
-            Vector2 textSize = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
+            Vector2 textSize = Font.MeasureString(Globals.Inventory.CurrentWeaponSlot.ToString());
             // Anzahl der Schlüssel oben rechts hinschreiben:
-            spriteBatch.DrawString(Font, Globals.Inventory.countOfCurrentKeys.ToString(), new Vector2(
+            spriteBatch.DrawString(Font, Globals.Inventory.CountOfCurrentKeys.ToString(), new Vector2(
                     Globals.Graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
                     30 + textSize.Y // 10px margin from the bottom
                 )
                 , Color.Black);
             
             // Wenn Trude Schlüssel hat, malen wir die Anzahl direkt auf Trude:
-            if (Globals.Inventory.countOfTrudesKeys > 0 && Globals.Trude.CheckIfTrudeIsInSameRoom())
+            if (Globals.Inventory.CountOfTrudesKeys > 0 && Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
                 spriteBatch.Draw(_keysTexture,
                     Globals.Trude.GetPosition() - Globals.World.Position, null, Color.White, 0f, Vector2.Zero,
                     new Vector2(0.6f, 0.6f), SpriteEffects.None, 0f);
-                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
+                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory.CurrentWeaponSlot.ToString());
                 // Anzahl der Schlüssel hinschreiben:
-                spriteBatch.DrawString(Font, Globals.Inventory.countOfTrudesKeys.ToString(), new Vector2(
+                spriteBatch.DrawString(Font, Globals.Inventory.CountOfTrudesKeys.ToString(), new Vector2(
                     (Globals.Trude.GetPositionX() - Globals.World.Position.X - textSizeTrude.X + 30),
                     (Globals.Trude.GetPositionY() - Globals.World.Position.Y + 5 + textSizeTrude.Y)), Color.Black);
             }

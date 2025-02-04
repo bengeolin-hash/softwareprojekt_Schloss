@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input; // Für due Mausabfrage
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using System.Collections.Generic;
-using System.Diagnostics; // Für List
 using System.Linq; // Für .Avarage() und .Min() bei Listen
 using System.IO; // Fürs Speichern und Json
 using System.Text.Json; // Fürs Speichern und Json
@@ -73,7 +72,6 @@ public class StatisticsScene
 
     // Background Variablen:
     private Texture2D _StatisticsMenuBackgroundTexture;
-    private float _stretchBackgroundBy;
     
     // Reset-Button erstellen:
     private Button _resetButton;

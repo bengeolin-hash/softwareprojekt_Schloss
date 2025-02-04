@@ -1,6 +1,4 @@
-using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss;
@@ -14,7 +12,7 @@ public abstract class Entity : Collidable
     protected int CurrentFrame;           // aktueller Frame
     protected double TimeCounter;         // Zeit f�r den Frame wechsel
     protected int TotalFrames;            // gesamtzahl der Frames im Sprite Sheet
-    public bool _isFacingLeft = false;           // flip sprite if true
+    public bool IsFacingLeft = false;           // flip sprite if true
     protected const int Scale = 5;        // skalierung
     
     public int MaxLifePoints = 100;
@@ -102,7 +100,7 @@ public abstract class Entity : Collidable
     }
     
     // check
-    public bool isAlive()
+    public bool IsAlive()
     {
         return LifePoints > 0f;
     }

@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices.JavaScript;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Vector2 = System.Numerics.Vector2;
 
@@ -12,22 +8,20 @@ namespace Schloss;
 public class Cast : Item
 {
     public CastType CastType;
-    public float angle = 0f;
-    public Vector2 position = new Vector2(0, 0);
-    public int _damage;
-    public int _range;
+    public float Angle = 0f;
+    public Vector2 Position = new Vector2(0, 0);
+    private readonly int _damage;
+    private readonly int _range;
     
-    // 
     Rectangle bloodthirstRectangle;
     
+    public readonly float CastDuration = 2f;
+    public readonly int Cooldown = 4; // Cooldown duration in seconds
     
-    public float CastDuration = 2f;
-    public int _cooldown = 4; // Cooldown duration in seconds
-    
-    public double abilityTimer = 0.0; // Timer for the active ability
-    public double cooldownTimer = 0.0; // Timer for the cooldown
+    public double AbilityTimer = 0.0; // Timer for the active ability
+    public double CooldownTimer = 0.0; // Timer for the cooldown
 
-    public bool isCastActive = false;
+    public bool IsCastActive = false;
     public bool IsOnCooldown = false;
 
     public Cast(CastType castType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
@@ -44,18 +38,18 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 10;
                 _range = 150;
-                position = new Vector2(48f, 32f);
+                Position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _range = 200;
-                position = new Vector2(80f, 30f);
-                angle = 0.9f;
+                Position = new Vector2(80f, 30f);
+                Angle = 0.9f;
                 break;
             case CastType.Bloodthirst:
                 _damage = 10;
                 _range = 10;
-                position = new Vector2(25f, 25f); 
+                Position = new Vector2(25f, 25f); 
                 break;
         }
 
@@ -67,20 +61,20 @@ public class Cast : Item
     {
         double deltaTime = Globals.GameTime.ElapsedGameTime.TotalSeconds;
         
-        if (isCastActive)
+        if (IsCastActive)
         {
-            abilityTimer -= deltaTime;
-            if (abilityTimer <= 0)
+            AbilityTimer -= deltaTime;
+            if (AbilityTimer <= 0)
             {
-                isCastActive = false;
+                IsCastActive = false;
                 IsOnCooldown = true;
-                cooldownTimer = _cooldown;
+                CooldownTimer = Cooldown;
             }
         }
         else if (IsOnCooldown)
         {
-            cooldownTimer -= deltaTime;
-            if (cooldownTimer <= 0)
+            CooldownTimer -= deltaTime;
+            if (CooldownTimer <= 0)
             {
                 IsOnCooldown = false;
             }
@@ -90,7 +84,7 @@ public class Cast : Item
     
     public void ActivateAbility()
     {
-        if (IsOnCooldown || isCastActive)
+        if (IsOnCooldown || IsCastActive)
         {
             Console.WriteLine("Ability is either on cooldown or already active.");
             return;
@@ -103,8 +97,8 @@ public class Cast : Item
         {
                 if (InGameScene.IsEnemyInRange(_range, enemy.CurrentBbox))
                 {
-                    isCastActive = true;    // Activate the ability
-                    abilityTimer = CastDuration; // Start the ability duration time
+                    IsCastActive = true;    // Activate the ability
+                    AbilityTimer = CastDuration; // Start the ability duration time
 
                     if (CastType == CastType.Fire)
                     {
@@ -120,8 +114,8 @@ public class Cast : Item
         // Bloodthirst soll auch funktionieren, wenn die Gegner nicht in der nähe sind
         if (CastType == CastType.Bloodthirst)
         {
-            isCastActive = true;    // Activate the ability
-            abilityTimer = CastDuration; // Start the ability duration time
+            IsCastActive = true;    // Activate the ability
+            AbilityTimer = CastDuration; // Start the ability duration time
             Globals.Inventory.CurrentWeapon.BloodThirst(CastDuration);
         }
     }

@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text.Json;
-using Microsoft.Xna.Framework;
-
-namespace Schloss;
-
+﻿namespace Schloss;
 
 using System.Text.Json.Serialization;
 

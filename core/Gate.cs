@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -15,12 +13,12 @@ namespace Schloss;
 public class Gate
 {
     // Public
-    public Vector2 position;
-    public Vector2 gatePosition;
+    public Vector2 Position;
+    public Vector2 GatePosition;
     
     // Private
     private Texture2D _gateTexture;
-    private const int _scale = 2;
+    private const int Scale = 2;
     private int _frameWidth;
     private int _frameHeight;
     private int _currentFrame;           // aktueller Frame
@@ -31,7 +29,7 @@ public class Gate
     public Gate(ContentManager content, Vector2 pos, int frameColumns, int frameRows)
     {
         _gateTexture = content.Load<Texture2D>("gate");
-        position = pos;
+        Position = pos;
 
         _frameColumns = frameColumns;
         _frameRows = frameRows;
@@ -41,10 +39,10 @@ public class Gate
     }
 
     // return position and size of Gate as Rectancle 
-    public Rectangle getBoundingBox()
+    public Rectangle GetBoundingBox()
     {
         if (Globals.Level == 5) return new Rectangle(0, 0, 0, 0);
-        return new Rectangle((int)position.X, (int)position.Y, _frameWidth * _scale, _frameHeight * _scale);
+        return new Rectangle((int)Position.X, (int)Position.Y, _frameWidth * Scale, _frameHeight * Scale);
     }
 
     private void Initialize()
@@ -77,12 +75,12 @@ public class Gate
         Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
 
         spriteBatch.Draw(_gateTexture,
-                position - worldPosition,
+                Position - worldPosition,
                 sourceRectangle,
                 Color.White,
                 0f,
                 Vector2.Zero,
-                _scale,
+                Scale,
                 SpriteEffects.None,
                 0f);
     }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Timers;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -250,7 +249,7 @@ namespace Schloss
                 }
             }
 
-            if (_statue._isBroken)
+            if (_statue.IsBroken)
             {
                 SpeechBubbles[16].AlreadyShown = true;
             }
@@ -388,7 +387,7 @@ namespace Schloss
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                 ChangeScene(_doorInRoom);
                 //_savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
                 //BonusTime = Globals.CountdownTime;

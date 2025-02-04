@@ -53,13 +53,13 @@ public class Chest
         if (killCount[0] > killCount[1])
         {
             PlayerWon = true;
-            Globals.Inventory.countOfCurrentKeys += 1;
+            Globals.Inventory.CountOfCurrentKeys += 1;
             Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
         }
         else
         {
             PlayerWon = false;
-            Globals.Inventory.countOfTrudesKeys += 1;
+            Globals.Inventory.CountOfTrudesKeys += 1;
         }
         // Reset Kill-Counter:
         Globals.InGameScene.ResetKillCounterPlayerTrude();
