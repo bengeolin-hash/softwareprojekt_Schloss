@@ -243,7 +243,6 @@ public class PuzzleScene: InGameScene
             //Globals.LevelScene.AdjustLevel();
             Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             Globals.InGameScene = Globals.LevelScene;
-            BonusTime += Globals.CountdownTime;
             ResetTimer();
         }
         

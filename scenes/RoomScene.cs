@@ -31,7 +31,6 @@ namespace Schloss
         
         // private TileManager _tileManager;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
-        private static double countdownTime = 60;
         
         // dimensions of floor
         protected static int Left = 0;
@@ -58,7 +57,7 @@ namespace Schloss
             _statue.LoadStatue();
             _book = new Book();
             _book.RandomizeBook();
-            countdownTime = Globals.CountdownTime;
+            //countdownTime = Globals.CountdownTime;
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
@@ -123,6 +122,13 @@ namespace Schloss
         public override void Update()
         {
             Globals.CountdownTime -= Globals.GameTime.ElapsedGameTime.TotalSeconds;
+
+            if (BonusTime > 0 && Globals.CountdownTime <= 0)
+            {
+                Globals.CountdownTime += BonusTime;
+                BonusTime = 0;
+            }
+            
             HandleSpeechBubbleUpdates();
             UpdateEnemies();
             HandlePlayerActions();
@@ -192,7 +198,7 @@ namespace Schloss
                 //Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
+                //BonusTime += Globals.CountdownTime;
                 ResetTimer();
             }
         }
@@ -384,7 +390,8 @@ namespace Schloss
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 ChangeScene(_doorInRoom);
-                _savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
+                //_savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
+                //BonusTime = Globals.CountdownTime;
             }
         }
 

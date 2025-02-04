@@ -8,7 +8,6 @@ using Microsoft.Xna.Framework.Media;
 
 
 
-
 namespace Schloss
 {
     /*
@@ -80,7 +79,7 @@ namespace Schloss
         private int _fps = 0;
         
         // Level Time und Bonuszeit Variablen
-        protected double BonusTime;
+        protected static double BonusTime;
         protected readonly Texture2D BannerTexture;
         
         // Sprechblasen
@@ -586,6 +585,16 @@ namespace Schloss
         
         private void DrawHud(SpriteBatch spriteBatch) 
         {
+            //Console.WriteLine($"[DEBUG] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+            // Timer im Hauptraum - BonusZeit wird gezeigt
+            Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+            spriteBatch.Draw(BannerTexture, bannerPosition, Color.White);
+            string timerText = ($"Timer: {Math.Ceiling(Globals.CountdownTime)} Sekunden");
+            spriteBatch.DrawString(Font, timerText, new Vector2(360, 25), Color.Black);
+            string bonusText = ($"Bonuszeit: {Math.Ceiling(BonusTime)} Sekunden");
+            spriteBatch.DrawString(Font, bonusText, new Vector2(345, 43), Color.Black);
+            
+            
             // Hintergrund Schlüssel
             //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
@@ -780,22 +789,24 @@ namespace Schloss
         
         protected void ChangeScene(Door door)
         {
+            Console.WriteLine($"[Before] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+
             if (this is RoomScene room)
             {
                 if (room.Chest.ChestOpened)
                 {
-                    ResetTimer();
-                    
-                    BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen -- auskommentiert weil BonusZeit wird in der RoomScene überschriebenen Funktion addiert.
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
+                    
+                    ResetTimer();
                 }
                 
                 Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
                 Globals.LevelScene = new LevelScene(4); // Hier darf eigentlich kein neuer Hauptraum erschaffen werden.
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
+                //BonusTime += Globals.CountdownTime;
             }
             else if (this is LevelScene)
             {
@@ -809,10 +820,12 @@ namespace Schloss
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ROOM;
                 Globals.InGameScene = Globals.RoomScene;
-                Globals.CountdownTime += BonusTime;
+                //Globals.CountdownTime += BonusTime;
                 ResetTimer();
             }
             Globals.SaveInGameData();
+            // Debugging log after update
+            Console.WriteLine($"[After] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
         }
 
         protected void ResetTimer()
