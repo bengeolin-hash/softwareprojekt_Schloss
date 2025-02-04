@@ -807,7 +807,7 @@ namespace Schloss
                 }
                 
                 Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
-                Globals.LevelScene = new LevelScene(4); // Hier darf eigentlich kein neuer Hauptraum erschaffen werden.
+                Globals.LevelScene = new LevelScene(4);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
                 //BonusTime += Globals.CountdownTime;

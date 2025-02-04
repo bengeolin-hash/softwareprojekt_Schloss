@@ -49,6 +49,13 @@ namespace Schloss
                 Globals.LastLevel = Globals.Level;
                 Console.WriteLine($"Neue Türen erschaffen, weil neues Level erreicht.");
             }
+
+            // Wenn wir im 5. Level sind, haben wir einen größeren Raum:
+            if (Globals.Level >= 5)
+            {
+                bottom = 1200; // Raumhöhe
+                right = 1600;  // Raumweite
+            }
             
             // ... andere Initialisierungen ...
             _wallManager = new WallManager(
@@ -133,7 +140,7 @@ namespace Schloss
         private void CreateDoors()
         {
             Globals.DoorList = new List<Door>();
-            if (Globals.Level == 5) return;
+            if (Globals.Level >= 5) return;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -291,7 +298,6 @@ namespace Schloss
         {
             _wallManager.DrawWalls(left, top, right, bottom);
             _wallManager.DrawFloor();
-            
             
             // Zeichne den Boden
             // DrawFloor(spriteBatch);
