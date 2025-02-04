@@ -14,7 +14,6 @@ namespace Schloss
     {
         private Floor _floor;
         private Texture2D _backgroundTexture;
-        public List<Door> _doorList;
         private Gate _gate;
         private int _enterLevel;
         Texture2D spriteSheet;
@@ -46,7 +45,14 @@ namespace Schloss
             _floorColors[1] = Color.White;
             _floorColors[2] = Color.BlanchedAlmond;
             _floorColors[3] = Color.Firebrick;
-            CreateDoors();
+
+            // Wenn wir seit dem letzten Mal ein Level aufgestiegen sind, werden neue Türen erschaffen:
+            if(Globals.Level > Globals.LastLevel)
+            {
+                CreateDoors();
+                Globals.LastLevel = Globals.Level;
+                Console.WriteLine($"Neue Türen erschaffen, weil neues Level erreicht.");
+            }
             
             // ... andere Initialisierungen ...
             _wallManager = new WallManager(
@@ -57,7 +63,7 @@ namespace Schloss
             CurrentSpeechBubble = SpeechBubbles[0];
             Globals.World.Position = new (right / 2f - Globals.Player.Position.X, bottom / 2f - Globals.Player.Position.Y);
         }
-
+        
         public void CreateRoom()
         {
             // Wände erstellen
@@ -97,6 +103,9 @@ namespace Schloss
             _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
             
+            RoomArea = new Rectangle(left, top, right - left,  bottom - top);
+
+            
             // KEYBOARD
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zum nächsten Level"], () => LevelUp());
             
@@ -127,7 +136,7 @@ namespace Schloss
         
         private void CreateDoors()
         {
-            _doorList = new List<Door>();
+            Globals.DoorList = new List<Door>();
             if (Globals.Level == 5) return;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
@@ -169,12 +178,13 @@ namespace Schloss
             for (int i = 0; i < maxDoors; i++)
             {
                 // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:
-                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIDCounter());
+                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIdCounter());
                 
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                _doorList.Add(door);
+                Globals.DoorList.Add(door);
+                Console.WriteLine($"Neue Door erschaffen: {door.GetRoomID()}");
             }
         }
 
@@ -197,17 +207,26 @@ namespace Schloss
                     if (Globals.Trude.CheckTrudeKO()) Globals.Trude.KickTrudeOutOfRoom();
                 }
                 
-                foreach (Door door in _doorList)
+                foreach (Door door in Globals.DoorList)
                 {
                     /* check if player and door overlap for this we need to do:
                     * 1: use realScene to access correct door and correct world.position
                     * 2: transfer _doors Rectancle in same Coordinatespace as player
                     * 3: for this copy of r is needed to be modified without changing the original
                     */
+                    
+                    /*
                     Rectangle r = door.getBoundingBox();
+                    r = new Rectangle((int)(door.position.X - Globals.World.Position.X), (int)(door.position.Y - Globals.World.Position.Y), 160, 160);
                     Rectangle pr = Globals.Player.GetWorldBBox();
                     bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
-                    if (isColliding)
+                    */
+                    Vector2 doorOffset = new Vector2(35 * 5, 35 * 5);
+                    Vector2 doorPos = door.position + doorOffset - Globals.World.Position;
+                    Vector2 playerPos = Globals.Player.Position;
+                    float dist = CollisonManager.CheckDistance(doorPos, playerPos);
+                    Console.WriteLine($"Abstand zu Tür {door.GetRoomID()} = {dist}.");
+                    if (dist < 150)
                     {
                         Globals.SoundManager._environmentSoundEffects["door"].Play();
                         ChangeScene(door);
@@ -235,7 +254,7 @@ namespace Schloss
                            r.Y - (int)Globals.World.Position.Y, r.Width, r.Height);
             Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
-            if (isColliding && _doorList.Count <= Globals.Inventory.countOfCurrentKeys)
+            if (isColliding && Globals.DoorList.Count <= Globals.Inventory.countOfCurrentKeys)
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 
@@ -281,7 +300,7 @@ namespace Schloss
             // Zeichne den Boden
             // DrawFloor(spriteBatch);
             // Zeichne die Türen
-            foreach (var door in _doorList)
+            foreach (var door in Globals.DoorList)
             {
                 door.Draw(spriteBatch, Globals.World.Position);
             }

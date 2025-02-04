@@ -7,10 +7,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Man kann wieder Räume verlassen ohne die Kisten zu öffnen">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system/SliderView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/system/SliderView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Ghost.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Ghost.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/SavedOptionsData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/data/SavedOptionsData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/TechDemoScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/TechDemoScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,7 +24,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="autoShow" value="false" />
+    <option name="firstShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -53,7 +59,7 @@
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="SWEA" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -146,14 +152,7 @@
       <workItem from="1737903655459" duration="4606000" />
       <workItem from="1738516475858" duration="1382000" />
       <workItem from="1738531968631" duration="12636000" />
-    </task>
-    <task id="LOCAL-00023" summary="Viele Sachen die Global benutzt werden wurden in die Globals Klasse übertragen #307&#10;&#10;unter anderem:&#10;- level &#10;- GameTime&#10;- Alle gepeicherten Sachen&#10;- Inventar&#10;- Spieler&#10;- Trude&#10;- Input &#10;- Graphics&#10;- Content&#10;- MainmenuScene&#10;- AchievementsScene&#10;- StatisticsScene&#10;etc.&#10;&#10;Damit wurde auch das &quot;Neue Spiel&quot; erstellen gefixt #305">
-      <option name="closed" value="true" />
-      <created>1737560394722</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1737560394722</updated>
+      <workItem from="1738676256256" duration="5392000" />
     </task>
     <task id="LOCAL-00024" summary="Weitere Globals angepasst und hinzugefügt #307&#10;&#10;Die Audiobuttons wurden entfernt #308">
       <option name="closed" value="true" />
@@ -539,7 +538,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738594599695</updated>
     </task>
-    <option name="localTasksCounter" value="72" />
+    <task id="LOCAL-00072" summary="Man kann wieder Räume verlassen ohne die Kisten zu öffnen">
+      <option name="closed" value="true" />
+      <created>1738676364520</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1738676364520</updated>
+    </task>
+    <option name="localTasksCounter" value="73" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -575,7 +582,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Ein neuer Slider im Grafik Optionsmenü mit dem man die Helligkeit des Spiels einstellen kann. Wird auch gespeichert. #316" />
     <MESSAGE value="Man kann jetzt sich jetzt die Steuerung im Optionsmenü anschauen unter einem neuen Tab &quot;Steuerung&quot; #317" />
     <MESSAGE value="Die Steuerung im Spiel zur Steuern im Inputhandler anpassen #317" />
     <MESSAGE value="Man jetzt die Steuerung ändern. Diese wird auch nach dem schließen vom Spiel gespeichert. &#10;&#10;#317" />
@@ -600,6 +606,7 @@
     <MESSAGE value="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366" />
     <MESSAGE value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
     <MESSAGE value="Neue Textur für den Blutdurstzauber" />
-    <option name="LAST_COMMIT_MESSAGE" value="Neue Textur für den Blutdurstzauber" />
+    <MESSAGE value="Man kann wieder Räume verlassen ohne die Kisten zu öffnen" />
+    <option name="LAST_COMMIT_MESSAGE" value="Man kann wieder Räume verlassen ohne die Kisten zu öffnen" />
   </component>
 </project>

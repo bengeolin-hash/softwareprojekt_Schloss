@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
 
 
 namespace Schloss;
@@ -16,6 +17,7 @@ public class PuzzleScene: InGameScene
     private readonly StatisticsScene _statisticsScene;
     private readonly AchievementsScene _achievementsScene;
     private readonly Game1 _game;
+    private bool _musicPlaying = false;
     
     private readonly Texture2D _puzzleBackgroundTexture;
     private readonly Texture2D _bannerTexture;
@@ -235,6 +237,15 @@ public class PuzzleScene: InGameScene
     
     public void Update(GameTime gameTime)
     {
+        /*
+        // Musik abspielen:
+        if (!_musicPlaying)
+        {
+            Globals.PlayMusicFittingTheScene();
+            _musicPlaying = true;
+        }
+        */
+        
         // Stops updating if the puzzle is complete.
         //if (PuzzleIsSolved || _isGameOver) return;
         
@@ -243,7 +254,6 @@ public class PuzzleScene: InGameScene
             //Globals.LevelScene.AdjustLevel();
             Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
             Globals.InGameScene = Globals.LevelScene;
-            BonusTime += Globals.CountdownTime;
             ResetTimer();
         }
         

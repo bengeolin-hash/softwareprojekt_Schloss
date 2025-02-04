@@ -121,7 +121,7 @@ public class GameOverScene
         {
             Globals.ResetInGameData();
             Globals.LoadInGameData();
-            Globals.LevelScene = new LevelScene(3);
+            Globals.LevelScene = new LevelScene(4); // Neuen Hauptraum erschaffen, nach Game Over.
             Globals.InGameScene = Globals.LevelScene;
             Globals.RoomScene = new RoomScene();
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;

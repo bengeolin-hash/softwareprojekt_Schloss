@@ -23,15 +23,14 @@ namespace Schloss
         private static Random _random;
         private readonly int _numberOfPillars = 5;
         private readonly Statue _statue;
-        private Rectangle _roomArea;
 
+        
         private double _savedCountdownTime = 60; // Speichert die verbleibende Zeit
         private static readonly double CountdownTime = 60;
         private Book _book;
         
         // private TileManager _tileManager;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
-        private static double countdownTime = 60;
         
         // dimensions of floor
         protected static int Left = 0;
@@ -48,7 +47,9 @@ namespace Schloss
             EnemiesAreAllDead = false;
             AllItems = new List<Item>();
             
-            _doorInRoom = new Door(new Vector2(375, -19 * Scale), Globals.IDofLastUsedDoor);
+            _doorInRoom = new Door(new Vector2(375, -19 * Scale), Globals.DofLastUsedDoor);
+            RoomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
+
             
             _pillars = new List<Pillar>();
             _statue = new Statue(Globals.Content, Globals.World);
@@ -56,7 +57,7 @@ namespace Schloss
             _statue.LoadStatue();
             _book = new Book();
             _book.RandomizeBook();
-            countdownTime = Globals.CountdownTime;
+            //countdownTime = Globals.CountdownTime;
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
@@ -72,8 +73,6 @@ namespace Schloss
             
             Globals.TileManager.Register(_statue);
             
-            _roomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
-
             // Erschafft zufällig Gegner in dem Raum:
             for (int i = 0; i < Globals.Level; i++)
             {
@@ -100,10 +99,10 @@ namespace Schloss
 
             Enemy enemy = enemyType switch
             {
-                0 => new Waechter(_roomArea),
-                1 => new Schuetze(_roomArea),
-                2 => new Herold(_roomArea),
-                _ => new Schuetze(_roomArea)
+                0 => new Waechter(RoomArea),
+                1 => new Schuetze(RoomArea),
+                2 => new Herold(RoomArea),
+                _ => new Schuetze(RoomArea)
             };
 
             foreach (var pillar in _pillars)
@@ -123,6 +122,13 @@ namespace Schloss
         public override void Update()
         {
             Globals.CountdownTime -= Globals.GameTime.ElapsedGameTime.TotalSeconds;
+
+            if (BonusTime > 0 && Globals.CountdownTime <= 0)
+            {
+                Globals.CountdownTime += BonusTime;
+                BonusTime = 0;
+            }
+            
             HandleSpeechBubbleUpdates();
             UpdateEnemies();
             HandlePlayerActions();
@@ -192,7 +198,7 @@ namespace Schloss
                 //Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
+                //BonusTime += Globals.CountdownTime;
                 ResetTimer();
             }
         }
@@ -255,9 +261,9 @@ namespace Schloss
             if (EnemiesAreAllDead && IsEnemyInRange(MinimumDistanceToPickUpItem, Chest.ChestRectangle))
             {
                 Chest.OpenChest();
-                Globals.ChangeValueOfRoomID(Globals.IDofLastUsedDoor, 0, 1);
+                Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 0, 1);
                 // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor} = {Globals.DictionaryOfRooms[Globals.IDofLastUsedDoor][0]}");
-                Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor}.");
+                Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.DofLastUsedDoor}.");
                 AllItems.AddRange(Chest.ItemsToDrop);
                 Chest.ItemsToDrop.Clear();
                 
@@ -384,7 +390,8 @@ namespace Schloss
             {
                 Globals.SoundManager._environmentSoundEffects["door"].Play();
                 ChangeScene(_doorInRoom);
-                _savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
+                //_savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
+                //BonusTime = Globals.CountdownTime;
             }
         }
 

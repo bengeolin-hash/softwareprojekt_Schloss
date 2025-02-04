@@ -8,7 +8,6 @@ using Microsoft.Xna.Framework.Media;
 
 
 
-
 namespace Schloss
 {
     /*
@@ -80,7 +79,7 @@ namespace Schloss
         private int _fps = 0;
         
         // Level Time und Bonuszeit Variablen
-        protected double BonusTime;
+        public static double BonusTime;
         protected readonly Texture2D BannerTexture;
         
         // Sprechblasen
@@ -88,6 +87,15 @@ namespace Schloss
         protected SpeechBubble[] SpeechBubbles;
         protected SpeechBubble CurrentSpeechBubble;
         public bool FirstPlaytrough = true;
+        
+        // Geist
+        private Ghost _helperGhost;
+        private bool _ghostCalled = false;
+        private StarPointer _starPointer = new StarPointer();
+
+        
+        protected Rectangle RoomArea;
+
         
 
         // base is the input handler
@@ -140,6 +148,8 @@ namespace Schloss
             
             UpdateSpeechBubble();
             Globals.TileManager = new TileManager(100);
+
+            _helperGhost = new Ghost(Globals.Player.Position + Globals.World.Position + new Vector2(300, 200));
         }
 
         public void UpdateSpeechBubble()
@@ -228,14 +238,36 @@ namespace Schloss
             }
 
             // Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
-            Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => ActionL());
-            Globals.Input.HandleKeyInput(keyboardState, Keys.P, () => Pause());                 // ins pause menü
+            Globals.Input.HandleKeyInput(keyboardState, Keys.L, ActionL);
+            Globals.Input.HandleKeyInput(keyboardState, Keys.P, Pause);                 // ins pause menü
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Raum wechseln"], ChangeScene);            // zwischen Level und Room wechseln
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Dash"], StartDashing);
             Globals.Input.HandleKeyInput(keyboardState, Keys.M, Globals.SaveInGameData);                       // Spiel speichern
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Heiltrank"], HandlePotionCasting); // Trank nutzen. (Funktioniert jetzt auch im Hauptraum.)
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Zauber"], HandleCasts);
+            // Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Geist rufen"], CallGhost);            // zwischen Level und Room wechseln
+
             Globals.Inventory.CurrentCast.Update();
+
+            if (_ghostCalled)
+            {
+                _helperGhost.Update(RoomArea, _starPointer);
+                float deltaTime = (float)Globals.GameTime.ElapsedGameTime.TotalSeconds; // Vergangene Zeit seit dem letzten Update in Sekunden
+                _damageTimer += deltaTime;
+                // Überprüfen, ob 2 Sekunden vergangen sind
+                if (_damageTimer >= DamageInterval)
+                {
+                    GhostFight(); // Schaden anwenden
+                    _damageTimer = 0f; // Timer zurücksetzen
+                }
+                
+                // Prüfe alle Geister, ob sie angeklickt wurden...
+                if (mouseState.LeftButton == ButtonState.Pressed)
+                {
+                    _helperGhost.CheckMouseAndHighlight(_starPointer);
+                }
+            }
+            
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
@@ -278,6 +310,23 @@ namespace Schloss
             }
  
             CalculateFPS();
+        }
+
+        private void CallGhost()
+        {
+            _ghostCalled = !_ghostCalled;
+        }
+        
+        
+        private float _damageTimer = 0f; // Timer, um die vergangene Zeit zu speichern
+        private const float DamageInterval = 0.75f; // Intervall in Sekunden (alle 2 Sekunden)
+        
+        public void GhostFight()
+        {
+            foreach (var enemy in ListOfEnemies.Where(enemy => CollisonManager.CheckCollisionRectangle(_helperGhost.CurrentBbox, enemy.CurrentBbox)))
+            {
+                enemy.LifePoints -= _helperGhost.GetDamageValue();
+            }
         }
 
         private void Pause()
@@ -440,11 +489,11 @@ namespace Schloss
             Globals.Player.Vulnarable = false;
         }
 
-        // Dictionary speichern (nur Testzwecke):
+        // Key für Testzwecke:
         private void ActionL()
         {
-            Globals.SaveDictionariesToJson();
-            Console.WriteLine("Dictionariy über Tastendruck erstellt.");
+            Globals.Inventory.countOfCurrentKeys = 5;
+            Globals.Level = 4;
         }
 
         protected virtual void ChangeScene()
@@ -464,7 +513,11 @@ namespace Schloss
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking == true)
                 DrawRangeIndicator(Globals.Player.Position, Globals.Inventory.CurrentWeapon.Range);
- 
+
+            if (_ghostCalled)
+            {
+                _helperGhost.Draw();
+            }
             
             
             DrawItems(spriteBatch);
@@ -533,6 +586,16 @@ namespace Schloss
         
         private void DrawHud(SpriteBatch spriteBatch) 
         {
+            //Console.WriteLine($"[DEBUG] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+            // Timer im Hauptraum - BonusZeit wird gezeigt
+            Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+            spriteBatch.Draw(BannerTexture, bannerPosition, Color.White);
+            string timerText = ($"Timer: {Math.Ceiling(Globals.CountdownTime)} Sekunden");
+            spriteBatch.DrawString(Font, timerText, new Vector2(360, 25), Color.Black);
+            string bonusText = ($"Bonuszeit: {Math.Ceiling(BonusTime)} Sekunden");
+            spriteBatch.DrawString(Font, bonusText, new Vector2(345, 43), Color.Black);
+            
+            
             // Hintergrund Schlüssel
             //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
@@ -612,15 +675,15 @@ namespace Schloss
                 0f                    // Standard-Depth
             );            
             
-            
-            
-            
-            // LevelTimer malen (eingefügt im Zuge des Sammeln der Statistiken):
+            // LevelTimer + aktuelles Level malen (eingefügt im Zuge des Sammeln der Statistiken):
             if (Globals.CurrentlyActiveScene.activeScene != Scenes.TECHDEMO)
             {
-                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0, 150, 20);
+                SpriteFont font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+                
+                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0, 250, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
-                spriteBatch.DrawString(Globals.Content.Load<SpriteFont>("JerseyRegularFont"), $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+                spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Color.Red);
             }
             
             // Zeichne HUD-Elemente (Items & Schlüssel):
@@ -727,39 +790,49 @@ namespace Schloss
         
         protected void ChangeScene(Door door)
         {
+            Console.WriteLine($"[Before] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+
             if (this is RoomScene room)
             {
                 if (room.Chest.ChestOpened)
                 {
-                    ResetTimer();
-                    
-                    BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    if (room.Chest.PlayerWon)    // Bonus Zeit wird erst hinzugefügt wenn der Spieler in dem Raum gewinnt.
+                    {
+                        BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    }
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
+                    
+                    ResetTimer();
                 }
                 
                 Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
                 Globals.LevelScene = new LevelScene(4);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
+                //BonusTime += Globals.CountdownTime;
             }
             else if (this is LevelScene)
             {
                 _enterDoor = door;
-                Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
-                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.IDofLastUsedDoor}");
+                Globals.DofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
+                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
                 // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
-                if (Globals.TestIfRoomIDChestWasOpened(Globals.IDofLastUsedDoor)) return;
+                if (Globals.TestIfRoomIdChestWasOpened(Globals.DofLastUsedDoor)) return;
                 
                 Globals.RoomScene = new RoomScene();
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ROOM;
                 Globals.InGameScene = Globals.RoomScene;
-                Globals.CountdownTime += BonusTime;
+                //Globals.CountdownTime += BonusTime;
                 ResetTimer();
             }
             Globals.SaveInGameData();
+            // Debugging log after update
+            Console.WriteLine($"[After] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+            
+            // Musik abspielen entsprechend der neuen Scene:
+            
         }
 
         protected void ResetTimer()

@@ -81,7 +81,7 @@ public class TechDemoScene : InGameScene
             Vector2 v = new Vector2(i % 50 * 150, i / 50 * 150);
             Rectangle r = new Rectangle((int)v.X, (int)v.Y, 150, 150);
             if (Globals.TileManager.checkCollision(r, null)) { num++;  continue; }
-            _allGhosts.Add(new Ghost(Globals.Content, Globals.Graphics, Globals.Player, v));
+            _allGhosts.Add(new Ghost(v));
         }
     }
     
@@ -92,7 +92,7 @@ public class TechDemoScene : InGameScene
         {
             foreach (var ghost in _allGhosts)
             {
-                ghost.CheckMouseAndHighlight(Globals.World, _starPointer);
+                ghost.CheckMouseAndHighlight(_starPointer);
             }
         }
     }
@@ -103,7 +103,7 @@ public class TechDemoScene : InGameScene
         //Parallel.ForEach(_allGhosts, ghost =>
         foreach (var ghost in _allGhosts)
         {
-            ghost.Update(Globals.GameTime, Globals.World, roomSize, _starPointer);
+            ghost.Update(roomSize, _starPointer);
         }
     }
     
@@ -137,7 +137,7 @@ public class TechDemoScene : InGameScene
         {
             foreach (var ghost in _allGhosts)
             {
-                ghost.Draw(Globals.GameTime, Globals.SpriteBatch, Globals.World.Position);
+                ghost.Draw();
             }
         }
     }

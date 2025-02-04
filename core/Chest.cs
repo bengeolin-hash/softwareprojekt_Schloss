@@ -19,6 +19,7 @@ public class Chest
     private Texture2D _chestTextureOpened;
     public bool ChestOpened;
     public Rectangle ChestRectangle;
+    public bool PlayerWon = false;
 
     private ContentManager _content;
 
@@ -51,11 +52,13 @@ public class Chest
         // Spielfigur hat mehr Schlüssel:
         if (killCount[0] > killCount[1])
         {
+            PlayerWon = true;
             Globals.Inventory.countOfCurrentKeys += 1;
             Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.KeysCollected); // Statistiken erhöhen
         }
         else
         {
+            PlayerWon = false;
             Globals.Inventory.countOfTrudesKeys += 1;
         }
         // Reset Kill-Counter:
