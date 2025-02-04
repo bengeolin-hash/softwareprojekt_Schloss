@@ -113,6 +113,11 @@ public class OptionsScene
             SliderValue = Globals.SavedOptionsData.MusicVolume
         };
         UpdateButtons();
+        
+        // slider auf start setzen
+        _brightnessSlider.SetSliderTo(Globals.ScreenBrightness * 100);
+        _volumeSlider.SetSliderTo(Globals.MusicVolume);
+        _musicSlider.SetSliderTo(Globals.InGameSoundVolume);
         _prevMouseState = Mouse.GetState();
         
     }
@@ -166,6 +171,9 @@ public void UpdateButtons()
         {
             Globals.ResetOptionsData();
             Globals.LoadOptionsData();
+            _brightnessSlider.SetSliderTo(Globals.ScreenBrightness * 100);
+            _volumeSlider.SetSliderTo(Globals.MusicVolume);
+            _musicSlider.SetSliderTo(Globals.InGameSoundVolume);
         });
     
     _fullScreenButtonPosition = new Vector2(_buttonHitboxFullScreen.X, _buttonHitboxFullScreen.Y);
