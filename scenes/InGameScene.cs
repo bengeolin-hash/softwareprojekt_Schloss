@@ -796,7 +796,10 @@ namespace Schloss
             {
                 if (room.Chest.ChestOpened)
                 {
-                    BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen -- auskommentiert weil BonusZeit wird in der RoomScene überschriebenen Funktion addiert.
+                    if (room.Chest.PlayerWon)    // Bonus Zeit wird erst hinzugefügt wenn der Spieler in dem Raum gewinnt.
+                    {
+                        BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    }
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                     
