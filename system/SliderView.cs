@@ -18,8 +18,7 @@ public class SliderView
 
     public bool IsDragging = false;
     private int _minSliderX, _maxSliderX;
-    public float SliderValue; // Initialer Wert, 50% Lautstärke
-    
+    public float SliderValue;
     public Vector2 SliderPosition;
 
     public SliderView(Vector2 sliderPosition, int initialSliderValue)
@@ -27,28 +26,25 @@ public class SliderView
         SliderPosition = sliderPosition;
         SliderValue = initialSliderValue;
         
-        
-        LoadContent();
+        ScaleSlider(sliderPosition);
     }
     
-    private void LoadContent()
+    public void ScaleSlider(Vector2 newPosition)
     {
-        // Create the slider bar (300x20, gray)
-        _sliderBarTexture = CreateTexture(200, 20, Color.Gray);
+        SliderPosition = newPosition;
+        float scale = ScreenManager.scaleFactor;
 
-        // Create the slider handle (20x40, red)
-        _sliderHandleTexture = CreateTexture(20, 20, Color.Red);
+        _sliderBarTexture = CreateTexture((int)(200 * scale), (int)(20 * scale), Color.Gray);
+        _sliderHandleTexture = CreateTexture((int)(20 * scale), (int)(20 * scale), Color.Red);
 
-        // Set the positions of the slider components
-        _sliderBarRect = new Rectangle((int)SliderPosition.X, (int)SliderPosition.Y, 200, 20); // x, y, width, height
+        _sliderBarRect = new Rectangle((int)SliderPosition.X, (int)SliderPosition.Y, (int)(200 * scale), (int)(20 * scale));
         _minSliderX = (int)SliderPosition.X;
-        _maxSliderX = _minSliderX + _sliderBarRect.Width - _sliderHandleRect.Width;
+        _maxSliderX = _minSliderX + _sliderBarRect.Width - (int)(20 * scale);
 
-        // Calculate the handle's initial X position based on the initial slider value
         int initialHandleX = _minSliderX + (int)((SliderValue / 100f) * (_maxSliderX - _minSliderX));
-        _sliderHandleRect = new Rectangle(initialHandleX, (int)SliderPosition.Y, 20, 20); // x, y, width, height
+        _sliderHandleRect = new Rectangle(initialHandleX, (int)SliderPosition.Y, (int)(20 * scale), (int)(20 * scale));
     }
-    
+
     private Texture2D CreateTexture(int width, int height, Color color)
     {
         Texture2D texture = new Texture2D(Globals.Graphics.GraphicsDevice, width, height);
@@ -64,18 +60,14 @@ public class SliderView
 
         if (mouseState.LeftButton == ButtonState.Pressed)
         {
-            // Start Dragging, wenn die Maus den Griff berührt
             if (!IsDragging && _sliderHandleRect.Contains(mousePosition))
             {
                 IsDragging = true;
             }
 
-            // Bewege den Slider, wenn er gezogen wird
             if (IsDragging)
             {
                 _sliderHandleRect.X = Math.Clamp(mouseState.X - _sliderHandleRect.Width / 2, _minSliderX, _maxSliderX);
-                
-                // Berechne den Slider-Wert (z.B. Lautstärke von 0 bis 100)
                 SliderValue = (int)(((_sliderHandleRect.X - _minSliderX) / (float)(_maxSliderX - _minSliderX)) * 100);
             }
         }

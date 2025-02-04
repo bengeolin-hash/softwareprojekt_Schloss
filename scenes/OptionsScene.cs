@@ -99,7 +99,19 @@ public class OptionsScene
         
         // Slider 
         _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
+        _brightnessSlider = new SliderView(_brightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
+        {
+            SliderValue = Globals.SavedOptionsData.MusicVolume
+        };
+        _volumeSlider = new SliderView(_volumeSliderPosition, (int)(Globals.ScreenBrightness * 100))
+        {
+            SliderValue = Globals.SavedOptionsData.InGamevolume
         
+        };
+        _musicSlider = new SliderView(_musicSliderPosition, (int)(Globals.ScreenBrightness * 100))
+        {
+            SliderValue = Globals.SavedOptionsData.MusicVolume
+        };
         UpdateButtons();
         _prevMouseState = Mouse.GetState();
         
@@ -165,27 +177,17 @@ public void UpdateButtons()
     _brightnessSliderButtonPosition = new Vector2(ScreenManager.Pos1.X, ScreenManager.Pos4.Y);
     _brightnessSliderTextPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos4.Y + _buttonSize.Y/4);
     _brightnessSliderPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos4.Y +(int)(_buttonSize.Y/1.5));
-    _brightnessSlider = new SliderView(_brightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
-    {
-        SliderValue = Globals.SavedOptionsData.MusicVolume
-    };
+_brightnessSlider.ScaleSlider(_brightnessSliderPosition);
     // lautstärke anpassen
     _volumeSliderButtonPosition = new Vector2(ScreenManager.Pos1.X, ScreenManager.Pos5.Y);
     _volumeSliderTextPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos5.Y+ _buttonSize.Y/4);
     _volumeSliderPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos5.Y +(int)(_buttonSize.Y/1.5));
-    _volumeSlider = new SliderView(_volumeSliderPosition, (int)(Globals.ScreenBrightness * 100))
-    {
-        SliderValue = Globals.SavedOptionsData.InGamevolume
-        
-    };
+_volumeSlider.ScaleSlider(_volumeSliderPosition);
     // hintergrunggeräusche anpassen
     _musicSliderButtonPosition = new Vector2(ScreenManager.Pos1.X, ScreenManager.Pos7.Y);
     _musicSliderTextPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos7.Y + _buttonSize.Y/4);
     _musicSliderPosition = new Vector2(ScreenManager.Pos1.X + _buttonSize.X/8, ScreenManager.Pos7.Y +(int)(_buttonSize.Y/1.5));
-    _musicSlider = new SliderView(_musicSliderPosition, (int)(Globals.ScreenBrightness * 100))
-    {
-        SliderValue = Globals.SavedOptionsData.MusicVolume
-    };
+_musicSlider.ScaleSlider(_musicSliderPosition);
 
     
     ScreenManager.ScreenWasAdjusted();
@@ -290,7 +292,7 @@ public void UpdateGrphics(MouseState mouseState, MouseState _prevMouseState)
                 break;
             case OptionsSceneTypes.Graphics:
                 spriteBatch.Draw(_buttonTexture, _brightnessSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
-                spriteBatch.DrawString(_font, $"Bildschirm Helligkeit: {Globals.ScreenBrightness}",_brightnessSliderTextPosition , Color.Black);
+                spriteBatch.DrawString(_font, $"Bildschirm Helligkeit: {(int)(Globals.ScreenBrightness*100)}",_brightnessSliderTextPosition , Color.Black);
                 _brightnessSlider.Draw(spriteBatch);                
                 _fullScreenButton.Draw(spriteBatch);
                 break;
