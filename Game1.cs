@@ -62,6 +62,7 @@ namespace Schloss
         
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
+        public static double BonusTime = 0;
         
         public static LevelScene LevelScene;
         public static int LastLevel; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
@@ -619,6 +620,7 @@ namespace Schloss
             Globals.Player.PlayerInitialize();
 
             Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+            InGameScene.BonusTime = 0;
         }
 
         //Switch between the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 

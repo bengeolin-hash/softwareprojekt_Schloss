@@ -79,7 +79,7 @@ namespace Schloss
         private int _fps = 0;
         
         // Level Time und Bonuszeit Variablen
-        protected static double BonusTime;
+        public static double BonusTime;
         protected readonly Texture2D BannerTexture;
         
         // Sprechblasen
@@ -489,10 +489,11 @@ namespace Schloss
             Globals.Player.Vulnarable = false;
         }
 
-        // Dictionary speichern (nur Testzwecke):
+        // Key für Testzwecke:
         private void ActionL()
         {
             Globals.Inventory.countOfCurrentKeys = 5;
+            Globals.Level = 4;
         }
 
         protected virtual void ChangeScene()
