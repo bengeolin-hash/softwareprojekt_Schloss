@@ -146,7 +146,7 @@ public class ExplanationScene
        // spriteBatch.DrawString(_font, gameover, new Vector2(410, 55), Color.Black, 0, fontOrigin, 1.5f*ScreenManager.scaleFactor, SpriteEffects.None, 0.5f);
         
       
-        spriteBatch.DrawString(_font, _explanationText, _textPosition, Color.White,  0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(Globals.CurrentFont, _explanationText, _textPosition, Color.White,  0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 
     }
     

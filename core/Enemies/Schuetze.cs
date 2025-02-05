@@ -23,7 +23,7 @@ public class Schuetze : Enemy
         new(305, 195, 14, 26)
     ];
 
-    private Rectangle currentBowRect;
+    private Rectangle _currentBowRect;
     
     public Schuetze(Rectangle roomArea) : base(roomArea)
     {
@@ -94,8 +94,8 @@ public class Schuetze : Enemy
         base.Draw();
         
         // Draw Bow
-        currentBowRect = _bowStatus ? _bowRects[0] : _bowRects[1];
-        Globals.SpriteBatch.Draw(_bowTexture, Position - Globals.World.Position, currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
+        _currentBowRect = _bowStatus ? _bowRects[0] : _bowRects[1];
+        Globals.SpriteBatch.Draw(_bowTexture, Position - Globals.World.Position, _currentBowRect, Color.White, 0f, Vector2.Zero, 3.5f, SpriteEffects.None, 0f);
         
         foreach (var arrow in _arrows)
         {

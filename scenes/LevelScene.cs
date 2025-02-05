@@ -3,10 +3,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using Microsoft.Xna.Framework.Content;
-using System.Transactions;
-
 
 namespace Schloss
 {
@@ -32,7 +28,14 @@ namespace Schloss
         private Color[] _floorColors;
 
         private Rectangle wallRectangle;
-
+        
+        // Difficulty:
+        private Button _diff1, _diff2, _diff3;
+        private bool _difficultyChosen = false;
+        Texture2D _difficultyButtonTexture;
+        private Vector2 _difficultyButtonPosition_one, _difficultyButtonPosition_two, _difficultyButtonPosition_three;
+        private MouseState _prevMouseState;
+        
         public LevelScene(int doors)
             : base()
         {
@@ -47,11 +50,25 @@ namespace Schloss
             _floorColors[3] = Color.Firebrick;
 
             // Wenn wir seit dem letzten Mal ein Level aufgestiegen sind, werden neue Türen erschaffen:
-            if(Globals.Level > Globals.lastLevel)
+            if(Globals.Level > Globals.LastLevel)
             {
                 CreateDoors();
-                Globals.lastLevel = Globals.Level;
+                Globals.LastLevel = Globals.Level;
                 Console.WriteLine($"Neue Türen erschaffen, weil neues Level erreicht.");
+            }
+            
+            // Setup Difficulty:
+            _difficultyButtonTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+            _difficultyButtonPosition_one = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f - Globals.World.Position.X, Globals.Player.Position.Y - _difficultyButtonTexture.Height * 2 - Globals.World.Position.Y);
+            _difficultyButtonPosition_two = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f - Globals.World.Position.X, Globals.Player.Position.Y - _difficultyButtonTexture.Height / 2f - Globals.World.Position.Y);
+            _difficultyButtonPosition_three = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f + Globals.World.Position.X, Globals.Player.Position.Y + _difficultyButtonTexture.Height - Globals.World.Position.Y);
+            _prevMouseState = Mouse.GetState();
+
+            // Wenn wir im 5. Level sind, haben wir einen größeren Raum:
+            if (Globals.Level >= 5)
+            {
+                bottom = 1200; // Raumhöhe
+                right = 1600;  // Raumweite
             }
             
             // ... andere Initialisierungen ...
@@ -119,7 +136,7 @@ namespace Schloss
                 }
             }
 
-            if (Globals.Inventory.countOfCurrentKeys > 0)
+            if (Globals.Inventory.CountOfCurrentKeys > 0)
             {
                 // Trude ist jetzt K.O, also sagt die Sprechblase: "Lauf zur Tür und drücke Leertaste"
                 if (!SpeechBubbles[3].AlreadyShown)
@@ -136,8 +153,8 @@ namespace Schloss
         
         private void CreateDoors()
         {
-            Globals.doorList = new List<Door>();
-            if (Globals.Level == 5) return;
+            Globals.DoorList = new List<Door>();
+            if (Globals.Level >= 5) return;
             // for now, later randomized
             List<int>[] armies = new List<int>[5];
             //                            + maske
@@ -178,12 +195,12 @@ namespace Schloss
             for (int i = 0; i < maxDoors; i++)
             {
                 // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:
-                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIDCounter());
+                Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIdCounter());
                 
                 door.army = armies[i % 4];
                 door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
-                Globals.doorList.Add(door);
+                Globals.DoorList.Add(door);
                 Console.WriteLine($"Neue Door erschaffen: {door.GetRoomID()}");
             }
         }
@@ -207,7 +224,7 @@ namespace Schloss
                     if (Globals.Trude.CheckTrudeKO()) Globals.Trude.KickTrudeOutOfRoom();
                 }
                 
-                foreach (Door door in Globals.doorList)
+                foreach (Door door in Globals.DoorList)
                 {
                     /* check if player and door overlap for this we need to do:
                     * 1: use realScene to access correct door and correct world.position
@@ -228,7 +245,7 @@ namespace Schloss
                     Console.WriteLine($"Abstand zu Tür {door.GetRoomID()} = {dist}.");
                     if (dist < 150)
                     {
-                        Globals.SoundManager._environmentSoundEffects["door"].Play();
+                        Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                         ChangeScene(door);
                         break;
                     }
@@ -247,19 +264,29 @@ namespace Schloss
             }
         }
 
+        
+        /// <summary>
+        /// Gibt einen Vector2 mit der Raumgröße zurück (width, height).
+        /// </summary>
+        /// <returns>Vector2(width, height)</returns>
+        public Vector2 GetRoomSize()
+        {
+            return new Vector2(right, bottom);
+        }
+        
         private void LevelUp()
         {
-            Rectangle r = _gate.getBoundingBox();
+            Rectangle r = _gate.GetBoundingBox();
             Rectangle re = new Rectangle(r.X - (int)Globals.World.Position.X,
                            r.Y - (int)Globals.World.Position.Y, r.Width, r.Height);
             Rectangle pr = Globals.Player.GetBoundingBox();
             bool isColliding = re.Contains(pr.Center);
-            if (isColliding && Globals.doorList.Count <= Globals.Inventory.countOfCurrentKeys)
+            if (isColliding && Globals.DoorList.Count <= Globals.Inventory.CountOfCurrentKeys)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                 
                 // Anzahl Schlüssel zurücksetzen:
-                Globals.Inventory.countOfCurrentKeys = 0;
+                Globals.Inventory.CountOfCurrentKeys = 0;
                 
                 // Ein paar von Trudes Zählern zurücksetzen:
                 // (Damit z.B. der Schlag wieder von vorne beginnt, nach dem Wechsel ins neue Level.)
@@ -293,14 +320,66 @@ namespace Schloss
 
         public override void Draw(SpriteBatch spriteBatch)
         {
+            if (Globals.Level >= 5 && !_difficultyChosen)
+            {
+                // Trude erstmal ausschalten:
+                Globals.Trude.KickTrudeOutOfRoom();
+                
+                // Choose difficulty:
+                _diff1 = new Button("Leicht", _difficultyButtonTexture, _difficultyButtonPosition_one,
+                    new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
+                    {
+                        Globals.Trude.SetEndFightDifficulty(1); // Schwierigkeit einstellen.
+                        Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
+                        _difficultyChosen = true;
+                        Globals.Trude.ScaleTrudeWithDifficulty();
+                        Globals.Trude.GetTrudeInRoom();
+                        Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
+                        Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
+                    });
+                _diff2 = new Button("Schwer", _difficultyButtonTexture, _difficultyButtonPosition_two,
+                    new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
+                    {
+                        Globals.Trude.SetEndFightDifficulty(2); // Schwierigkeit einstellen.
+                        Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
+                        _difficultyChosen = true;
+                        Globals.Trude.ScaleTrudeWithDifficulty();
+                        Globals.Trude.GetTrudeInRoom();
+                        Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
+                        Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
+                    });
+                _diff3 = new Button("Unschaffbar", _difficultyButtonTexture, _difficultyButtonPosition_three,
+                    new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
+                    {
+                        Globals.Trude.SetEndFightDifficulty(3); // Schwierigkeit einstellen.
+                        Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
+                        _difficultyChosen = true;
+                        Globals.Trude.ScaleTrudeWithDifficulty();
+                        Globals.Trude.GetTrudeInRoom();
+                        Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
+                        Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
+                    });
+                var mouseState = Mouse.GetState();
+                _diff1.SetEnabled(true);
+                _diff2.SetEnabled(true);
+                _diff3.SetEnabled(true);
+                _diff1.Update(mouseState, _prevMouseState);
+                _diff2.Update(mouseState, _prevMouseState);
+                _diff3.Update(mouseState, _prevMouseState);
+                // Nur aktualisieren, wenn sich der Zustand verändert hat
+                if (mouseState != _prevMouseState)
+                {
+                    _prevMouseState = mouseState;
+                }
+            }
+            
             _wallManager.DrawWalls(left, top, right, bottom);
             _wallManager.DrawFloor();
-            
             
             // Zeichne den Boden
             // DrawFloor(spriteBatch);
             // Zeichne die Türen
-            foreach (var door in Globals.doorList)
+            foreach (var door in Globals.DoorList)
             {
                 door.Draw(spriteBatch, Globals.World.Position);
             }
@@ -308,6 +387,14 @@ namespace Schloss
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
             if (_enterLevel >= 60) _gate.Draw(spriteBatch, Globals.World.Position);
+            
+            // Button zur Auswahl der Schwierigkeit des Bossfights malen, wenn Level >5:
+            if (Globals.Level >= 5 && !_difficultyChosen)
+            {
+                _diff1.Draw(spriteBatch);
+                _diff2.Draw(spriteBatch);
+                _diff3.Draw(spriteBatch);
+            }
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)

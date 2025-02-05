@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Timers;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -31,7 +30,6 @@ namespace Schloss
         
         // private TileManager _tileManager;
         private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
-        private static double countdownTime = 60;
         
         // dimensions of floor
         protected static int Left = 0;
@@ -48,7 +46,7 @@ namespace Schloss
             EnemiesAreAllDead = false;
             AllItems = new List<Item>();
             
-            _doorInRoom = new Door(new Vector2(375, -19 * Scale), Globals.IDofLastUsedDoor);
+            _doorInRoom = new Door(new Vector2(375, -19 * Scale), Globals.DofLastUsedDoor);
             RoomArea = new Rectangle(Left, Top, Right - Left,  Bottom - Top);
 
             
@@ -58,7 +56,7 @@ namespace Schloss
             _statue.LoadStatue();
             _book = new Book();
             _book.RandomizeBook();
-            countdownTime = Globals.CountdownTime;
+            //countdownTime = Globals.CountdownTime;
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
@@ -97,13 +95,14 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
+            enemyType = 3;
 
             Enemy enemy = enemyType switch
             {
                 0 => new Waechter(RoomArea),
                 1 => new Schuetze(RoomArea),
                 2 => new Herold(RoomArea),
-                _ => new Schuetze(RoomArea)
+                3 => new Schurke(RoomArea)
             };
 
             foreach (var pillar in _pillars)
@@ -119,10 +118,22 @@ namespace Schloss
                 }
             }
         }
+
+        public List<Pillar> ReturnListOfPillars()
+        {
+            return _pillars;
+        }
         
         public override void Update()
         {
             Globals.CountdownTime -= Globals.GameTime.ElapsedGameTime.TotalSeconds;
+
+            if (BonusTime > 0 && Globals.CountdownTime <= 0)
+            {
+                Globals.CountdownTime += BonusTime;
+                BonusTime = 0;
+            }
+            
             HandleSpeechBubbleUpdates();
             UpdateEnemies();
             HandlePlayerActions();
@@ -192,7 +203,7 @@ namespace Schloss
                 //Globals.LevelScene.AdjustLevel();
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
+                //BonusTime += Globals.CountdownTime;
                 ResetTimer();
             }
         }
@@ -244,7 +255,7 @@ namespace Schloss
                 }
             }
 
-            if (_statue._isBroken)
+            if (_statue.IsBroken)
             {
                 SpeechBubbles[16].AlreadyShown = true;
             }
@@ -255,9 +266,9 @@ namespace Schloss
             if (EnemiesAreAllDead && IsEnemyInRange(MinimumDistanceToPickUpItem, Chest.ChestRectangle))
             {
                 Chest.OpenChest();
-                Globals.ChangeValueOfRoomID(Globals.IDofLastUsedDoor, 0, 1);
+                Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 0, 1);
                 // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor} = {Globals.DictionaryOfRooms[Globals.IDofLastUsedDoor][0]}");
-                Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor}.");
+                Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.DofLastUsedDoor}.");
                 AllItems.AddRange(Chest.ItemsToDrop);
                 Chest.ItemsToDrop.Clear();
                 
@@ -382,9 +393,10 @@ namespace Schloss
             bool isColliding = CollisonManager.CheckCollisionRectangle(r, pr);
             if (isColliding)
             {
-                Globals.SoundManager._environmentSoundEffects["door"].Play();
+                Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                 ChangeScene(_doorInRoom);
-                _savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
+                //_savedCountdownTime = CountdownTime; // Speichert den aktuellen Timer-Stand
+                //BonusTime = Globals.CountdownTime;
             }
         }
 

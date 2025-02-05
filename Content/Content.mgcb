@@ -415,6 +415,27 @@
 /processorParam:TextureFormat=Color
 /build:FireCastExplosion_96x96.png
 
+#begin FontLarge.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:FontLarge.spritefont
+
+#begin FontMedium.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:FontMedium.spritefont
+
+#begin FontSmall.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:FontSmall.spritefont
+
 #begin footstep_normal.mp3
 /importer:Mp3Importer
 /processor:SongProcessor
@@ -504,6 +525,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:iceAllSprites.png
+
+#begin iceEffect.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:iceEffect.png
 
 #begin JerseyRegularFont.spritefont
 /importer:FontDescriptionImporter
@@ -907,6 +940,12 @@
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:Sounds/MagicProjectile.wav
+
+#begin Sounds/music_puzzlegame.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:Sounds/music_puzzlegame.mp3
 
 #begin Sounds/openDoor.wav
 /importer:WavImporter

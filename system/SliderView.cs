@@ -1,6 +1,5 @@
 using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Point = System.Drawing.Point;
@@ -44,6 +43,12 @@ public class SliderView
         int initialHandleX = _minSliderX + (int)((SliderValue / 100f) * (_maxSliderX - _minSliderX));
         _sliderHandleRect = new Rectangle(initialHandleX, (int)SliderPosition.Y, (int)(20 * scale), (int)(20 * scale));
     }
+    public void SetSliderTo(float value)
+    {
+        SliderValue = Math.Clamp(value, 0, 100); // Sicherstellen, dass der Wert zwischen 0 und 100 liegt
+        _sliderHandleRect.X = _minSliderX + (int)((SliderValue / 100f) * (_maxSliderX - _minSliderX));
+    }
+
 
     private Texture2D CreateTexture(int width, int height, Color color)
     {

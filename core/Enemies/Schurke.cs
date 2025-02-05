@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Text.Json.Serialization.Metadata;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -9,7 +7,7 @@ namespace Schloss;
 public class Schurke : Enemy
 {
     private bool _isExploding = false;
-    private Texture2D _explosionTexture;
+    private readonly Texture2D _explosionTexture;
     private float _explosionTimer = 1f;
     private int _explosionFrame = 0;
     private int _explosionFrameCount = 11; // Number of frames in explosion sprite sheet

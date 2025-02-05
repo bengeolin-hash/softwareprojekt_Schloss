@@ -86,15 +86,31 @@ namespace Schloss
 
         private void DrawPiece(Texture2D piece, int x, int y)
         {
-            Globals.SpriteBatch.Draw(piece,
-                new Vector2(x, y) - Globals.World.Position,
-                null,
-                Color.White,
-                0f,
-                Vector2.Zero,
-                _scale,
-                SpriteEffects.None,
-                0f);
+            // Wenn im 5. Level, dann wmalen wir den Boden in rot:
+            if (Globals.Level >= 5)
+            {
+                Globals.SpriteBatch.Draw(piece,
+                    new Vector2(x, y) - Globals.World.Position,
+                    null,
+                    Color.Red,
+                    0f,
+                    Vector2.Zero,
+                    _scale,
+                    SpriteEffects.None,
+                    0f);
+            }
+            else
+            {
+                Globals.SpriteBatch.Draw(piece,
+                    new Vector2(x, y) - Globals.World.Position,
+                    null,
+                    Color.White,
+                    0f,
+                    Vector2.Zero,
+                    _scale,
+                    SpriteEffects.None,
+                    0f);
+            }
         }
         
         // draws Floor and Walls

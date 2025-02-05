@@ -14,7 +14,7 @@ public class Button
 
     public SpriteFont Font { get; }
 
-    public float scale { get; set; }
+    public float Scale { get; set; }
 
     private Color _defaultColor = Color.White; // Standardfarbe
     private Color _hoverColor = Color.LightGray; // Farbe beim Hover
@@ -39,8 +39,8 @@ public class Button
         OnClick = onClick;
         _isEnabled = true; // Standardmäßig aktiviert
         _currentColor = _defaultColor;
-        scale = texture.Height / size.Y;
-        Font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+        Scale = texture.Height / size.Y;
+        Font = Globals.CurrentFont;
 
     }
 
@@ -90,14 +90,11 @@ public class Button
 
     }
     
-
-
     /// <summary>
     /// Zeichnet den Button auf den Bildschirm.
     /// </summary>
     public void Draw(SpriteBatch spriteBatch)
     {
-
         spriteBatch.Draw(
             Texture,
             Hitbox, // Use the scaled destination rectangle
@@ -111,11 +108,11 @@ public class Button
 
         Vector2 textSize = Font.MeasureString(Label);
         Vector2 textPosition = new Vector2(
-            Hitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
-            Hitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
+            Hitbox.X + (Hitbox.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
+            Hitbox.Y + (Hitbox.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
         );
 
-        spriteBatch.DrawString(Font, Label, textPosition, _fontColor, 0f, Vector2.Zero,
-            1.2f * ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(Globals.CurrentFont, Label, textPosition, _fontColor, 0f, Vector2.Zero,
+            1f, SpriteEffects.None, 0f);
     }
 }

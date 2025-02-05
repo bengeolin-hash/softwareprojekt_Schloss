@@ -1,20 +1,26 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Mime;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Content;
-using System.Text.Json.Serialization;
 
 namespace Schloss
 {
-    public class Globals
+    public abstract class Globals
     {
         public static int Level = 1;
         public static World World;
+        public static SpriteFont fontSmall;
+        public static SpriteFont fontMedium;
+        public static SpriteFont fontLarge;
+        public static SpriteFont CurrentFont;
+
+        public static bool IsCastAnimationActive = false;
         
         public static GameTime GameTime;
         public static Rectangle CurrentScreen;
@@ -36,6 +42,8 @@ namespace Schloss
         
         // Optionen
         public static SoundManager SoundManager;
+        public static ScenesClass LastScene;
+        public static Song SongCurrentlyPlaying;
         
         public static int MusicVolume;
         public static int InGameSoundVolume;
@@ -53,20 +61,21 @@ namespace Schloss
         public static TechDemoScene TechDemoScene;
         
         // Variablen/Listen/Dictionaries, die sich um die Individualisierung der Räume kümmern:
-        public static string PATHROOMS = "savedDictionaryRoomID.json";
+        public static string Pathrooms = "savedDictionaryRoomID.json";
         public static RoomScene RoomScene;
-        public static int RoomIDCounter = 0; // Raum 0 ist der Hauptraum.
+        public static int RoomIdCounter = 0; // Raum 0 ist der Hauptraum.
         // Jede Tür wird mit individueller ID in einem Dictionary gespeichert.
         // Dieses Dictionary hält dann Informationen über den Inhalt hinter der Tür.
         public static Dictionary<int, List<int>> DictionaryOfRooms;
-        public static int IDofLastUsedDoor;
+        public static int DofLastUsedDoor;
         
         public static double InitialCountdownTime = 60;
         public static double CountdownTime = InitialCountdownTime;
+        public static double BonusTime = 0;
         
         public static LevelScene LevelScene;
-        public static int lastLevel; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
-        public static List<Door> doorList;
+        public static int LastLevel; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
+        public static List<Door> DoorList;
         public static InGameScene InGameScene;   // pointer to either roomScene or levelScene
         
         public static Scenes LastActiveScene;
@@ -76,6 +85,7 @@ namespace Schloss
         public static float TrudeKoTime;
         
         public static Texture2D Pixel;
+        
         
         public static void DrawDebugBox(Rectangle boundingBox)
         {
@@ -90,38 +100,38 @@ namespace Schloss
         /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
         /// </summary>
         /// <returns>Neuste, höchste Room ID.</returns>
-        public static int RaiseAndReturnRoomIDCounter()
+        public static int RaiseAndReturnRoomIdCounter()
         {
-            RoomIDCounter += 1;
-            return RoomIDCounter;
+            RoomIdCounter += 1;
+            return RoomIdCounter;
         }
 
         /// <summary>
         /// Manipuliert einen Eintrag im Value der Room ID.
         /// </summary>
-        /// <param name="roomID"> ID des Raumes, dessen Zustand wir ändern wollen.</param>
+        /// <param name="roomId"> ID des Raumes, dessen Zustand wir ändern wollen.</param>
         /// <param name="itemToChange">0 = chest opened, 1 = statue broken, 2 = book taken, 3 = Trudes Position X, 4 = Trudes Position Y</param>
         /// <param name="newValue">0 = FALSE; 1 = TRUE. (Hier sind theoretisch auch andere int-Werte möglich. Das nutzen wir vielleicht noch spter.)</param>
         /// <returns>Neuste, höchste Room ID.</returns>
-        public static void ChangeValueOfRoomID(int roomID, int itemToChange, int newValue)
+        public static void ChangeValueOfRoomId(int roomId, int itemToChange, int newValue)
         {
-            if (DictionaryOfRooms.ContainsKey(roomID))
+            if (DictionaryOfRooms.ContainsKey(roomId))
             {
-                DictionaryOfRooms[roomID][itemToChange] = newValue;
-                Console.WriteLine($"Eintrag {itemToChange} für Room-ID {roomID} auf {newValue} geändert.");
+                DictionaryOfRooms[roomId][itemToChange] = newValue;
+                Console.WriteLine($"Eintrag {itemToChange} für Room-ID {roomId} auf {newValue} geändert.");
             }
             else
             {
-                DictionaryOfRooms.Add(roomID, [0, 0, 0, 0, 0]);
-                ChangeValueOfRoomID(roomID, itemToChange, newValue);
-                Console.WriteLine($"Key {roomID} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
+                DictionaryOfRooms.Add(roomId, [0, 0, 0, 0, 0]);
+                ChangeValueOfRoomId(roomId, itemToChange, newValue);
+                Console.WriteLine($"Key {roomId} war nicht vorhanden - neuer Eintrag erstellt und nach Wunsch geändert.");
             }
             
             // Dictionary nach dieser Änderung noch speichern:
             SaveDictionariesToJson();
         }
 
-        public static bool TestIfRoomIDChestWasOpened(int roomIDtoCheck)
+        public static bool TestIfRoomIdChestWasOpened(int roomIDtoCheck)
         {
             // Gibt zurück, ob der Raum unter der ID bereits durchgespielt wurde:
             if (DictionaryOfRooms.TryGetValue(roomIDtoCheck, out var value))
@@ -146,7 +156,7 @@ namespace Schloss
             // Serialisiere die Instanz in JSON und speichere sie in der Datei:
             // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
             string jsonStringRooms = JsonSerializer.Serialize(DictionaryOfRooms, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(PATHROOMS, jsonStringRooms);
+            File.WriteAllText(Pathrooms, jsonStringRooms);
             Console.WriteLine("DictionaryOfRooms in .json-Datei gespeichert.");
         }
         
@@ -154,16 +164,16 @@ namespace Schloss
         public static void LoadDictionariesFromJson()
         {
             // Wenn die Datei nicht existiert wird eine neue Datei erstellt:
-            if (!File.Exists(PATHROOMS))
+            if (!File.Exists(Pathrooms))
             {
                 SaveDictionariesToJson();
             }
             
             // Überprüfen, ob die Datei existiert:
-            if (File.Exists(PATHROOMS))
+            if (File.Exists(Pathrooms))
             {
                 // Lesen des JSON-Strings und zurückgeben in Dictionary:
-                string jsonStringRooms = File.ReadAllText(PATHROOMS);
+                string jsonStringRooms = File.ReadAllText(Pathrooms);
                 DictionaryOfRooms = JsonSerializer.Deserialize<Dictionary<int, List<int>>>(jsonStringRooms);
             }
         }
@@ -172,10 +182,10 @@ namespace Schloss
         public static void ResetDictionaries()
         {
             // Alle keys durchlaufen und löschen:
-            RoomIDCounter = 0;
-            foreach (var roomIDRooms in DictionaryOfRooms.Keys)
+            RoomIdCounter = 0;
+            foreach (var roomIdRooms in DictionaryOfRooms.Keys)
             {
-                DictionaryOfRooms.Remove(roomIDRooms);
+                DictionaryOfRooms.Remove(roomIdRooms);
             }
             SaveDictionariesToJson();
         }
@@ -186,11 +196,11 @@ namespace Schloss
             SavedInGameData ??= new SavedData();
             
             SavedInGameData.PlayerHealth = Player.LifePoints;
-            SavedInGameData.KeyCount = Inventory.countOfCurrentKeys;
+            SavedInGameData.KeyCount = Inventory.CountOfCurrentKeys;
             SavedInGameData.Level = Level;
             
             // Trude Keys sollen gespeichert werden
-            SavedInGameData.TrudeKeyCount = Inventory.countOfTrudesKeys;
+            SavedInGameData.TrudeKeyCount = Inventory.CountOfTrudesKeys;
             
             // Inventar Zeug soll gespeichert werden
             SavedInGameData.CurrentWeapon = Inventory.CurrentWeapon.WeaponType;
@@ -213,10 +223,10 @@ namespace Schloss
                 Level = SavedInGameData.Level;
                 
                 // Trude Key count soll geladen werden
-                Inventory.countOfTrudesKeys = SavedInGameData.TrudeKeyCount;
+                Inventory.CountOfTrudesKeys = SavedInGameData.TrudeKeyCount;
                 
                 // Inventar wird geladen
-                Inventory.countOfCurrentKeys = SavedInGameData.KeyCount;
+                Inventory.CountOfCurrentKeys = SavedInGameData.KeyCount;
                 Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon);
                 Inventory.CurrentCast = new Cast(SavedInGameData.CurrentCast, new(0,0), ItemType.Cast);
                 Inventory.CurrentPotion = new Potion(SavedInGameData.CurrentPotion, new(0,0), ItemType.Potion);
@@ -298,6 +308,43 @@ namespace Schloss
         {
             
         }
+        
+        /// <summary>
+        /// Spielt die Musik entsprechend der aktuellen Scene.
+        /// </summary>
+        /// <returns>Void.</returns>
+        public static void PlayMusicFittingTheScene()
+        {
+            // Wenn die Scene sich von der vorherigen unterscheidet, wird die Musik abgespielt:
+            if (Globals.CurrentlyActiveScene.activeScene != Globals.LastScene.activeScene)
+            {
+                Globals.LastScene.activeScene = Globals.CurrentlyActiveScene.activeScene; // LastScene sichern.
+                
+                // Music entsprechend der Scene abspielen:
+                // (Nur wenn der Song gerade noch nicht spielt.)
+                if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["puzzle"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["puzzle"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["puzzle"];
+                }
+                else if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
+                }
+                else
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
+                }
+            }
+        }
+        public static void AdjustFont()
+        {
+            CurrentFont = ScreenManager.scaleFactor < 1.5f ? fontSmall :
+                ScreenManager.scaleFactor < 2.5f ? fontMedium :
+                fontLarge; 
+        }
     }
     
     public class Game1 : Game
@@ -316,11 +363,8 @@ namespace Schloss
         private Texture2D _blackTexture;
         
         SavedOptionsData _optionsData;
-        private const string PATH = "savedOptionsData.json";
-
-        private bool _allSoundMuted;
-        private bool _musicMuted;
-        
+        private const string Path = "savedOptionsData.json";
+       
 
         // Main game class responsible for initializing and managing the game loop and scenes
         public Game1()
@@ -334,11 +378,20 @@ namespace Schloss
             
             Globals.SoundManager = new SoundManager();
             Globals.Graphics.IsFullScreen = Globals.IsFullScreen;
+            
+
         }
 
         protected override void Initialize()
         {
-          
+            // Font laden:
+            Globals.fontSmall = Globals.Content.Load<SpriteFont>("FontSmall");
+            Globals.fontMedium = Globals.Content.Load<SpriteFont>("FontMedium");
+            Globals.fontLarge = Globals.Content.Load<SpriteFont>("FontLarge");
+            _font = Content.Load<SpriteFont>("JerseyRegularFont");
+            
+            // set font
+            Globals.AdjustFont();
             // PLAYER
             Globals.Player = new Player();
             
@@ -356,7 +409,7 @@ namespace Schloss
             
             // Dictionary der Räume/Doors:
             Globals.DictionaryOfRooms = new Dictionary<int, List<int>>();
-            Globals.RoomIDCounter = 0;
+            Globals.RoomIdCounter = 0;
             
             // Szenen initialisieren
             Globals.CurrentlyActiveScene = new ScenesClass(Scenes.MAINMENU);
@@ -375,18 +428,20 @@ namespace Schloss
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
+            Globals.LastScene = new ScenesClass(Scenes.MAINMENU);
+            Globals.LastScene.activeScene = Scenes.MAINMENU;
+            Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
             Globals.InGameScene = Globals.LevelScene;
             
-            // Font laden:
-            _font = Content.Load<SpriteFont>("JerseyRegularFont");
 
-            
-            Song backgroundMusic = Globals.Content.Load<Song>("backgroundMusic");
-            MediaPlayer.Play(backgroundMusic);
             
             _blackTexture = new Texture2D(GraphicsDevice, 1, 1);
             _blackTexture.SetData(new[] { Color.Black });
 
+            // Play Music:
+            Globals.PlayMusicFittingTheScene();
+            
+            
             base.Initialize();
         }
 
@@ -406,7 +461,8 @@ namespace Schloss
             base.UnloadContent();
         }
 
-        protected override void Update(GameTime gameTime){
+        protected override void Update(GameTime gameTime)
+        {
             // check if game is running
             if (!IsActive) return;
             
@@ -467,7 +523,7 @@ namespace Schloss
                 Globals.InGameScene = Globals.TechDemoScene;
             }
             
-            if (!Globals.Player.isAlive() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            if (!Globals.Player.IsAlive() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
@@ -528,22 +584,23 @@ namespace Schloss
                     _controlsScene.Update();
                     break;
                 case Scenes.TECHDEMO:
-                    Globals.InGameScene.Update();
+                    if (Globals.InGameScene != null) Globals.InGameScene.Update();
                     break;
                 case Scenes.EXIT:
                     Exit(); // Scene.EXIT beendet das Spiel
                     break;
             }
-            // Console.WriteLine("here");
+            
             // Taste R wählen, um Rätsel auszulösen. Wird vorerst nur als Demo verwendet.
-
             if (Keyboard.GetState().IsKeyDown(Keys.R))
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.PUZZLE;
             }
             // Console.WriteLine($"active: {Globals.CurrentlyActiveScene.activeScene}");
             // Console.WriteLine($"mainmenu: {Globals.MainMenuScene.MainMenuChoice}");
-
+            
+            Globals.PlayMusicFittingTheScene(); // Musik bei jedem Update auf neue Scene testen und dementsprechend abspielen.
+            
             base.Update(gameTime);
         }
         
@@ -606,15 +663,15 @@ namespace Schloss
             _spriteBatch.End();
             base.Draw(gameTime);
         }
-
+        
         private void CreatingGame()
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             
             Globals.LevelScene = new LevelScene(4); // Hauptraum ursprünglich initialisieren.
             Globals.InGameScene = Globals.LevelScene;
-            Globals.lastLevel = 0; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
-            if (Globals.doorList == null) Globals.doorList = new List<Door>(); // Door List wird eigentlich in LevelScene zuerst initialisiert - hier nur für den Notfall.
+            Globals.LastLevel = 0; // Das letzte Level - wird gebraucht, um zu testen, ob neue Türen erschaffen werden sollen.
+            if (Globals.DoorList == null) Globals.DoorList = new List<Door>(); // Door List wird eigentlich in LevelScene zuerst initialisiert - hier nur für den Notfall.
 
             Globals.Trude = new Trude(4, 1);
             Globals.TrudeKoTime = Globals.Trude.TrudeKoTime;
@@ -623,6 +680,9 @@ namespace Schloss
             Globals.Player.PlayerInitialize();
 
             Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
+            InGameScene.BonusTime = 0;
+            
+            Globals.PlayMusicFittingTheScene(); // Musik abspielen.
         }
 
         //Switch between the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 

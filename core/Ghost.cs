@@ -1,19 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-
 
 namespace Schloss;
 
 public class Ghost : Collidable
 {
-    
     /*
      Öffentliche Funktionen/Methoden:
      (1) ...
@@ -64,7 +59,7 @@ public class Ghost : Collidable
 
     private Random _random; // Out of here, we can call a random Number with random.Next(startrange, endrange).
 
-    private int speed = 1;
+    private readonly int _speed = 1;
     
     public Ghost(Vector2 startposition)
     {
@@ -88,7 +83,7 @@ public class Ghost : Collidable
 
         _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
-        CurrentBbox = getWorldBBox(_position);
+        CurrentBbox = GetWorldBBox(_position);
         Globals.TileManager.Register(this);
         Console.WriteLine($"Geist erschaffen an Position: {_position}");
 
@@ -144,7 +139,7 @@ public class Ghost : Collidable
                     {
                         if (_path == null)
                         {
-                            moveIfPossible();
+                            MoveIfPossible();
                         }
                         else
                         {
@@ -154,7 +149,7 @@ public class Ghost : Collidable
                                 if (starPointer.ap == null)
                                 {
                                     sw.Start();
-                                    starPointer.ap = new AStar(roomSize, getWorldBBox(_position), Globals.TileManager, 1, null, null);
+                                    starPointer.ap = new AStar(roomSize, GetWorldBBox(_position), Globals.TileManager, 1, null, null);
                                     sw.Stop();
                                     System.Diagnostics.Debug.WriteLine($"AStar braucht: {sw.ElapsedMilliseconds}, Edges : {starPointer.ap.getEdges()}, Nodes: {starPointer.ap.getNodes()}");
                                 }
@@ -173,7 +168,7 @@ public class Ghost : Collidable
                                 _path.RemoveAt(0);
                             }
                             _direction = step;
-                            moveIfPossible();
+                            MoveIfPossible();
                         }
                     }
                     else
@@ -185,22 +180,22 @@ public class Ghost : Collidable
             }
     }
 
-    private bool moveIfPossible()
+    private bool MoveIfPossible()
     {
         if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)
         {
-            Rectangle r = getWorldBBox(_position);
+            Rectangle r = GetWorldBBox(_position);
             Vector2 pNew = _position + _direction * _walkingSpeed;
-            Rectangle rNew = getWorldBBox(pNew);
+            Rectangle rNew = GetWorldBBox(pNew);
             if (Globals.TileManager.checkCollision(rNew, this)) return false;
             if (Globals.TileManager.NeedRegister(r, rNew))
             {
                 Globals.TileManager.Unregister(this);
                 _position += _direction * _walkingSpeed; // Gheist laufen lassen
-                CurrentBbox = getWorldBBox(_position);
+                CurrentBbox = GetWorldBBox(_position);
                 Globals.TileManager.Register(this);
             }
-            else { _position += _direction * _walkingSpeed; CurrentBbox = getWorldBBox(_position); }
+            else { _position += _direction * _walkingSpeed; CurrentBbox = GetWorldBBox(_position); }
             System.Diagnostics.Debug.Assert(CurrentBbox == rNew);
             return true;
         }
@@ -213,11 +208,11 @@ public class Ghost : Collidable
                 direction.Normalize();
             }
             
-            _position += direction * speed;
+            _position += direction * _speed;
 
             float distanceToTarget = Vector2.Distance(_position, _walkingtowards);
 
-            if (distanceToTarget < speed)
+            if (distanceToTarget < _speed)
             {
                 // Object has reached (or is very close to) the target
                 _position = _walkingtowards;
@@ -225,10 +220,10 @@ public class Ghost : Collidable
             else
             {
                 // Move the object
-                _position += direction * speed;
+                _position += direction * _speed;
             }
 
-            CurrentBbox = getWorldBBox(_position);
+            CurrentBbox = GetWorldBBox(_position);
             return true;
         }
 
@@ -295,7 +290,7 @@ public class Ghost : Collidable
     private void DrawPath(SpriteBatch spriteBatch, Vector2 from, Vector2 to)
     {
         Rectangle r2;
-        r2 = toRect(to, from);
+        r2 = ToRect(to, from);
         if (r2.Width == 0) r2.Width = 2;
         if (r2.Height == 0) r2.Height = 2;
         r2.X -= (int)Globals.World.Position.X;
@@ -316,7 +311,7 @@ public class Ghost : Collidable
         spriteBatch.Draw(lineTexture, start, null, color, angle, Vector2.Zero, new Vector2(length / lineTexture.Width, 1), SpriteEffects.None, 0);
     }
 
-    private Rectangle toRect(Vector2 a, Vector2 b)
+    private Rectangle ToRect(Vector2 a, Vector2 b)
     {
         //we need to figure out the top left and bottom right coordinates
         //we need to account for the fact that a and b could be any two opposite points of a rectangle, not always coming into this method as topleft and bottomright already.
@@ -391,7 +386,7 @@ public class Ghost : Collidable
         return _damageAmount;
     }
 
-    private Rectangle getWorldBBox(Vector2 pos)
+    private Rectangle GetWorldBBox(Vector2 pos)
     {
         return new Rectangle((int) Math.Round(pos.X), (int) Math.Round(pos.Y), (int)(_spriteSheetWalking.Width * _scaleGhost), (int)(_spriteSheetWalking.Height * _scaleGhost));
     }

@@ -9,13 +9,14 @@ namespace Schloss;
 
 public class SoundManager
 {
-    public readonly Dictionary<string, SoundEffectInstance> _environmentSoundEffects;
-    public readonly Dictionary<WeaponType, SoundEffectInstance> _weaponSoundEffects;
-    public static Song _backgroundMusic;
+    public readonly Dictionary<string, SoundEffectInstance> EnvironmentSoundEffects;
+    public readonly Dictionary<WeaponType, SoundEffectInstance> WeaponSoundEffects;
+    public readonly Dictionary<string, Song> SongsDictionary;
+    public static Song BackgroundMusic;
 
     public SoundManager()
     {
-        _environmentSoundEffects = new Dictionary<string, SoundEffectInstance>
+        EnvironmentSoundEffects = new Dictionary<string, SoundEffectInstance>
         {
             { "door", Globals.Content.Load<SoundEffect>("Sounds/door").CreateInstance() },
             { "steps", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
@@ -24,7 +25,13 @@ public class SoundManager
             { "footstep", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
         };
 
-        _weaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>
+        SongsDictionary = new Dictionary<string, Song>
+        {
+            { "puzzle", Globals.Content.Load<Song>("Sounds/music_puzzlegame") },
+            { "ambient", Globals.Content.Load<Song>("backgroundMusic") }
+        };
+
+        WeaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>
         {
             { WeaponType.Sword, Globals.Content.Load<SoundEffect>("Sounds/sword").CreateInstance() },
             { WeaponType.Dagger, Globals.Content.Load<SoundEffect>("Sounds/dagger").CreateInstance() },
@@ -35,12 +42,12 @@ public class SoundManager
 
     public void Update()
     {
-        foreach (var sound in _weaponSoundEffects)
+        foreach (var sound in WeaponSoundEffects)
         {
             sound.Value.Volume = Math.Min(Globals.SavedOptionsData.InGamevolume / 100f, 2.5f / 100f);
         }
 
-        foreach (var sound in _environmentSoundEffects)
+        foreach (var sound in EnvironmentSoundEffects)
         {
             sound.Value.Volume = Math.Min(Globals.SavedOptionsData.InGamevolume / 100f, 2.5f / 100f);
         }

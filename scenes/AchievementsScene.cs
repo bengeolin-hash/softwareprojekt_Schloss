@@ -151,8 +151,7 @@ public class AchievementsScene
         _roomTime = Globals.CountdownTime;
         
         // Schriftart laden + zugehörige Variablen:
-        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-        _spaceBetweenTextLines = 10;
+        _font = Globals.CurrentFont;
 
         // Achievements-Variablen initialisieren:
         _boolAchievements = new List<bool> {false, false, false, false, false, false, false, false};
@@ -182,9 +181,10 @@ public class AchievementsScene
         
         // explanation texte
         currentExplanation = "";
-        explanation1 = "Schließe eine Ebene ab,\n" +
-                       "bevor der Timer \n" +
-                       "abgelaufen ist.";
+        explanation1 = "Schließe eine Ebene" +
+                       "ab, bevor der " +
+                       "Timer abgelaufen" +
+                       "ist.";
         explanation2 = "Sammle alle Schlüssel \n" +
                        "auf einer Ebene, \n" +
                        "ohne von einem Gegner \n" +
@@ -197,13 +197,18 @@ public class AchievementsScene
          explanation7="Beende eine Ebene \n" +
                       "in der Hälfte der \n" +
                       "gegebenen Zeit.";
-         explanation8 = "Sammle alle Achievements.\n";
+         explanation8 = "Sammle alle " +
+                        "Achievements.\n";
         
     }
     
 
     public void UpdateButtons()
     {
+        _font = Globals.CurrentFont;
+
+        _spaceBetweenTextLines = (int)(_font.MeasureString("A").Y);
+
         Console.WriteLine("Positioning buttons");
         _currentScreen = ScreenManager.currentScreen;
     
@@ -215,7 +220,7 @@ public class AchievementsScene
         _mainMenuHitbox = new Rectangle((int)(ScreenManager.Pos9.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
 
         _resetButtonPosition = new Vector2(_resetHitbox.X, _resetHitbox.Y);
-        _resetButton = new Button("Reset Achievements", _resetButtonTexture, _resetButtonPosition,
+        _resetButton = new Button("zurücksetzen", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height) * 1f * scale, () =>
             {
                 ResetAllAchievements(); // Reset json-Data.
@@ -223,7 +228,7 @@ public class AchievementsScene
             });
     
         _mainMenuButtonPosition = new Vector2(_mainMenuHitbox.X, _mainMenuHitbox.Y);
-        _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
+        _mainMenuButton = new Button("Hauptmenü", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height) * 1f * scale, () =>
             {
                 Console.WriteLine("Back to Home Button pressed!");
@@ -476,9 +481,9 @@ public class AchievementsScene
             // Wenn Achievement erreicht: Grüner Text.
             if (value)
             {
-                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (_spaceBetweenTextLines));
                 Vector2 PositionChangeForCheckbox = new Vector2(FontWidth + 50, 0);
-                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.Green, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
                 //spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.Green, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 // Kleines Kästchen in grün dazu malen:
                 // Rectangle Checkbox = new Rectangle((int)PositionOfLine.X + (int)PositionChangeForCheckbox.X, (int)PositionOfLine.Y + (int)PositionChangeForCheckbox.Y, FontHeight, FontHeight);
@@ -488,9 +493,9 @@ public class AchievementsScene
             }
             else // Sonst weißer Text.
             {
-                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (_spaceBetweenTextLines));
 
-                spriteBatch.DrawString(_font, LineText, PositionOfLine, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                spriteBatch.DrawString(Globals.CurrentFont, LineText, PositionOfLine, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 
                 //spriteBatch.DrawString(_font, ($"{_dictionaryPrefixTextAchievements[index]}{_boolAchievements[index]}"), new Vector2((int)_positionOfAchievementsDrawBox.X + _paddingInside, (int)_positionOfAchievementsDrawBox.Y + _paddingInside + linesPrintedCounter * (25 + _spaceBetweenTextLines)), Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
             }
@@ -498,7 +503,7 @@ public class AchievementsScene
             linesPrintedCounter += 1;
         }
 
-        spriteBatch.DrawString(_font, currentExplanation, ScreenManager.Pos4, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(_font, currentExplanation, ScreenManager.Pos4, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         
         // Button(s):
         _resetButton.Draw(spriteBatch);
@@ -508,54 +513,54 @@ public class AchievementsScene
     {
         currentExplanation = "";
         //Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
-        if (ScreenManager.Pos1.X + ScreenManager.currentScreen.X <= x &&
+        if (ScreenManager.Pos1.X <= x &&
             ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2 > x)
         {
             //ex1
             if (ScreenManager.Pos4.Y < y &&
-                ScreenManager.Pos4.Y + 1 * (25 + _spaceBetweenTextLines) > y)
+                ScreenManager.Pos4.Y + 1 * (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation1;
             }
             //ex2
-            else if (ScreenManager.Pos4.Y + 1 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y + 2 * (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 1 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y + 2 * (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation2;
             }
             //ex3
-            else if (ScreenManager.Pos4.Y + 2 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y +  3* (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 2 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y +  3* (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation3;
             }
             //ex4
-            else if (ScreenManager.Pos4.Y + 3 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y + 4 * (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 3 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y + 4 * (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation4;
             }
             //ex5
-            else if (ScreenManager.Pos4.Y + 4 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y +  5* (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 4 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y +  5* (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation5;
             }
             //ex6
-            else if (ScreenManager.Pos4.Y + 5 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y + 6 * (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 5 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y + 6 * (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation6;
             }
             //ex7
-            else if (ScreenManager.Pos4.Y + 6 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y + 7 * (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 6 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y + 7 * (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation7;
             }
             //ex8
-            else if (ScreenManager.Pos4.Y + 7 * (25 + _spaceBetweenTextLines) < y &&
-                     ScreenManager.Pos4.Y + 8 * (25 + _spaceBetweenTextLines) > y)
+            else if (ScreenManager.Pos4.Y + 7 * (_spaceBetweenTextLines) < y &&
+                     ScreenManager.Pos4.Y + 8 * (_spaceBetweenTextLines) > y)
             {
                 currentExplanation = explanation8;
             }

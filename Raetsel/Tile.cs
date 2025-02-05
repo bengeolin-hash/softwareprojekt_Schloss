@@ -36,7 +36,7 @@ public class PuzzleTile
     private float _positionRotation;
     private readonly Vector2 _rotationOrigin;
 
-    private float _scaling = 2;
+    private readonly float _scaling = 2;
     
     public float Scaling = 1;
     private readonly ContentManager _content;

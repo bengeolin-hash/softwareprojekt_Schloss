@@ -1,6 +1,4 @@
-using System.Reflection.Metadata.Ecma335;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
 
@@ -12,7 +10,7 @@ namespace Schloss
         public bool walking = false;
 
         private Vector2 _originChange;
-        private Rectangle sourceRectangle;
+        private Rectangle _sourceRectangle;
         private readonly Texture2D _lifelineTexture;
 
         public readonly int OriginalSpeed = 3;
@@ -56,20 +54,20 @@ namespace Schloss
             HealthBar.Draw(LifePoints, MaxLifePoints, Color.LawnGreen, new (35, 50));
             
             // bereich f�r aktuellen Frame berechnen
-            sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
-            _originChange = new (sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
+            _sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
+            _originChange = new (_sourceRectangle.Width / 2f, _sourceRectangle.Height / 2f);
             // Set the player's initial position to the center of the screen
             Position = new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width / 2f, Globals.Graphics.GraphicsDevice.Viewport.Height / 2f);
 
-            spriteBatch.Draw(SpriteSheet, Position, sourceRectangle, Color.White, 0f, _originChange,
-                             Scale, _isFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+            spriteBatch.Draw(SpriteSheet, Position, _sourceRectangle, Color.White, 0f, _originChange,
+                             Scale, IsFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }
 
         public override void MoveBy(int dx, int dy)
         {
             Globals.World.Position.X += dx;
             Globals.World.Position.Y += dy;
-            if (dx != 0) _isFacingLeft = dx < 0;
+            if (dx != 0) IsFacingLeft = dx < 0;
             CurrentBbox = GetWorldBBox();
         }
 

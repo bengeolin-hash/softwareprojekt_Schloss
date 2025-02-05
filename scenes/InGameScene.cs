@@ -8,7 +8,6 @@ using Microsoft.Xna.Framework.Media;
 
 
 
-
 namespace Schloss
 {
     /*
@@ -80,7 +79,7 @@ namespace Schloss
         private int _fps = 0;
         
         // Level Time und Bonuszeit Variablen
-        protected double BonusTime;
+        public static double BonusTime;
         protected readonly Texture2D BannerTexture;
         
         // Sprechblasen
@@ -406,6 +405,7 @@ namespace Schloss
             // Activate the ability if possible and enemies are in range
             currentCast.ActivateAbility();
 
+
             // Update the current cast (for timers)
             currentCast.Update();
         }
@@ -451,7 +451,7 @@ namespace Schloss
                 {
                     // Console.WriteLine("Trude in Range of Weapon.");
                     // play correct sound
-                    Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                    Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                     if (Globals.Trude.lifePoints > 0)
                     {
                         Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
@@ -471,7 +471,7 @@ namespace Schloss
                     if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox))
                     {
                         // play correct sound
-                        Globals.SoundManager._weaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                        Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
                         if (enemy.LifePoints > 0)
                         {
 
@@ -514,10 +514,11 @@ namespace Schloss
             Globals.Player.Vulnarable = false;
         }
 
-        // Dictionary speichern (nur Testzwecke):
+        // Key für Testzwecke:
         private void ActionL()
         {
-            Globals.Inventory.countOfCurrentKeys = 5;
+            Globals.Inventory.CountOfCurrentKeys = 5;
+            Globals.Level = 4;
         }
 
         protected virtual void ChangeScene()
@@ -542,6 +543,8 @@ namespace Schloss
             {
                 _helperGhost.Draw();
             }
+            Globals.Inventory.CurrentCast.DrawAnimation();
+
             
             
             DrawItems(spriteBatch);
@@ -594,7 +597,7 @@ namespace Schloss
                 Vector2 currentWeaponPosition = Globals.Player.Position;
                 Globals.Player.attacking = Globals.Inventory.CurrentWeapon.Attack(Globals.Player.attacking);   // change weapon properties according to attack stage
 
-                if (Globals.Player._isFacingLeft)
+                if (Globals.Player.IsFacingLeft)
                 {
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 10, Globals.Inventory.CurrentWeapon.Position.Y - 10);
                 }
@@ -603,13 +606,23 @@ namespace Schloss
                     currentWeaponPosition += new Vector2(-Globals.Inventory.CurrentWeapon.Position.X + 85, Globals.Inventory.CurrentWeapon.Position.Y - 10);;
                 }
                 
-                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player._isFacingLeft);
+                Globals.Inventory.CurrentWeapon.Draw(spriteBatch, position: currentWeaponPosition.ToNumerics(), rotation: Globals.Inventory.CurrentWeapon.Angle, effects: Globals.Player.IsFacingLeft);
             }
         }
         
         
         private void DrawHud(SpriteBatch spriteBatch) 
         {
+            //Console.WriteLine($"[DEBUG] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+            // Timer im Hauptraum - BonusZeit wird gezeigt
+            Vector2 bannerPosition = new Vector2(325, 10); // Position des Banners
+            spriteBatch.Draw(BannerTexture, bannerPosition, Color.White);
+            string timerText = ($"Timer: {Math.Ceiling(Globals.CountdownTime)} Sekunden");
+            spriteBatch.DrawString(Font, timerText, new Vector2(360, 25), Color.Black);
+            string bonusText = ($"Bonuszeit: {Math.Ceiling(BonusTime)} Sekunden");
+            spriteBatch.DrawString(Font, bonusText, new Vector2(345, 43), Color.Black);
+            
+            
             // Hintergrund Schlüssel
             //Vector2 bannerPosition = new Vector2(580, 10); // Position des Banners
             //spriteBatch.Draw(_bannerTexture, bannerPosition, Color.White);
@@ -666,7 +679,7 @@ namespace Schloss
             
             // Hintergrund Cast
             if (Globals.Inventory.CurrentCast.CastType != CastType.None)
-                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.cooldownTimer, Globals.Inventory.CurrentCast._cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.Cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
 
             
             Vector2 castSlotHudPosition = new Vector2(0 , Globals.Graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners
@@ -693,7 +706,6 @@ namespace Schloss
             if (Globals.CurrentlyActiveScene.activeScene != Scenes.TECHDEMO)
             {
                 SpriteFont font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-                
                 Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0, 250, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
                 spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
@@ -763,23 +775,23 @@ namespace Schloss
             spriteBatch.Draw(_keysTexture,
                 new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
-            Vector2 textSize = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
+            Vector2 textSize = Font.MeasureString(Globals.Inventory.CurrentWeaponSlot.ToString());
             // Anzahl der Schlüssel oben rechts hinschreiben:
-            spriteBatch.DrawString(Font, Globals.Inventory.countOfCurrentKeys.ToString(), new Vector2(
+            spriteBatch.DrawString(Font, Globals.Inventory.CountOfCurrentKeys.ToString(), new Vector2(
                     Globals.Graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
                     30 + textSize.Y // 10px margin from the bottom
                 )
                 , Color.Black);
             
             // Wenn Trude Schlüssel hat, malen wir die Anzahl direkt auf Trude:
-            if (Globals.Inventory.countOfTrudesKeys > 0 && Globals.Trude.CheckIfTrudeIsInSameRoom())
+            if (Globals.Inventory.CountOfTrudesKeys > 0 && Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
                 spriteBatch.Draw(_keysTexture,
                     Globals.Trude.GetPosition() - Globals.World.Position, null, Color.White, 0f, Vector2.Zero,
                     new Vector2(0.6f, 0.6f), SpriteEffects.None, 0f);
-                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory._currentWeaponSlot.ToString());
+                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory.CurrentWeaponSlot.ToString());
                 // Anzahl der Schlüssel hinschreiben:
-                spriteBatch.DrawString(Font, Globals.Inventory.countOfTrudesKeys.ToString(), new Vector2(
+                spriteBatch.DrawString(Font, Globals.Inventory.CountOfTrudesKeys.ToString(), new Vector2(
                     (Globals.Trude.GetPositionX() - Globals.World.Position.X - textSizeTrude.X + 30),
                     (Globals.Trude.GetPositionY() - Globals.World.Position.Y + 5 + textSizeTrude.Y)), Color.Black);
             }
@@ -804,39 +816,49 @@ namespace Schloss
         
         protected void ChangeScene(Door door)
         {
+            Console.WriteLine($"[Before] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+
             if (this is RoomScene room)
             {
                 if (room.Chest.ChestOpened)
                 {
-                    ResetTimer();
-                    
-                    BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    if (room.Chest.PlayerWon)    // Bonus Zeit wird erst hinzugefügt wenn der Spieler in dem Raum gewinnt.
+                    {
+                        BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
+                    }
                     Globals.CountdownTime = 0; // Timer stoppen
                     Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
+                    
+                    ResetTimer();
                 }
                 
                 Globals.LevelScene.AdjustLevel(Globals.LevelScene._enterDoor);
-                Globals.LevelScene = new LevelScene(4); // Hier darf eigentlich kein neuer Hauptraum erschaffen werden.
+                Globals.LevelScene = new LevelScene(4);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.LEVEL;
                 Globals.InGameScene = Globals.LevelScene;
-                BonusTime += Globals.CountdownTime;
+                //BonusTime += Globals.CountdownTime;
             }
             else if (this is LevelScene)
             {
                 _enterDoor = door;
-                Globals.IDofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
-                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.IDofLastUsedDoor}");
+                Globals.DofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
+                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
                 // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
-                if (Globals.TestIfRoomIDChestWasOpened(Globals.IDofLastUsedDoor)) return;
+                if (Globals.TestIfRoomIdChestWasOpened(Globals.DofLastUsedDoor)) return;
                 
                 Globals.RoomScene = new RoomScene();
                 Globals.RoomScene.AdjustRoom(Globals.LevelScene, door);
                 Globals.CurrentlyActiveScene.activeScene = Scenes.ROOM;
                 Globals.InGameScene = Globals.RoomScene;
-                Globals.CountdownTime += BonusTime;
+                //Globals.CountdownTime += BonusTime;
                 ResetTimer();
             }
             Globals.SaveInGameData();
+            // Debugging log after update
+            Console.WriteLine($"[After] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
+            
+            // Musik abspielen entsprechend der neuen Scene:
+            
         }
 
         protected void ResetTimer()

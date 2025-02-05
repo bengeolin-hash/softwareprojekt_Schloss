@@ -1,8 +1,4 @@
-﻿using System.Numerics;
-using Schloss;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
+﻿using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss;
 

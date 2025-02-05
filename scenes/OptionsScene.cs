@@ -2,20 +2,9 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
-
-// importiert um 'List'-Klasse nutzen zu können
-using System.Collections.Generic;
-using System.IO;
-using System.Text.Json;
-using Microsoft.Xna.Framework.Audio;
-using Microsoft.Xna.Framework.Content;
-
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
-
 namespace Schloss;
-
 
 public class OptionsScene
 {
@@ -113,6 +102,11 @@ public class OptionsScene
             SliderValue = Globals.SavedOptionsData.MusicVolume
         };
         UpdateButtons();
+        
+        // slider auf start setzen
+        _brightnessSlider.SetSliderTo(Globals.ScreenBrightness * 100);
+        _volumeSlider.SetSliderTo(Globals.MusicVolume);
+        _musicSlider.SetSliderTo(Globals.InGameSoundVolume);
         _prevMouseState = Mouse.GetState();
         
     }
@@ -166,6 +160,9 @@ public void UpdateButtons()
         {
             Globals.ResetOptionsData();
             Globals.LoadOptionsData();
+            _brightnessSlider.SetSliderTo(Globals.ScreenBrightness * 100);
+            _volumeSlider.SetSliderTo(Globals.MusicVolume);
+            _musicSlider.SetSliderTo(Globals.InGameSoundVolume);
         });
     
     _fullScreenButtonPosition = new Vector2(_buttonHitboxFullScreen.X, _buttonHitboxFullScreen.Y);
@@ -292,18 +289,18 @@ public void UpdateGrphics(MouseState mouseState, MouseState _prevMouseState)
                 break;
             case OptionsSceneTypes.Graphics:
                 spriteBatch.Draw(_buttonTexture, _brightnessSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
-                spriteBatch.DrawString(_font, $"Bildschirm Helligkeit: {(int)(Globals.ScreenBrightness*100)}",_brightnessSliderTextPosition , Color.Black);
+                spriteBatch.DrawString(Globals.CurrentFont, $"Bildschirm Helligkeit: {(int)(Globals.ScreenBrightness*100)}",_brightnessSliderTextPosition , Color.Black);
                 _brightnessSlider.Draw(spriteBatch);                
                 _fullScreenButton.Draw(spriteBatch);
                 break;
             case OptionsSceneTypes.Audio:
                 spriteBatch.Draw(_buttonTexture, _volumeSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 _volumeSlider.Draw(spriteBatch);
-                spriteBatch.DrawString(_font, $"In Game Audio Lautstärke: {Globals.InGameSoundVolume}", _volumeSliderTextPosition, Color.Black);
+                spriteBatch.DrawString(Globals.CurrentFont, $"In Game Audio Lautstärke: {Globals.InGameSoundVolume}", _volumeSliderTextPosition, Color.Black);
         
                 spriteBatch.Draw(_buttonTexture, _musicSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 _musicSlider.Draw(spriteBatch);           
-                spriteBatch.DrawString(_font, $"Musik Audio Lautstärke: {Globals.MusicVolume}", _musicSliderTextPosition, Color.Black);
+                spriteBatch.DrawString(Globals.CurrentFont, $"Musik Audio Lautstärke: {Globals.MusicVolume}", _musicSliderTextPosition, Color.Black);
                 break;
         }
         

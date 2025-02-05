@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data;
 using Microsoft.Xna.Framework;
 
 namespace Schloss;
@@ -19,7 +18,10 @@ public class ScreenManager
     public static Vector2 buttonSizeBase = new Vector2(150, 50);
     public static Vector2 buttonSize = new Vector2(150, 50);
     public static int gapBetweenButtons = 10;
+    public static int spaceBetweenTextLines = 10;
+
     public static Vector2 menuHeadingPosition = new Vector2(395, 10);
+    
     // Button Positions (can be used in the scenes
     /*
      * 1 2 3
@@ -41,6 +43,9 @@ public class ScreenManager
 
     public static void Update(int screenWidth, int screenHeight)
     {
+        // Font needs to be adjusted
+        Globals.AdjustFont();
+        spaceBetweenTextLines = (int)(Globals.CurrentFont.MeasureString("A").Y);
         // CURRENT SCREEN
         prevScreen = currentScreen;
         float wantedRatio = 5f / 3f; // Ensure floating-point division

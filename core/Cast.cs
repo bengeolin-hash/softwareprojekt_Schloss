@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices.JavaScript;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Vector2 = System.Numerics.Vector2;
 
@@ -12,22 +8,29 @@ namespace Schloss;
 public class Cast : Item
 {
     public CastType CastType;
-    public float angle = 0f;
-    public Vector2 position = new Vector2(0, 0);
-    public int _damage;
-    public int _range;
+    public float Angle = 0f;
+    public Vector2 Position = new Vector2(0, 0);
+    private readonly int _damage;
+    private readonly int _range;
     
-    // 
+    // Animations
+    private Texture2D fireCastSprite;
+    private Texture2D iceCastSprite;
+    private Rectangle[] fireCastFrames;
+    private Rectangle[] iceCastFrames;
+    private int currentFrame = 0;
+    private double frameTime = 100; // Zeit pro Frame in Millisekunden
+    private double elapsedTime = 0;
+    
     Rectangle bloodthirstRectangle;
     
+    public readonly float CastDuration = 2f;
+    public readonly int Cooldown = 4; // Cooldown duration in seconds
     
-    public float CastDuration = 2f;
-    public int _cooldown = 4; // Cooldown duration in seconds
-    
-    public double abilityTimer = 0.0; // Timer for the active ability
-    public double cooldownTimer = 0.0; // Timer for the cooldown
+    public double AbilityTimer = 0.0; // Timer for the active ability
+    public double CooldownTimer = 0.0; // Timer for the cooldown
 
-    public bool isCastActive = false;
+    public bool IsCastActive = false;
     public bool IsOnCooldown = false;
 
     public Cast(CastType castType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
@@ -44,67 +47,100 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 10;
                 _range = 150;
-                position = new Vector2(48f, 32f);
+                Position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _range = 200;
-                position = new Vector2(80f, 30f);
-                angle = 0.9f;
+                Position = new Vector2(80f, 30f);
+                Angle = 0.9f;
                 break;
             case CastType.Bloodthirst:
                 _damage = 10;
                 _range = 10;
-                position = new Vector2(25f, 25f); 
+                Position = new Vector2(25f, 25f); 
                 break;
         }
 
         ItemTexture = GetCastTexture();
+        LoadAnimation();
+
         ItemRectangle = new Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetCastRectangle().Width, GetCastRectangle().Height);
+    }
+    private void LoadAnimation()
+    {
+        if (CastType == CastType.Fire)
+        {
+            frameTime = 100;
+            fireCastSprite = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
+            int frameWidth = 96;//fireCastSprite.Width / 30; // 30 Frames
+            int frameHeight = 96;//fireCastSprite.Height;
+
+            fireCastFrames = new Rectangle[30];
+            for (int i = 0; i < 30; i++)
+            {
+                fireCastFrames[i] = new Rectangle(i * frameWidth, 0, frameWidth, frameHeight);
+            }
+        }
+        if (CastType == CastType.Ice)
+        {
+            frameTime = 500;
+            iceCastSprite = Globals.Content.Load<Texture2D>("iceEffect");
+            int frameWidth = iceCastSprite.Width / 4; // 30 Frames
+            int frameHeight = iceCastSprite.Height;
+
+            iceCastFrames = new Rectangle[4];
+            for (int i = 0; i < 4; i++)
+            {
+                iceCastFrames[i] = new Rectangle(i * frameWidth, 0, frameWidth, frameHeight);
+            }
+        }
+        
     }
 
     public void Update()
     {
         double deltaTime = Globals.GameTime.ElapsedGameTime.TotalSeconds;
         
-        if (isCastActive)
+        if (IsCastActive)
         {
-            abilityTimer -= deltaTime;
-            if (abilityTimer <= 0)
+            AbilityTimer -= deltaTime;
+            if (AbilityTimer <= 0)
             {
-                isCastActive = false;
+                IsCastActive = false;
                 IsOnCooldown = true;
-                cooldownTimer = _cooldown;
+                CooldownTimer = Cooldown;
             }
         }
         else if (IsOnCooldown)
         {
-            cooldownTimer -= deltaTime;
-            if (cooldownTimer <= 0)
+            CooldownTimer -= deltaTime;
+            if (CooldownTimer <= 0)
             {
                 IsOnCooldown = false;
             }
         }
+
         
     }
     
     public void ActivateAbility()
     {
-        if (IsOnCooldown || isCastActive)
+        if (IsOnCooldown || IsCastActive)
         {
             Console.WriteLine("Ability is either on cooldown or already active.");
             return;
         }
 
         // TODO: Check if Tude is in Range
-        
+        Globals.IsCastAnimationActive = true;
         // Check if any enemy is in range
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
         {
                 if (InGameScene.IsEnemyInRange(_range, enemy.CurrentBbox))
                 {
-                    isCastActive = true;    // Activate the ability
-                    abilityTimer = CastDuration; // Start the ability duration time
+                    IsCastActive = true;    // Activate the ability
+                    AbilityTimer = CastDuration; // Start the ability duration time
 
                     if (CastType == CastType.Fire)
                     {
@@ -120,8 +156,8 @@ public class Cast : Item
         // Bloodthirst soll auch funktionieren, wenn die Gegner nicht in der nähe sind
         if (CastType == CastType.Bloodthirst)
         {
-            isCastActive = true;    // Activate the ability
-            abilityTimer = CastDuration; // Start the ability duration time
+            IsCastActive = true;    // Activate the ability
+            AbilityTimer = CastDuration; // Start the ability duration time
             Globals.Inventory.CurrentWeapon.BloodThirst(CastDuration);
         }
     }
@@ -146,5 +182,60 @@ public class Cast : Item
             CastType.Bloodthirst => Globals.Content.Load<Texture2D>("potionBloodThirst"),
             _ => Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder")
         };
+    }
+
+    public void DrawAnimation()
+    {
+        if (Globals.IsCastAnimationActive)
+        {
+            Console.WriteLine("Animation started");
+
+            if (CastType == CastType.Fire && fireCastSprite != null)
+            {
+                elapsedTime += Globals.GameTime.ElapsedGameTime.TotalMilliseconds;
+                if (elapsedTime >= frameTime)
+                {
+                    currentFrame = (currentFrame + 1) % fireCastFrames.Length;
+                    elapsedTime = 0;
+                }
+                Console.WriteLine("drawing FIRE animation\n");
+                Position = new Vector2(
+                    Globals.Player.Position.X-48f, 
+                    Globals.Player.Position.Y-48f
+                );
+                
+                Globals.SpriteBatch.Draw(fireCastSprite, Position, fireCastFrames[currentFrame], Color.White);
+                if (currentFrame == fireCastFrames.Length - 1)
+                {
+                    Globals.IsCastAnimationActive = false;
+                }
+
+            }
+
+            if (CastType == CastType.Ice && iceCastSprite != null)
+            {
+                elapsedTime += Globals.GameTime.ElapsedGameTime.TotalMilliseconds;
+                if (elapsedTime >= frameTime)
+                {
+                    currentFrame = (currentFrame + 1) % iceCastFrames.Length;
+                    elapsedTime = 0;
+                }
+
+                Console.WriteLine("drawing ICE animation\n");
+                Position = new Vector2(
+                    Globals.Player.Position.X - 32f,
+                    Globals.Player.Position.Y - 32f
+                );
+
+                Globals.SpriteBatch.Draw(iceCastSprite, Position, iceCastFrames[currentFrame], Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                
+
+            if (currentFrame == iceCastFrames.Length - 1)
+                {
+                    Globals.IsCastAnimationActive = false;
+                }
+
+            }
+        }
     }
 }

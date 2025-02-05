@@ -10,7 +10,7 @@ public class AStar
 {
     public class Node
     {
-        public int X, Y;
+        public readonly int X, Y;
         public Node Parent;
         public float G, H;
         public float F => G + H;
@@ -23,7 +23,7 @@ public class AStar
         }
     }
 
-    private Vector2 _startGrid;
+    private readonly Vector2 _startGrid;
     private int _cols, _rows;
     private Rectangle _patchRect;
     private int[,] _grid;
@@ -31,7 +31,7 @@ public class AStar
     public AStar(Rectangle roomRect, Rectangle patchRect, TileManager tileManager, int gridsize, Collidable collidable, Player player)
     {
         // inizialize grid
-        _patchRect = patchRect; // _ is der kleinere. (für genauere Wege)
+        _patchRect = patchRect; // _ is der kleinere. (fï¿½r genauere Wege)
         _patchRect.Width /= gridsize;
         _patchRect.Height /= gridsize;
         int leftOff = (_patchRect.X - roomRect.X) / _patchRect.Width;
@@ -135,7 +135,7 @@ public class AStar
                 {
                     existingNode.G = tentativeG;
                     existingNode.Parent = currentNode;
-                    // PriorityQueue unterstützt kein direktes Update -> Wir fügen das Element erneut hinzu
+                    // PriorityQueue unterstï¿½tzt kein direktes Update -> Wir fï¿½gen das Element erneut hinzu
                     openList.Enqueue(existingNode, existingNode.F);
                 }
             }
