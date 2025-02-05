@@ -181,9 +181,10 @@ public class AchievementsScene
         
         // explanation texte
         currentExplanation = "";
-        explanation1 = "Schließe eine Ebene ab,\n" +
-                       "bevor der Timer \n" +
-                       "abgelaufen ist.";
+        explanation1 = "Schließe eine Ebene" +
+                       "ab, bevor der " +
+                       "Timer abgelaufen" +
+                       "ist.";
         explanation2 = "Sammle alle Schlüssel \n" +
                        "auf einer Ebene, \n" +
                        "ohne von einem Gegner \n" +
@@ -196,7 +197,8 @@ public class AchievementsScene
          explanation7="Beende eine Ebene \n" +
                       "in der Hälfte der \n" +
                       "gegebenen Zeit.";
-         explanation8 = "Sammle alle Achievements.\n";
+         explanation8 = "Sammle alle " +
+                        "Achievements.\n";
         
     }
     
@@ -226,7 +228,7 @@ public class AchievementsScene
             });
     
         _mainMenuButtonPosition = new Vector2(_mainMenuHitbox.X, _mainMenuHitbox.Y);
-        _mainMenuButton = new Button("Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
+        _mainMenuButton = new Button("Hauptmenü", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height) * 1f * scale, () =>
             {
                 Console.WriteLine("Back to Home Button pressed!");
