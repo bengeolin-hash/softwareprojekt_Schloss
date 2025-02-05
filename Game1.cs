@@ -343,7 +343,7 @@ namespace Schloss
         {
             CurrentFont = ScreenManager.scaleFactor < 1.5f ? fontSmall :
                 ScreenManager.scaleFactor < 2.5f ? fontMedium :
-                fontLarge;
+                fontLarge; 
         }
     }
     

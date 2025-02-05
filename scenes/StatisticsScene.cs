@@ -176,7 +176,7 @@ public class StatisticsScene
         _mainMenuHitbox = new Rectangle((int)(ScreenManager.Pos9.X), (int)(ScreenManager.Pos9.Y), (int)(_buttonSize.X), (int)(_buttonSize.Y));
 
         _resetButtonPosition = new Vector2(_resetHitbox.X, _resetHitbox.Y);
-        _resetButton = new Button("Reset Statistics", _resetButtonTexture, _resetButtonPosition,
+        _resetButton = new Button("zurücksetzen", _resetButtonTexture, _resetButtonPosition,
             new Vector2(_resetButtonTexture.Width, _resetButtonTexture.Height) * 1f * scale, () =>
             {
                 ResetAllStatistics();
@@ -184,7 +184,7 @@ public class StatisticsScene
             });
     
         _mainMenuButtonPosition = new Vector2(_mainMenuHitbox.X, _mainMenuHitbox.Y);
-        _mainMenuButton = new Button("Zum Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
+        _mainMenuButton = new Button("Hauptmenu", _mainMenuButtonTexture, _mainMenuButtonPosition,
             new Vector2(_mainMenuButtonTexture.Width, _mainMenuButtonTexture.Height) * 1f * scale, () =>
             {
                 Console.WriteLine("Back to Home Button pressed!");
@@ -350,8 +350,8 @@ public class StatisticsScene
             string text = $"{_dictionaryPrefixTextFloatValues[index]}{Math.Ceiling(_floatStatistics[index])}";
             Vector2 position = new Vector2(ScreenManager.Pos1.X ,
                 ScreenManager.Pos4.Y +
-                linesPrintedCounter * (25 + _spaceBetweenTextLines));
-            spriteBatch.DrawString(_font, text, position, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+                linesPrintedCounter * (ScreenManager.spaceBetweenTextLines));
+            spriteBatch.DrawString(Globals.CurrentFont, text, position, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
             index += 1;
             linesPrintedCounter += 1;
         }
@@ -363,9 +363,9 @@ public class StatisticsScene
             string text = $"{_dictionaryPrefixTextIntValues[index]}{_integerStatistics[index]}";
             Vector2 position = new Vector2(ScreenManager.Pos1.X,
                 ScreenManager.Pos5.Y +
-                linesPrintedCounter * (25 + _spaceBetweenTextLines));
+                linesPrintedCounter * (ScreenManager.spaceBetweenTextLines));
 
-            spriteBatch.DrawString(_font, text, position, Color.White, 0f, Vector2.Zero, 1.2f* ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(Globals.CurrentFont, text, position, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
             index += 1;
             linesPrintedCounter += 1;
         }

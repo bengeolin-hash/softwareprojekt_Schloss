@@ -52,7 +52,7 @@ public class GraphicOptionsScene
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(buttonTexture, new Vector2(70, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(_font, $"Bildschirm Helligkeit: {Globals.ScreenBrightness}", new Vector2(100, 178), Color.Black);
+        spriteBatch.DrawString(Globals.CurrentFont, $"Bildschirm Helligkeit: {Globals.ScreenBrightness}", new Vector2(100, 178), Color.Black);
         BrightnessSlider.Draw(spriteBatch);
         
     }

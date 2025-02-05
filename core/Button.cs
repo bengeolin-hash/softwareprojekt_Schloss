@@ -40,7 +40,7 @@ public class Button
         _isEnabled = true; // Standardmäßig aktiviert
         _currentColor = _defaultColor;
         Scale = texture.Height / size.Y;
-        Font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+        Font = Globals.CurrentFont;
 
     }
 
@@ -111,11 +111,11 @@ public class Button
 
         Vector2 textSize = Font.MeasureString(Label);
         Vector2 textPosition = new Vector2(
-            Hitbox.X + (Texture.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
-            Hitbox.Y + (Texture.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
+            Hitbox.X + (Hitbox.Width / 2f) - (textSize.X / 2f), // Center the text horizontally
+            Hitbox.Y + (Hitbox.Height / 2f) - (textSize.Y / 2f) // Center the text vertically
         );
 
-        spriteBatch.DrawString(Font, Label, textPosition, _fontColor, 0f, Vector2.Zero,
-            1.2f * ScreenManager.scaleFactor, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(Globals.CurrentFont, Label, textPosition, _fontColor, 0f, Vector2.Zero,
+            1f, SpriteEffects.None, 0f);
     }
 }
