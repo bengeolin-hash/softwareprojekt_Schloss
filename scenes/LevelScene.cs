@@ -58,7 +58,7 @@ namespace Schloss
             }
             
             // Setup Difficulty:
-            _difficultyButtonTexture = Globals.Content.Load<Texture2D>("TimerBackground");
+            _difficultyButtonTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
             _difficultyButtonPosition_one = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f - Globals.World.Position.X, Globals.Player.Position.Y - _difficultyButtonTexture.Height * 2 - Globals.World.Position.Y);
             _difficultyButtonPosition_two = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f - Globals.World.Position.X, Globals.Player.Position.Y - _difficultyButtonTexture.Height / 2f - Globals.World.Position.Y);
             _difficultyButtonPosition_three = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f + Globals.World.Position.X, Globals.Player.Position.Y + _difficultyButtonTexture.Height - Globals.World.Position.Y);
