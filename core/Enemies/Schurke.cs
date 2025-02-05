@@ -25,9 +25,8 @@ public class Schurke : Enemy
         Damage = 10;
         AttackRange = 50;   // Damage in this radius
         
-        LifePoints = MaxLifePoints;
-        
         Initialize();
+        InitializeEnemyStats();
     }
 
     public override void Update()
@@ -56,7 +55,7 @@ public class Schurke : Enemy
             {
                 Globals.Player.LifePoints -= Damage;
                 _playerAttacked = true;
-                Console.WriteLine("Player is in range of attack (Schurke).");
+                // Console.WriteLine("Player is in range of attack (Schurke).");
             }
             
             return;

@@ -95,7 +95,6 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
-            enemyType = 3;
 
             Enemy enemy = enemyType switch
             {
@@ -110,6 +109,7 @@ namespace Schloss
                 if (CollisonManager.CheckCollisionRectangle(pillar.CurrentBbox, enemy.CurrentBbox))
                 {
                     SpawnEnemy();
+                    Console.WriteLine("Enemy spawned in pillar, trying again...");
                     return;
                 }
                 else
@@ -213,6 +213,12 @@ namespace Schloss
             foreach (var enemy in ListOfEnemies.ToList())
             {
                 enemy.Update();
+
+                if (enemy.IsDead)
+                {
+                    ListOfEnemies.Remove(enemy);
+                    Globals.TileManager.Unregister(enemy);
+                }
             }
         }
 
@@ -418,7 +424,7 @@ namespace Schloss
             _book.Draw(Globals.SpriteBatch);
 
             // draw Enemies
-            foreach (var enemy in ListOfEnemies)
+            foreach (var enemy in ListOfEnemies.ToList())
             {
                 enemy.Draw();
             }

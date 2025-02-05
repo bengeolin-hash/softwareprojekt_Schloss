@@ -291,33 +291,21 @@ namespace Schloss
 
             Globals.Inventory.CurrentWeapon._timeSinceLastAttack +=
                 (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed && Globals.Inventory.CurrentWeapon._timeSinceLastAttack >= Globals.Inventory.CurrentWeapon._attackCooldown)
+            
+            switch (mouseState)
             {
-                Attacking();
-                Globals.Inventory.CurrentWeapon.DoCriticalDamage();
-                Globals.Inventory.CurrentWeapon._timeSinceLastAttack = 0;
+                case { LeftButton: ButtonState.Pressed } when Globals.Inventory.CurrentWeapon._timeSinceLastAttack >= Globals.Inventory.CurrentWeapon._attackCooldown:
+                    Attacking();
+                    Globals.Inventory.CurrentWeapon._timeSinceLastAttack = 0;
+                    break;
+                case { LeftButton: ButtonState.Released }:
+                    Globals.Player.attacking = false;
+                    break;
             }
-            
-            if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
-            
-            if (_kritCount > 0) _kritCount--;
-            if (_kritCount == 0) Globals.Inventory.CurrentWeapon.Krit = false;
-            
-            
-            foreach (var enemy in ListOfEnemies.ToList()) 
-            {
-                if (enemy.IsDead)
-                {
-                    ListOfEnemies.Remove(enemy);
-                    Globals.TileManager.Unregister(enemy);
-                    // Statistik Gegner getötet erhöhen:
-                    Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                }
-            }
-            
+
+
             // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-            bool allEmpty = !ListOfEnemies.Any();
-            if (allEmpty)
+            if (ListOfEnemies.Count == 0)
             {
                 EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
             }
@@ -344,12 +332,13 @@ namespace Schloss
         private const float GhostCooldownDuration = 10f;
         private float _ghostCooldownTimer = 0;
 
-        
-        public void GhostFight()
+
+        private void GhostFight()
         {
             foreach (var enemy in ListOfEnemies.Where(enemy => CollisonManager.CheckCollisionRectangle(_helperGhost.CurrentBbox, enemy.CurrentBbox)))
             {
                 enemy.LifePoints -= _helperGhost.GetDamageValue();
+                enemy.ShowDamage(_helperGhost.GetDamageValue());
             }
         }
 
@@ -443,56 +432,61 @@ namespace Schloss
             Globals.Player.attacking = true;
             
             // Logic for attacking Trude specifically:
-            if (Globals.Trude != null)
+            if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO() &&
+                Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
-                var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.Position + Globals.Player.Position);
-                if (distanceToTrude <= Globals.Inventory.CurrentWeapon.Range && !Globals.Trude.CheckTrudeKO() &&
-                    Globals.Trude.CheckIfTrudeIsInSameRoom())
+                // play correct sound
+                Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+
+                var damage = Globals.Inventory.CurrentWeapon.Damage;
+                
+                // Kritische Treffer
+                if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
                 {
-                    // Console.WriteLine("Trude in Range of Weapon.");
-                    // play correct sound
-                    Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
-                    if (Globals.Trude.lifePoints > 0)
-                    {
-                        Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
-                        // Statistik Schaden gemacht erhöhen:
-                        // StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
-                    }
-                    else
-                    {
-                        Globals.Trude.lifePoints = 0; // Trude auf K.O. setzen
-                    }
+                    damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
                 }
+                
+                Globals.Trude.lifePoints -= damage;
+                Globals.Trude.ShowDamage(damage);
+
+                
+                // Statistik Schaden gemacht erhöhen:
+                Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
             }
 
             foreach (var enemy in ListOfEnemies.ToList())
             {
                 // Logic for attacking the enemy
-                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox))
-                    {
-                        // play correct sound
-                        Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
-                        if (enemy.LifePoints > 0)
-                        {
+                if (!IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox)) continue;
+                
+                // play correct sound
+                Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
 
-                            enemy.LifePoints -= Globals.Inventory.CurrentWeapon.Damage;
-                            
-                            // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
-                            // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
-                            if (enemy.LifePoints <= 0)
-                            {
-                                Globals.InGameScene.SetKillCounterPlayerTrude(0, 1);
-                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
-                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
-                            }
-                            // Statistik Schaden gemacht erhöhen:
-                            Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage,
-                                StatisticsScene.StatisticType.DmgDone);
-                        }
-                        else
-                        {
-                        }
-                    }
+                var damage = Globals.Inventory.CurrentWeapon.Damage;
+                
+                // Kritische Treffer
+                if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
+                {
+                    damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
+                }
+ 
+                // Gegner Schden abziehen
+                enemy.LifePoints -= damage;
+                enemy.ShowDamage(damage);
+                    
+                // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
+                // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
+                if (enemy.IsDead)
+                {
+                    Globals.InGameScene.SetKillCounterPlayerTrude(0, 1);
+                    List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                    Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                    // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                }
+                // Statistik Schaden gemacht erhöhen:
+                Globals.StatisticsScene.RaiseStatistic(damage,
+                    StatisticsScene.StatisticType.DmgDone);
+
             }
         }
 
@@ -536,7 +530,7 @@ namespace Schloss
             // DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentCast._range);
 
             // Der rote Kreis der die Richtung anpasst
-            if (Globals.Player.attacking == true)
+            if (Globals.Player.attacking)
                 DrawRangeIndicator(Globals.Player.Position, Globals.Inventory.CurrentWeapon.Range);
 
             if (_ghostCalled)
@@ -548,7 +542,7 @@ namespace Schloss
             
             
             DrawItems(spriteBatch);
-            DrawSpeechBubble();
+            // DrawSpeechBubble();
             DrawHud(spriteBatch);
             DrawInventory(spriteBatch);
         }
@@ -827,7 +821,7 @@ namespace Schloss
                         BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     }
                     Globals.CountdownTime = 0; // Timer stoppen
-                    Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
+                    // Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                     
                     ResetTimer();
                 }
@@ -842,7 +836,7 @@ namespace Schloss
             {
                 _enterDoor = door;
                 Globals.DofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
-                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
+                // Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
                 // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
                 if (Globals.TestIfRoomIdChestWasOpened(Globals.DofLastUsedDoor)) return;
                 

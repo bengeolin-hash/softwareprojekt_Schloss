@@ -33,10 +33,9 @@ public class Herold : Enemy
         Damage = 6;
         AttackRange = 200; // Demon has a ranged attack
         AttackCooldown = 0.25f;
-        
-        LifePoints = MaxLifePoints;
 
         Initialize();
+        InitializeEnemyStats();
     }
 
     public override void Update()
@@ -104,7 +103,7 @@ public class Herold : Enemy
     
     public void RangeAttack()
     {
-        _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.Position, Globals.Player.Position, 1, 2f);
+        _projectile = new Projectile(Globals.World, _projectileTexture, Position, Globals.Player.Position, 1, 2f);
         _projectile.IsSpinning = true;
         _attacked = false;
     }

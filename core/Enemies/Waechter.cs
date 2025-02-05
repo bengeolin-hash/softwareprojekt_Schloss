@@ -27,7 +27,7 @@ public class Waechter : Enemy
 
         _weaponRectangle = new Rectangle(320, 40, 16, 24);
 
-        MaxLifePoints = Globals.Level > 1 ? 150 * (Globals.Level / 2) : 150;
+        MaxLifePoints =  150 * (Globals.Level / 2);
         AttackRange = 50;
         Speed = 1;
         Damage = 20;
@@ -35,8 +35,9 @@ public class Waechter : Enemy
         // Initialisiere _previousPosition mit der Startposition
         _previousPosition = Position;
 
-        
+
         Initialize();
+        InitializeEnemyStats();
     }
 
     public override void Update()

@@ -89,7 +89,7 @@ namespace Schloss
         
         public static void DrawDebugBox(Rectangle boundingBox)
         {
-            if (true)
+            if (false)
             {
                 boundingBox.Offset(-Globals.World.Position);
                 SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));

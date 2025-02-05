@@ -15,9 +15,8 @@ public abstract class Entity : Collidable
     public bool IsFacingLeft = false;           // flip sprite if true
     protected const int Scale = 5;        // skalierung
     
-    public int MaxLifePoints = 100;
-    public int LifePoints { get { return _lifePoints; } set { if (Vulnarable) _lifePoints = value; } }
-    private int _lifePoints = 20;
+    public int MaxLifePoints;
+    public int LifePoints;
     public bool Vulnarable = true;
 
     public Vector2 Position { get; protected set; }

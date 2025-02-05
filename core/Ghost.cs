@@ -85,7 +85,7 @@ public class Ghost : Collidable
         _runtimeAction = 0;
         CurrentBbox = GetWorldBBox(_position);
         Globals.TileManager.Register(this);
-        Console.WriteLine($"Geist erschaffen an Position: {_position}");
+        // Console.WriteLine($"Geist erschaffen an Position: {_position}");
 
         // Debug
         _pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);

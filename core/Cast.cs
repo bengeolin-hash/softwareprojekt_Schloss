@@ -24,8 +24,8 @@ public class Cast : Item
     
     Rectangle bloodthirstRectangle;
     
-    public readonly float CastDuration = 2f;
-    public readonly int Cooldown = 4; // Cooldown duration in seconds
+    public readonly float CastDuration;
+    public readonly int Cooldown; // Cooldown duration in seconds
     
     public double AbilityTimer = 0.0; // Timer for the active ability
     public double CooldownTimer = 0.0; // Timer for the cooldown
@@ -47,17 +47,20 @@ public class Cast : Item
             case CastType.Fire:
                 _damage = 10;
                 _range = 150;
+                CastDuration = 5f;
                 Position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
                 _range = 200;
                 Position = new Vector2(80f, 30f);
+                CastDuration = 5f;
                 Angle = 0.9f;
                 break;
             case CastType.Bloodthirst:
                 _damage = 10;
                 _range = 10;
+                CastDuration = 10f;
                 Position = new Vector2(25f, 25f); 
                 break;
         }

@@ -161,6 +161,9 @@ public class Trude : Collidable
     protected int frameColumns;
     protected int frameRows;
     
+    private DamageNumber _damageNumber;
+
+    
     public Trude(int frameColumns, int frameRows)
     {
         this.frameColumns = frameColumns;
@@ -346,7 +349,7 @@ public class Trude : Collidable
         if(!_randomActionJustSet)
         {
             _randomAction = _random.Next(1, 101);
-            Console.WriteLine($"_randomAction = {_randomAction}");
+            // Console.WriteLine($"_randomAction = {_randomAction}");
             _randomActionJustSet = true;
         }
         
@@ -363,7 +366,7 @@ public class Trude : Collidable
                     // Speichert die Position, an der sich Trude beim K.O.-Gehen als letztes in dem Raum befunden hat:
                     Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 3, (int)_position.X);
                     Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 4, (int)_position.Y);
-                    Console.WriteLine($"In Raum-ID {Globals.DofLastUsedDoor} ist Trudes Position ( {_position.X}, {_position.Y}).");
+                    // Console.WriteLine($"In Raum-ID {Globals.DofLastUsedDoor} ist Trudes Position ( {_position.X}, {_position.Y}).");
                 }
                 _koActionDoneOnce = true;
                 koNotNecessaryAnymore = true;
@@ -410,6 +413,9 @@ public class Trude : Collidable
                 }
                 
             }
+            
+            _damageNumber?.Update();
+
 
             // Timer zwischen der Neusetzung von '_randomAction':
             if (_randomActionJustSet)
@@ -705,7 +711,7 @@ public class Trude : Collidable
                                 Enemy.IsDead = true;
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
                                 List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
-                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                                // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                             }
                             else
                             {
@@ -1185,11 +1191,19 @@ public class Trude : Collidable
             // Countdown für die K.O.-Zeit schreiben:
             spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(Globals.TrudeKoTime)}s"), new Vector2(0, 0), Color.Black);
         }
+        
+        _damageNumber?.Draw();
+
     }
 
     public Rectangle GetBoundingBox()
     {
         return new Rectangle((int) _position.X, (int) _position.Y, _frameWidth * _scaleTrude, _frameHeight * _scaleTrude);
+    }
+    
+    public void ShowDamage(int damage)
+    {
+        _damageNumber = new DamageNumber(_position, damage, 20);
     }
 
     public Vector2 GetPosition()

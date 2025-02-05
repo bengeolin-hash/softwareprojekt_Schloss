@@ -20,14 +20,14 @@ public class Weapon : Item
     public bool Krit = false;
     public readonly AttackSpeed _attackSpeed;
 
-    public float _attackCooldown = 0.5f; // Cooldown time in seconds
+    public float _attackCooldown; // Cooldown time in seconds
     public float _timeSinceLastAttack = 0.0f; // Time elapsed since last attack
 
     
     private bool _goLeft;
     
-    public int CriticalDamagePropability = 20;
-    public int criticalDamageMultiplier = 100;
+    public int CriticalDamagePropability = 50;
+    public int CriticalDamageMultiplier = 2;
     
 
     private int originalCriticalDamageProbability;
@@ -68,9 +68,9 @@ public class Weapon : Item
                 _attackCooldown = 0.35f;
                 break;
             case WeaponType.Speer:
-                Damage = 25;
+                Damage = 30;
                 _attackSpeed = AttackSpeed.Slow;
-                Range = 100;
+                Range = 200;
                 Position = new Vector2(45f, 30f);
                 Angle = 1.6f;
                 _attackCooldown = 0.6f;
@@ -78,14 +78,14 @@ public class Weapon : Item
             case WeaponType.Dagger:
                 Damage = 13;
                 _attackSpeed = AttackSpeed.Fast;
-                Range = 100;
+                Range = 60;
                 Position = new Vector2(25f, 25f);
                 _attackCooldown = 0.1f;
                 break;
             case WeaponType.Axe:
-                Damage = 40;
+                Damage = 45;
                 _attackSpeed = AttackSpeed.Fast;
-                Range = 100;
+                Range = 150;
                 Position = new Vector2(45f, 30f);
                 Angle = (float)(1.5*Math.PI);
                 _attackCooldown = 0.7f;
@@ -182,17 +182,17 @@ public class Weapon : Item
         }
     }
 
-    public void DoCriticalDamage()
+    public bool DoCriticalDamage()
     {
         var random = new Random();
         originalDamage = Damage;
         
         if (random.Next(1, 101) <= CriticalDamagePropability)
         {
-            
-            Damage *= criticalDamageMultiplier;
+            return true;
         }
-        Damage = originalDamage; 
+
+        return false;
     }
     
     public void Draw(SpriteBatch spriteBatch, Vector2? position = null, float? rotation = null, Vector2? scale = null, bool effects = false)
