@@ -151,7 +151,9 @@ public class Trude : CollidingObject
     private bool _randomActionJustSet = false;
     private double _randomActionCooldown = 4.0f;
     private double _randomActionCurrent = 0.0f;
-
+    private int _chanceThreshholdShooting = 70; // Unter diesem Wert (random 1-101) wird Shooting ausgeführt.
+    private int _chanceThreshholdHealing = 70; // Unter diesem Wert (random 1-101) wird Heilung ausgeführt.
+    private float _lifeThreshholdPercentage = 0.4f; // Ab wie viel Leben werden Heilung und Shooting ausgelöst?
     
     protected const int RectangleSize = 50;
     
@@ -223,14 +225,14 @@ public class Trude : CollidingObject
     }
 
     /// <summary>
-    /// gibt die Schwierigkeit des Endkampfes zurück.
+    /// Gibt die Schwierigkeit des Endkampfes zurück.
     /// </summary>
     /// <returns>Difficulty of End Fight as int.</returns>
     public int GetEndFightDifficulty()
     {
         return _endFightDifficulty;
     }
-
+    
     public void CalculateMaxLifePointsTrude()
     {
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
@@ -244,6 +246,50 @@ public class Trude : CollidingObject
         {
             maxLifePoints = 100 + (50 * Globals.Level);
         }
+    }
+
+    /// <summary>
+    /// Setzt ein paar von Trudes Werten entsprechend der Schwierigkeit des Endkampfes.
+    /// </summary>
+    /// <returns>Void.</returns>
+    public void ScaleTrudeWithDifficulty()
+    {
+        if (_endFightDifficulty <= 1)
+        {
+            _weaponDamage = 20;
+            _projectileDamage = 20;
+            _healingAmount = 75;
+            _fireWallCooldown = 20.0;
+            _maxProjectiles = 5;
+            _chanceThreshholdShooting = 80;
+            _chanceThreshholdHealing = 80;
+            _lifeThreshholdPercentage = 0.4f;
+        }
+        else if (_endFightDifficulty == 2)
+        {
+            _weaponDamage = 30;
+            _projectileDamage = 30;
+            _healingAmount = 300;
+            _fireWallCooldown = 10.0;
+            _maxProjectiles = 10;
+            _chanceThreshholdShooting = 50;
+            _chanceThreshholdHealing = 50;
+            _lifeThreshholdPercentage = 0.5f;
+        }
+        else if (_endFightDifficulty >= 3)
+        {
+            _weaponDamage = (int)(Globals.Player.MaxLifePoints * 0.5f);
+            _projectileDamage = (int)(Globals.Player.MaxLifePoints * 0.5f);
+            _healingAmount = (int)(maxLifePoints * 0.4);
+            _fireWallCooldown = 6.0;
+            _maxProjectiles = 20;
+            _chanceThreshholdShooting = 20;
+            _chanceThreshholdHealing = 20;
+            _lifeThreshholdPercentage = 0.6f;
+        }
+        
+        // Maximale Lebenspunkte berechnen:
+        CalculateMaxLifePointsTrude();
     }
     
     public void SetLifepoints(int points)
@@ -341,14 +387,14 @@ public class Trude : CollidingObject
                     _shootingMode = false;
                 }
             }
-            else if (lifePoints <= maxLifePoints * 0.4f && !_healingJustUsed)
+            else if (lifePoints <= maxLifePoints * _lifeThreshholdPercentage && !_healingJustUsed)
             {
                 // Eine Chance hier in den ShootingMode zu wechseln:
-                if (!_shootingJustDone && _randomAction > 70 && Globals.Level >= 5)
+                if (!_shootingJustDone && _randomAction > _chanceThreshholdShooting && Globals.Level >= 5)
                 {
                     _shootingMode = true;
                 }
-                if (_randomAction > 30) _trudeState = TrudeState.HEALING;
+                if (_randomAction > _chanceThreshholdHealing) _trudeState = TrudeState.HEALING;
                 // Reset Values:
                 ResetValuesAttacking();
             }

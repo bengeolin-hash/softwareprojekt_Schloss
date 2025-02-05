@@ -332,7 +332,7 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(1); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
-                        Globals.Trude.CalculateMaxLifePointsTrude();
+                        Globals.Trude.ScaleTrudeWithDifficulty();
                         Globals.Trude.GetTrudeInRoom();
                         Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
                         Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
@@ -343,7 +343,7 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(2); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
-                        Globals.Trude.CalculateMaxLifePointsTrude();
+                        Globals.Trude.ScaleTrudeWithDifficulty();
                         Globals.Trude.GetTrudeInRoom();
                         Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
                         Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
@@ -354,7 +354,7 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(3); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
-                        Globals.Trude.CalculateMaxLifePointsTrude();
+                        Globals.Trude.ScaleTrudeWithDifficulty();
                         Globals.Trude.GetTrudeInRoom();
                         Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
                         Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
