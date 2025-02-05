@@ -225,7 +225,7 @@ public class Ghost : Collidable
             Vector2 p = _position;
             foreach (Vector2 vec in _path)
             {
-                DrawPath(Globals.SpriteBatch, p, vec);
+                // DrawPath(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
         }

@@ -201,7 +201,7 @@ public class Enemy : Entity
             showDamageTimer += Globals.GameTime.ElapsedGameTime.TotalSeconds;
         }
         
-        if (_path is { Count: > 0 })
+        /*if (_path is { Count: > 0 })
         {
             Vector2 p = Position;
             foreach (Vector2 vec in _path)
@@ -209,7 +209,7 @@ public class Enemy : Entity
                 DrawLine(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
-        }
+        }*/
         
         _damageNumber?.Draw();
     }
