@@ -216,6 +216,15 @@ public class Trude : CollidingObject
         _endFightDifficulty = Math.Clamp(difficulty, 1, 3);
     }
 
+    /// <summary>
+    /// gibt die Schwierigkeit des Endkampfes zurück.
+    /// </summary>
+    /// <returns>Difficulty of End Fight as int.</returns>
+    public int GetEndFightDifficulty()
+    {
+        return _endFightDifficulty;
+    }
+
     public void CalculateMaxLifePointsTrude()
     {
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
