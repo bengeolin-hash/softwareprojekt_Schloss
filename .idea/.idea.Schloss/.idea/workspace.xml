@@ -9,16 +9,6 @@
   <component name="ChangeListManager">
     <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Man kann wieder Räume verlassen ohne die Kisten zu öffnen">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/FontLarge.spritefont" beforeDir="false" afterPath="$PROJECT_DIR$/Content/FontLarge.spritefont" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/FontMedium.spritefont" beforeDir="false" afterPath="$PROJECT_DIR$/Content/FontMedium.spritefont" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/FontSmall.spritefont" beforeDir="false" afterPath="$PROJECT_DIR$/Content/FontSmall.spritefont" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Button.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Button.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/AchievementsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/AchievementsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/ExplanationScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/ExplanationScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/GraphicOptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/GraphicOptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/OptionsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/OptionsScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/StatisticsScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/StatisticsScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
