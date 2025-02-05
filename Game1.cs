@@ -20,7 +20,7 @@ namespace Schloss
         public static SpriteFont fontLarge;
         public static SpriteFont CurrentFont;
 
-        
+        public static bool IsCastAnimationActive = false;
         
         public static GameTime GameTime;
         public static Rectangle CurrentScreen;

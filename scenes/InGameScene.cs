@@ -381,6 +381,7 @@ namespace Schloss
             // Activate the ability if possible and enemies are in range
             currentCast.ActivateAbility();
 
+
             // Update the current cast (for timers)
             currentCast.Update();
         }
@@ -518,6 +519,8 @@ namespace Schloss
             {
                 _helperGhost.Draw();
             }
+            Globals.Inventory.CurrentCast.DrawAnimation();
+
             
             
             DrawItems(spriteBatch);

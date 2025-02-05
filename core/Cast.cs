@@ -13,6 +13,13 @@ public class Cast : Item
     private readonly int _damage;
     private readonly int _range;
     
+    // Animations
+    private Texture2D fireCastSprite;
+    private Rectangle[] fireCastFrames;
+    private int currentFrame = 0;
+    private double frameTime = 100; // Zeit pro Frame in Millisekunden
+    private double elapsedTime = 0;
+    
     Rectangle bloodthirstRectangle;
     
     public readonly float CastDuration = 2f;
@@ -54,7 +61,24 @@ public class Cast : Item
         }
 
         ItemTexture = GetCastTexture();
+        LoadAnimation();
+
         ItemRectangle = new Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetCastRectangle().Width, GetCastRectangle().Height);
+    }
+    private void LoadAnimation()
+    {
+        if (CastType == CastType.Fire)
+        {
+            fireCastSprite = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
+            int frameWidth = 96;//fireCastSprite.Width / 30; // 30 Frames
+            int frameHeight = 96;//fireCastSprite.Height;
+
+            fireCastFrames = new Rectangle[30];
+            for (int i = 0; i < 30; i++)
+            {
+                fireCastFrames[i] = new Rectangle(i * frameWidth, 0, frameWidth, frameHeight);
+            }
+        }
     }
 
     public void Update()
@@ -79,6 +103,11 @@ public class Cast : Item
                 IsOnCooldown = false;
             }
         }
+        // Animationsupdate für Fire Cast
+        if (CastType == CastType.Fire && IsCastActive)
+        {
+
+        }
         
     }
     
@@ -91,7 +120,7 @@ public class Cast : Item
         }
 
         // TODO: Check if Tude is in Range
-        
+        Globals.IsCastAnimationActive = true;
         // Check if any enemy is in range
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
         {
@@ -140,5 +169,35 @@ public class Cast : Item
             CastType.Bloodthirst => Globals.Content.Load<Texture2D>("potionBloodThirst"),
             _ => Globals.Content.Load<Texture2D>("emptyWeaponDrink_placeholder")
         };
+    }
+
+    public void DrawAnimation()
+    {
+        if (Globals.IsCastAnimationActive)
+        {
+            Console.WriteLine("Animation started");
+
+            if (CastType == CastType.Fire && fireCastSprite != null)
+            {
+                elapsedTime += Globals.GameTime.ElapsedGameTime.TotalMilliseconds;
+                if (elapsedTime >= frameTime)
+                {
+                    currentFrame = (currentFrame + 1) % fireCastFrames.Length;
+                    elapsedTime = 0;
+                }
+                Console.WriteLine("drawing FIRE animation\n");
+                Position = new Vector2(
+                    Globals.Player.Position.X-48f, 
+                    Globals.Player.Position.Y -48f
+                );
+                
+                Globals.SpriteBatch.Draw(fireCastSprite, Position, fireCastFrames[currentFrame], Color.White);
+                if (currentFrame == fireCastFrames.Length - 1)
+                {
+                    Globals.IsCastAnimationActive = false;
+                }
+
+            }
+        }
     }
 }
