@@ -126,6 +126,8 @@ public class Trude : Collidable
     public float TrudeKoTime = 6f;
     public bool koNotNecessaryAnymore = true; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
+    Rectangle sourceRectangle;
+    
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
     {
@@ -1045,7 +1047,7 @@ public class Trude : Collidable
             int column = _currentFrame % columns;
 
             // Bereich für aktuellen Frame berechnen:
-            Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
+            sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
 
             // Trude: Hintergrundbalken (grau)
             Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X - 100, (int)_position.Y - (int)worldPosition.Y - 70, 200, 20);
@@ -1199,7 +1201,7 @@ public class Trude : Collidable
 
     public Rectangle GetBoundingBox()
     {
-        return new Rectangle((int) _position.X, (int) _position.Y, _frameWidth * _scaleTrude, _frameHeight * _scaleTrude);
+        return new Rectangle((int) _position.X, (int) _position.Y, sourceRectangle.Width, sourceRectangle.Height);
     }
     
     public void ShowDamage(int damage)
