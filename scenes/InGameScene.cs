@@ -679,7 +679,6 @@ namespace Schloss
             if (Globals.CurrentlyActiveScene.activeScene != Scenes.TECHDEMO)
             {
                 SpriteFont font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-                
                 Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0, 250, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
                 spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);

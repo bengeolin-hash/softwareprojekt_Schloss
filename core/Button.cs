@@ -90,14 +90,11 @@ public class Button
 
     }
     
-
-
     /// <summary>
     /// Zeichnet den Button auf den Bildschirm.
     /// </summary>
     public void Draw(SpriteBatch spriteBatch)
     {
-
         spriteBatch.Draw(
             Texture,
             Hitbox, // Use the scaled destination rectangle

@@ -28,7 +28,14 @@ namespace Schloss
         private Color[] _floorColors;
 
         private Rectangle wallRectangle;
-
+        
+        // Difficulty:
+        private Button _diff1, _diff2, _diff3;
+        private bool _difficultyChosen = false;
+        Texture2D _difficultyButtonTexture;
+        private Vector2 _difficultyButtonPosition_one, _difficultyButtonPosition_two, _difficultyButtonPosition_three;
+        private MouseState _prevMouseState;
+        
         public LevelScene(int doors)
             : base()
         {
@@ -49,6 +56,13 @@ namespace Schloss
                 Globals.LastLevel = Globals.Level;
                 Console.WriteLine($"Neue Türen erschaffen, weil neues Level erreicht.");
             }
+            
+            // Setup Difficulty:
+            _difficultyButtonTexture = Globals.Content.Load<Texture2D>("TimerBackground");
+            _difficultyButtonPosition_one = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f - Globals.World.Position.X, Globals.Player.Position.Y - _difficultyButtonTexture.Height * 2 - Globals.World.Position.Y);
+            _difficultyButtonPosition_two = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f - Globals.World.Position.X, Globals.Player.Position.Y - _difficultyButtonTexture.Height / 2f - Globals.World.Position.Y);
+            _difficultyButtonPosition_three = new Vector2(Globals.Player.Position.X - _difficultyButtonTexture.Width / 2f + Globals.World.Position.X, Globals.Player.Position.Y + _difficultyButtonTexture.Height - Globals.World.Position.Y);
+            _prevMouseState = Mouse.GetState();
 
             // Wenn wir im 5. Level sind, haben wir einen größeren Raum:
             if (Globals.Level >= 5)
@@ -296,6 +310,51 @@ namespace Schloss
 
         public override void Draw(SpriteBatch spriteBatch)
         {
+            if (Globals.Level >= 5 && !_difficultyChosen)
+            {
+                // Choose difficulty:
+                _diff1 = new Button("Leicht", _difficultyButtonTexture, _difficultyButtonPosition_one,
+                    new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
+                    {
+                        Globals.Trude.SetEndFightDifficulty(1); // Schwierigkeit einstellen.
+                        Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
+                        _difficultyChosen = true;
+                    });
+                _diff2 = new Button("Schwer", _difficultyButtonTexture, _difficultyButtonPosition_two,
+                    new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
+                    {
+                        Globals.Trude.SetEndFightDifficulty(2); // Schwierigkeit einstellen.
+                        Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
+                        _difficultyChosen = true;
+                    });
+                _diff3 = new Button("Unschaffbar", _difficultyButtonTexture, _difficultyButtonPosition_three,
+                    new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
+                    {
+                        Globals.Trude.SetEndFightDifficulty(3); // Schwierigkeit einstellen.
+                        Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
+                        _difficultyChosen = true;
+                    });
+                var mouseState = Mouse.GetState();
+                _diff1.SetEnabled(true);
+                _diff2.SetEnabled(true);
+                _diff3.SetEnabled(true);
+                _diff1.Update(mouseState, _prevMouseState);
+                _diff2.Update(mouseState, _prevMouseState);
+                _diff3.Update(mouseState, _prevMouseState);
+                // Nur aktualisieren, wenn sich der Zustand verändert hat
+                if (mouseState != _prevMouseState)
+                {
+                    _prevMouseState = mouseState;
+                }
+                /*
+                SpriteFont font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width / 2, 0, 250, 20);
+                spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
+                spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
+                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Color.Red);
+                */
+            }
+            
             _wallManager.DrawWalls(left, top, right, bottom);
             _wallManager.DrawFloor();
             
@@ -310,6 +369,14 @@ namespace Schloss
             // call draw of inGameSCene, draws player, inventory, etc.
             base.Draw(spriteBatch);
             if (_enterLevel >= 60) _gate.Draw(spriteBatch, Globals.World.Position);
+            
+            // Button zur Auswahl der Schwierigkeit des Bossfights malen, wenn Level >5:
+            if (Globals.Level >= 5 && !_difficultyChosen)
+            {
+                _diff1.Draw(spriteBatch);
+                _diff2.Draw(spriteBatch);
+                _diff3.Draw(spriteBatch);
+            }
         }
         
         private void DrawFloor(SpriteBatch spriteBatch)
