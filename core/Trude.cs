@@ -314,6 +314,33 @@ public class Trude : Collidable
     
     public void Update()
     {
+        if (IsFrozen)
+        {
+            _freezeTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            if (_freezeTimer <= 0)
+            {
+                IsFrozen = false; 
+            }
+            return; 
+        }
+
+        if (IsBurning)
+        {
+            _timeSinceLastDamage += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            _burnTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            if (_timeSinceLastDamage >= _burnInterval)
+            {
+                lifePoints -= _burningDamage;
+                ShowDamage(_burningDamage);
+                _timeSinceLastDamage = 0f;
+            }
+
+            if (_burnTimer <= 0)
+            {
+                IsBurning = false;
+            }
+        }
+        
         // Maximales Leben an Spiel-Level anpassen.
         CalculateMaxLifePointsTrude();
         
@@ -1036,6 +1063,31 @@ public class Trude : Collidable
         {
             return false;
         }
+    }
+    
+    public bool IsFrozen = false;
+    protected float _freezeTimer = 0f;
+    
+    public bool IsBurning = false;
+    protected float _timeSinceLastDamage = 0f;
+    protected float _burnDuration = 0f;
+    protected float _burnInterval = 0.5f;
+    protected float _burnTimer = 0f;
+
+    protected int _burningDamage = 0;
+    
+    public void Freeze(float duration)
+    {
+        IsFrozen = true;
+        _freezeTimer = duration;
+    }
+
+    public void Burn(int damage, float duration)
+    {
+        IsBurning = true;
+        _timeSinceLastDamage = 0;
+        _burnTimer = duration;
+        _burningDamage = damage;
     }
     
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)

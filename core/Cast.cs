@@ -134,17 +134,18 @@ public class Cast : Item
             Console.WriteLine("Ability is either on cooldown or already active.");
             return;
         }
+        
+        IsCastActive = true;
+        AbilityTimer = CastDuration; // Start the ability duration time
 
         // TODO: Check if Tude is in Range
         Globals.IsCastAnimationActive = true;
+        
         // Check if any enemy is in range
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
         {
                 if (InGameScene.IsEnemyInRange(_range, enemy.CurrentBbox))
                 {
-                    IsCastActive = true;    // Activate the ability
-                    AbilityTimer = CastDuration; // Start the ability duration time
-
                     if (CastType == CastType.Fire)
                     {
                         enemy.Burn(_damage, CastDuration);
@@ -154,6 +155,20 @@ public class Cast : Item
                         enemy.Freeze(CastDuration);
                     }
                 }
+        }
+
+        if (InGameScene.IsEnemyInRange(_range, Globals.Trude.GetBoundingBox()))
+        {
+
+
+            if (CastType == CastType.Fire)
+            {
+                Globals.Trude.Burn(_damage, CastDuration);
+            }
+            else if (CastType == CastType.Ice)
+            {
+                Globals.Trude.Freeze(CastDuration);
+            }
         }
         
         // Bloodthirst soll auch funktionieren, wenn die Gegner nicht in der nähe sind

@@ -7,7 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Funktionierender FPS Counter #385" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Hitbox von Trude verbessert">
+      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -131,15 +133,7 @@
       <workItem from="1738516475858" duration="1382000" />
       <workItem from="1738531968631" duration="12636000" />
       <workItem from="1738676256256" duration="5392000" />
-      <workItem from="1738785030169" duration="8745000" />
-    </task>
-    <task id="LOCAL-00028" summary="TechRoomScene weiter angepasst. Trude spawnt jetzt nur noch in levelscene und RoomScene&#10;&#10;#311">
-      <option name="closed" value="true" />
-      <created>1737626398750</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1737626398750</updated>
+      <workItem from="1738785030169" duration="9106000" />
     </task>
     <task id="LOCAL-00029" summary="#328">
       <option name="closed" value="true" />
@@ -525,7 +519,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738793763950</updated>
     </task>
-    <option name="localTasksCounter" value="77" />
+    <task id="LOCAL-00077" summary="Hitbox von Trude verbessert">
+      <option name="closed" value="true" />
+      <created>1738794499400</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1738794499400</updated>
+    </task>
+    <option name="localTasksCounter" value="78" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -561,7 +563,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Der Wächter wird jetzt mit einer Waffe angezeigt. Diese hat auch eine simple Animation" />
     <MESSAGE value="Der Wächter wird jetzt mit einer Waffe gezeichnet und diese hat auch eine Animation #341" />
     <MESSAGE value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
     <MESSAGE value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
@@ -586,6 +587,7 @@
     <MESSAGE value="Geist wurde jetzt gefixt und macht Gegnern und Trude schaden #382" />
     <MESSAGE value="Pathfinding Linien weg #384" />
     <MESSAGE value="Funktionierender FPS Counter #385" />
-    <option name="LAST_COMMIT_MESSAGE" value="Funktionierender FPS Counter #385" />
+    <MESSAGE value="Hitbox von Trude verbessert" />
+    <option name="LAST_COMMIT_MESSAGE" value="Hitbox von Trude verbessert" />
   </component>
 </project>
