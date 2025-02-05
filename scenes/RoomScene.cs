@@ -95,13 +95,14 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
+            enemyType = 3;
 
             Enemy enemy = enemyType switch
             {
                 0 => new Waechter(RoomArea),
                 1 => new Schuetze(RoomArea),
                 2 => new Herold(RoomArea),
-                _ => new Schuetze(RoomArea)
+                3 => new Schurke(RoomArea)
             };
 
             foreach (var pillar in _pillars)
