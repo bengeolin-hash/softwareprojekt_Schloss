@@ -35,7 +35,6 @@ public class Ghost : Collidable
 
     // Variablen für den Angriff:
     private int _damageAmount = 10;
-    private int _damageAmountMax = 50;
     private float _damageIntervallTimeDamage = 0.15f;
     private float _damageIntervallTimeBetween = 1.0f;
 
@@ -81,10 +80,10 @@ public class Ghost : Collidable
         
         _random = new Random();
 
-        _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
+        // _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
         CurrentBbox = GetWorldBBox(_position);
-        Globals.TileManager.Register(this);
+        if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)Globals.TileManager.Register(this);
         // Console.WriteLine($"Geist erschaffen an Position: {_position}");
 
         // Debug
@@ -104,24 +103,6 @@ public class Ghost : Collidable
     
     public void Update(Rectangle roomSize, StarPointer starPointer)
     {
-        
-        // Ghost macht nur Schaden in gewissen Zeitintervallen:
-        _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-        if (_runtimeAction <= _damageIntervallTimeBetween)
-        {
-            _damageAmount = 0;
-            _currentColor = Color.White;
-        }
-        else if (_runtimeAction > _damageIntervallTimeBetween && _runtimeAction <= _damageIntervallTimeBetween + _damageIntervallTimeDamage)
-        {
-            _damageAmount = _damageAmountMax;
-            _currentColor = Color.LightCoral;
-        }
-        else
-        {
-            _runtimeAction = 0f;
-        }
-
         switch (_ghostState)
             {
                 case GhostState.STANDING:

@@ -359,6 +359,7 @@ public class Trude : Collidable
             if (lifePoints <= 0)
             {
                 _trudeState = TrudeState.KO;
+                lifePoints = 0;
                 if (!_koActionDoneOnce)
                 {
                     Globals.SoundManager.WeaponSoundEffects[WeaponType.Speer].Play();

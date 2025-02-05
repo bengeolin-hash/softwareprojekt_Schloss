@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -84,7 +85,7 @@ public class Schuetze : Enemy
     
     private void Shoot()
     {
-        Arrow arrow = new Arrow(Position, new Vector2(0.25f, 0.25f), 10);
+        var arrow = new Arrow(Position, new Vector2(0.25f, 0.25f), 10);
         _bowStatus = true;
         _arrows.Add(arrow);
     }
@@ -189,6 +190,16 @@ public class Arrow : Collidable
             Collided = true;
             Globals.Player.LifePoints -= _damage;
             Globals.TileManager.Unregister(this);
+        }
+
+        foreach (var pillar in RoomScene._pillars)
+        {
+            if (CollisonManager.CheckCollisionRectangle(CurrentBbox, pillar.CurrentBbox))
+            {
+                Collided = true;
+                Globals.TileManager.Unregister(this);
+            }
+
         }
     }
 }

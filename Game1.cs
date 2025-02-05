@@ -243,6 +243,7 @@ namespace Schloss
         public static void ResetInGameData()
         {
             SavedInGameData = new SavedData();
+            ResetDictionaries();
             var serializedData = JsonSerializer.Serialize(SavedInGameData);
             File.WriteAllText("savedData.json", serializedData);
             

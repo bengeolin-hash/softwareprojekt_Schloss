@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -148,8 +149,6 @@ namespace Schloss
             
             UpdateSpeechBubble();
             Globals.TileManager = new TileManager(100);
-
-            _helperGhost = new Ghost(Globals.Player.Position + Globals.World.Position + new Vector2(300, 200));
         }
 
         public void UpdateSpeechBubble()
@@ -248,43 +247,32 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Geist rufen"], CallGhost);            // zwischen Level und Room wechseln
 
             Globals.Inventory.CurrentCast.Update();
-            
-            float deltaTime = (float)Globals.GameTime.ElapsedGameTime.TotalSeconds; // Vergangene Zeit seit dem letzten Update in Sekunden
-            _ghostAliveTimer += deltaTime;
-            _ghostCooldownTimer += deltaTime;
 
+            // Update the timer
+            _timeSinceLastGhostFight += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            
             if (_ghostCalled)
             {
                 _helperGhost.Update(RoomArea, _starPointer);
-                // Überprüfen, ob 2 Sekunden vergangen sind
-                if (_ghostDamageTimer >= DamageInterval)
+                
+                // Call GhostFight only if the cooldown has passed
+                if (_timeSinceLastGhostFight >= _ghostFightCooldown)
                 {
-                    GhostFight(); // Schaden anwenden
-                    _ghostDamageTimer += deltaTime;
-                    _ghostDamageTimer = 0f; // Timer zurücksetzen
+                    GhostFight();
+                    _timeSinceLastGhostFight = 0.0; // Reset the timer
                 }
 
-                if (_ghostAliveTimer >= GhostAliveInterval)
-                {
-                    _ghostCalled = false;
-                    _ghostAliveTimer = 0;
-                }
-                
                 // Prüfe alle Geister, ob sie angeklickt wurden...
                 if (mouseState.LeftButton == ButtonState.Pressed)
                 {
                     _helperGhost.CheckMouseAndHighlight(_starPointer);
                 }
             }
-            else
-            {
-                _ghostCooldownTimer -= deltaTime;
-            }
+
             
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
-           
 
             // MOUSE
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
@@ -313,25 +301,33 @@ namespace Schloss
             CalculateFPS();
         }
 
+        // Timer für den Geist-Ruf
+        private double _ghostCallCooldown = 10.0; // 10 Sekunden Cooldown
+        private double _ghostActiveTime = 13.0; // 13 Sekunden aktiv
+        private double _lastGhostCallTime = -10.0; // Initialwert, damit der Geist sofort gerufen werden kann
+
+        // Timer for GhostFight cooldown
+        private double _ghostFightCooldown = .1; // 1 second cooldown
+        private double _timeSinceLastGhostFight = 0.0; // Time since last GhostFight call
+        
         private void CallGhost()
         {
-            if (_ghostCooldownTimer <= 0)
+            double currentTime = Globals.GameTime.TotalGameTime.TotalSeconds;
+
+            // Überprüfen, ob der Cooldown abgelaufen ist
+            if (currentTime - _lastGhostCallTime >= _ghostCallCooldown)
             {
                 _ghostCalled = true;
-                _ghostCooldownTimer = GhostCooldownDuration;
+                _helperGhost = new Ghost(Globals.Player.Position + Globals.World.Position + new Vector2(100, 100));
+                _lastGhostCallTime = currentTime;
+
+                // Starte einen Timer, um den Geist nach 13 Sekunden zu deaktivieren
+                Task.Delay(TimeSpan.FromSeconds(_ghostActiveTime)).ContinueWith(_ =>
+                {
+                    _ghostCalled = false;
+                });
             }
         }
-        
-        
-        private float _ghostDamageTimer = 0f; // Timer, um die vergangene Zeit zu speichern
-        private const float DamageInterval = 0.75f; // Intervall in Sekunden (alle 2 Sekunden)
-        
-        private float _ghostAliveTimer = 0f; // Timer, um die Zeit zu speichern in der der Geist am leben ist
-        private const float GhostAliveInterval = 2f; // Wie lange der Geist da bleibt nach dem er aufgefrufen wurde
-        
-        private const float GhostCooldownDuration = 10f;
-        private float _ghostCooldownTimer = 0;
-
 
         private void GhostFight()
         {
@@ -339,6 +335,12 @@ namespace Schloss
             {
                 enemy.LifePoints -= _helperGhost.GetDamageValue();
                 enemy.ShowDamage(_helperGhost.GetDamageValue());
+            }
+
+            if (CollisonManager.CheckCollisionRectangle(_helperGhost.CurrentBbox, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO())
+            {
+                Globals.Trude.lifePoints -= _helperGhost.GetDamageValue();
+                Globals.Trude.ShowDamage(_helperGhost.GetDamageValue());
             }
         }
 

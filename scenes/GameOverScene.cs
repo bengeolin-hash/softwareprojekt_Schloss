@@ -78,7 +78,7 @@ public class GameOverScene
 
     private void UpdateButtons()
     {
-                _currentScreen = ScreenManager.currentScreen;
+        _currentScreen = ScreenManager.currentScreen;
         // neues Spiel Button
         _newGameButtonPosition = new Vector2(ScreenManager.Pos2.X, ScreenManager.Pos4.Y);
         _newGameButton = new Button("Neues Spiel", _newgameTexture, _newGameButtonPosition,
