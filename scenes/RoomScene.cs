@@ -117,6 +117,11 @@ namespace Schloss
                 }
             }
         }
+
+        public List<Pillar> ReturnListOfPillars()
+        {
+            return _pillars;
+        }
         
         public override void Update()
         {

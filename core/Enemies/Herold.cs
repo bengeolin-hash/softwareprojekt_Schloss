@@ -97,6 +97,11 @@ public class Herold : Enemy
         }
     }
 
+    public void SetPosition(Vector2 pos)
+    {
+        Position = pos;
+    }
+    
     public void RangeAttack()
     {
         _projectile = new Projectile(Globals.World, _projectileTexture, Position - Globals.World.Position, Globals.Player.Position, 1, 2f);

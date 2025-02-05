@@ -6,7 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Schloss;
 
-public class Trude : CollidingObject
+public class Trude : Collidable
 {
     /*
      Öffentliche Funktionen/Methoden:
@@ -35,6 +35,15 @@ public class Trude : CollidingObject
     private bool _trudeIsAllowedToSwitchStates = true; // Diese Variable steuert, ob Trude in einer Stellung verharren muss oder wechseln darf.
     public int theRoomTrudeWentKOIn = -1; // In welchem Raum sich Trude beim K.O.-Gehen befunden hat. -1 = Hauptraum, 0 - n = Raum-ID.
     // (Trudes Position innerhalb der Räume ist dann in Globals.DictionaryOfRooms gespeichert.)
+    
+    // Pathfinding:
+    private Texture2D _pathfindingTexture;
+    private Projectile _pathfindingPrjectile;
+    private double _pathfindingCooldown = 2f;
+    private double _pathfindingCounter = 0.0;
+    private bool _ausweichZiel = false;
+    private List<Vector2> _path;
+    public Herold heroldForPath;
 
     // End Fight:
     private int _endFightDifficulty = 1; // 1 = easy, 2 = normal, 3 = very hard.
@@ -123,8 +132,8 @@ public class Trude : CollidingObject
     private Enemy _enemyAsTarget;
     
     // Trude K.O.
-    public float TrudeKoTime = 17f;
-    public bool koNotNecessaryAnymore = false; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
+    public float TrudeKoTime = 6f;
+    public bool koNotNecessaryAnymore = true; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
@@ -178,6 +187,7 @@ public class Trude : CollidingObject
         _spriteSheetShootingProjectile = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile_V2");
         _weaponTexture = Globals.Content.Load<Texture2D>("weaponAxe");
         _fireWallTexture = Globals.Content.Load<Texture2D>("castGhost");
+        _pathfindingTexture = Globals.Content.Load<Texture2D>("castIce");
         _originChange = new Vector2(11, 11);
         
         // Attacking Bildmaterial:
@@ -558,7 +568,66 @@ public class Trude : CollidingObject
                             _currentFrame = 0;
                         }
                     }
-                    _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen
+                    // Trude Pathfinding, wenn in Raum und wenn gerade kein Ausweichziel:
+                    if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM && _ausweichZiel)
+                    {
+                        _pathfindingCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                        if (_pathfindingCounter >= _pathfindingCooldown)
+                        {
+                            // Pathfinding...
+                            _pathfindingPrjectile = new Projectile(Globals.World, _pathfindingTexture,
+                                new Vector2(_position.X, _position.Y), Globals.Player.Position + Globals.World.Position, 2, 20f);
+                            _pathfindingCounter = 0.0;
+                        }
+                    }
+                    else if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM && _ausweichZiel)
+                    {
+
+                        _pathfindingCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+                        if (_pathfindingCounter >= _pathfindingCooldown)
+                        {
+                            if (heroldForPath == null)
+                            {
+                                heroldForPath = new Herold(new Rectangle(0, 0, (int)Globals.LevelScene.GetRoomSize().X,
+                                    (int)Globals.LevelScene.GetRoomSize().Y));
+                                heroldForPath.SetPosition(_position);
+                            }
+                            // Console.WriteLine("PATHFINDING BERECHNEN!");
+                            StarPointer starPointer = new StarPointer();
+                            starPointer.ap = new AStar(new Rectangle(0, 0, (int)Globals.LevelScene.GetRoomSize().X, (int)Globals.LevelScene.GetRoomSize().Y), GetWorldBBox(), Globals.TileManager, 1, this, Globals.Player);
+                            List<Vector2> _path = new List<Vector2>();
+                            _path = starPointer.ap.MakePath(_walkingtowards, _position);
+                            Console.WriteLine($"_path.Count {_path.Count}");
+                            _pathfindingCounter = 0.0;
+                        }
+                            if (_path == null) return;
+                            if (_path.Count == 0) return;
+                            /*
+                            Vector2 toMove = _path[0] - _position;
+                            Vector2 step = Vector2.Normalize(toMove) * _trudeWalkingSpeed;
+                            if (toMove.Length() < 0.5 || toMove.Length() < step.Length())
+                            {
+                                step = toMove;
+                                _path.RemoveAt(0);
+                            }
+                            */
+                            foreach (var vect in _path)
+                            {
+                                _position = vect; // Trude laufen lassen.
+                            }
+                            // MoveIfPossible();
+                    }
+                    else
+                    {
+                        if (!PillarContact())
+                        {
+                            _position -= _direction * _trudeWalkingSpeed; // Trude laufen lassen ohne Pathfinding.
+                        }
+                        else
+                        {
+                            _position += new Vector2(_trudeWalkingSpeed / 2, _trudeWalkingSpeed / 2);
+                        }
+                    }
                     Globals.SoundManager.EnvironmentSoundEffects["footstep"].Play();
                     _trudeWalkingSpeed = 1f;
                     break;
@@ -917,11 +986,32 @@ public class Trude : CollidingObject
                     }
                     break;
             }
+            
             // Update Projectiles:
-            foreach (Projectile projectile in _projectilesList)
+            if (_pathfindingPrjectile != null)
             {
-                projectile.Update(Globals.GameTime);
+                var pillars = Globals.RoomScene.ReturnListOfPillars();
+                _pathfindingPrjectile.Update(Globals.GameTime);
+                // Pro Projektil einmal alle Säulen checken:
+                foreach (var pillar in pillars)
+                {
+                    // Bei Kollision mit Säule, ein Zwischenziel für Trudes Weg setzen:
+                    // CollisonManager.CheckCollisionRectangle(pillar.CurrentBbox, projectile.CurrentBbox)
+                    float dist = CollisonManager.CheckDistance(
+                        new Vector2(pillar.Position.X, pillar.Position.Y),
+                        new Vector2(_pathfindingPrjectile.Position.X + Globals.World.Position.X, _pathfindingPrjectile.Position.Y + Globals.World.Position.Y));
+                    if (dist <= 150)
+                    {
+                        _walkingtowards = pillar.Position + Globals.World.Position;
+                        // _ausweichZiel = true;
+                        _targetIsPlayer = false;
+                        Console.WriteLine($"Neues Zwischenziel: {dist}, {pillar.Position.X}, {pillar.Position.Y}");
+                    }
+                }
             }
+            // Update Pathfinding Target:
+            if(_pathfindingPrjectile != null) _pathfindingPrjectile.Update(Globals.GameTime);
+            
             // Check if projectiles hit player:
             foreach (Projectile projectile in _projectilesList)
             {
@@ -961,6 +1051,32 @@ public class Trude : CollidingObject
         }
     }
 
+    // Für AStar benötigt:
+    private Rectangle GetWorldBBox()
+    {
+        return new Rectangle((int)_position.X, (int)_position.Y, (int)_spriteSheetStanding.Height * _scaleTrude,
+            (int)_spriteSheetStanding.Height * _scaleTrude);
+    }
+
+    public bool PillarContact()
+    {
+        var pillars = Globals.RoomScene.ReturnListOfPillars();
+        // Pro Projektil einmal alle Säulen checken:
+        foreach (var pillar in pillars)
+        {
+            // Bei Kollision mit Säule, ein Zwischenziel für Trudes Weg setzen:
+            // CollisonManager.CheckCollisionRectangle(pillar.CurrentBbox, projectile.CurrentBbox)
+            float dist = CollisonManager.CheckDistance(
+                new Vector2(pillar.Position.X, pillar.Position.Y),
+                new Vector2(_position.X + Globals.World.Position.X, _position.Y + Globals.World.Position.Y));
+            if (dist <= 200)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    
     public void Revive()
     {
         lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
@@ -1029,6 +1145,25 @@ public class Trude : CollidingObject
     
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
     {
+        if (_path != null && _path.Count > 0)
+        {
+            foreach (var piece in _path)
+            {
+                // Linie malen:
+                DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(piece.X, piece.Y), Color.Yellow, 2);
+            }
+            // Linie malen:
+            DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_path[0].X, _path[0].Y), Color.Yellow, 2);
+        }
+
+        var pillars = Globals.RoomScene.ReturnListOfPillars();
+        foreach (var pillar in pillars)
+        {
+            // Pillar malen
+            Rectangle PillarRectangle = new Rectangle((int)pillar.Position.X - (int)worldPosition.X, (int)pillar.Position.Y - (int)worldPosition.Y, pillar.CurrentBbox.X / 4, pillar.CurrentBbox.Y / 4);
+            spriteBatch.Draw(_whitePixel, PillarRectangle, Color.YellowGreen);
+        }
+        
         if (_isWherePlayerIs)
         {
             int columns = _spriteSheetStanding.Width / _frameWidth;
@@ -1047,7 +1182,6 @@ public class Trude : CollidingObject
             spriteBatch.Draw(_whitePixel, lifeBarRectTrude, Color.Red);
             // Trude: Lebensbalken Text
             spriteBatch.DrawString(_font, $"{lifePoints}/{maxLifePoints}", new Vector2(_position.X - worldPosition.X - 50, _position.Y - worldPosition.Y - 70), Color.White);
-
             
             switch (_trudeState)
             {
@@ -1173,6 +1307,15 @@ public class Trude : CollidingObject
             {
                 projectile.Draw(spriteBatch);
             }
+            // Draw Pathfinding Projectile:
+            if(_pathfindingPrjectile != null)
+            {
+                _pathfindingPrjectile.Draw(Globals.SpriteBatch);
+                // WEIßE Linie zwischen Trude und Pathfinding Projectile:
+                DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_pathfindingPrjectile.Position.X + Globals.World.Position.X, _pathfindingPrjectile.Position.Y + Globals.World.Position.Y), Color.Yellow, 2);
+            }
+
+
         }
         else
         {
