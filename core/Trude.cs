@@ -230,7 +230,9 @@ public class Trude : CollidingObject
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
         if (Globals.Level >= 5)
         {
-            maxLifePoints = 1000 * _endFightDifficulty;
+            if(_endFightDifficulty <= 1) maxLifePoints = 500;
+            if(_endFightDifficulty == 2) maxLifePoints = 1000;
+            if(_endFightDifficulty >= 3) maxLifePoints = 3000;
         }
         else
         {
@@ -240,12 +242,6 @@ public class Trude : CollidingObject
     
     public void SetLifepoints(int points)
     {
-        /*
-         Verrechnet Trudes Lebenspunkte mit dem eingegebenen Wert.
-         -50 zieht 50 Punkte ab
-         80 addiert 80 Punkte hinzu
-         */
-        
         // Falls ein Überlauf stattfinden sollte, wird stattdessen nur das Maximum erreicht.
         if ((lifePoints + points) >= maxLifePoints)
         {
@@ -312,7 +308,7 @@ public class Trude : CollidingObject
             else if (lifePoints <= maxLifePoints * 0.4f && !_healingJustUsed)
             {
                 // Eine Chance hier in den ShootingMode zu wechseln:
-                if (!_shootingJustDone && _randomAction > 50 && Globals.Level >= 5)
+                if (!_shootingJustDone && _randomAction > 70 && Globals.Level >= 5)
                 {
                     _shootingMode = true;
                 }

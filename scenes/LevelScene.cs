@@ -312,6 +312,9 @@ namespace Schloss
         {
             if (Globals.Level >= 5 && !_difficultyChosen)
             {
+                // Trude erstmal ausschalten:
+                Globals.Trude.KickTrudeOutOfRoom();
+                
                 // Choose difficulty:
                 _diff1 = new Button("Leicht", _difficultyButtonTexture, _difficultyButtonPosition_one,
                     new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
@@ -319,6 +322,9 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(1); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
+                        Globals.Trude.GetTrudeInRoom();
+                        Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
+                        Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
                     });
                 _diff2 = new Button("Schwer", _difficultyButtonTexture, _difficultyButtonPosition_two,
                     new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
@@ -326,6 +332,9 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(2); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
+                        Globals.Trude.GetTrudeInRoom();
+                        Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
+                        Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
                     });
                 _diff3 = new Button("Unschaffbar", _difficultyButtonTexture, _difficultyButtonPosition_three,
                     new Vector2(_difficultyButtonTexture.Width, _difficultyButtonTexture.Height) * 1f * 1, () =>
@@ -333,6 +342,9 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(3); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
+                        Globals.Trude.GetTrudeInRoom();
+                        Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
+                        Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
                     });
                 var mouseState = Mouse.GetState();
                 _diff1.SetEnabled(true);
@@ -346,13 +358,6 @@ namespace Schloss
                 {
                     _prevMouseState = mouseState;
                 }
-                /*
-                SpriteFont font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-                Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width / 2, 0, 250, 20);
-                spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
-                spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
-                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Color.Red);
-                */
             }
             
             _wallManager.DrawWalls(left, top, right, bottom);
