@@ -7,8 +7,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 
-
-
 namespace Schloss
 {
     /*
@@ -78,6 +76,8 @@ namespace Schloss
         private int _frameCount = 0;
         private double _elapsedTime = 0.0;
         private int _fps = 0;
+        SimpleFps fps;
+
         
         // Level Time und Bonuszeit Variablen
         public static double BonusTime;
@@ -149,6 +149,8 @@ namespace Schloss
             
             UpdateSpeechBubble();
             Globals.TileManager = new TileManager(100);
+            SimpleFps fps = new SimpleFps();
+
         }
 
         public void UpdateSpeechBubble()
@@ -181,12 +183,16 @@ namespace Schloss
                 
                 new SpeechBubble("Zerstöre die\nStatue Vielleicht lässt\nsie was fallen", speechBubblePosition.ToNumerics()), // 16
             ];
+
+            fps = new SimpleFps();
         } 
 
         public virtual void Update()
         {
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
+            
+            fps.Update();
             
             // PLAYER
             if (Globals.Player.LifePoints <= 0)
@@ -297,8 +303,7 @@ namespace Schloss
             {
                 EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
             }
- 
-            CalculateFPS();
+            
         }
 
         // Timer für den Geist-Ruf
@@ -521,16 +526,16 @@ namespace Schloss
         {
             Globals.Player.Speed = Globals.Player.OriginalSpeed;
         }
+        
 
         public virtual void Draw(SpriteBatch spriteBatch)
         {   
             // Zeichne gemeinsame Inhalte
             Globals.Player.Draw(spriteBatch);
             if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.Position);
-            Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
-
-            // DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentCast._range);
-
+            
+            fps.DrawFps(new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 100, Globals.Graphics.GraphicsDevice.Viewport.Height - 30));
+            
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking)
                 DrawRangeIndicator(Globals.Player.Position, Globals.Inventory.CurrentWeapon.Range);
@@ -540,8 +545,6 @@ namespace Schloss
                 _helperGhost.Draw();
             }
             Globals.Inventory.CurrentCast.DrawAnimation();
-
-            
             
             DrawItems(spriteBatch);
             // DrawSpeechBubble();

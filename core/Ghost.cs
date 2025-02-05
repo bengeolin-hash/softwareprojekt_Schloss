@@ -225,7 +225,8 @@ public class Ghost : Collidable
             Vector2 p = _position;
             foreach (Vector2 vec in _path)
             {
-                // DrawPath(Globals.SpriteBatch, p, vec);
+                if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)
+                    DrawPath(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
         }
@@ -261,7 +262,7 @@ public class Ghost : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // BLAUE Linie zur Maus malen:
-                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
+                    // DrawLine(Globals.SpriteBatch, new Vector2(_position.X - Globals.World.Position.X, _position.Y - Globals.World.Position.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
                 }
                 break;
         }
