@@ -249,17 +249,26 @@ namespace Schloss
             Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Geist rufen"], CallGhost);            // zwischen Level und Room wechseln
 
             Globals.Inventory.CurrentCast.Update();
+            
+            float deltaTime = (float)Globals.GameTime.ElapsedGameTime.TotalSeconds; // Vergangene Zeit seit dem letzten Update in Sekunden
+            _ghostAliveTimer += deltaTime;
+            _ghostCooldownTimer += deltaTime;
 
             if (_ghostCalled)
             {
                 _helperGhost.Update(RoomArea, _starPointer);
-                float deltaTime = (float)Globals.GameTime.ElapsedGameTime.TotalSeconds; // Vergangene Zeit seit dem letzten Update in Sekunden
-                _damageTimer += deltaTime;
                 // Überprüfen, ob 2 Sekunden vergangen sind
-                if (_damageTimer >= DamageInterval)
+                if (_ghostDamageTimer >= DamageInterval)
                 {
                     GhostFight(); // Schaden anwenden
-                    _damageTimer = 0f; // Timer zurücksetzen
+                    _ghostDamageTimer += deltaTime;
+                    _ghostDamageTimer = 0f; // Timer zurücksetzen
+                }
+
+                if (_ghostAliveTimer >= GhostAliveInterval)
+                {
+                    _ghostCalled = false;
+                    _ghostAliveTimer = 0;
                 }
                 
                 // Prüfe alle Geister, ob sie angeklickt wurden...
@@ -267,6 +276,10 @@ namespace Schloss
                 {
                     _helperGhost.CheckMouseAndHighlight(_starPointer);
                 }
+            }
+            else
+            {
+                _ghostCooldownTimer -= deltaTime;
             }
             
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
@@ -315,12 +328,23 @@ namespace Schloss
 
         private void CallGhost()
         {
-            _ghostCalled = !_ghostCalled;
+            if (_ghostCooldownTimer <= 0)
+            {
+                _ghostCalled = true;
+                _ghostCooldownTimer = GhostCooldownDuration;
+            }
         }
         
         
-        private float _damageTimer = 0f; // Timer, um die vergangene Zeit zu speichern
+        private float _ghostDamageTimer = 0f; // Timer, um die vergangene Zeit zu speichern
         private const float DamageInterval = 0.75f; // Intervall in Sekunden (alle 2 Sekunden)
+        
+        private float _ghostAliveTimer = 0f; // Timer, um die Zeit zu speichern in der der Geist am leben ist
+        private const float GhostAliveInterval = 2f; // Wie lange der Geist da bleibt nach dem er aufgefrufen wurde
+        
+        private const float GhostCooldownDuration = 10f;
+        private float _ghostCooldownTimer = 0;
+
         
         public void GhostFight()
         {
