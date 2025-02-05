@@ -264,6 +264,16 @@ namespace Schloss
             }
         }
 
+        
+        /// <summary>
+        /// Gibt einen Vector2 mit der Raumgröße zurück (width, height).
+        /// </summary>
+        /// <returns>Vector2(width, height)</returns>
+        public Vector2 GetRoomSize()
+        {
+            return new Vector2(right, bottom);
+        }
+        
         private void LevelUp()
         {
             Rectangle r = _gate.GetBoundingBox();
@@ -322,6 +332,7 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(1); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
+                        Globals.Trude.CalculateMaxLifePointsTrude();
                         Globals.Trude.GetTrudeInRoom();
                         Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
                         Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
@@ -332,6 +343,7 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(2); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
+                        Globals.Trude.CalculateMaxLifePointsTrude();
                         Globals.Trude.GetTrudeInRoom();
                         Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
                         Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;
@@ -342,6 +354,7 @@ namespace Schloss
                         Globals.Trude.SetEndFightDifficulty(3); // Schwierigkeit einstellen.
                         Console.WriteLine($"Schwierigkeit Endboss-Fight: {Globals.Trude.GetEndFightDifficulty()}");
                         _difficultyChosen = true;
+                        Globals.Trude.CalculateMaxLifePointsTrude();
                         Globals.Trude.GetTrudeInRoom();
                         Globals.Trude.SetLifepoints(10000); // Trudes Lebenspunkte auffüllen (wird hier nicht auf 10.000 gestellt).
                         Globals.Trude.lifePoints = Globals.Trude.maxLifePoints;

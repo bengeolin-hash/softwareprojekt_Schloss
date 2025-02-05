@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices.JavaScript;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -37,6 +38,10 @@ public class Trude : CollidingObject
 
     // End Fight:
     private int _endFightDifficulty = 1; // 1 = easy, 2 = normal, 3 = very hard.
+    private double _fireWallCooldown = 10.0;
+    private double _fireWallCounter = 0.0;
+    private int _countOfProjectiles = 30; // Wie lang soll die Feuerwand sein.
+    private Texture2D _fireWallTexture;
     
     // Leben von Trude (öffentlich zugreifbar):
     public int maxLifePoints = 200 + (50 * Globals.Level);
@@ -170,6 +175,7 @@ public class Trude : CollidingObject
         _spriteSheetShooting = Globals.Content.Load<Texture2D>("trudeSprites_attacking_V2");
         _spriteSheetShootingProjectile = Globals.Content.Load<Texture2D>("trudeSprites_shooting_projectile_V2");
         _weaponTexture = Globals.Content.Load<Texture2D>("weaponAxe");
+        _fireWallTexture = Globals.Content.Load<Texture2D>("castGhost");
         _originChange = new Vector2(11, 11);
         
         // Attacking Bildmaterial:
@@ -259,6 +265,30 @@ public class Trude : CollidingObject
     {
         // Maximales Leben an Spiel-Level anpassen.
         CalculateMaxLifePointsTrude();
+        
+        // Projektile fahren durch die Karte und man muss ihnen ausweichen:
+        _fireWallCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
+        if (Globals.Level >= 5 && _fireWallCounter >= _fireWallCooldown)
+        {
+            _countOfProjectiles = (int)(Globals.LevelScene.GetRoomSize().Y / _fireWallTexture.Height);
+            var scaling = 2;
+            var rand = _random.Next(1, _countOfProjectiles);
+            // Projektile erzeugen:
+            for (int i = 0; i < _countOfProjectiles; i++)
+            {
+                if(i == rand || i == rand + 1 || i == rand + 2) continue; // Lücke lassen, zum Durchlaufen.
+                Vector2 spawnPoint = new Vector2(-400, 0);
+                _projectilesList.Add(new Projectile(Globals.World, _fireWallTexture,
+                    new Vector2(spawnPoint.X, spawnPoint.Y + (i * _fireWallTexture.Height * scaling)), new Vector2(4000, spawnPoint.Y +
+                        (i * _fireWallTexture.Height * scaling)), scaling, 2.5f));
+                Globals.SoundManager.EnvironmentSoundEffects["magic"].Play();
+            }
+            _fireWallCounter = 0.0;
+            foreach (var projectile in _projectilesList)
+            {
+                projectile.SetMaxDistance(Globals.LevelScene.GetRoomSize().X + 400);
+            }
+        }
         
         // Random Number, die beim Starten der folgenden Aktionen teilweise angefragt wird:
         if(!_randomActionJustSet)

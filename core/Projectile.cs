@@ -17,7 +17,7 @@ public class Projectile : Collidable
     
     public readonly int Scaling = 1; // fit picture to wanted size (needed for use of  right Texture-Width etc)
 
-    private readonly float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
+    private float _maxDistance = 500f; // Maximale Distanz, die Projektil fliegen kann
     private float _distanceTraveled; // Bereits zurückgelegte Distanz
     
     public bool IsSpinning;   // Projektile können sich drehen. 
@@ -90,6 +90,16 @@ public class Projectile : Collidable
                 Console.WriteLine("Unregistered Projectile");
             }
         }
+    }
+
+    /// <summary>
+    /// Lege fest, wie weit die Projektile fliegen können.
+    /// </summary>
+    /// <param name="maxDistance">float = ab welcher Distanz die Projektile gelöscht werden.</param>
+    /// <returns>Void.</returns>
+    public void SetMaxDistance(float maxDistance)
+    {
+        _maxDistance = maxDistance;
     }
     
     public void Draw(SpriteBatch spriteBatch)
