@@ -270,8 +270,8 @@ public class Trude : CollidingObject
         _fireWallCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
         if (Globals.Level >= 5 && _fireWallCounter >= _fireWallCooldown)
         {
-            _countOfProjectiles = (int)(Globals.LevelScene.GetRoomSize().Y / _fireWallTexture.Height);
             var scaling = 2;
+            _countOfProjectiles = 4 + (int)(Globals.LevelScene.GetRoomSize().Y / _fireWallTexture.Height / scaling);
             var rand = _random.Next(1, _countOfProjectiles);
             // Projektile erzeugen:
             for (int i = 0; i < _countOfProjectiles; i++)
@@ -281,7 +281,13 @@ public class Trude : CollidingObject
                 _projectilesList.Add(new Projectile(Globals.World, _fireWallTexture,
                     new Vector2(spawnPoint.X, spawnPoint.Y + (i * _fireWallTexture.Height * scaling)), new Vector2(4000, spawnPoint.Y +
                         (i * _fireWallTexture.Height * scaling)), scaling, 2.5f));
-                Globals.SoundManager.EnvironmentSoundEffects["magic"].Play();
+                if (i >= _countOfProjectiles)
+                {
+                    _projectilesList.Add(new Projectile(Globals.World, _fireWallTexture,
+                        new Vector2(spawnPoint.X, spawnPoint.Y + (i * _fireWallTexture.Height * scaling)), new Vector2(4000, spawnPoint.Y +
+                            (i * _fireWallTexture.Height * scaling)), scaling, 2.5f));
+                    Globals.SoundManager.EnvironmentSoundEffects["magic"].Play();
+                }
             }
             _fireWallCounter = 0.0;
             foreach (var projectile in _projectilesList)
