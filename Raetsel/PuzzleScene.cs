@@ -11,12 +11,6 @@ namespace Schloss;
 
 public class PuzzleScene: InGameScene
 {
-    private readonly GraphicsDeviceManager _graphics;
-    private readonly ContentManager _content;
-    private readonly StatisticsScene _statisticsScene;
-    private readonly AchievementsScene _achievementsScene;
-    private bool _musicPlaying = false;
-    
     private readonly Texture2D _puzzleBackgroundTexture;
     private readonly Texture2D _bannerTexture;
     private readonly float _scaling = 2;
@@ -53,19 +47,14 @@ public class PuzzleScene: InGameScene
     private const float _maxTime = 45f;
     private readonly SpriteFont _font;
     
-    public PuzzleScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene, StatisticsScene statistics, AchievementsScene achievementsScene, Game1 game)
+    public PuzzleScene()
     {
-        _content = content;
-        _graphics = graphics;
-        _statisticsScene = statistics;
-        _achievementsScene = achievementsScene;
-        
-        _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
-        _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-        _font = content.Load<SpriteFont>("JerseyRegularFont");
-        _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
-        _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
-        _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
+        _puzzleBackgroundTexture = Globals.Content.Load<Texture2D>("PuzzleSceneBackground");
+        _bannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+        _screenWidth = Globals.Graphics.GraphicsDevice.Viewport.Width;
+        _screenHeight = Globals.Graphics.GraphicsDevice.Viewport.Height;
+        _glowTexture = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
         _glowTexture.SetData(new[] { Color.BlueViolet });       // Create a yellow glow around the selected tiles.
 
         _previousScreenHeight = _screenHeight;
@@ -93,7 +82,7 @@ public class PuzzleScene: InGameScene
         List<PuzzleTile> randomList = _exampleTiles.OrderBy(x => _random.Next()).ToList();
         foreach (PuzzleTile tile in randomList)
         {
-            var newTile = new PuzzleTile(_content, tile.TileId);
+            var newTile = new PuzzleTile(Globals.Content, tile.TileId);
             GetTilePosition(newTile, randomList.IndexOf(tile), Padding, _playerTilePosition);
             _playerTiles.Add(newTile);
         }
@@ -105,7 +94,7 @@ public class PuzzleScene: InGameScene
         // creating n many instances of tiles, with random positions and IDs. 
         for (int i = 0; i < _numberOfTilesInPuzzle; i++)
         {
-            var tile = new PuzzleTile(_content, TileId.Tile5); // Create a new tile, this tile will be overwritten
+            var tile = new PuzzleTile(Globals.Content, TileId.Tile5); // Create a new tile, this tile will be overwritten
             GetTilePosition(tile, i, padding, positionYAxis); 
             CreateRandomPuzzleTile(tile, _validTileIds);
             listName.Add(tile);
@@ -122,7 +111,7 @@ public class PuzzleScene: InGameScene
    
     public void GetTilePosition(PuzzleTile tile, int index, float padding, float positionYAxis, int numberOfTiles, int screenWidth, int screenHeight)
     {
-        screenWidth = _graphics.GraphicsDevice.Viewport.Width;
+        screenWidth = Globals.Graphics.GraphicsDevice.Viewport.Width;
         
         // Calculate the total space available for tiles (excluding padding)
         float totalPadding = padding * (numberOfTiles + 1);
@@ -169,7 +158,7 @@ public class PuzzleScene: InGameScene
         return true;
     }
     
-    public void Draw(SpriteBatch spriteBatch)
+    public override void Draw(SpriteBatch spriteBatch)
     {
         // Hintergrund
         Globals.Graphics.GraphicsDevice.Clear(Color.Black);
@@ -265,8 +254,8 @@ public class PuzzleScene: InGameScene
         //if (PuzzleIsSolved || _isGameOver) return;
         
         // Readjust Tiles when the screen gets larger
-        if (_screenWidth != _graphics.GraphicsDevice.Viewport.Width || 
-            _screenHeight != _graphics.GraphicsDevice.Viewport.Height)
+        if (_screenWidth != Globals.Graphics.GraphicsDevice.Viewport.Width || 
+            _screenHeight != Globals.Graphics.GraphicsDevice.Viewport.Height)
         {
             UpdateTileScalingAndPositions();
         }
@@ -316,9 +305,9 @@ public class PuzzleScene: InGameScene
         {
             PuzzleIsSolved = true;
             // Statistiken erhöhen:
-            _statisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.RaetselDone);
+            Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.RaetselDone);
             // Achievements erhöhen:
-            _achievementsScene.RaiseRaetselGeloest(1);
+            Globals.AchievementsScene.RaiseRaetselGeloest(1);
             Console.Write("You have finished the puzzle successfully");
         }
     }
@@ -350,8 +339,8 @@ public class PuzzleScene: InGameScene
     private void UpdateTileScalingAndPositions()
     {
         // Aktualisiere die Bildschirmgröße
-        _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
-        _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
+        _screenWidth = Globals.Graphics.GraphicsDevice.Viewport.Width;
+        _screenHeight = Globals.Graphics.GraphicsDevice.Viewport.Height;
 
         /*// Aktualisiere die Y-Positionen
         _exampleTilePosition = _screenHeight / _scaling;

@@ -10,7 +10,6 @@ public class Herold : Enemy
     private Texture2D _portalTexture;
     private float _teleportCooldown = 15f;     // Time between Teleports
     private float _teleportTimer;
-    private bool _aboutToTeleport;
 
     private float _rangedAttackCooldown = 3f;
     private float _rangedAttackTimer;

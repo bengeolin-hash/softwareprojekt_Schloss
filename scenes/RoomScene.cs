@@ -24,20 +24,15 @@ namespace Schloss
         private readonly Statue _statue;
 
         
-        private double _savedCountdownTime = 60; // Speichert die verbleibende Zeit
-        private static readonly double CountdownTime = 60;
         private Book _book;
-        
-        // private TileManager _tileManager;
-        private double savedCountdownTime = 60; // Speichert die verbleibende Zeit
         
         // dimensions of floor
         protected static int Left = 0;
         protected static int Top = 0;
         protected static int Bottom = 1200; // Raumhöhe
         protected static int Right = 1600;  // Raumweite
-        
-        WallManager _wallManager;
+
+        private WallManager _wallManager;
         
         public RoomScene()
         {
@@ -101,7 +96,8 @@ namespace Schloss
                 0 => new Waechter(RoomArea),
                 1 => new Schuetze(RoomArea),
                 2 => new Herold(RoomArea),
-                3 => new Schurke(RoomArea)
+                3 => new Schurke(RoomArea),
+                _ => new Waechter(RoomArea),
             };
 
             foreach (var pillar in _pillars)
@@ -303,7 +299,7 @@ namespace Schloss
                         {
                             Globals.Inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
                             // AllItems.Add(Globals.Inventory.CurrentWeapon);
-                            AllItems.Add(new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, new System.Numerics.Vector2(Globals.Player.Position.X + Globals.World.Position.X, Globals.Player.Position.Y + Globals.World.Position.Y), Globals.Inventory.CurrentWeapon.ItemType, Globals.Inventory.CurrentWeapon.weaponGradeOfThisWeapon));
+                            AllItems.Add(new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, new System.Numerics.Vector2(Globals.Player.Position.X + Globals.World.Position.X, Globals.Player.Position.Y + Globals.World.Position.Y), Globals.Inventory.CurrentWeapon.ItemType, Globals.Inventory.CurrentWeapon.WeaponGradeOfThisWeapon));
                             Console.WriteLine($"{Globals.Inventory.CurrentWeapon.WeaponType} wieder auf den Boden gelegt.");
                         }
 

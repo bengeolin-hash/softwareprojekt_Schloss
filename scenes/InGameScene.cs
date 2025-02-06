@@ -43,27 +43,17 @@ namespace Schloss
         private Door _enterDoor;
 
         protected bool EnemiesAreAllDead = false;
-        private readonly Random _kritRnd = new Random();
-        private int _kritCount = 0;
         private int _dash = 0;
-        public static int _lmx; // last move x/y
-        public static int _lmy; // last move x/y
-        protected StatisticsScene Statistics;
+        private static int _lmx; // last move x/y
+        private static int _lmy; // last move x/y
         
         public List<Enemy> ListOfEnemies;
         
-        
-        protected int Scale = 5;
-        
-        private Song _swordHit;
-        private Song _gunShot;
-        private Song _collision;
+        protected readonly int Scale = 5;
         
         //
-        StatusBar castCooldownBar;
-        private int castCooldownValue;
-        private int castMaxCooldown;
-        
+        private StatusBar _castCooldownBar;
+
         // Eine Liste mit allen Items die in der Spielwelt liegen
         protected List<Item> AllItems;
         protected readonly int MinimumDistanceToPickUpItem = 50;
@@ -76,7 +66,7 @@ namespace Schloss
         private int _frameCount = 0;
         private double _elapsedTime = 0.0;
         private int _fps = 0;
-        SimpleFps fps;
+        private SimpleFps fps;
 
         
         // Level Time und Bonuszeit Variablen
@@ -123,11 +113,6 @@ namespace Schloss
                 // Globals.Trude = new Trude(4, 1);
             }
 
-            // Sound laden (used here: swordHit, gunShot, collision
-            _swordHit = Globals.Content.Load<Song>("footstep_normal");
-            _gunShot = Globals.Content.Load<Song>("footstep_normal");
-            _collision = Globals.Content.Load<Song>("footstep_normal");
-
             // Spieler und Welt initialisieren
             AllItems = [];       
             // Weißes Pixel erstellen
@@ -141,7 +126,7 @@ namespace Schloss
             
             // Console.WriteLine($"Player instance in InGameScene: {player.GetHashCode()}");
             
-            castCooldownBar = new StatusBar(80, 7);
+            _castCooldownBar = new StatusBar(80, 7);
 
             ListOfEnemies = [];
             // Globals.Trude = new Trude(4, 1);
@@ -691,11 +676,11 @@ namespace Schloss
             {
                 if (Globals.Inventory.CurrentCast.IsCastActive)
                 {
-                    castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.AbilityTimer, (int)Globals.Inventory.CurrentCast.CastDuration, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                    _castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.AbilityTimer, (int)Globals.Inventory.CurrentCast.CastDuration, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
                 }
                 else
                 {
-                    castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.CooldownDuration, Color.Brown, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                    _castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.CooldownDuration, Color.Brown, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
                 }
             }
 
@@ -784,7 +769,7 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGradeOfThisWeapon);
+                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.WeaponGradeOfThisWeapon);
                 hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
@@ -793,7 +778,7 @@ namespace Schloss
             spriteBatch.Draw(_keysTexture,
                 new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - _keysTexture.Width / 2f , 10), null, Color.White, 0f, Vector2.Zero,
                 new Vector2(1.0f, 1.0f), SpriteEffects.None, 0f);
-            Vector2 textSize = Font.MeasureString(Globals.Inventory.CurrentWeaponSlot.ToString());
+            Vector2 textSize = Font.MeasureString(Globals.Inventory.CountOfCurrentKeys.ToString());
             // Anzahl der Schlüssel oben rechts hinschreiben:
             spriteBatch.DrawString(Font, Globals.Inventory.CountOfCurrentKeys.ToString(), new Vector2(
                     Globals.Graphics.GraphicsDevice.Viewport.Width - textSize.X - 100, // 10px margin from the right
@@ -807,7 +792,7 @@ namespace Schloss
                 spriteBatch.Draw(_keysTexture,
                     Globals.Trude.GetPosition() - Globals.World.Position, null, Color.White, 0f, Vector2.Zero,
                     new Vector2(0.6f, 0.6f), SpriteEffects.None, 0f);
-                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory.CurrentWeaponSlot.ToString());
+                Vector2 textSizeTrude = Font.MeasureString(Globals.Inventory.CountOfCurrentKeys.ToString());
                 // Anzahl der Schlüssel hinschreiben:
                 spriteBatch.DrawString(Font, Globals.Inventory.CountOfTrudesKeys.ToString(), new Vector2(
                     (Globals.Trude.GetPositionX() - Globals.World.Position.X - textSizeTrude.X + 30),

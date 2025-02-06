@@ -430,7 +430,6 @@ namespace Schloss
 
             _explanationScene = new ExplanationScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _optionsScene = new OptionsScene();
-            Globals.RoomScene = new RoomScene();
             
             // Hier die Startszene auswählen, in der wir das Spiel starten. Sollte "MAINMENU" sein.
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
@@ -439,10 +438,8 @@ namespace Schloss
             Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
             Globals.InGameScene = Globals.LevelScene;
             
-
-            
             _blackTexture = new Texture2D(GraphicsDevice, 1, 1);
-            _blackTexture.SetData(new[] { Color.Black });
+            _blackTexture.SetData([Color.Black]);
 
             // Play Music:
             Globals.PlayMusicFittingTheScene();
@@ -503,14 +500,13 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
-                Console.WriteLine("Eywa");
                 Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
                 CreatingGame();
             }
             
-            Globals.World.Update();
+            if (Globals.World != null) Globals.World.Update();
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.LOADGAME)
             {
@@ -676,7 +672,7 @@ namespace Schloss
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
-            Globals.PuzzleScene = new PuzzleScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene, Globals.StatisticsScene, Globals.AchievementsScene, this);
+            Globals.PuzzleScene = new PuzzleScene();
             
             Globals.LevelScene = new LevelScene(4); // Hauptraum ursprünglich initialisieren.
             Globals.InGameScene = Globals.LevelScene;

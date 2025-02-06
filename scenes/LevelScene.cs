@@ -27,8 +27,6 @@ namespace Schloss
         // just for demonstration purposes
         private Color[] _floorColors;
 
-        private Rectangle wallRectangle;
-        
         // Difficulty:
         private Button _diff1, _diff2, _diff3;
         private bool _difficultyChosen = false;
@@ -155,25 +153,6 @@ namespace Schloss
         {
             Globals.DoorList = new List<Door>();
             if (Globals.Level >= 5) return;
-            // for now, later randomized
-            List<int>[] armies = new List<int>[5];
-            //                            + maske
-            //                            |  + dieb
-            //                            |  |  + dämon
-            //                            |  |  |  + troll
-            //                            |  |  |  |
-            armies[0] = new List<int>() { 2, 0, 0, 0 };
-            armies[1] = new List<int>() { 0, 2, 0, 0 };
-            armies[2] = new List<int>() { 0, 0, 2, 0 };
-            armies[3] = new List<int>() { 0, 0, 0, 2 };
-            armies[4] = new List<int>() { 1, 1, 1, 1 };
-
-            // probleme mit der loots > 0
-            Vector4[] loots = new Vector4[5];
-            loots[0] = new Vector4(1, 3, 1, 1);
-            loots[1] = new Vector4(1, 3, 1, 0);
-            loots[2] = new Vector4(1, 0, 1, 0);
-            loots[3] = new Vector4(1, 0, 1, 1);
 
             Vector2[] chestPos = new Vector2[4];
             chestPos[0] = new Vector2(55, 90); // Diese 4 Positionen sind noch hard coded - lassen wir das so? Passst eigentlich.
@@ -197,8 +176,6 @@ namespace Schloss
                 // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:
                 Door door = new Door(doorPos[i], Globals.RaiseAndReturnRoomIdCounter());
                 
-                door.army = armies[i % 4];
-                door.chestLoot = loots[0];
                 door.chestPosition = chestPos[i % 4];
                 Globals.DoorList.Add(door);
                 Console.WriteLine($"Neue Door erschaffen: {door.GetRoomID()}");
@@ -276,14 +253,11 @@ namespace Schloss
         
         private void LevelUp()
         {
-            Rectangle r = _gate.GetBoundingBox();
-            Rectangle re = new Rectangle(r.X - (int)Globals.World.Position.X,
-                           r.Y - (int)Globals.World.Position.Y, r.Width, r.Height);
-            Rectangle pr = Globals.Player.GetBoundingBox();
-            bool isColliding = re.Contains(pr.Center);
+            bool isColliding = CollisonManager.CheckCollisionRectangle(_gate.GetBoundingBox(), Globals.Player.GetBoundingBox());
             if (isColliding && Globals.DoorList.Count <= Globals.Inventory.CountOfCurrentKeys)
             {
                 Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
+                CreateDoors();
                 
                 // Anzahl Schlüssel zurücksetzen:
                 Globals.Inventory.CountOfCurrentKeys = 0;
@@ -302,7 +276,7 @@ namespace Schloss
                 Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.LevelFinished);
                 // Statistik erhöhen Level durchgespielt:
                 Globals.StatisticsScene.RaiseStatistic((float)base.SecondsPerLevel, StatisticsScene.StatisticType.AvarageLevelTime);
-                base.SecondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
+                SecondsPerLevel = 0; // 'base.' hier für die Lesbarkeit - ist aber scheinbar redundant
                 
                 LevelFinished = true;
                 Globals.SavedInGameData.FirstPlaythrough = false;

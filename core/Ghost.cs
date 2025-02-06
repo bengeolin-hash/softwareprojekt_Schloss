@@ -19,12 +19,10 @@ public class Ghost : Collidable
     // Verschiedenes:
     public EntityType Type { get; set; }
     // Für Lebensanzeige:
-    private Texture2D _whitePixel;
-    public SpriteFont _font;
+
     
     // Variablen allgemein:
     private float _walkingSpeed = 1f; // So schnell Läuft der Gheist.
-    private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
     private bool _goLeft = false; // Flip sprite if true
     
     // Variablen für die Darstellung:
@@ -34,9 +32,7 @@ public class Ghost : Collidable
     private Color _currentColor = Color.White;
 
     // Variablen für den Angriff:
-    private int _damageAmount = 10;
-    private float _damageIntervallTimeDamage = 0.15f;
-    private float _damageIntervallTimeBetween = 1.0f;
+    private readonly int _damageAmount = 10;
 
     // Debug Vars:
     private Texture2D _pixel;
@@ -71,17 +67,9 @@ public class Ghost : Collidable
         // Bilder:
         _spriteSheetWalking = Globals.Content.Load<Texture2D>("Ghost");
         
-        // Weißes Pixel erstellen für Lebensbalken und Balken:
-        _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
-        _whitePixel.SetData(new[] { Color.White });
-
-        // Schrift für Text laden:
-        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
-        
         _random = new Random();
 
         // _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
-        _runtimeAction = 0;
         CurrentBbox = GetWorldBBox(_position);
         if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)Globals.TileManager.Register(this);
         // Console.WriteLine($"Geist erschaffen an Position: {_position}");

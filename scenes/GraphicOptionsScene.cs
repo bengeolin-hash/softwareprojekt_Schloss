@@ -7,26 +7,23 @@ namespace Schloss;
 
 public class GraphicOptionsScene
 {
-    private readonly Button _fullscreenButton;
-    private readonly Vector2 _fullscreenButtonPosition;
-
     private readonly SpriteFont _font;
-    private SliderView BrightnessSlider;
-    private Vector2 BrightnessSliderPosition;
-    private Texture2D buttonTexture;
+    private SliderView _brightnessSlider;
+    private Vector2 _brightnessSliderPosition;
+    private Texture2D _buttonTexture;
     
     public GraphicOptionsScene()
     {
         
         _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
 
-        buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
+        _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
 
 
 
         // Helligkeit anpassen
-        BrightnessSliderPosition = new Vector2(80, 200);
-        BrightnessSlider = new SliderView(BrightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
+        _brightnessSliderPosition = new Vector2(80, 200);
+        _brightnessSlider = new SliderView(_brightnessSliderPosition, (int)(Globals.ScreenBrightness * 100))
             {
                 SliderValue = Globals.SavedOptionsData.MusicVolume
             };
@@ -35,11 +32,11 @@ public class GraphicOptionsScene
     public void Update(MouseState mouseState, MouseState prevMouseState)
     {
         MouseState currentMouseState = Mouse.GetState();
-        BrightnessSlider.Update(currentMouseState);
+        _brightnessSlider.Update(currentMouseState);
         
-        if (BrightnessSlider.IsDragging)
+        if (_brightnessSlider.IsDragging)
         {
-            Globals.ScreenBrightness = BrightnessSlider.SliderValue / 100f;
+            Globals.ScreenBrightness = _brightnessSlider.SliderValue / 100f;
             if (Globals.ScreenBrightness < 0.1)
             {
                 Globals.ScreenBrightness = 0.1f;
@@ -51,9 +48,9 @@ public class GraphicOptionsScene
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(buttonTexture, new Vector2(70, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_buttonTexture, new Vector2(70, 160), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         spriteBatch.DrawString(Globals.CurrentFont, $"Bildschirm Helligkeit: {Globals.ScreenBrightness}", new Vector2(100, 178), Color.Black);
-        BrightnessSlider.Draw(spriteBatch);
+        _brightnessSlider.Draw(spriteBatch);
         
     }
     

@@ -13,7 +13,6 @@ public class Controls
     private readonly GraphicsDeviceManager _graphics;
     private readonly GraphicsDevice _graphicsDevice;
     public MainMenuChoice MainMenuChoice;
-    private ScenesClass _activeScene;
     public GameOverOptions SelectedGameOverOption;
 
     // Background Variablen:

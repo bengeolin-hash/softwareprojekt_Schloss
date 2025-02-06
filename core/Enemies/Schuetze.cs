@@ -13,12 +13,8 @@ public class Schuetze : Enemy
     private readonly List<Arrow> _arrows = new List<Arrow>();
     private readonly Texture2D _bowTexture;
     private bool _bowStatus;
-
-    private float _shootingAnimationTimer = 0f;
-    private readonly float _shootingAnimationDuration = 1f;
-
     
-    private List<Rectangle> _bowRects =
+    private readonly List<Rectangle> _bowRects =
     [
         new(287, 195, 16, 24),
         new(305, 195, 14, 26)

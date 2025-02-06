@@ -115,29 +115,18 @@ public class StatisticsScene
         KeysCollected,
         EnemysKilled
     };
-    private StatisticType _statisticType;
-    
-    // Schrift (wird reingegeben):
-    private SpriteFont _font;
-    private int _spaceBetweenTextLines;
 
     // Für Hintergrund hinter dem Tet:
     private Texture2D _whitePixel;
-    private Vector2 _positionOfStatisticsDrawBox = new Vector2(100, 140); // Position der oberen linken Ecke der Box in der der Text steht.
-    private int _paddingInside = 15; // Versatz des Textes in die Mitte der Box.
     
     // Variablen für das Speichern und Laden:
     private SavedStatisticsData _statisticsData;
-    private const string PATH = "savedStatisticsData.json";
+    private const string Path = "savedStatisticsData.json";
     
     public StatisticsScene(ContentManager content, GraphicsDeviceManager graphics, ScenesClass activeScene)
     {
         // Screen size anpassungen
         _currentScreen = ScreenManager.currentScreen;
-        
-        // Schriftart laden + zugehörige Variablen:
-        _font = content.Load<SpriteFont>("JerseyRegularFont");
-        _spaceBetweenTextLines = 10;
 
         // Statistik-Variablen initialisieren:
         _floatStatistics = new List<float> {0f, 0f, 0f, 0f};
@@ -290,19 +279,19 @@ public class StatisticsScene
         // Serialisiere die Instanz in JSON und speichere sie in der Datei:
         // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
         string jsonString = JsonSerializer.Serialize(_statisticsData);
-        File.WriteAllText(PATH, jsonString);
+        File.WriteAllText(Path, jsonString);
     }
 
     private SavedStatisticsData StatisticsToJsonLoad()
     {
         // Wenn die Datei nicht existiert wird mit der Methode 'StatisticsToJsonSave()' eine neue Datei erstellt:
-        if (!File.Exists(PATH))
+        if (!File.Exists(Path))
         {
             _statisticsData = new SavedStatisticsData();
             StatisticsToJsonSave();
         }
         // Lese die JSON-Datei und deserialisiere sie in eine Instanz der Klasse:
-        string jsonString = File.ReadAllText(PATH);
+        string jsonString = File.ReadAllText(Path);
         SavedStatisticsData save = JsonSerializer.Deserialize<SavedStatisticsData>(jsonString);
         
         // Werte aus der gespeicherten Datei laden:
@@ -342,7 +331,6 @@ public class StatisticsScene
         //spriteBatch.Draw(_whitePixel, textBackground, Color.White);
         
         // Werte aus der Float-Liste alle malen:
-        string textToWrite = "";
         int index = 0;
         int linesPrintedCounter = 0;
         foreach (var value in _floatStatistics)

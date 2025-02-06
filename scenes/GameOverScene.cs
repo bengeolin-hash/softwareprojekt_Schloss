@@ -32,20 +32,14 @@ public class GameOverScene
     private Button _MainmenuButton;
     private Vector2 _MainmenuButtonPosition;
     private readonly Texture2D _MainmenuTexture;
-    
-    private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
     private bool _win;
-    
-    SavedOptionsData _optionsData;
-    private const string Path = "savedData.json";
 
     public GameOverOptions SelectedGameOverOption;
 
     public GameOverScene(bool win = false)
     {
-        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _win = win;
 

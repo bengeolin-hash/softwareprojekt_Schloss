@@ -12,7 +12,6 @@ namespace Schloss;
 public class Enemy : Entity
 {
     public Texture2D _enemySpriteSheet;
-    int _enemyType;
     protected int Speed;
     public int Damage;
     public int AttackRange = 100;
@@ -41,7 +40,6 @@ public class Enemy : Entity
     private Texture2D burningSprite;
     private Rectangle[] fireCastFrames;
     private int currentFrame = 0;
-    private double frameTime = 100; // Zeit pro Frame in Millisekunden
 
     protected Rectangle RoomArea;
     
@@ -77,7 +75,6 @@ public class Enemy : Entity
         }
         
         // get everythign for animating enemy on fire
-        frameTime = 500;
         burningSprite = Globals.Content.Load<Texture2D>("fireEffect");
         int frameWidth = burningSprite.Width / 4; // 30 Frames
         int frameHeight = burningSprite.Height;
@@ -117,7 +114,7 @@ public class Enemy : Entity
         _damageNumber = new DamageNumber(Position, damage, 20);
     }
     
-    public virtual void Update()
+    public new virtual void Update()
     {
         if (LifePoints <= 0)
         {

@@ -35,21 +35,19 @@ public class AchievementsScene
     private Vector2 _buttonSize;
 
     private double _roomTime;
-    private int _currentLevel;
     private Microsoft. Xna. Framework.Rectangle  _currentScreen;
 
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
-    private Vector2 _achievementBannerPosition;
-    private Texture2D _achievementBannerTexture;
-    private double _achievementBannerDuration = 3.0f;
-    private double _achievementBannerRunTime = 0.0f;
-    private List<string> _achievementsToShowBannerList;
+    // private Vector2 _achievementBannerPosition;
+    // private Texture2D _achievementBannerTexture;
+    // private double _achievementBannerDuration = 3.0f;
+    // private double _achievementBannerRunTime = 0.0f;
+//     private List<string> _achievementsToShowBannerList;
     
     // Background Variablen:
-    private Texture2D _achievementsMenuBackgroundTexture;
-    private float _stretchBackgroundBy;
-    
+
+
     // Reset-Button erstellen:
     private Button _resetButton;
     private Vector2 _resetButtonPosition;
@@ -64,36 +62,26 @@ public class AchievementsScene
 
 
     // Achievements Variablen:
-    private bool _lichtgeschwDone; // Ob bereits eine Ebene abgeschlossen wurde, ohne einmal zu wenig Zeit gehabt zu haben.
     private bool _lichtgeschwZeitWarAbgelaufen; // True, wenn bereits einmal die Zeit abgelaufen ist - dann kann '_LichtgeschwDone' nicht mehr ausgelöst werden.
 
     private bool _unantastbarDidGetDamage; // Wird auf false gesetzt, sobald einmal Schaden erlitten wurde.
-    private bool _unantastbarDone; // Wenn eine neue Ebene betreten wird, während '_unantastbarDidGetDamage' = false ist. 
-    
-    private int _raetselCounter; // Wie viele Rätsel insgesamt schon gelöst wurden.
-    private int _raetselThreshholdI = 5;
-    private int _raetselThreshholdII = 10;
-    private int _raetselThreshholdIII = 15;
-    private bool _raetselIDone; // Wenn >=ThreshholdI Rätsel gelöst.
-    private bool _raetselIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
-    private bool _raetselIIIDone; // Wenn >=ThreshholdII Rätsel gelöst.
 
-    private string currentExplanation;
-    private string explanation1;
-    private string explanation2;
-    private string explanation3;
-    private string explanation4;
-    private string explanation5;
-    private string explanation6;
-    private string explanation7;
-    private string explanation8;
-    
-    private bool _kampflustigTrudeKilledOneEnemy; // Wenn Trude während einer Ebene mindestens einen Gegener erledigt hat.
-    private bool _kampflustigDone; // Wenn beim Wechel in die nächste Ebene '_kampflustigTrudeKilledOneEnemy' immer noch FALSE ist.
-    
-    private float _timeOfAllRoomsCombined; // Anzahl Türen * Zeit pro Tür
-    private bool _geschwindigkeitIstAllesDone; // Wenn eine Ebene in der Hälfte von '_timeOfAllRoomsCombined' erledigt wurde, beim Verlassen der Ebene.
-    
+    private int _raetselCounter; // Wie viele Rätsel insgesamt schon gelöst wurden.
+    private readonly int _raetselThreshholdI = 5;
+    private int _raetselThreshholdIi = 10;
+    private int _raetselThreshholdIii = 15;
+
+    private string _currentExplanation;
+    private string _explanation1;
+    private string _explanation2;
+    private string _explanation3;
+    private string _explanation4;
+    private string _explanation5;
+    private string _explanation6;
+    private string _explanation7;
+    private string _explanation8;
+
+
     private bool _championDone; // Wenn alle anderen Achievements auf TRUE sind.
 
     // Achievement-bool-Variablen Liste:
@@ -128,20 +116,16 @@ public class AchievementsScene
         geschwindigkeitIstAllesDone,
         championDone
     };
-    private AchievementsType _achievementsType;
     
     // Schrift (wird reingegeben):
     private SpriteFont _font;
     private int _spaceBetweenTextLines;
 
     // Für Hintergrund hinter dem Tet:
-    private Texture2D _whitePixel;
-    private Vector2 _positionOfAchievementsDrawBox = new Vector2(100, 140); // Position der oberen linken Ecke der Box in der der Text steht.
-    private int _paddingInside = 15; // Versatz des Textes in die Mitte der Box.
     
     // Variablen für das Speichern und Laden:
     private SavedAchievementsData _achievementsData;
-    private const string PATH = "savedAchievementsData.json";
+    private const string Path = "savedAchievementsData.json";
 
     public AchievementsScene()
     {
@@ -156,20 +140,13 @@ public class AchievementsScene
         // Achievements-Variablen initialisieren:
         _boolAchievements = new List<bool> {false, false, false, false, false, false, false, false};
         
-        // Hintergrundbild über gesamtes Fenster strecken
-        _achievementsMenuBackgroundTexture = Globals.Content.Load<Texture2D>("AchievementsMenu_Background");
-
-        // Weißes Pixel erstellen für den Hintergrund hinter den Achievements:
-        _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
-        _whitePixel.SetData(new[] { Color.White });
-        
         // Daten aus der Json-Datei laden, die die Achievements gespeichert hat:
         _achievementsData = AchievementsToJsonLoad();
         
         // Achievement-Banner anlegen:
         //_achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
        // _achievementBannerPosition = new Vector2(50, 50);
-        _achievementsToShowBannerList = new List<string>();
+        // _achievementsToShowBannerList = new List<string>();
         
         // Reset Button :
         _resetButtonTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
@@ -180,24 +157,24 @@ public class AchievementsScene
         _prevMouseState = Mouse.GetState();
         
         // explanation texte
-        currentExplanation = "";
-        explanation1 = "Schließe eine Ebene" +
+        _currentExplanation = "";
+        _explanation1 = "Schließe eine Ebene" +
                        "ab, bevor der " +
                        "Timer abgelaufen" +
                        "ist.";
-        explanation2 = "Sammle alle Schlüssel \n" +
+        _explanation2 = "Sammle alle Schlüssel \n" +
                        "auf einer Ebene, \n" +
                        "ohne von einem Gegner \n" +
                        "getroffen zu werden.";
-         explanation3= "Löse 5 Mini-Rätsel.";
-         explanation4="Löse 10 Mini-Rätsel.";
-         explanation5="Löse 15 Mini-Rätsel.";
-         explanation6="Besiege alle Gegner \n" +
+         _explanation3= "Löse 5 Mini-Rätsel.";
+         _explanation4="Löse 10 Mini-Rätsel.";
+         _explanation5="Löse 15 Mini-Rätsel.";
+         _explanation6="Besiege alle Gegner \n" +
                       "auf einer Ebene.";
-         explanation7="Beende eine Ebene \n" +
+         _explanation7="Beende eine Ebene \n" +
                       "in der Hälfte der \n" +
                       "gegebenen Zeit.";
-         explanation8 = "Sammle alle " +
+         _explanation8 = "Sammle alle " +
                         "Achievements.\n";
         
     }
@@ -293,10 +270,10 @@ public class AchievementsScene
         if (_raetselCounter >= _raetselThreshholdI)
         {
             RaiseAchievement(true, AchievementsType.raetselIDone);
-        } else if (_raetselCounter >= _raetselThreshholdII)
+        } else if (_raetselCounter >= _raetselThreshholdIi)
         {
             RaiseAchievement(true, AchievementsType.raetselIIDone);
-        } else if (_raetselCounter >= _raetselThreshholdIII)
+        } else if (_raetselCounter >= _raetselThreshholdIii)
         {
             RaiseAchievement(true, AchievementsType.raetselIIIDone);
         }
@@ -372,14 +349,14 @@ public class AchievementsScene
         }
 
         // Neuer Eintrag in Liste mit erreichten Achievements:
-        if (_achievementsToShowBannerList.Contains($"{achievementsType}"))
+        /*if (_achievementsToShowBannerList.Contains($"{achievementsType}"))
         {
             // skip
         }
         else
         {
             _achievementsToShowBannerList.Add($"{achievementsType}");
-        }
+        }*/
 
         // Prüfe, ob alle Achievements erledigt sind:
         if(!_championDone) CheckChampionDone();
@@ -387,11 +364,11 @@ public class AchievementsScene
         // Debuginfo - welche Achievements müssen noch angezeigt werden:
         Console.WriteLine($"Achievement hinzugefuegt: {achievementsType}");
         Console.Write("Achievements anzuzeigen: ");
-        foreach (var str in _achievementsToShowBannerList)
+        /*foreach (var str in _achievementsToShowBannerList)
         {
             Console.Write($"{str} ");
         }
-        Console.WriteLine("-");
+        Console.WriteLine("-");*/
         
         // Aktuelle Achievements speichern:
         AchievementsToJsonSave();
@@ -402,19 +379,19 @@ public class AchievementsScene
         // Serialisiere die Instanz in JSON und speichere sie in der Datei:
         // (Wenn die Datei noch nicht vorhanden ist, sollte die Datei automatisch erstellt werden.)
         string jsonString = JsonSerializer.Serialize(_achievementsData);
-        File.WriteAllText(PATH, jsonString);
+        File.WriteAllText(Path, jsonString);
     }
 
     private SavedAchievementsData AchievementsToJsonLoad()
     {
         // Wenn die Datei nicht existiert wird mit der Methode 'AchievementsToJsonSave()' eine neue Datei erstellt:
-        if (!File.Exists(PATH))
+        if (!File.Exists(Path))
         {
             _achievementsData = new SavedAchievementsData();
             AchievementsToJsonSave();
         }
         // Lese die JSON-Datei und deserialisiere sie in eine Instanz der Klasse:
-        string jsonString = File.ReadAllText(PATH);
+        string jsonString = File.ReadAllText(Path);
         SavedAchievementsData save = JsonSerializer.Deserialize<SavedAchievementsData>(jsonString);
         
         // Werte aus der gespeicherten Datei laden:
@@ -470,7 +447,6 @@ public class AchievementsScene
         */
         
         // Werte aus der Achievement-Liste alle malen:
-        string textToWrite = "";
         int index = 0;
         int linesPrintedCounter = 0;
         foreach (var value in _boolAchievements)
@@ -503,7 +479,7 @@ public class AchievementsScene
             linesPrintedCounter += 1;
         }
 
-        spriteBatch.DrawString(_font, currentExplanation, ScreenManager.Pos4, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(_font, _currentExplanation, ScreenManager.Pos4, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         
         // Button(s):
         _resetButton.Draw(spriteBatch);
@@ -511,7 +487,7 @@ public class AchievementsScene
     }
     private void ShowExplanation(int x, int y)
     {
-        currentExplanation = "";
+        _currentExplanation = "";
         //Vector2 PositionOfLine = new Vector2(ScreenManager.Pos1.X ,ScreenManager.Pos4.Y + linesPrintedCounter * (25 + _spaceBetweenTextLines));
         if (ScreenManager.Pos1.X <= x &&
             ScreenManager.currentScreen.X + ScreenManager.currentScreen.Width / 2 > x)
@@ -520,49 +496,49 @@ public class AchievementsScene
             if (ScreenManager.Pos4.Y < y &&
                 ScreenManager.Pos4.Y + 1 * (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation1;
+                _currentExplanation = _explanation1;
             }
             //ex2
             else if (ScreenManager.Pos4.Y + 1 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y + 2 * (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation2;
+                _currentExplanation = _explanation2;
             }
             //ex3
             else if (ScreenManager.Pos4.Y + 2 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y +  3* (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation3;
+                _currentExplanation = _explanation3;
             }
             //ex4
             else if (ScreenManager.Pos4.Y + 3 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y + 4 * (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation4;
+                _currentExplanation = _explanation4;
             }
             //ex5
             else if (ScreenManager.Pos4.Y + 4 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y +  5* (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation5;
+                _currentExplanation = _explanation5;
             }
             //ex6
             else if (ScreenManager.Pos4.Y + 5 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y + 6 * (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation6;
+                _currentExplanation = _explanation6;
             }
             //ex7
             else if (ScreenManager.Pos4.Y + 6 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y + 7 * (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation7;
+                _currentExplanation = _explanation7;
             }
             //ex8
             else if (ScreenManager.Pos4.Y + 7 * (_spaceBetweenTextLines) < y &&
                      ScreenManager.Pos4.Y + 8 * (_spaceBetweenTextLines) > y)
             {
-                currentExplanation = explanation8;
+                _currentExplanation = _explanation8;
             }
         }
     }

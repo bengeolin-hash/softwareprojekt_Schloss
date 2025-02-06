@@ -35,23 +35,13 @@ public class Weapon : Item
         GOLD,
         STAHL
     };
-    public WeaponGrade weaponGradeOfThisWeapon;
+    public WeaponGrade WeaponGradeOfThisWeapon;
     private double _weapongradeMultiplyer = 1.0;
-    
-    public int CriticalDamagePropability = 50;
-    public int CriticalDamageMultiplier = 2;
-    
 
-    private int originalCriticalDamageProbability;
-    private float bloodthirstTimer = 0f;
-    private bool isBloodthirstActive = false;
-
+    private int _criticalDamageProbability = 50;
     
     private Vector2 _originalPosition; // Store the initial position of weopon used for attack rn
     private string _attackPhase = "Idle"; // "Idle", "Forward", "Backward"
-
-    
-    
 
     public enum AttackSpeed
     {
@@ -62,9 +52,9 @@ public class Weapon : Item
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
-        weaponGradeOfThisWeapon = weaponGrade;
+        WeaponGradeOfThisWeapon = weaponGrade;
         
-        CalculateWeaponMultiplayer(weaponGradeOfThisWeapon); // Waffenmultiplyer berechnen.
+        CalculateWeaponMultiplayer(WeaponGradeOfThisWeapon); // Waffenmultiplyer berechnen.
         
         switch (weaponType)
         {
@@ -108,6 +98,8 @@ public class Weapon : Item
 
         ItemRectangle = new Microsoft.Xna.Framework.Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetWeaponRectangle().Width, GetWeaponRectangle().Height);
     }
+
+    public readonly int CriticalDamageMultiplier = 2;
 
     public int GetDamageOfThisWeapon()
     {
@@ -210,13 +202,11 @@ public class Weapon : Item
         {
             case WeaponType.Axe:
                 return new Vector2(GetWeaponRectangle().Width / 2f, GetWeaponRectangle().Height - 5);
-                break;
             default:
                 return new Vector2(
                     GetWeaponRectangle().Width / 2f,
                     GetWeaponRectangle().Height / 2f
                 );
-                break;
         }
     }
 
@@ -225,7 +215,7 @@ public class Weapon : Item
         var random = new Random();
         originalDamage = Damage;
         
-        if (random.Next(1, 101) <= CriticalDamagePropability)
+        if (random.Next(1, 101) <= _criticalDamageProbability)
         {
             return true;
         }
@@ -235,7 +225,7 @@ public class Weapon : Item
 
     public Color GetColorOfWeaponFromGrade()
     {
-        switch (weaponGradeOfThisWeapon)
+        switch (WeaponGradeOfThisWeapon)
         {
             case WeaponGrade.ROST:
                 return Color.Brown;
@@ -435,15 +425,15 @@ public void BloodThirst(float duration)
 {
     Console.WriteLine("Bloodthirst aktiviert!");
 
-    int originalCriticalDamagePropability = CriticalDamagePropability; // Speichere den ursprünglichen Wert
+    int originalCriticalDamagePropability = _criticalDamageProbability; // Speichere den ursprünglichen Wert
 
-    CriticalDamagePropability = 100; // Setze auf 100%
+    _criticalDamageProbability = 100; // Setze auf 100%
 
     // Nach Ablauf der Dauer wieder zurücksetzen
     Task.Run(async () =>
     {
         await Task.Delay((int)(duration * 1000)); // Warte die angegebene Dauer (in Millisekunden)
-        CriticalDamagePropability = originalCriticalDamagePropability; // Setze den ursprünglichen Wert zurück
+        _criticalDamageProbability = originalCriticalDamagePropability; // Setze den ursprünglichen Wert zurück
         Console.WriteLine("Bloodthirst beendet!");
     });
 }

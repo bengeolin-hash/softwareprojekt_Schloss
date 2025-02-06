@@ -13,8 +13,7 @@ public class OptionsScene
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
     
-    private Texture2D optionsBackground;
-    private float _stretchBackgroundBy;
+    private Texture2D _optionsBackground;
 
     private MouseState _prevMouseState;
     private readonly Texture2D _buttonTexture;
@@ -23,16 +22,10 @@ public class OptionsScene
     private OptionsSceneTypes _currentView; 
     //private GraphicOptionsScene _graphicOptionsScene;
     //private AudioOptionsScene _audioScene;
-    private ChangeControlsScene _changeControlsScene;
-    
-    public bool IsAllSoundMuted { get; set; }
-    public bool IsMusicMuted { get; set; }
-    
+    private readonly ChangeControlsScene _changeControlsScene;
         
     private Button _resetOptionsButton;
     private Vector2 _resetOptionsButtonPosition;
-    private SavedOptionsData _optionsData;
-    private const string Path = "savedOptionsData.json";
 
     private Button _graphicsTabButton;
     private Button _audioTabButton;    
@@ -41,9 +34,6 @@ public class OptionsScene
 
     private Vector2 _audioTabButtonPosition;
     private Vector2 _graphicsTabButtonPosition;
-    private Vector2 fontPositionGraphics;
-    private Vector2 fontPositionAudio;
-    private Vector2 fontPositionOptionsreseten;
     private Vector2 _controlsTabButtonPosition;
     private Vector2 _fullScreenButtonPosition;
 
@@ -84,7 +74,7 @@ public class OptionsScene
 
 
         // Hintergrundbild über gesamtes Fenster strecken
-        optionsBackground = Globals.Content.Load<Texture2D>("optionsBackground");
+        _optionsBackground = Globals.Content.Load<Texture2D>("optionsBackground");
         
         // Slider 
         _buttonTexture = Globals.Content.Load<Texture2D>("audioBanner");
@@ -271,9 +261,9 @@ public void UpdateGrphics(MouseState mouseState, MouseState _prevMouseState)
                 
         // BACKGROUND
         // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
-        Rectangle sourceRectangle = new Rectangle(0, 0, optionsBackground.Width, optionsBackground.Height);
+        Rectangle sourceRectangle = new Rectangle(0, 0, _optionsBackground.Width, _optionsBackground.Height);
         // Zeichne das Bild
-        spriteBatch.Draw(optionsBackground, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
+        spriteBatch.Draw(_optionsBackground, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
         //spriteBatch.Draw(optionsBackground, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1f * _stretchBackgroundBy, SpriteEffects.None, 0f);
         
         _graphicsTabButton.Draw(spriteBatch);

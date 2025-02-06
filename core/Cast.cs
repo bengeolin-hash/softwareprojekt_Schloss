@@ -22,8 +22,6 @@ public class Cast : Item
     private double frameTime = 100; // Zeit pro Frame in Millisekunden
     private double elapsedTime = 0;
     
-    Rectangle bloodthirstRectangle;
-    
     public readonly float CastDuration;
     public readonly int CooldownDuration; // Cooldown duration in seconds
     

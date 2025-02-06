@@ -33,7 +33,6 @@ public class PuzzleTile
     public readonly float WidthTile;
     public TileId TileId { get; set; }         // Jedes Design hat einen id jeweils. Für die Kontrolle später wichtig.
     public Vector2 PositionScreen { get; set; }
-    private float _positionRotation;
     private readonly Vector2 _rotationOrigin;
 
     private readonly float _scaling = 2;
@@ -59,7 +58,7 @@ public class PuzzleTile
 
     public void Draw(SpriteBatch spriteBatch)
     { 
-        spriteBatch.Draw(_tileTexture, PositionScreen, null, Color.White, _positionRotation, _rotationOrigin, Scaling, SpriteEffects.None, 0);
+        spriteBatch.Draw(_tileTexture, PositionScreen, null, Color.White, 0, _rotationOrigin, Scaling, SpriteEffects.None, 0);
     }
 
     public void LoadTexture()

@@ -10,7 +10,6 @@ namespace Schloss;
 
 public class MainMenuScene
 {
-    private readonly SpriteFont _font;
     private Microsoft.Xna.Framework.Rectangle  _currentScreen;
 
     // Diese Variablen geben nach außen, was gedrückt wurde
@@ -18,8 +17,6 @@ public class MainMenuScene
 
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
-    private Vector2 _positionOfFirstButton;
-    private int _gapBetweenButtons;
     private MouseState _prevMouseState;
 
     private  Texture2D _mainMenuBackgroundTexture;
@@ -43,7 +40,6 @@ public class MainMenuScene
     private Vector2 _statisticsButtonPosition;   
     private Button _optionsButton;
     private Vector2 _optionsButtonPosition;   
-    private Vector2 _controlsButtonPosition;   
     private Button _exitButton;
     private Vector2 _exitButtonPosition;
     private Button _techDemoButton;
@@ -57,13 +53,9 @@ public class MainMenuScene
     private Rectangle _buttonHitboxButtonOptionen;
     private Rectangle _buttonHitboxButtonSpielBeenden;
     private Rectangle _buttonHitboxButtonTechDemo;
-    
-    private float _stretchBackgroundBy;
 
     public MainMenuScene()
     {
-        Globals.Content = Globals.Content;
-        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
         // Screen size anpassungen
         _currentScreen = ScreenManager.currentScreen;
         
@@ -78,6 +70,7 @@ public class MainMenuScene
         _mainMenuBackgroundTexture = Globals.Content.Load<Texture2D>("MainMenu_Background");
         
         MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+        _prevMouseState = Mouse.GetState();
 
         UpdateButtons();
     }

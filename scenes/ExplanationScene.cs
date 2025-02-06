@@ -28,8 +28,6 @@ public class ExplanationScene
     private bool _closeExplanation = false;
     
     private Texture2D _ExplanationBackgroundTexture;
-    private readonly Texture2D _ExplanationTexture;
-    private float _stretchBackgroundBy;
 
     private Button _closeButton;
     private Vector2 _closeButtonPosition;
@@ -42,9 +40,6 @@ public class ExplanationScene
     private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
-    
-    SavedOptionsData _optionsData;
-    private const string Path = "savedData.json";
 
     public GameOverOptions SelectedGameOverOption;
     private readonly GraphicsDevice _graphicsDevice;
@@ -58,7 +53,7 @@ public class ExplanationScene
         _activeScene = activeScene;
         _textPosition = new Vector2(100, 100);
         _font = content.Load<SpriteFont>("JerseyRegularFont");
-        _ExplanationTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
         
         // Hintergrundbild über gesamtes Fenster strecken
@@ -135,7 +130,7 @@ public class ExplanationScene
     {
         _graphicsDevice.Clear(Color.Black);
         
-        spriteBatch.Draw(_ExplanationBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f * _stretchBackgroundBy, SpriteEffects.None, 0f);
+        spriteBatch.Draw(_ExplanationBackgroundTexture, new Vector2(0, 0), null, Color.White, 0f, Vector2.Zero, 1.2f, SpriteEffects.None, 0f);
         //spriteBatch.Draw(_ExplanationTexture, new Vector2(300, 20), null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0.2f);
                
         _closeButton.Draw(spriteBatch);

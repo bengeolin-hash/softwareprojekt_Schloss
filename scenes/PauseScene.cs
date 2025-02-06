@@ -22,8 +22,6 @@ public class PauseScene
     
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
-    private Vector2 _positionOfFirstButton;
-    private int _gapBetweenButtons;
     
     // Hitboxes der Buttons für den Mausklick
     private Rectangle _buttonHitboxContinue;
@@ -56,13 +54,8 @@ public class PauseScene
     private Button _saveGameButton;
     private Vector2 _saveGamePosition;
     private readonly Texture2D _saveGameTexture;
-    
-    private readonly SpriteFont _font;
 
     private MouseState _prevMouseState;
-    
-    SavedOptionsData _optionsData;
-    private const string Path = "savedData.json";
 
     public PauseSceneOptions SelectedPauseSceneOption;
 
@@ -71,7 +64,6 @@ public class PauseScene
         // Screen size anpassungen
         _currentScreen = ScreenManager.currentScreen;
         
-        _font = content.Load<SpriteFont>("JerseyRegularFont");
         _PauseSceneTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
 
         // Hintergrundbild über gesamtes Fenster strecken

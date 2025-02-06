@@ -36,15 +36,6 @@ public class Inventory
     public Weapon CurrentWeapon;
     public Cast CurrentCast;
     public Potion CurrentPotion;
-    public int CurrentWeaponSlot;
-    public int CurrentCastSlot;
-    public int CurrentPotionSlot;
-
-    
-    // Intern:
-    private int _weaponSlots = 1; // Man kann ingesamt 1 Waffen haben
-    private int _castSlots = 1; // Man kann ingesamt 1 Casts haben
-    private int _potionSlots = 2; // Man kann ingesamt 2 Potions haben
     
     public void PickUpItem(Item item = null, Weapon weapon = null, Cast cast = null, Potion potion = null)
     {

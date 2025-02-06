@@ -31,9 +31,6 @@ public class Trude : Collidable
     private bool _isWherePlayerIs = false;
     private float _trudeWalkingSpeed = 1f; // So schnell Läuft Trude.
     private double _runtimeAction; // Kann verwendet werden, um die Länger einer Aktion zu bestimmen.
-    private bool _attackingAndIgnoringDistance = false; // True heißt, Trude greift erstmal an, egal wie weit sie weg ist.
-    private bool _trudeIsAllowedToSwitchStates = true; // Diese Variable steuert, ob Trude in einer Stellung verharren muss oder wechseln darf.
-    public int theRoomTrudeWentKOIn = -1; // In welchem Raum sich Trude beim K.O.-Gehen befunden hat. -1 = Hauptraum, 0 - n = Raum-ID.
     // (Trudes Position innerhalb der Räume ist dann in Globals.DictionaryOfRooms gespeichert.)
     
     // End Fight:
@@ -78,7 +75,6 @@ public class Trude : Collidable
     private double _attackLoadTime = 1.5;
     private int _attackDamage = 10;
     private Texture2D _attackCircleTextureLoading;
-    private Texture2D _attackCircleTexturePreview;
     private float _distanceToWalkingtarget;
     
     // Variablen für Trudes Nahkampfangriff 'WEAPONHIT':
@@ -416,7 +412,6 @@ public class Trude : Collidable
                 if (_howOftenToShootCurrent >= _howOftenToShootMax)
                 {
                     _howOftenToShootCurrent = 0;
-                    _trudeIsAllowedToSwitchStates = true;
                     _shootingMode = false;
                 }
             }
@@ -637,7 +632,6 @@ public class Trude : Collidable
                     {
                         lifePoints = maxLifePoints;
                         Globals.TrudeKoTime = TrudeKoTime;
-                        _attackingAndIgnoringDistance = false;
                         _koActionDoneOnce = false;
                     }
                     // Zeit für das nächste Frame-Update berechnen:
@@ -791,7 +785,6 @@ public class Trude : Collidable
                     break;
                 case TrudeState.SHOOTINGFROMDISTANCE:
                     // Trude bleibt erstmal in diesem State, bis es intern hier wieder freigegeben wird:
-                    _trudeIsAllowedToSwitchStates = false;
                     
                     // Zeit für das nächste Frame-Update berechnen:
                     _timeCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
@@ -985,7 +978,6 @@ public class Trude : Collidable
                 {
                     lifePoints = maxLifePoints;
                     Globals.TrudeKoTime = TrudeKoTime;
-                    _attackingAndIgnoringDistance = false;
                     _trudeState = TrudeState.WALKING; // Trude läuft wieder
                     _isWherePlayerIs = true; // Trude in den Raum holen
                 }
@@ -1004,7 +996,6 @@ public class Trude : Collidable
         lifePoints = maxLifePoints; // Lebenspunkte zurücksetzen
         Globals.TrudeKoTime = TrudeKoTime; // K.O.-Timer zurücksetzen
         _runtimeAction = 0.0; // Timer der Aktionen zurücksetzen
-        _attackingAndIgnoringDistance = false;
         _currentHealingBalkenWidth = 0.0f;
         _trudeState = TrudeState.WALKING;
     }
@@ -1278,7 +1269,6 @@ public class Trude : Collidable
     
     public void SetToAttackMode()
     {
-        _attackingAndIgnoringDistance = true;
         _trudeState = TrudeState.CHASINGPLAYER;
         _isWherePlayerIs = true;
     }
