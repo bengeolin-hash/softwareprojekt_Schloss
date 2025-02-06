@@ -273,7 +273,6 @@ namespace Schloss
             {
                 Chest.OpenChest();
                 Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 0, 1);
-                // Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.IDofLastUsedDoor} = {Globals.DictionaryOfRooms[Globals.IDofLastUsedDoor][0]}");
                 Console.WriteLine($"Neuer Eintrag für die Truhe für Room-ID {Globals.DofLastUsedDoor}.");
                 AllItems.AddRange(Chest.ItemsToDrop);
                 Chest.ItemsToDrop.Clear();
@@ -298,14 +297,14 @@ namespace Schloss
                         CurrentSpeechBubble = SpeechBubbles[10];
                     }
                     
-                    AllItems.Remove(item);
-
                     if (item is Weapon weapon)
                     {
                         if (Globals.Inventory.CurrentWeapon.WeaponType != WeaponType.None)
                         {
                             Globals.Inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
-                            AllItems.Add(Globals.Inventory.CurrentWeapon);
+                            // AllItems.Add(Globals.Inventory.CurrentWeapon);
+                            AllItems.Add(new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, new System.Numerics.Vector2(Globals.Player.Position.X + Globals.World.Position.X, Globals.Player.Position.Y + Globals.World.Position.Y), Globals.Inventory.CurrentWeapon.ItemType));
+                            Console.WriteLine($"{Globals.Inventory.CurrentWeapon.WeaponType} wieder auf den Boden gelegt.");
                         }
 
                         Globals.Inventory.PickUpItem(weapon: weapon);
@@ -316,7 +315,8 @@ namespace Schloss
                         if (Globals.Inventory.CurrentCast.CastType != CastType.None)
                         {
                             Globals.Inventory.CurrentCast.ItemPosition = cast.ItemPosition;
-                            AllItems.Add(Globals.Inventory.CurrentCast);
+                            // AllItems.Add(Globals.Inventory.CurrentCast);
+                            AllItems.Add(new Cast(Globals.Inventory.CurrentCast.CastType, new System.Numerics.Vector2(Globals.Player.Position.X + 20 + Globals.World.Position.X, Globals.Player.Position.Y + 20 + Globals.World.Position.Y), Globals.Inventory.CurrentPotion.ItemType));
                         }
 
                         Globals.Inventory.PickUpItem(cast: cast);
@@ -327,11 +327,15 @@ namespace Schloss
                         if (Globals.Inventory.CurrentPotion.PotionType != PotionType.None)
                         {
                             Globals.Inventory.CurrentPotion.ItemPosition = potion.ItemPosition;
-                            AllItems.Add(Globals.Inventory.CurrentPotion);
+                            // AllItems.Add(Globals.Inventory.CurrentPotion);
+                            AllItems.Add(new Potion(Globals.Inventory.CurrentPotion.PotionType, new System.Numerics.Vector2(Globals.Player.Position.X - 20 + Globals.World.Position.X, Globals.Player.Position.Y - 20 + Globals.World.Position.Y), Globals.Inventory.CurrentCast.ItemType));
                         }
 
                         Globals.Inventory.PickUpItem(potion: potion);
                     }
+                    
+                    // Das Item, was jetzt auf dem Boden lag, wird aus der Liste genommen:
+                    AllItems.Remove(item);
                 }
             }
         }
