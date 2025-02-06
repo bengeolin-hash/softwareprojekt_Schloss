@@ -303,7 +303,7 @@ namespace Schloss
                         {
                             Globals.Inventory.CurrentWeapon.ItemPosition = item.ItemPosition;
                             // AllItems.Add(Globals.Inventory.CurrentWeapon);
-                            AllItems.Add(new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, new System.Numerics.Vector2(Globals.Player.Position.X + Globals.World.Position.X, Globals.Player.Position.Y + Globals.World.Position.Y), Globals.Inventory.CurrentWeapon.ItemType, Globals.Inventory.CurrentWeapon.weaponGrade));
+                            AllItems.Add(new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, new System.Numerics.Vector2(Globals.Player.Position.X + Globals.World.Position.X, Globals.Player.Position.Y + Globals.World.Position.Y), Globals.Inventory.CurrentWeapon.ItemType, Globals.Inventory.CurrentWeapon.weaponGradeOfThisWeapon));
                             Console.WriteLine($"{Globals.Inventory.CurrentWeapon.WeaponType} wieder auf den Boden gelegt.");
                         }
 

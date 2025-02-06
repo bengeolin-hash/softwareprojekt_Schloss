@@ -15,7 +15,8 @@ public class Weapon : Item
     public WeaponType WeaponType;
     public float Angle = 0f;
     public Vector2 Position = new Vector2(0, 0);
-    public int Damage;
+    public double Damage;
+    private double originalDamage;
     public int Range;
     public bool Krit = false;
     public readonly AttackSpeed _attackSpeed;
@@ -34,8 +35,8 @@ public class Weapon : Item
         GOLD,
         STAHL
     };
-    public WeaponGrade weaponGrade;
-
+    public WeaponGrade weaponGradeOfThisWeapon;
+    private double _weapongradeMultiplyer = 1.0;
     
     public int CriticalDamagePropability = 50;
     public int CriticalDamageMultiplier = 2;
@@ -45,7 +46,6 @@ public class Weapon : Item
     private float bloodthirstTimer = 0f;
     private bool isBloodthirstActive = false;
 
-    private int originalDamage;
     
     private Vector2 _originalPosition; // Store the initial position of weopon used for attack rn
     private string _attackPhase = "Idle"; // "Idle", "Forward", "Backward"
@@ -62,8 +62,10 @@ public class Weapon : Item
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
-        this.weaponGrade = weaponGrade;
-
+        weaponGradeOfThisWeapon = weaponGrade;
+        
+        CalculateWeaponMultiplayer(weaponGradeOfThisWeapon); // Waffenmultiplyer berechnen.
+        
         switch (weaponType)
         {
             case WeaponType.None:
@@ -73,14 +75,14 @@ public class Weapon : Item
                 _attackCooldown = 0;
                 break;
             case WeaponType.Sword:
-                Damage = 20;
+                Damage = 20 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
                 Position = new Vector2(48f, 32f);
                 _attackCooldown = 0.35f;
                 break;
             case WeaponType.Speer:
-                Damage = 30;
+                Damage = 30 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 200;
                 Position = new Vector2(45f, 30f);
@@ -88,14 +90,14 @@ public class Weapon : Item
                 _attackCooldown = 0.6f;
                 break;
             case WeaponType.Dagger:
-                Damage = 13;
+                Damage = 13 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 60;
                 Position = new Vector2(25f, 25f);
                 _attackCooldown = 0.1f;
                 break;
             case WeaponType.Axe:
-                Damage = 45;
+                Damage = 45 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 150;
                 Position = new Vector2(45f, 30f);
@@ -107,6 +109,31 @@ public class Weapon : Item
         ItemRectangle = new Microsoft.Xna.Framework.Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetWeaponRectangle().Width, GetWeaponRectangle().Height);
     }
 
+    public int GetDamageOfThisWeapon()
+    {
+        return (int)Damage;
+    }
+    
+    private void CalculateWeaponMultiplayer(WeaponGrade weaponGrade)
+    {
+        switch (weaponGrade)
+        {
+            case WeaponGrade.ROST:
+                _weapongradeMultiplyer = 1.0;
+                break;
+            case WeaponGrade.EISEN:
+                _weapongradeMultiplyer = 1.5;
+                break;
+            case WeaponGrade.GOLD:
+                _weapongradeMultiplyer = 2.0;
+                break;
+            case WeaponGrade.STAHL:
+                _weapongradeMultiplyer = 3.0;
+                break;
+        }
+        Console.WriteLine($"Weapon multiplayer set to {_weapongradeMultiplyer}");
+    }
+    
     public Microsoft.Xna.Framework.Rectangle GetWeaponRectangle()
     {
         Microsoft.Xna.Framework.Rectangle weaponRectangle;
@@ -209,7 +236,7 @@ public class Weapon : Item
 
     public Color GetColorOfWeaponFromGrade()
     {
-        switch (weaponGrade)
+        switch (weaponGradeOfThisWeapon)
         {
             case WeaponGrade.ROST:
                 return Color.Brown;
