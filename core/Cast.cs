@@ -46,14 +46,14 @@ public class Cast : Item
                 break;
             case CastType.Fire:
                 _damage = 10;
-                _range = 150;
+                _range = 300;
                 CastDuration = 5f;
                 CooldownDuration = 10;
                 Position = new Vector2(48f, 32f);
                 break;
             case CastType.Ice:
                 _damage = 5;
-                _range = 200;
+                _range = 300;
                 Position = new Vector2(80f, 30f);
                 CastDuration = 5f;
                 CooldownDuration = 10;

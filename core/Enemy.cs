@@ -25,8 +25,7 @@ public class Enemy : Entity
     
     public bool IsBurning = false;
     protected float _timeSinceLastDamage = 0f;
-    protected float _burnDuration = 0f;
-    protected float _burnInterval = 0.5f;
+    protected float _burnInterval = 0.25f;
     protected float _burnTimer = 0f;
 
     protected int _burningDamage = 0;
@@ -53,7 +52,7 @@ public class Enemy : Entity
         
         // random position for enemy spawn
         Random random = new Random();
-        int padding = 50;
+        int padding = 300;
         
         // Define the spawn bounds with padding
         int minX = RoomArea.X + padding;

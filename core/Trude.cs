@@ -1071,7 +1071,7 @@ public class Trude : Collidable
     public bool IsBurning = false;
     protected float _timeSinceLastDamage = 0f;
     protected float _burnDuration = 0f;
-    protected float _burnInterval = 0.5f;
+    protected float _burnInterval = 0.25f;
     protected float _burnTimer = 0f;
 
     protected int _burningDamage = 0;
