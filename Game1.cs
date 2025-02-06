@@ -529,6 +529,12 @@ namespace Schloss
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
 
+            // Game Over, wenn Trude 4 Schlüssel hat:
+            if (Globals.Inventory.CountOfTrudesKeys >= 4)
+            {
+                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
+            }
+
             if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
