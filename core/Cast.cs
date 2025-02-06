@@ -142,6 +142,7 @@ public class Cast : Item
         AbilityTimer = CastDuration; // Start the ability duration time
 
         Globals.IsCastAnimationActive = true;
+        currentFrame = 0;
         
         // Check if any enemy is in range
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
@@ -221,6 +222,7 @@ public class Cast : Item
                 );
                 
                 Globals.SpriteBatch.Draw(fireCastSprite, Position, fireCastFrames[currentFrame], Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                // wenn letzter frame = animation ist vorbei, stoppen
                 if (currentFrame == fireCastFrames.Length - 1)
                 {
                     Globals.IsCastAnimationActive = false;
