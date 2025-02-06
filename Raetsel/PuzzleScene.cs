@@ -29,11 +29,13 @@ public class PuzzleScene: InGameScene
     public bool PuzzleIsSolved = false;
     
     //Screen Variables
-    private readonly float _exampleTilePosition;
-    private readonly float _playerTilePosition;
+    private float _exampleTilePosition;
+    private float _playerTilePosition;
     private readonly Random _random = new Random();
-    private readonly int _screenWidth;
-    private readonly int _screenHeight;
+    private int _screenWidth;
+    private int _screenHeight;
+    private int _previousScreenWidth;
+    private int _previousScreenHeight;
     private const float Padding = 10f;
     private const float TileDistance = 100;
 
@@ -67,6 +69,9 @@ public class PuzzleScene: InGameScene
         _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
         _glowTexture = new Texture2D(_graphics.GraphicsDevice, 1, 1);
         _glowTexture.SetData(new[] { Color.BlueViolet });       // Create a yellow glow around the selected tiles.
+
+        _previousScreenHeight = _screenHeight;
+        _previousScreenWidth = _screenWidth;
         
         // Timer
         _timeRemaining = _maxTime;
@@ -119,12 +124,17 @@ public class PuzzleScene: InGameScene
    
     public void GetTilePosition(PuzzleTile tile, int index, float padding, float positionYAxis, int numberOfTiles, int screenWidth, int screenHeight)
     {
+        screenWidth = _graphics.GraphicsDevice.Viewport.Width;
+        
         // Calculate the total space available for tiles (excluding padding)
         float totalPadding = padding * (numberOfTiles + 1);
         float availableWidth = screenWidth - totalPadding;
         
         // Calculate the maximum width each tile can occupy.
         float tileWidth = availableWidth / numberOfTiles;
+        
+        // Ensure the tile doesn't exceed screen limits
+        tileWidth = Math.Min(tileWidth, tile.WidthTile * 2f); // Limit the tile width
         
         // Calculate Scaling Factor
         float scale = tileWidth / tile.WidthTile;
@@ -135,7 +145,7 @@ public class PuzzleScene: InGameScene
         //float y = screenHeight / 2f; // Centered vertically
         
         // Update the tile's position and scaling
-        tile.PositionScreen = new Vector2(x, y);
+        tile.PositionScreen = new Vector2(x, positionYAxis);
         tile.Scaling = scale;
     }
     
@@ -163,7 +173,15 @@ public class PuzzleScene: InGameScene
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_puzzleBackgroundTexture, new Vector2(0, 0), Color.White);
+        // Hintergrund
+        Globals.Graphics.GraphicsDevice.Clear(Color.Black);
+
+        // Ziel und Startrechteck bestimmen (soll am ende Bildschirm füllen)
+        Microsoft.Xna.Framework.Rectangle sourceRectangle = new Microsoft.Xna.Framework.Rectangle(0, 0, _puzzleBackgroundTexture.Width, _puzzleBackgroundTexture.Height);
+
+        // Zeichne das Bild
+        spriteBatch.Draw(_puzzleBackgroundTexture, ScreenManager.currentScreen, sourceRectangle, Color.WhiteSmoke);
+        
         
         // Draw Example Tiles
         foreach (var tile in _exampleTiles)
@@ -248,6 +266,13 @@ public class PuzzleScene: InGameScene
         // Stops updating if the puzzle is complete.
         //if (PuzzleIsSolved || _isGameOver) return;
         
+        // Readjust Tiles when the screen gets larger
+        if (_screenWidth != _graphics.GraphicsDevice.Viewport.Width || 
+            _screenHeight != _graphics.GraphicsDevice.Viewport.Height)
+        {
+            UpdateTileScalingAndPositions();
+        }
+        
         if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE && Globals.PuzzleScene.PuzzleIsSolved)
         {
             //Globals.LevelScene.AdjustLevel();
@@ -320,6 +345,29 @@ public class PuzzleScene: InGameScene
     {
         for (int i = 0; i < _numberOfTilesInPuzzle; i++)
         {
+            GetTilePosition(_playerTiles[i], i, Padding, _playerTilePosition);
+        }
+    }
+
+    private void UpdateTileScalingAndPositions()
+    {
+        // Aktualisiere die Bildschirmgröße
+        _screenWidth = _graphics.GraphicsDevice.Viewport.Width;
+        _screenHeight = _graphics.GraphicsDevice.Viewport.Height;
+
+        /*// Aktualisiere die Y-Positionen
+        _exampleTilePosition = _screenHeight / _scaling;
+        _playerTilePosition = _screenHeight / _scaling + TileDistance;*/
+        
+        // Adjust Y positions dynamically
+        float tileHeight = _playerTiles.First().HeightTile * _playerTiles.First().Scaling; 
+        _exampleTilePosition = _screenHeight * 0.3f; // 30% of the screen height
+        _playerTilePosition = _exampleTilePosition + tileHeight + TileDistance; // Ensure spacing
+
+        // Aktualisiere die Position und Skalierung der Tiles
+        for (int i = 0; i < _numberOfTilesInPuzzle; i++)
+        {
+            GetTilePosition(_exampleTiles[i], i, Padding, _exampleTilePosition);
             GetTilePosition(_playerTiles[i], i, Padding, _playerTilePosition);
         }
     }
