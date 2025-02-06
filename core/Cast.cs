@@ -79,7 +79,7 @@ public class Cast : Item
         {
             frameTime = 100;
             fireCastSprite = Globals.Content.Load<Texture2D>("FireCastExplosion_96x96");
-            int frameWidth = 96;//fireCastSprite.Width / 30; // 30 Frames
+            int frameWidth = 96;//fireCastSprite.Width / 30; // 31 Frames
             int frameHeight = 96;//fireCastSprite.Height;
 
             fireCastFrames = new Rectangle[30];
@@ -142,6 +142,7 @@ public class Cast : Item
         AbilityTimer = CastDuration; // Start the ability duration time
 
         Globals.IsCastAnimationActive = true;
+        currentFrame = 0;
         
         // Check if any enemy is in range
         foreach (var enemy in Globals.InGameScene.ListOfEnemies)
@@ -216,11 +217,12 @@ public class Cast : Item
                 }
                 Console.WriteLine("drawing FIRE animation\n");
                 Position = new Vector2(
-                    Globals.Player.Position.X-48f, 
-                    Globals.Player.Position.Y-48f
+                    Globals.Player.Position.X-48f*2, 
+                    Globals.Player.Position.Y-48f*2
                 );
                 
-                Globals.SpriteBatch.Draw(fireCastSprite, Position, fireCastFrames[currentFrame], Color.White);
+                Globals.SpriteBatch.Draw(fireCastSprite, Position, fireCastFrames[currentFrame], Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                // wenn letzter frame = animation ist vorbei, stoppen
                 if (currentFrame == fireCastFrames.Length - 1)
                 {
                     Globals.IsCastAnimationActive = false;

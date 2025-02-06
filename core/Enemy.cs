@@ -205,7 +205,7 @@ public class Enemy : Entity
         // bereich für aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
-        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.Position, sourceRectangle, IsBurning ? Color.Red : Color.White, 0f, Vector2.Zero, 
+        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.Position, sourceRectangle, IsBurning ? Color.Red : IsFrozen ? Color.CornflowerBlue : Color.White, 0f, Vector2.Zero, 
                         Scale, IsFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         
         // Draw Debug Info
