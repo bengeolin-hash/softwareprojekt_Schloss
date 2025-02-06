@@ -7,11 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Wächter stats bisschen überarbeitet&#10;&#10;Feuerschaden erhöht">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Enemies/Waechter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Enemies/Waechter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
-    </list>
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -140,15 +136,7 @@
       <workItem from="1738516475858" duration="1382000" />
       <workItem from="1738531968631" duration="12636000" />
       <workItem from="1738676256256" duration="5392000" />
-      <workItem from="1738785030169" duration="14128000" />
-    </task>
-    <task id="LOCAL-00033" summary="Items benutzen jetzt die selbe Funktion IsEnemyInRange.&#10;&#10;#330">
-      <option name="closed" value="true" />
-      <created>1737733926963</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1737733926963</updated>
+      <workItem from="1738785030169" duration="14841000" />
     </task>
     <task id="LOCAL-00034" summary="Der Hauptraum hat jetzt richtige Texturen #323">
       <option name="closed" value="true" />
@@ -534,7 +522,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738841068297</updated>
     </task>
-    <option name="localTasksCounter" value="82" />
+    <task id="LOCAL-00082" summary="Der Bug ist gefixt #391">
+      <option name="closed" value="true" />
+      <created>1738842267623</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1738842267623</updated>
+    </task>
+    <option name="localTasksCounter" value="83" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -570,7 +566,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347" />
     <MESSAGE value="Bug gefixt wo die Geschwindigkeit vom Spieler wenn er über ein Buch gelaufen ist, nicht zurückgesetzt wird, wenn er den Raumwechselt" />
     <MESSAGE value="Die Raummaße werden der Spieler postion entsprechend angepasst #361" />
     <MESSAGE value="Sprechblasen postion wurde angepasst" />
@@ -595,6 +590,7 @@
     <MESSAGE value="Trude zeichnet jetzt keine Linie zum Spieler" />
     <MESSAGE value="#390" />
     <MESSAGE value="Wächter stats bisschen überarbeitet&#10;&#10;Feuerschaden erhöht" />
-    <option name="LAST_COMMIT_MESSAGE" value="Wächter stats bisschen überarbeitet&#10;&#10;Feuerschaden erhöht" />
+    <MESSAGE value="Der Bug ist gefixt #391" />
+    <option name="LAST_COMMIT_MESSAGE" value="Der Bug ist gefixt #391" />
   </component>
 </project>

@@ -94,8 +94,7 @@ namespace Schloss
         void SpawnEnemy()
         {
             _random = new Random();
-            var enemyType = _random.Next(3); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
-            enemyType = 0;
+            var enemyType = _random.Next(4); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
             
             Enemy enemy = enemyType switch
             {

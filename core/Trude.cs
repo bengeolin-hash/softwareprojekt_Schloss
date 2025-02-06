@@ -736,7 +736,7 @@ public class Trude : Collidable
                         {
                             if (Enemy.LifePoints - _weaponDamage <= 0)
                             {
-                                Enemy.LifePoints -= _weaponDamage;
+                                Enemy.LifePoints -= Enemy.LifePoints;
                                 Globals.SoundManager.WeaponSoundEffects[WeaponType.Speer].Play();
                                 Enemy.IsDead = true;
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
@@ -745,7 +745,7 @@ public class Trude : Collidable
                             }
                             else
                             {
-                                Enemy.LifePoints -= _weaponDamage;
+                                Enemy.LifePoints -= Enemy.MaxLifePoints;
                                 Globals.SoundManager.WeaponSoundEffects[WeaponType.Speer].Play();
                             }
                         }
@@ -753,7 +753,7 @@ public class Trude : Collidable
                         // (Dieser Schaden sollte eventuell weg.)
                         if(_enemyAsTarget != null && _enemyAsTarget.LifePoints > 0)
                         {
-                            _enemyAsTarget.LifePoints -= _weaponDamage;
+                            _enemyAsTarget.LifePoints -= _enemyAsTarget.MaxLifePoints;
                             if (_enemyAsTarget.LifePoints <= 0)
                             {
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);

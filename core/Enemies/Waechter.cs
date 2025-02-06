@@ -62,7 +62,7 @@ public class Waechter : Enemy
 
         if (_hittingTimer >= HittingInterval)
         {
-            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position + Globals.World.Position))
+            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position))
             {
                 Attack();
             }
