@@ -131,7 +131,6 @@ public class Weapon : Item
                 _weapongradeMultiplyer = 3.0;
                 break;
         }
-        Console.WriteLine($"Weapon multiplayer set to {_weapongradeMultiplyer}");
     }
     
     public Microsoft.Xna.Framework.Rectangle GetWeaponRectangle()

@@ -765,8 +765,8 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                // var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGrade);
-                // hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
+                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGradeOfThisWeapon);
+                hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
             // Anzahl der Schlüssel von Spielfigur oben rechts malen:
