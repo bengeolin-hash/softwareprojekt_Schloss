@@ -26,6 +26,17 @@ public class Weapon : Item
     
     private bool _goLeft;
     
+    // Die Stufe, die die Waffe haben kann:
+    public enum WeaponGrade
+    {
+        ROST,
+        EISEN,
+        GOLD,
+        STAHL
+    };
+    public WeaponGrade weaponGrade;
+
+    
     public int CriticalDamagePropability = 50;
     public int CriticalDamageMultiplier = 2;
     
@@ -47,10 +58,11 @@ public class Weapon : Item
         Fast, Slow, Medium
     }
 
-    public Weapon(WeaponType weaponType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    public Weapon(WeaponType weaponType, Vector2 itemPosition, ItemType itemType, WeaponGrade weaponGrade) : base(itemPosition, itemType)
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
+        this.weaponGrade = weaponGrade;
 
         switch (weaponType)
         {
@@ -194,16 +206,30 @@ public class Weapon : Item
 
         return false;
     }
+
+    public Color GetColorOfWeaponFromGrade()
+    {
+        switch (weaponGrade)
+        {
+            case WeaponGrade.ROST:
+                return Color.Brown;
+            case WeaponGrade.EISEN:
+                return Color.Gray;
+            case WeaponGrade.GOLD:
+                return Color.Gold;
+            case WeaponGrade.STAHL:
+                return Color.Violet;
+        }
+        return Color.White;
+    }
     
     public void Draw(SpriteBatch spriteBatch, Vector2? position = null, float? rotation = null, Vector2? scale = null, bool effects = false)
     {
-        
-        
         spriteBatch.Draw(
             SpriteSheet,
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
             GetWeaponRectangle(),
-            Krit ? Color.Red : Color.White,
+            Krit ? Color.Red : GetColorOfWeaponFromGrade(),
             effects ? (-rotation ?? 0f) : (rotation ?? 0f),
             getWeaponOrigin(),
             scale ?? new Microsoft.Xna.Framework.Vector2(3, 3),

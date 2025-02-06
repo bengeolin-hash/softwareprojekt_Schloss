@@ -518,8 +518,8 @@ namespace Schloss
         // Key für Testzwecke:
         private void ActionL()
         {
-            Globals.Inventory.CountOfCurrentKeys = 5;
-            Globals.Level = 4;
+            Globals.Inventory.CountOfCurrentKeys += 1;
+            Globals.Level += 1;
         }
 
         protected virtual void ChangeScene()
@@ -708,7 +708,7 @@ namespace Schloss
                 Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0, 250, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
                 spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
-                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Color.Red);
+                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Globals.Inventory.CurrentWeapon.GetColorOfWeaponFromGrade());
             }
             
             // Zeichne HUD-Elemente (Items & Schlüssel):
@@ -765,7 +765,7 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon);
+                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGrade);
                 hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 

@@ -97,6 +97,17 @@ namespace Schloss
         }
 
         /// <summary>
+        /// Gibt WeaponGrade passend zum aktuellen Spiellevel zurück.
+        /// </summary>
+        /// <returns>WeaponGrade</returns>
+        public static Weapon.WeaponGrade GetWeaponGrade()
+        {
+            // WeaponGrade bestimmen, nach dem aktuellen Spiellevel:
+            int wgrade = (Globals.Level % 4 + 4) % 4; // Das aktuelle Level auf die Range (0,1,2,3) aufteilen, die dann den WaffenGrade der neuen Waffe bestimmen.
+            return (Weapon.WeaponGrade)wgrade;
+        }
+        
+        /// <summary>
         /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
         /// </summary>
         /// <returns>Neuste, höchste Room ID.</returns>
@@ -227,7 +238,7 @@ namespace Schloss
                 
                 // Inventar wird geladen
                 Inventory.CountOfCurrentKeys = SavedInGameData.KeyCount;
-                Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon);
+                Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon, Globals.GetWeaponGrade());
                 Inventory.CurrentCast = new Cast(SavedInGameData.CurrentCast, new(0,0), ItemType.Cast);
                 Inventory.CurrentPotion = new Potion(SavedInGameData.CurrentPotion, new(0,0), ItemType.Potion);
                 

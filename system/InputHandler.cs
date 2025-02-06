@@ -93,30 +93,30 @@ protected void ActionU()
         {
             Console.WriteLine("Sword switched to Dagger");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Dagger,
-                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon, Globals.GetWeaponGrade());
         }
         else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Dagger)
         {
             Console.WriteLine("Dagger switched to Axe");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Axe,
-                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon, Globals.GetWeaponGrade());
         }
         else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Axe)
         {
             Console.WriteLine("Axe switched to Speer");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Speer,
-                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon, Globals.GetWeaponGrade());
         }
         else if (Globals.Inventory.CurrentWeapon.WeaponType is WeaponType.Speer)
         {
             Console.WriteLine("Speer switched to Sword");
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Sword,
-                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon, Globals.GetWeaponGrade());
         }            
         else
         {
             Globals.Inventory.CurrentWeapon = new Weapon(WeaponType.Sword,
-                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon);
+                new System.Numerics.Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), ItemType.Weapon, Globals.GetWeaponGrade());
         }
     }
 
