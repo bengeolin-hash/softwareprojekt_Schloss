@@ -37,6 +37,12 @@ public class Enemy : Entity
     protected List<Vector2> _path = new List<Vector2>();
     public bool WillBeKilledNextUpdate = false; // Wenn True, dann wird dieser Gegener im nächsten Update entfernt (brauche ich, wenn die Geister ihn töten).
 
+    // Burning Animations
+    private Texture2D burningSprite;
+    private Rectangle[] fireCastFrames;
+    private int currentFrame = 0;
+    private double frameTime = 100; // Zeit pro Frame in Millisekunden
+
     protected Rectangle RoomArea;
     
     private string damageText;
@@ -68,6 +74,18 @@ public class Enemy : Entity
 
             // Set enemy position
             Position = new Vector2(spawnX, spawnY);
+        }
+        
+        // get everythign for animating enemy on fire
+        frameTime = 500;
+        burningSprite = Globals.Content.Load<Texture2D>("fireEffect");
+        int frameWidth = burningSprite.Width / 4; // 30 Frames
+        int frameHeight = burningSprite.Height;
+
+        fireCastFrames = new Rectangle[4];
+        for (int i = 0; i < 4; i++)
+        {
+            fireCastFrames[i] = new Rectangle(i * frameWidth, 0, frameWidth, frameHeight);
         }
         
         CurrentBbox = GetWorldBBox();
@@ -187,7 +205,7 @@ public class Enemy : Entity
         // bereich für aktuellen Frame berechnen
         Rectangle sourceRectangle = new Rectangle(column * FrameWidth, row * FrameHeight, FrameWidth, FrameHeight);
         var origin = new Vector2(sourceRectangle.Width / 2f, sourceRectangle.Height / 2f);
-        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.Position, sourceRectangle, Color.White, 0f, Vector2.Zero, 
+        Globals.SpriteBatch.Draw(SpriteSheet, Position - Globals.World.Position, sourceRectangle, IsBurning ? Color.Red : Color.White, 0f, Vector2.Zero, 
                         Scale, IsFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         
         // Draw Debug Info
@@ -209,6 +227,22 @@ public class Enemy : Entity
                 p = vec;
             }
         }*/
+        
+        // draw fire flame if entity is burning
+        if (IsBurning && burningSprite != null)
+        {
+            currentFrame = (currentFrame + 1) % fireCastFrames.Length;
+ 
+            Console.WriteLine("drawing enemy on FIRE\n");
+            Vector2 flamePosition = new Vector2(
+                Position.X- Globals.World.Position.X+SpriteSheet.Width/2, 
+                Position.Y-Globals.World.Position.Y
+            );
+                
+            Globals.SpriteBatch.Draw(burningSprite, flamePosition, fireCastFrames[currentFrame], Color.White);
+
+        }
+        
         
         _damageNumber?.Draw();
     }
