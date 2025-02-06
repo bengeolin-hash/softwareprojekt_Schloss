@@ -678,7 +678,16 @@ namespace Schloss
             
             // Hintergrund Cast
             if (Globals.Inventory.CurrentCast.CastType != CastType.None)
-                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.Cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+            {
+                if (Globals.Inventory.CurrentCast.IsCastActive)
+                {
+                    castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.AbilityTimer, (int)Globals.Inventory.CurrentCast.CastDuration, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                }
+                else
+                {
+                    castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.CooldownDuration, Color.Brown, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                }
+            }
 
             
             Vector2 castSlotHudPosition = new Vector2(0 , Globals.Graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners

@@ -7,9 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Zauber funktionieren jetzt auch auf Trude #386">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Trude zeichnet jetzt keine Linie zum Spieler">
       <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,11 +28,14 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schuetze.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schuetze.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Ghost.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Ghost.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Trude.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Weapon.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/15/f0bd3dec/Vector2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/16/0282d8ce/Game.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/49bab08708434a08802510b75a8ea3691b3400/86/9bbf1bba/SoundEffect.cs" root0="SKIP_HIGHLIGHTING" />
@@ -135,15 +138,7 @@
       <workItem from="1738516475858" duration="1382000" />
       <workItem from="1738531968631" duration="12636000" />
       <workItem from="1738676256256" duration="5392000" />
-      <workItem from="1738785030169" duration="11523000" />
-    </task>
-    <task id="LOCAL-00030" summary="Paar Button Text Fixes #328">
-      <option name="closed" value="true" />
-      <created>1737716213094</created>
-      <option name="number" value="00030" />
-      <option name="presentableId" value="LOCAL-00030" />
-      <option name="project" value="LOCAL" />
-      <updated>1737716213094</updated>
+      <workItem from="1738785030169" duration="11920000" />
     </task>
     <task id="LOCAL-00031" summary="Die Zauber funktionieren jetzt, aber noch keine Animationen. #324">
       <option name="closed" value="true" />
@@ -529,7 +524,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738794847915</updated>
     </task>
-    <option name="localTasksCounter" value="79" />
+    <task id="LOCAL-00079" summary="Trude zeichnet jetzt keine Linie zum Spieler">
+      <option name="closed" value="true" />
+      <created>1738839679482</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1738839679482</updated>
+    </task>
+    <option name="localTasksCounter" value="80" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -565,7 +568,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
     <MESSAGE value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
     <MESSAGE value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
     <MESSAGE value="Wenn ein GameOver passiert, dann wird die Spielspeicherdatei zurückgesetzt #347" />
@@ -590,6 +592,7 @@
     <MESSAGE value="Funktionierender FPS Counter #385" />
     <MESSAGE value="Hitbox von Trude verbessert" />
     <MESSAGE value="Zauber funktionieren jetzt auch auf Trude #386" />
-    <option name="LAST_COMMIT_MESSAGE" value="Zauber funktionieren jetzt auch auf Trude #386" />
+    <MESSAGE value="Trude zeichnet jetzt keine Linie zum Spieler" />
+    <option name="LAST_COMMIT_MESSAGE" value="Trude zeichnet jetzt keine Linie zum Spieler" />
   </component>
 </project>
