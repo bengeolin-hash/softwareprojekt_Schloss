@@ -685,6 +685,8 @@ namespace Schloss
         private void CreatingGame()
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+
+            Globals.PuzzleScene = new PuzzleScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene, Globals.StatisticsScene, Globals.AchievementsScene, this);
             
             Globals.LevelScene = new LevelScene(4); // Hauptraum ursprünglich initialisieren.
             Globals.InGameScene = Globals.LevelScene;
