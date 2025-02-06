@@ -434,9 +434,13 @@ namespace Schloss
         }
         
 
+        private HashSet<Enemy> attackedEnemies = new HashSet<Enemy>();
+
         private void Attacking()
         {
             Globals.Player.attacking = true;
+            attackedEnemies.Clear(); // Leeren zu Beginn des Angriffs
+
             
             // Logic for attacking Trude specifically:
             if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO() &&
@@ -464,22 +468,31 @@ namespace Schloss
             foreach (var enemy in ListOfEnemies.ToList())
             {
                 // Logic for attacking the enemy
-                if (!IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox)) continue;
+                if (!IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.GetBoundingBox())) continue;
                 
-                // play correct sound
-                Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
-
-                var damage = Globals.Inventory.CurrentWeapon.GetDamageOfThisWeapon();
-                
-                // Kritische Treffer
-                if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
+                if (!attackedEnemies.Contains(enemy))
                 {
-                    damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
+                    var damage = Globals.Inventory.CurrentWeapon.GetDamageOfThisWeapon();
+                    
+                    // Kritische Treffer
+                    if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
+                    {
+                        damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
+                    }
+                    
+                    enemy.LifePoints -= (int)damage;
+                    enemy.ShowDamage((int)damage);
+
+                    attackedEnemies.Add(enemy); // Speichert den Gegner, damit er nicht erneut getroffen wird
+                                    
+                    // play correct sound
+                    Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+                    
+                    // Statistik Schaden gemacht erhöhen:
+                    Globals.StatisticsScene.RaiseStatistic((int)damage,
+                        StatisticsScene.StatisticType.DmgDone);
                 }
- 
-                // Gegner Schden abziehen
-                enemy.LifePoints -= (int)damage;
-                enemy.ShowDamage((int)damage);
+                
                     
                 // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
                 // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
@@ -490,9 +503,7 @@ namespace Schloss
                     Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
                     // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                 }
-                // Statistik Schaden gemacht erhöhen:
-                Globals.StatisticsScene.RaiseStatistic((int)damage,
-                    StatisticsScene.StatisticType.DmgDone);
+                
 
             }
         }

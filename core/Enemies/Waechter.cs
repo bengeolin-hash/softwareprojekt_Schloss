@@ -27,7 +27,7 @@ public class Waechter : Enemy
 
         _weaponRectangle = new Rectangle(320, 40, 16, 24);
 
-        MaxLifePoints =  300 * (Globals.Level);
+        MaxLifePoints =  550 * (Globals.Level);
         AttackRange = 50;
         Speed = 2;
         Damage = 20;
