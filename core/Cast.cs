@@ -138,7 +138,6 @@ public class Cast : Item
         IsCastActive = true;
         AbilityTimer = CastDuration; // Start the ability duration time
 
-        // TODO: Check if Tude is in Range
         Globals.IsCastAnimationActive = true;
         
         // Check if any enemy is in range

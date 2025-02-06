@@ -1125,7 +1125,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // WEIßE Linie zur Spielfigur malen, wenn STANDING:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
                     break;
                 case TrudeState.WALKING:
                     spriteBatch.Draw(_spriteSheetWalking,
@@ -1138,7 +1138,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // GRÜNE Linie zum aktullen Ziel malen, wenn WALKING:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X, _walkingtowards.Y - worldPosition.Y), Color.Green, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X, _walkingtowards.Y - worldPosition.Y), Color.Green, 2);
                     break;
                 case TrudeState.WEAPONHIT:
                     spriteBatch.Draw(_spriteSheetStanding,
@@ -1161,7 +1161,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // WEIßE Linie zur Spielfigur malen, wenn STANDING:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
                     break;
                 case TrudeState.CHASINGPLAYER:
                     spriteBatch.Draw(_spriteSheetWalking,
@@ -1174,7 +1174,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // ROTE Linie zum aktullen Ziel (Spielfigur) malen, wenn CHASINGPLAYER:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X, _walkingtowards.Y), Color.Red, 4);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X, _walkingtowards.Y), Color.Red, 4);
                     break;
                 case TrudeState.KO:
                     spriteBatch.Draw(_spriteSheetKO,

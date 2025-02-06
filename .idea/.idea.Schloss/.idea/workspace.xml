@@ -7,8 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Hitbox von Trude verbessert">
-      <change beforePath="$PROJECT_DIR$/core/Trude.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Trude.cs" afterDir="false" />
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Zauber funktionieren jetzt auch auf Trude #386">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/Cast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Cast.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,6 +26,7 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Cast.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schuetze.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schuetze.cs" root0="SKIP_HIGHLIGHTING" />
@@ -133,15 +135,7 @@
       <workItem from="1738516475858" duration="1382000" />
       <workItem from="1738531968631" duration="12636000" />
       <workItem from="1738676256256" duration="5392000" />
-      <workItem from="1738785030169" duration="9106000" />
-    </task>
-    <task id="LOCAL-00029" summary="#328">
-      <option name="closed" value="true" />
-      <created>1737715754663</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1737715754663</updated>
+      <workItem from="1738785030169" duration="11523000" />
     </task>
     <task id="LOCAL-00030" summary="Paar Button Text Fixes #328">
       <option name="closed" value="true" />
@@ -527,7 +521,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738794499400</updated>
     </task>
-    <option name="localTasksCounter" value="78" />
+    <task id="LOCAL-00078" summary="Zauber funktionieren jetzt auch auf Trude #386">
+      <option name="closed" value="true" />
+      <created>1738794847915</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1738794847915</updated>
+    </task>
+    <option name="localTasksCounter" value="79" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,7 +565,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Der Wächter wird jetzt mit einer Waffe gezeichnet und diese hat auch eine Animation #341" />
     <MESSAGE value="Es wird jetzt jedes mal, wenn man einen neuen Raum betritt oder verlässt eine neue Instanz von Trude erstellt.&#10;&#10;Außerdem wird jetzt die Anzahl der von ihr gesammelten Keys in der Json gespeichert. &#10;&#10;#362" />
     <MESSAGE value="Das Buch funktioniert jetzt richtig.&#10;&#10;Es wird jetzt richtig gezeichnet&#10;&#10;Es besitzt jetzt die richtige Hitbox&#10;&#10;Es gibt den Spieler den korrekten Effect&#10;&#10;#352" />
     <MESSAGE value="Die Statue kann jetzt von jeder Seite geschlagen werden. Die Range von der die Statue geschlagen wird ist auch die Range von der Waffe #367" />
@@ -588,6 +589,7 @@
     <MESSAGE value="Pathfinding Linien weg #384" />
     <MESSAGE value="Funktionierender FPS Counter #385" />
     <MESSAGE value="Hitbox von Trude verbessert" />
-    <option name="LAST_COMMIT_MESSAGE" value="Hitbox von Trude verbessert" />
+    <MESSAGE value="Zauber funktionieren jetzt auch auf Trude #386" />
+    <option name="LAST_COMMIT_MESSAGE" value="Zauber funktionieren jetzt auch auf Trude #386" />
   </component>
 </project>
