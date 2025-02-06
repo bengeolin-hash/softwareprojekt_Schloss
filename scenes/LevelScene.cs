@@ -369,6 +369,15 @@ namespace Schloss
                 _diff3.Draw(spriteBatch);
             }
         }
+
+        /// <summary>
+        /// Gibt zurück, ob die Schwierigkeit bereits gestartet ist.
+        /// </summary>
+        /// <returns>bool</returns>
+        public bool TestDifficultyChosen()
+        {
+            return _difficultyChosen;
+        }
         
         private void DrawFloor(SpriteBatch spriteBatch)
         {

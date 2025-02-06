@@ -342,7 +342,7 @@ public class Trude : Collidable
         
         // Projektile fahren durch die Karte und man muss ihnen ausweichen:
         _fireWallCounter += Globals.GameTime.ElapsedGameTime.TotalSeconds;;
-        if (Globals.Level >= 5 && _fireWallCounter >= _fireWallCooldown)
+        if (Globals.Level >= 5 && _fireWallCounter >= _fireWallCooldown && Globals.LevelScene.TestDifficultyChosen())
         {
             var scaling = 2;
             _countOfProjectiles = 4 + (int)(Globals.LevelScene.GetRoomSize().Y / _fireWallTexture.Height / scaling);
