@@ -39,7 +39,7 @@ public class Door
     // return position and size of Door as Rectancle 
     public Rectangle getBoundingBox()
     {
-        return new Rectangle((int)position.X, (int)position.Y, _doorTexture.Width * _scale, _doorTexture.Height * _scale);
+        return new Rectangle((int)position.X, (int)position.Y, _doorRectangleClosed.Width * _scale, _doorRectangleClosed.Height * _scale);
     }
 
     // Gibt die _roomID dieser Tür zurück:
@@ -67,6 +67,8 @@ public class Door
                 _scale,
                 SpriteEffects.None,
                 0.1f);
+        
+        Globals.DrawDebugBox(getBoundingBox());
         
         // RoomID neben die Türen schreiben:
         if (!Globals.TestIfRoomIdChestWasOpened(_roomID))

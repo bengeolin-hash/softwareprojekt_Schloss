@@ -89,7 +89,7 @@ namespace Schloss
         
         public static void DrawDebugBox(Rectangle boundingBox)
         {
-            if (false)
+            if (true)
             {
                 boundingBox.Offset(-Globals.World.Position);
                 SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
@@ -370,12 +370,8 @@ namespace Schloss
         private Controls _controlsScene;
         private PauseScene _pauseScene;
         private ExplanationScene _explanationScene;
-        private SpriteFont _font;
 
         private Texture2D _blackTexture;
-        
-        SavedOptionsData _optionsData;
-        private const string Path = "savedOptionsData.json";
        
 
         // Main game class responsible for initializing and managing the game loop and scenes
@@ -400,7 +396,6 @@ namespace Schloss
             Globals.fontSmall = Globals.Content.Load<SpriteFont>("FontSmall");
             Globals.fontMedium = Globals.Content.Load<SpriteFont>("FontMedium");
             Globals.fontLarge = Globals.Content.Load<SpriteFont>("FontLarge");
-            _font = Content.Load<SpriteFont>("JerseyRegularFont");
             
             // set font
             Globals.AdjustFont();
@@ -428,7 +423,6 @@ namespace Schloss
             Globals.MainMenuScene = new MainMenuScene();
             Globals.AchievementsScene = new AchievementsScene();
             Globals.StatisticsScene = new StatisticsScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
-            Globals.PuzzleScene = new PuzzleScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene, Globals.StatisticsScene, Globals.AchievementsScene, this);
             _controlsScene = new Controls(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _pauseScene = new PauseScene(Content, Globals.Graphics, Globals.CurrentlyActiveScene);
             _gameOverScene = new GameOverScene();
@@ -460,7 +454,6 @@ namespace Schloss
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _font = Content.Load<SpriteFont>("JerseyRegularFont");
             
             Globals.LoadInGameData();
             Globals.LoadAchievements();
@@ -510,10 +503,11 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
-                CreatingGame();
+                Console.WriteLine("Eywa");
                 Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
+                CreatingGame();
             }
             
             Globals.World.Update();
@@ -523,6 +517,7 @@ namespace Schloss
                 CreatingGame();
                 Globals.LoadDictionariesFromJson();
                 Globals.LoadInGameData();
+                
             }
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.TECHDEMO)
@@ -533,11 +528,6 @@ namespace Schloss
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
                 Globals.CurrentlyActiveScene.activeScene = Scenes.TECHDEMO;
                 Globals.InGameScene = Globals.TechDemoScene;
-            }
-            
-            if (!Globals.Player.IsAlive() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
-            {
-                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
 
             // Game Over, wenn Trude 4 Schlüssel hat:
@@ -706,7 +696,7 @@ namespace Schloss
         }
 
         //Switch between the smaller Room and the Level (with multiple rooms) when entering/exiting rooms. 
-        public void GameOver()
+        public static void GameOver()
         {
             Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             Globals.ResetInGameData();

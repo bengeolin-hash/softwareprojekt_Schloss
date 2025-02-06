@@ -243,7 +243,7 @@ namespace Schloss
                     Vector2 playerPos = Globals.Player.Position;
                     float dist = CollisonManager.CheckDistance(doorPos, playerPos);
                     Console.WriteLine($"Abstand zu Tür {door.GetRoomID()} = {dist}.");
-                    if (dist < 150)
+                    if (CollisonManager.CheckCollisionRectangle(door.getBoundingBox(), Globals.Player.GetBoundingBox()))
                     {
                         Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
                         ChangeScene(door);
@@ -293,7 +293,6 @@ namespace Schloss
                 Globals.Trude.ResetValuesAndCounters();
                 
                 _enterLevel = 120;
-                CreateDoors();
                 
                 // Achievement-Variablen (bools und Zähler) fürs nächste Level resetten:
                 Globals.AchievementsScene.StartInNewLevel();

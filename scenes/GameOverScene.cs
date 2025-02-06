@@ -143,14 +143,15 @@ public class GameOverScene
     // New game is started by deleting json and changing current scene to LEVEL
     private void NewGame()
     {
-        SelectedGameOverOption = GameOverOptions.NewGame;
+        Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
         Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NEWGAME;
     }
 
     // Ending the game via changing Scene to Hauptmenü
     private void ReturnToMainMenu()
     {
-        SelectedGameOverOption = GameOverOptions.ReturnToMainMenu;
+        Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
+        Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
     }
     
     // Drawing background and buttons

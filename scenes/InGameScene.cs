@@ -198,7 +198,7 @@ namespace Schloss
             if (Globals.Player.LifePoints <= 0)
             {
                 Globals.Player.LifePoints = 0;
-                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
+                Game1.GameOver();
                 return;
             }
             

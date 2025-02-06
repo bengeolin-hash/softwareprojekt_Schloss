@@ -15,7 +15,6 @@ public class PuzzleScene: InGameScene
     private readonly ContentManager _content;
     private readonly StatisticsScene _statisticsScene;
     private readonly AchievementsScene _achievementsScene;
-    private readonly Game1 _game;
     private bool _musicPlaying = false;
     
     private readonly Texture2D _puzzleBackgroundTexture;
@@ -60,7 +59,6 @@ public class PuzzleScene: InGameScene
         _graphics = graphics;
         _statisticsScene = statistics;
         _achievementsScene = achievementsScene;
-        _game = game;
         
         _puzzleBackgroundTexture = content.Load<Texture2D>("PuzzleSceneBackground");
         _bannerTexture = content.Load<Texture2D>("TimerBackgroundNeuErstellt");
@@ -288,7 +286,7 @@ public class PuzzleScene: InGameScene
         if (_timeRemaining <= 0)
         {
             _isGameOver = true;
-            _game.GameOver();
+            Game1.GameOver();
             return;
         }
         
