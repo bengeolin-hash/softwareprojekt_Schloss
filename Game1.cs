@@ -89,13 +89,24 @@ namespace Schloss
         
         public static void DrawDebugBox(Rectangle boundingBox)
         {
-            if (true)
+            if (false)
             {
                 boundingBox.Offset(-Globals.World.Position);
                 SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
             }
         }
 
+        /// <summary>
+        /// Gibt WeaponGrade passend zum aktuellen Spiellevel zurück.
+        /// </summary>
+        /// <returns>WeaponGrade</returns>
+        public static Weapon.WeaponGrade GetWeaponGrade()
+        {
+            // WeaponGrade bestimmen, nach dem aktuellen Spiellevel:
+            int wgrade = (Globals.Level % 4 + 4) % 4; // Das aktuelle Level auf die Range (0,1,2,3) aufteilen, die dann den WaffenGrade der neuen Waffe bestimmen.
+            return (Weapon.WeaponGrade)wgrade;
+        }
+        
         /// <summary>
         /// Erhöhe die Room ID und gib den neusten Höchstwert zurück.
         /// </summary>
@@ -227,7 +238,7 @@ namespace Schloss
                 
                 // Inventar wird geladen
                 Inventory.CountOfCurrentKeys = SavedInGameData.KeyCount;
-                Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon);
+                Inventory.CurrentWeapon = new Weapon(SavedInGameData.CurrentWeapon, new(0,0), ItemType.Weapon, Globals.GetWeaponGrade());
                 Inventory.CurrentCast = new Cast(SavedInGameData.CurrentCast, new(0,0), ItemType.Cast);
                 Inventory.CurrentPotion = new Potion(SavedInGameData.CurrentPotion, new(0,0), ItemType.Potion);
                 
@@ -243,6 +254,7 @@ namespace Schloss
         public static void ResetInGameData()
         {
             SavedInGameData = new SavedData();
+            ResetDictionaries();
             var serializedData = JsonSerializer.Serialize(SavedInGameData);
             File.WriteAllText("savedData.json", serializedData);
             
@@ -524,6 +536,12 @@ namespace Schloss
             }
             
             if (!Globals.Player.IsAlive() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
+            {
+                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
+            }
+
+            // Game Over, wenn Trude 4 Schlüssel hat:
+            if (Globals.Inventory.CountOfTrudesKeys >= 4)
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }

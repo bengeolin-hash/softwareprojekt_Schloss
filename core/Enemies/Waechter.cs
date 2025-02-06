@@ -7,8 +7,8 @@ namespace Schloss;
 
 public class Waechter : Enemy
 {
-    private const float HittingInterval = 10f;
-    private const float AttackAnimationDuration = 0.2f;
+    private const float HittingInterval = 3f;
+    private const float AttackAnimationDuration = 1f;
 
     private readonly Texture2D _weaponTexture;
     private readonly Rectangle _weaponRectangle;
@@ -27,16 +27,17 @@ public class Waechter : Enemy
 
         _weaponRectangle = new Rectangle(320, 40, 16, 24);
 
-        MaxLifePoints = Globals.Level > 1 ? 150 * (Globals.Level / 2) : 150;
+        MaxLifePoints =  300 * (Globals.Level);
         AttackRange = 50;
-        Speed = 1;
+        Speed = 2;
         Damage = 20;
 
         // Initialisiere _previousPosition mit der Startposition
         _previousPosition = Position;
 
-        
+
         Initialize();
+        InitializeEnemyStats();
     }
 
     public override void Update()
@@ -61,7 +62,7 @@ public class Waechter : Enemy
 
         if (_hittingTimer >= HittingInterval)
         {
-            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position))
+            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position + Globals.World.Position))
             {
                 Attack();
             }

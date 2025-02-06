@@ -25,8 +25,7 @@ public class Enemy : Entity
     
     public bool IsBurning = false;
     protected float _timeSinceLastDamage = 0f;
-    protected float _burnDuration = 0f;
-    protected float _burnInterval = 0.5f;
+    protected float _burnInterval = 0.25f;
     protected float _burnTimer = 0f;
 
     protected int _burningDamage = 0;
@@ -45,19 +44,21 @@ public class Enemy : Entity
     private double frameTime = 100; // Zeit pro Frame in Millisekunden
 
     protected Rectangle RoomArea;
+    
+    private string damageText;
+    private double showDamageDuration = 5;
+    private double showDamageTimer = 0;
+    private DamageNumber _damageNumber;
 
     protected Enemy(Rectangle roomArea):
         base( 4, 1, 0.8f)
     {
         Type = EntityType.Enemy;
         RoomArea = roomArea;
-
-        LifePoints = MaxLifePoints;
-        HealthBar = new StatusBar(MaxLifePoints, 5);
         
         // random position for enemy spawn
         Random random = new Random();
-        int padding = 50;
+        int padding = 300;
         
         // Define the spawn bounds with padding
         int minX = RoomArea.X + padding;
@@ -88,6 +89,13 @@ public class Enemy : Entity
         }
         
         CurrentBbox = GetWorldBBox();
+        damageText = "";
+    }
+
+    public void InitializeEnemyStats()
+    {
+        LifePoints = MaxLifePoints;
+        HealthBar = new StatusBar(76, 5);
     }
 
     public void Freeze(float duration)
@@ -102,6 +110,11 @@ public class Enemy : Entity
         _timeSinceLastDamage = 0;
         _burnTimer = duration;
         _burningDamage = damage;
+    }
+
+    public void ShowDamage(int damage)
+    {
+        _damageNumber = new DamageNumber(Position, damage, 20);
     }
     
     public virtual void Update()
@@ -130,6 +143,7 @@ public class Enemy : Entity
             if (_timeSinceLastDamage >= _burnInterval)
             {
                 LifePoints -= _burningDamage;
+                ShowDamage(_burningDamage);
                 _timeSinceLastDamage = 0f;
             }
 
@@ -138,7 +152,9 @@ public class Enemy : Entity
                 IsBurning = false;
             }
         }
-        
+
+        _damageNumber?.Update();
+
         if (framesPerMove-- < 0)
         {
             if ((_lwp - Globals.World.Position).Length() > 25) _path = new List<Vector2>();
@@ -193,9 +209,16 @@ public class Enemy : Entity
                         Scale, IsFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         
         // Draw Debug Info
-        //Globals.DrawDebugBox(CurrentBbox);
+        Globals.DrawDebugBox(CurrentBbox);
         
-        if (_path is { Count: > 0 })
+        // Schaden anzeigen
+        if (showDamageTimer >= showDamageDuration)
+        {
+            Globals.SpriteBatch.DrawString(Globals.fontSmall, $"-{damageText}", Position - Globals.World.Position + new Vector2(50, -100), Color.Aquamarine);
+            showDamageTimer += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+        }
+        
+        /*if (_path is { Count: > 0 })
         {
             Vector2 p = Position;
             foreach (Vector2 vec in _path)
@@ -203,7 +226,7 @@ public class Enemy : Entity
                 DrawLine(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
-        }
+        }*/
         
         // draw fire flame if entity is burning
         if (IsBurning && burningSprite != null)
@@ -219,6 +242,9 @@ public class Enemy : Entity
             Globals.SpriteBatch.Draw(burningSprite, flamePosition, fireCastFrames[currentFrame], Color.White);
 
         }
+        
+        
+        _damageNumber?.Draw();
     }
 
     private Rectangle ToRect(Vector2 a, Vector2 b)

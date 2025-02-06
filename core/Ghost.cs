@@ -35,7 +35,6 @@ public class Ghost : Collidable
 
     // Variablen für den Angriff:
     private int _damageAmount = 10;
-    private int _damageAmountMax = 50;
     private float _damageIntervallTimeDamage = 0.15f;
     private float _damageIntervallTimeBetween = 1.0f;
 
@@ -81,11 +80,11 @@ public class Ghost : Collidable
         
         _random = new Random();
 
-        _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
+        // _walkingtowards = new Vector2(Globals.Graphics.PreferredBackBufferWidth / (float)2, Globals.Graphics.PreferredBackBufferHeight / (float)2);
         _runtimeAction = 0;
         CurrentBbox = GetWorldBBox(_position);
-        Globals.TileManager.Register(this);
-        Console.WriteLine($"Geist erschaffen an Position: {_position}");
+        if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)Globals.TileManager.Register(this);
+        // Console.WriteLine($"Geist erschaffen an Position: {_position}");
 
         // Debug
         _pixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
@@ -104,24 +103,6 @@ public class Ghost : Collidable
     
     public void Update(Rectangle roomSize, StarPointer starPointer)
     {
-        
-        // Ghost macht nur Schaden in gewissen Zeitintervallen:
-        _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-        if (_runtimeAction <= _damageIntervallTimeBetween)
-        {
-            _damageAmount = 0;
-            _currentColor = Color.White;
-        }
-        else if (_runtimeAction > _damageIntervallTimeBetween && _runtimeAction <= _damageIntervallTimeBetween + _damageIntervallTimeDamage)
-        {
-            _damageAmount = _damageAmountMax;
-            _currentColor = Color.LightCoral;
-        }
-        else
-        {
-            _runtimeAction = 0f;
-        }
-
         switch (_ghostState)
             {
                 case GhostState.STANDING:
@@ -244,7 +225,8 @@ public class Ghost : Collidable
             Vector2 p = _position;
             foreach (Vector2 vec in _path)
             {
-                DrawPath(Globals.SpriteBatch, p, vec);
+                if (Globals.CurrentlyActiveScene.activeScene == Scenes.TECHDEMO)
+                    DrawPath(Globals.SpriteBatch, p, vec);
                 p = vec;
             }
         }
@@ -280,7 +262,7 @@ public class Ghost : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // BLAUE Linie zur Maus malen:
-                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
+                    // DrawLine(Globals.SpriteBatch, new Vector2(_position.X - Globals.World.Position.X, _position.Y - Globals.World.Position.Y), new Vector2(Mouse.GetState().X, Mouse.GetState().Y), Color.Blue, 2);
                 }
                 break;
         }

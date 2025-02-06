@@ -126,6 +126,8 @@ public class Trude : Collidable
     public float TrudeKoTime = 6f;
     public bool koNotNecessaryAnymore = true; // Wenn diese Variable 'TRUE' ist, müssen wir Trude nicht mehr töten, wenn wir durch eine Tür wollen.
     
+    Rectangle sourceRectangle;
+    
     // Die States in denen sich Trude befinden kann:
     private enum TrudeState
     {
@@ -160,6 +162,9 @@ public class Trude : Collidable
     // Für das Auslesen der einzelnen Bilder aus dem Sprite
     protected int frameColumns;
     protected int frameRows;
+    
+    private DamageNumber _damageNumber;
+
     
     public Trude(int frameColumns, int frameRows)
     {
@@ -309,6 +314,33 @@ public class Trude : Collidable
     
     public void Update()
     {
+        if (IsFrozen)
+        {
+            _freezeTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            if (_freezeTimer <= 0)
+            {
+                IsFrozen = false; 
+            }
+            return; 
+        }
+
+        if (IsBurning)
+        {
+            _timeSinceLastDamage += (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            _burnTimer -= (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            if (_timeSinceLastDamage >= _burnInterval)
+            {
+                lifePoints -= _burningDamage;
+                ShowDamage(_burningDamage);
+                _timeSinceLastDamage = 0f;
+            }
+
+            if (_burnTimer <= 0)
+            {
+                IsBurning = false;
+            }
+        }
+        
         // Maximales Leben an Spiel-Level anpassen.
         CalculateMaxLifePointsTrude();
         
@@ -346,7 +378,7 @@ public class Trude : Collidable
         if(!_randomActionJustSet)
         {
             _randomAction = _random.Next(1, 101);
-            Console.WriteLine($"_randomAction = {_randomAction}");
+            // Console.WriteLine($"_randomAction = {_randomAction}");
             _randomActionJustSet = true;
         }
         
@@ -356,6 +388,7 @@ public class Trude : Collidable
             if (lifePoints <= 0)
             {
                 _trudeState = TrudeState.KO;
+                lifePoints = 0;
                 if (!_koActionDoneOnce)
                 {
                     Globals.SoundManager.WeaponSoundEffects[WeaponType.Speer].Play();
@@ -363,7 +396,7 @@ public class Trude : Collidable
                     // Speichert die Position, an der sich Trude beim K.O.-Gehen als letztes in dem Raum befunden hat:
                     Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 3, (int)_position.X);
                     Globals.ChangeValueOfRoomId(Globals.DofLastUsedDoor, 4, (int)_position.Y);
-                    Console.WriteLine($"In Raum-ID {Globals.DofLastUsedDoor} ist Trudes Position ( {_position.X}, {_position.Y}).");
+                    // Console.WriteLine($"In Raum-ID {Globals.DofLastUsedDoor} ist Trudes Position ( {_position.X}, {_position.Y}).");
                 }
                 _koActionDoneOnce = true;
                 koNotNecessaryAnymore = true;
@@ -410,6 +443,9 @@ public class Trude : Collidable
                 }
                 
             }
+            
+            _damageNumber?.Update();
+
 
             // Timer zwischen der Neusetzung von '_randomAction':
             if (_randomActionJustSet)
@@ -705,7 +741,7 @@ public class Trude : Collidable
                                 Enemy.IsDead = true;
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
                                 List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
-                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                                // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                             }
                             else
                             {
@@ -1029,6 +1065,31 @@ public class Trude : Collidable
         }
     }
     
+    public bool IsFrozen = false;
+    protected float _freezeTimer = 0f;
+    
+    public bool IsBurning = false;
+    protected float _timeSinceLastDamage = 0f;
+    protected float _burnDuration = 0f;
+    protected float _burnInterval = 0.25f;
+    protected float _burnTimer = 0f;
+
+    protected int _burningDamage = 0;
+    
+    public void Freeze(float duration)
+    {
+        IsFrozen = true;
+        _freezeTimer = duration;
+    }
+
+    public void Burn(int damage, float duration)
+    {
+        IsBurning = true;
+        _timeSinceLastDamage = 0;
+        _burnTimer = duration;
+        _burningDamage = damage;
+    }
+    
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
     {
         if (_isWherePlayerIs)
@@ -1038,7 +1099,7 @@ public class Trude : Collidable
             int column = _currentFrame % columns;
 
             // Bereich für aktuellen Frame berechnen:
-            Rectangle sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
+            sourceRectangle = new Rectangle(column * _frameWidth, row * _frameHeight, _frameWidth, _frameHeight);
 
             // Trude: Hintergrundbalken (grau)
             Rectangle backgroundRectTrude = new Rectangle((int)_position.X - (int)worldPosition.X - 100, (int)_position.Y - (int)worldPosition.Y - 70, 200, 20);
@@ -1064,7 +1125,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // WEIßE Linie zur Spielfigur malen, wenn STANDING:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
                     break;
                 case TrudeState.WALKING:
                     spriteBatch.Draw(_spriteSheetWalking,
@@ -1077,7 +1138,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // GRÜNE Linie zum aktullen Ziel malen, wenn WALKING:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X, _walkingtowards.Y - worldPosition.Y), Color.Green, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X - worldPosition.X, _walkingtowards.Y - worldPosition.Y), Color.Green, 2);
                     break;
                 case TrudeState.WEAPONHIT:
                     spriteBatch.Draw(_spriteSheetStanding,
@@ -1100,7 +1161,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // WEIßE Linie zur Spielfigur malen, wenn STANDING:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(Globals.Player.Position.X, Globals.Player.Position.Y), Color.White, 2);
                     break;
                 case TrudeState.CHASINGPLAYER:
                     spriteBatch.Draw(_spriteSheetWalking,
@@ -1113,7 +1174,7 @@ public class Trude : Collidable
                         _goLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
                         0f);
                     // ROTE Linie zum aktullen Ziel (Spielfigur) malen, wenn CHASINGPLAYER:
-                    DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X, _walkingtowards.Y), Color.Red, 4);
+                    // DrawLine(spriteBatch, new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y), new Vector2(_walkingtowards.X, _walkingtowards.Y), Color.Red, 4);
                     break;
                 case TrudeState.KO:
                     spriteBatch.Draw(_spriteSheetKO,
@@ -1185,11 +1246,19 @@ public class Trude : Collidable
             // Countdown für die K.O.-Zeit schreiben:
             spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(Globals.TrudeKoTime)}s"), new Vector2(0, 0), Color.Black);
         }
+        
+        _damageNumber?.Draw();
+
     }
 
     public Rectangle GetBoundingBox()
     {
-        return new Rectangle((int) _position.X, (int) _position.Y, _frameWidth * _scaleTrude, _frameHeight * _scaleTrude);
+        return new Rectangle((int) _position.X, (int) _position.Y, sourceRectangle.Width, sourceRectangle.Height);
+    }
+    
+    public void ShowDamage(int damage)
+    {
+        _damageNumber = new DamageNumber(_position, damage, 20);
     }
 
     public Vector2 GetPosition()

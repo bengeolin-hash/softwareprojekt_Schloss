@@ -31,6 +31,8 @@ namespace Schloss
             Position = new Vector2(Globals.Graphics.PreferredBackBufferWidth / 2f - RectangleSize / 2f,
                 Globals.Graphics.PreferredBackBufferHeight / 2f - RectangleSize / 2f);
 
+            MaxLifePoints = 100;
+            LifePoints = MaxLifePoints;
             HealthBar = new StatusBar(200, 20);
         }
 

@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
-
-
 
 namespace Schloss
 {
@@ -77,6 +76,8 @@ namespace Schloss
         private int _frameCount = 0;
         private double _elapsedTime = 0.0;
         private int _fps = 0;
+        SimpleFps fps;
+
         
         // Level Time und Bonuszeit Variablen
         public static double BonusTime;
@@ -148,8 +149,8 @@ namespace Schloss
             
             UpdateSpeechBubble();
             Globals.TileManager = new TileManager(100);
+            SimpleFps fps = new SimpleFps();
 
-            _helperGhost = new Ghost(Globals.Player.Position + Globals.World.Position + new Vector2(300, 200));
         }
 
         public void UpdateSpeechBubble()
@@ -182,12 +183,16 @@ namespace Schloss
                 
                 new SpeechBubble("Zerstöre die\nStatue Vielleicht lässt\nsie was fallen", speechBubblePosition.ToNumerics()), // 16
             ];
+
+            fps = new SimpleFps();
         } 
 
         public virtual void Update()
         {
             var keyboardState = Keyboard.GetState();
             var mouseState = Mouse.GetState();
+            
+            fps.Update();
             
             // PLAYER
             if (Globals.Player.LifePoints <= 0)
@@ -248,108 +253,99 @@ namespace Schloss
             //Globals.Input.HandleKeyInput(keyboardState, InputHandler.KeyBindings["Geist rufen"], CallGhost);            // zwischen Level und Room wechseln
 
             Globals.Inventory.CurrentCast.Update();
-            
-            float deltaTime = (float)Globals.GameTime.ElapsedGameTime.TotalSeconds; // Vergangene Zeit seit dem letzten Update in Sekunden
-            _ghostAliveTimer += deltaTime;
-            _ghostCooldownTimer += deltaTime;
 
+            // Update the timer
+            _timeSinceLastGhostFight += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            
             if (_ghostCalled)
             {
                 _helperGhost.Update(RoomArea, _starPointer);
-                // Überprüfen, ob 2 Sekunden vergangen sind
-                if (_ghostDamageTimer >= DamageInterval)
+                
+                // Call GhostFight only if the cooldown has passed
+                if (_timeSinceLastGhostFight >= _ghostFightCooldown)
                 {
-                    GhostFight(); // Schaden anwenden
-                    _ghostDamageTimer += deltaTime;
-                    _ghostDamageTimer = 0f; // Timer zurücksetzen
+                    GhostFight();
+                    _timeSinceLastGhostFight = 0.0; // Reset the timer
                 }
 
-                if (_ghostAliveTimer >= GhostAliveInterval)
-                {
-                    _ghostCalled = false;
-                    _ghostAliveTimer = 0;
-                }
-                
                 // Prüfe alle Geister, ob sie angeklickt wurden...
                 if (mouseState.LeftButton == ButtonState.Pressed)
                 {
                     _helperGhost.CheckMouseAndHighlight(_starPointer);
                 }
             }
-            else
-            {
-                _ghostCooldownTimer -= deltaTime;
-            }
+
             
             //HandleKeyInput(keyboardState, Keys.R, () => { _activeScene = Scenes.PUZZLE });
             // check all Keyboeard Inputs, like "T" to decrease lifebpoints from trude
            // CheckAllKeyboardInputs(Keyboard.GetState());
-           
 
             // MOUSE
             // Linke Maustaste gedrückt halten mit attackspeed als Cooldown
 
             Globals.Inventory.CurrentWeapon._timeSinceLastAttack +=
                 (float)Globals.GameTime.ElapsedGameTime.TotalSeconds;
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed && Globals.Inventory.CurrentWeapon._timeSinceLastAttack >= Globals.Inventory.CurrentWeapon._attackCooldown)
+            
+            switch (mouseState)
             {
-                Attacking();
-                Globals.Inventory.CurrentWeapon.DoCriticalDamage();
-                Globals.Inventory.CurrentWeapon._timeSinceLastAttack = 0;
+                case { LeftButton: ButtonState.Pressed } when Globals.Inventory.CurrentWeapon._timeSinceLastAttack >= Globals.Inventory.CurrentWeapon._attackCooldown:
+                    Attacking();
+                    Globals.Inventory.CurrentWeapon._timeSinceLastAttack = 0;
+                    break;
+                case { LeftButton: ButtonState.Released }:
+                    Globals.Player.attacking = false;
+                    break;
             }
-            
-            if (mouseState.LeftButton == ButtonState.Released) Globals.Player.attacking = false;
-            
-            if (_kritCount > 0) _kritCount--;
-            if (_kritCount == 0) Globals.Inventory.CurrentWeapon.Krit = false;
-            
-            
-            foreach (var enemy in ListOfEnemies.ToList()) 
-            {
-                if (enemy.IsDead)
-                {
-                    ListOfEnemies.Remove(enemy);
-                    Globals.TileManager.Unregister(enemy);
-                    // Statistik Gegner getötet erhöhen:
-                    Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
-                }
-            }
-            
+
+
             // Wenn kein Gegener mehr in der Liste, setze 'EnemysAreAllDead' auf true.
-            bool allEmpty = !ListOfEnemies.Any();
-            if (allEmpty)
+            if (ListOfEnemies.Count == 0)
             {
                 EnemiesAreAllDead = true; // (Vielleicht brauchen wir diese Variable gar nicht.)
             }
- 
-            CalculateFPS();
+            
         }
 
+        // Timer für den Geist-Ruf
+        private double _ghostCallCooldown = 10.0; // 10 Sekunden Cooldown
+        private double _ghostActiveTime = 13.0; // 13 Sekunden aktiv
+        private double _lastGhostCallTime = -10.0; // Initialwert, damit der Geist sofort gerufen werden kann
+
+        // Timer for GhostFight cooldown
+        private double _ghostFightCooldown = .1; // 1 second cooldown
+        private double _timeSinceLastGhostFight = 0.0; // Time since last GhostFight call
+        
         private void CallGhost()
         {
-            if (_ghostCooldownTimer <= 0)
+            double currentTime = Globals.GameTime.TotalGameTime.TotalSeconds;
+
+            // Überprüfen, ob der Cooldown abgelaufen ist
+            if (currentTime - _lastGhostCallTime >= _ghostCallCooldown)
             {
                 _ghostCalled = true;
-                _ghostCooldownTimer = GhostCooldownDuration;
+                _helperGhost = new Ghost(Globals.Player.Position + Globals.World.Position + new Vector2(100, 100));
+                _lastGhostCallTime = currentTime;
+
+                // Starte einen Timer, um den Geist nach 13 Sekunden zu deaktivieren
+                Task.Delay(TimeSpan.FromSeconds(_ghostActiveTime)).ContinueWith(_ =>
+                {
+                    _ghostCalled = false;
+                });
             }
         }
-        
-        
-        private float _ghostDamageTimer = 0f; // Timer, um die vergangene Zeit zu speichern
-        private const float DamageInterval = 0.75f; // Intervall in Sekunden (alle 2 Sekunden)
-        
-        private float _ghostAliveTimer = 0f; // Timer, um die Zeit zu speichern in der der Geist am leben ist
-        private const float GhostAliveInterval = 2f; // Wie lange der Geist da bleibt nach dem er aufgefrufen wurde
-        
-        private const float GhostCooldownDuration = 10f;
-        private float _ghostCooldownTimer = 0;
 
-        
-        public void GhostFight()
+        private void GhostFight()
         {
             foreach (var enemy in ListOfEnemies.Where(enemy => CollisonManager.CheckCollisionRectangle(_helperGhost.CurrentBbox, enemy.CurrentBbox)))
             {
                 enemy.LifePoints -= _helperGhost.GetDamageValue();
+                enemy.ShowDamage(_helperGhost.GetDamageValue());
+            }
+
+            if (CollisonManager.CheckCollisionRectangle(_helperGhost.CurrentBbox, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO())
+            {
+                Globals.Trude.lifePoints -= _helperGhost.GetDamageValue();
+                Globals.Trude.ShowDamage(_helperGhost.GetDamageValue());
             }
         }
 
@@ -443,56 +439,61 @@ namespace Schloss
             Globals.Player.attacking = true;
             
             // Logic for attacking Trude specifically:
-            if (Globals.Trude != null)
+            if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO() &&
+                Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
-                var distanceToTrude = MathUtils.GetDistance(Globals.Trude.GetPosition(), Globals.World.Position + Globals.Player.Position);
-                if (distanceToTrude <= Globals.Inventory.CurrentWeapon.Range && !Globals.Trude.CheckTrudeKO() &&
-                    Globals.Trude.CheckIfTrudeIsInSameRoom())
+                // play correct sound
+                Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
+
+                var damage = Globals.Inventory.CurrentWeapon.GetDamageOfThisWeapon();
+                
+                // Kritische Treffer
+                if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
                 {
-                    // Console.WriteLine("Trude in Range of Weapon.");
-                    // play correct sound
-                    Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
-                    if (Globals.Trude.lifePoints > 0)
-                    {
-                        Globals.Trude.lifePoints -= Globals.Inventory.CurrentWeapon.Damage;
-                        // Statistik Schaden gemacht erhöhen:
-                        // StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
-                    }
-                    else
-                    {
-                        Globals.Trude.lifePoints = 0; // Trude auf K.O. setzen
-                    }
+                    damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
                 }
+                
+                Globals.Trude.lifePoints -= (int)damage;
+                Globals.Trude.ShowDamage((int)damage);
+
+                
+                // Statistik Schaden gemacht erhöhen:
+                Globals.StatisticsScene.RaiseStatistic((int)Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
             }
 
             foreach (var enemy in ListOfEnemies.ToList())
             {
                 // Logic for attacking the enemy
-                    if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox))
-                    {
-                        // play correct sound
-                        Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
-                        if (enemy.LifePoints > 0)
-                        {
+                if (!IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, enemy.CurrentBbox)) continue;
+                
+                // play correct sound
+                Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
 
-                            enemy.LifePoints -= Globals.Inventory.CurrentWeapon.Damage;
-                            
-                            // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
-                            // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
-                            if (enemy.LifePoints <= 0)
-                            {
-                                Globals.InGameScene.SetKillCounterPlayerTrude(0, 1);
-                                List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
-                                Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
-                            }
-                            // Statistik Schaden gemacht erhöhen:
-                            Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage,
-                                StatisticsScene.StatisticType.DmgDone);
-                        }
-                        else
-                        {
-                        }
-                    }
+                var damage = Globals.Inventory.CurrentWeapon.GetDamageOfThisWeapon();
+                
+                // Kritische Treffer
+                if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
+                {
+                    damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
+                }
+ 
+                // Gegner Schden abziehen
+                enemy.LifePoints -= (int)damage;
+                enemy.ShowDamage((int)damage);
+                    
+                // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
+                // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
+                if (enemy.IsDead)
+                {
+                    Globals.InGameScene.SetKillCounterPlayerTrude(0, 1);
+                    List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                    Globals.StatisticsScene.RaiseStatistic(1, StatisticsScene.StatisticType.EnemysKilled);
+                    // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
+                }
+                // Statistik Schaden gemacht erhöhen:
+                Globals.StatisticsScene.RaiseStatistic((int)damage,
+                    StatisticsScene.StatisticType.DmgDone);
+
             }
         }
 
@@ -517,26 +518,26 @@ namespace Schloss
         // Key für Testzwecke:
         private void ActionL()
         {
-            Globals.Inventory.CountOfCurrentKeys = 5;
-            Globals.Level = 4;
+            Globals.Inventory.CountOfCurrentKeys += 1;
+            Globals.Level += 1;
         }
 
         protected virtual void ChangeScene()
         {
             Globals.Player.Speed = Globals.Player.OriginalSpeed;
         }
+        
 
         public virtual void Draw(SpriteBatch spriteBatch)
         {   
             // Zeichne gemeinsame Inhalte
             Globals.Player.Draw(spriteBatch);
             if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.Position);
-            Globals.SpriteBatch.DrawString(Font, $"FPS: {_fps}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 70, Globals.Graphics.GraphicsDevice.Viewport.Height - 20), Color.White);
-
-            // DrawRangeIndicator(Globals.Player.position, Globals.Inventory.CurrentCast._range);
-
+            
+            fps.DrawFps(new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 100, Globals.Graphics.GraphicsDevice.Viewport.Height - 30));
+            
             // Der rote Kreis der die Richtung anpasst
-            if (Globals.Player.attacking == true)
+            if (Globals.Player.attacking)
                 DrawRangeIndicator(Globals.Player.Position, Globals.Inventory.CurrentWeapon.Range);
 
             if (_ghostCalled)
@@ -544,11 +545,9 @@ namespace Schloss
                 _helperGhost.Draw();
             }
             Globals.Inventory.CurrentCast.DrawAnimation();
-
-            
             
             DrawItems(spriteBatch);
-            DrawSpeechBubble();
+            // DrawSpeechBubble();
             DrawHud(spriteBatch);
             DrawInventory(spriteBatch);
         }
@@ -679,7 +678,16 @@ namespace Schloss
             
             // Hintergrund Cast
             if (Globals.Inventory.CurrentCast.CastType != CastType.None)
-                castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.Cooldown, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+            {
+                if (Globals.Inventory.CurrentCast.IsCastActive)
+                {
+                    castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.AbilityTimer, (int)Globals.Inventory.CurrentCast.CastDuration, castStatusBarColor, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                }
+                else
+                {
+                    castCooldownBar.Draw((float)Globals.Inventory.CurrentCast.CooldownTimer, Globals.Inventory.CurrentCast.CooldownDuration, Color.Brown, new (10, Globals.Graphics.GraphicsDevice.Viewport.Height - 107));
+                }
+            }
 
             
             Vector2 castSlotHudPosition = new Vector2(0 , Globals.Graphics.GraphicsDevice.Viewport.Height - _itemBackgroundTexture.Height - 5 ); // Position des Banners
@@ -709,7 +717,7 @@ namespace Schloss
                 Rectangle backgroundLevelTimer = new Rectangle((int)Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0, 250, 20);
                 spriteBatch.Draw(_whitePixel, backgroundLevelTimer, Color.White);
                 spriteBatch.DrawString(font, $" Level Zeit: {(float)Math.Round(SecondsPerLevel, 2)}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 150, 0), Color.Black);
-                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Color.Red);
+                spriteBatch.DrawString(font, $" Level: {Globals.Level}", new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 250, 0), Globals.Inventory.CurrentWeapon.GetColorOfWeaponFromGrade());
             }
             
             // Zeichne HUD-Elemente (Items & Schlüssel):
@@ -766,7 +774,7 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon);
+                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGradeOfThisWeapon);
                 hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
@@ -827,7 +835,7 @@ namespace Schloss
                         BonusTime += Globals.CountdownTime; // Bonuszeit hinzufügen
                     }
                     Globals.CountdownTime = 0; // Timer stoppen
-                    Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
+                    // Console.WriteLine($"Bonuszeit hinzugefügt: {BonusTime}");
                     
                     ResetTimer();
                 }
@@ -842,7 +850,7 @@ namespace Schloss
             {
                 _enterDoor = door;
                 Globals.DofLastUsedDoor = door.GetRoomID(); // Wir setzen den als letztes betretenen Raum auf diesen Raum.
-                Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
+                // Console.WriteLine($"Die letzte betretene Tür ist jetzt: {Globals.DofLastUsedDoor}");
                 // Wenn die Truhe in dem Raum schon offen ist, passiert nichts:
                 if (Globals.TestIfRoomIdChestWasOpened(Globals.DofLastUsedDoor)) return;
                 

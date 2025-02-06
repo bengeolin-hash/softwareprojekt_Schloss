@@ -86,7 +86,7 @@ public class Chest
                 break;
         }
         
-        ItemsToDrop.Add(new Weapon(weaponTypeToDrop, new System.Numerics.Vector2(_chestposition.X + 64, _chestposition.Y), ItemType.Weapon));
+        ItemsToDrop.Add(new Weapon(weaponTypeToDrop, new System.Numerics.Vector2(_chestposition.X + 64, _chestposition.Y), ItemType.Weapon, Globals.GetWeaponGrade()));
 
         // Potion
         randomNumber = random.Next(1, 1);

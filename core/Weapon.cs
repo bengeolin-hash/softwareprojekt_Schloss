@@ -15,26 +15,37 @@ public class Weapon : Item
     public WeaponType WeaponType;
     public float Angle = 0f;
     public Vector2 Position = new Vector2(0, 0);
-    public int Damage;
+    public double Damage;
+    private double originalDamage;
     public int Range;
     public bool Krit = false;
     public readonly AttackSpeed _attackSpeed;
 
-    public float _attackCooldown = 0.5f; // Cooldown time in seconds
+    public float _attackCooldown; // Cooldown time in seconds
     public float _timeSinceLastAttack = 0.0f; // Time elapsed since last attack
 
     
     private bool _goLeft;
     
-    public int CriticalDamagePropability = 20;
-    public int criticalDamageMultiplier = 100;
+    // Die Stufe, die die Waffe haben kann:
+    public enum WeaponGrade
+    {
+        ROST,
+        EISEN,
+        GOLD,
+        STAHL
+    };
+    public WeaponGrade weaponGradeOfThisWeapon;
+    private double _weapongradeMultiplyer = 1.0;
+    
+    public int CriticalDamagePropability = 50;
+    public int CriticalDamageMultiplier = 2;
     
 
     private int originalCriticalDamageProbability;
     private float bloodthirstTimer = 0f;
     private bool isBloodthirstActive = false;
 
-    private int originalDamage;
     
     private Vector2 _originalPosition; // Store the initial position of weopon used for attack rn
     private string _attackPhase = "Idle"; // "Idle", "Forward", "Backward"
@@ -47,11 +58,14 @@ public class Weapon : Item
         Fast, Slow, Medium
     }
 
-    public Weapon(WeaponType weaponType, Vector2 itemPosition, ItemType itemType) : base(itemPosition, itemType)
+    public Weapon(WeaponType weaponType, Vector2 itemPosition, ItemType itemType, WeaponGrade weaponGrade) : base(itemPosition, itemType)
     {
         WeaponType = weaponType;
         ItemType = ItemType.Weapon;
-
+        weaponGradeOfThisWeapon = weaponGrade;
+        
+        CalculateWeaponMultiplayer(weaponGradeOfThisWeapon); // Waffenmultiplyer berechnen.
+        
         switch (weaponType)
         {
             case WeaponType.None:
@@ -61,31 +75,31 @@ public class Weapon : Item
                 _attackCooldown = 0;
                 break;
             case WeaponType.Sword:
-                Damage = 20;
+                Damage = 20 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
                 Position = new Vector2(48f, 32f);
                 _attackCooldown = 0.35f;
                 break;
             case WeaponType.Speer:
-                Damage = 25;
+                Damage = 30 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Slow;
-                Range = 100;
+                Range = 200;
                 Position = new Vector2(45f, 30f);
                 Angle = 1.6f;
                 _attackCooldown = 0.6f;
                 break;
             case WeaponType.Dagger:
-                Damage = 13;
+                Damage = 13 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Fast;
-                Range = 100;
+                Range = 60;
                 Position = new Vector2(25f, 25f);
                 _attackCooldown = 0.1f;
                 break;
             case WeaponType.Axe:
-                Damage = 40;
+                Damage = 45 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Fast;
-                Range = 100;
+                Range = 150;
                 Position = new Vector2(45f, 30f);
                 Angle = (float)(1.5*Math.PI);
                 _attackCooldown = 0.7f;
@@ -95,6 +109,30 @@ public class Weapon : Item
         ItemRectangle = new Microsoft.Xna.Framework.Rectangle((int)itemPosition.X,(int) itemPosition.Y, GetWeaponRectangle().Width, GetWeaponRectangle().Height);
     }
 
+    public int GetDamageOfThisWeapon()
+    {
+        return (int)Damage;
+    }
+    
+    private void CalculateWeaponMultiplayer(WeaponGrade weaponGrade)
+    {
+        switch (weaponGrade)
+        {
+            case WeaponGrade.ROST:
+                _weapongradeMultiplyer = 1.0;
+                break;
+            case WeaponGrade.EISEN:
+                _weapongradeMultiplyer = 1.5;
+                break;
+            case WeaponGrade.GOLD:
+                _weapongradeMultiplyer = 2.0;
+                break;
+            case WeaponGrade.STAHL:
+                _weapongradeMultiplyer = 3.0;
+                break;
+        }
+    }
+    
     public Microsoft.Xna.Framework.Rectangle GetWeaponRectangle()
     {
         Microsoft.Xna.Framework.Rectangle weaponRectangle;
@@ -182,28 +220,42 @@ public class Weapon : Item
         }
     }
 
-    public void DoCriticalDamage()
+    public bool DoCriticalDamage()
     {
         var random = new Random();
         originalDamage = Damage;
         
         if (random.Next(1, 101) <= CriticalDamagePropability)
         {
-            
-            Damage *= criticalDamageMultiplier;
+            return true;
         }
-        Damage = originalDamage; 
+
+        return false;
+    }
+
+    public Color GetColorOfWeaponFromGrade()
+    {
+        switch (weaponGradeOfThisWeapon)
+        {
+            case WeaponGrade.ROST:
+                return Color.Brown;
+            case WeaponGrade.EISEN:
+                return Color.Gray;
+            case WeaponGrade.GOLD:
+                return Color.Gold;
+            case WeaponGrade.STAHL:
+                return Color.Violet;
+        }
+        return Color.White;
     }
     
     public void Draw(SpriteBatch spriteBatch, Vector2? position = null, float? rotation = null, Vector2? scale = null, bool effects = false)
     {
-        
-        
         spriteBatch.Draw(
             SpriteSheet,
             position ?? Vector2.Zero, // Use Vector2.Zero if position is null
             GetWeaponRectangle(),
-            Krit ? Color.Red : Color.White,
+            Krit ? Color.Red : GetColorOfWeaponFromGrade(),
             effects ? (-rotation ?? 0f) : (rotation ?? 0f),
             getWeaponOrigin(),
             scale ?? new Microsoft.Xna.Framework.Vector2(3, 3),

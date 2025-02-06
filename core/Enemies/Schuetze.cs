@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -8,7 +9,7 @@ namespace Schloss;
 public class Schuetze : Enemy
 {
     private float _shootTimer = 0f;
-    private readonly float _shootInterval = 5f;
+    private readonly float _shootInterval = 10f;
     private readonly List<Arrow> _arrows = new List<Arrow>();
     private readonly Texture2D _bowTexture;
     private bool _bowStatus;
@@ -30,16 +31,15 @@ public class Schuetze : Enemy
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
         _bowTexture = Globals.Content.Load<Texture2D>("allSprites");
 
-        MaxLifePoints = 50 * Globals.Level;
+        MaxLifePoints = 100 * Globals.Level;
         AttackRange = 100;
         Speed = 3;
         Damage = 10;
         AttackCooldown = 0.5f;
-        Speed = 2;
-        AttackRange = 100;
         _bowStatus = false;
         
         Initialize();
+        InitializeEnemyStats();
     }
 
 
@@ -84,7 +84,7 @@ public class Schuetze : Enemy
     
     private void Shoot()
     {
-        Arrow arrow = new Arrow(Position, new Vector2(1, 1), 10);
+        var arrow = new Arrow(Position, new Vector2(0.25f, 0.25f), 10);
         _bowStatus = true;
         _arrows.Add(arrow);
     }
@@ -189,6 +189,16 @@ public class Arrow : Collidable
             Collided = true;
             Globals.Player.LifePoints -= _damage;
             Globals.TileManager.Unregister(this);
+        }
+
+        foreach (var pillar in RoomScene._pillars)
+        {
+            if (CollisonManager.CheckCollisionRectangle(CurrentBbox, pillar.CurrentBbox))
+            {
+                Collided = true;
+                Globals.TileManager.Unregister(this);
+            }
+
         }
     }
 }
