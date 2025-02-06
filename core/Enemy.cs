@@ -206,7 +206,7 @@ public class Enemy : Entity
         }
         
         // draw fire flame if entity is burning
-        if (true)//IsBurning && burningSprite != null)
+        if (IsBurning && burningSprite != null)
         {
             currentFrame = (currentFrame + 1) % fireCastFrames.Length;
  
