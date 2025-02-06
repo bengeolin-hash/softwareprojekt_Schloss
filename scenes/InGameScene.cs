@@ -530,7 +530,6 @@ namespace Schloss
         private void ActionL()
         {
             Globals.Inventory.CountOfCurrentKeys += 1;
-            Globals.Level += 1;
         }
 
         protected virtual void ChangeScene()
