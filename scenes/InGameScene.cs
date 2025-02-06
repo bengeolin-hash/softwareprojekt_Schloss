@@ -445,7 +445,7 @@ namespace Schloss
                 // play correct sound
                 Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
 
-                var damage = Globals.Inventory.CurrentWeapon.Damage;
+                var damage = Globals.Inventory.CurrentWeapon.GetDamageOfThisWeapon();
                 
                 // Kritische Treffer
                 if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
@@ -453,12 +453,12 @@ namespace Schloss
                     damage *= Globals.Inventory.CurrentWeapon.CriticalDamageMultiplier;
                 }
                 
-                Globals.Trude.lifePoints -= damage;
-                Globals.Trude.ShowDamage(damage);
+                Globals.Trude.lifePoints -= (int)damage;
+                Globals.Trude.ShowDamage((int)damage);
 
                 
                 // Statistik Schaden gemacht erhöhen:
-                Globals.StatisticsScene.RaiseStatistic(Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
+                Globals.StatisticsScene.RaiseStatistic((int)Globals.Inventory.CurrentWeapon.Damage, StatisticsScene.StatisticType.DmgDone);
             }
 
             foreach (var enemy in ListOfEnemies.ToList())
@@ -469,7 +469,7 @@ namespace Schloss
                 // play correct sound
                 Globals.SoundManager.WeaponSoundEffects[Globals.Inventory.CurrentWeapon.WeaponType].Play();
 
-                var damage = Globals.Inventory.CurrentWeapon.Damage;
+                var damage = Globals.Inventory.CurrentWeapon.GetDamageOfThisWeapon();
                 
                 // Kritische Treffer
                 if (Globals.Inventory.CurrentWeapon.DoCriticalDamage())
@@ -478,8 +478,8 @@ namespace Schloss
                 }
  
                 // Gegner Schden abziehen
-                enemy.LifePoints -= damage;
-                enemy.ShowDamage(damage);
+                enemy.LifePoints -= (int)damage;
+                enemy.ShowDamage((int)damage);
                     
                 // Wenn Enemy erledigt, dann zähle diesen Kill für die Spielfigur:
                 // (Wer am Ende eines Raumes mehr Kills hat, bekommt den Schlüssel.)
@@ -491,7 +491,7 @@ namespace Schloss
                     // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                 }
                 // Statistik Schaden gemacht erhöhen:
-                Globals.StatisticsScene.RaiseStatistic(damage,
+                Globals.StatisticsScene.RaiseStatistic((int)damage,
                     StatisticsScene.StatisticType.DmgDone);
 
             }
@@ -765,8 +765,8 @@ namespace Schloss
                 );
 
                 // Zeichnen der Waffe zentriert im Slot
-                var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGrade);
-                hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
+                // var hudWeapon = new Weapon(Globals.Inventory.CurrentWeapon.WeaponType, slotCenter.ToNumerics(), ItemType.Weapon, Globals.Inventory.CurrentWeapon.weaponGrade);
+                // hudWeapon.Draw(spriteBatch, position: slotCenter.ToNumerics(), rotation: 0f, scale: new(2.5f, 2.5f));
             }
                 
             // Anzahl der Schlüssel von Spielfigur oben rechts malen:
