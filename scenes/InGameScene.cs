@@ -420,6 +420,13 @@ namespace Schloss
         
 
         private HashSet<Enemy> attackedEnemies = new HashSet<Enemy>();
+        
+        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
+        {
+            return ListOfEnemies
+                .Where(enemy => MathUtils.GetDistance(enemy.Position, playerPosition + Globals.World.Position) <= range)
+                .ToList();
+        }
 
         private void Attacking()
         {

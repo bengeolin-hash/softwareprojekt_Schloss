@@ -335,13 +335,6 @@ namespace Schloss
                 }
             }
         }
-        
-        public List<Enemy> GetEnemiesInRange(Vector2 playerPosition, float range)
-        {
-            return ListOfEnemies
-                .Where(enemy => MathUtils.GetDistance(enemy.Position, playerPosition + Globals.World.Position) <= range)
-                .ToList();
-        }
 
         public void AdjustRoom(LevelScene levelScene, Door door)
         {

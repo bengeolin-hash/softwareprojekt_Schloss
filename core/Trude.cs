@@ -529,7 +529,7 @@ public class Trude : Collidable
                     _trudeWalkingSpeed = 1f;
                     break;
                 case TrudeState.CHASINGENEMY:
-                    List<Enemy> listE = Globals.RoomScene.GetEnemiesInRange(_position, 600);
+                    List<Enemy> listE = Globals.InGameScene.GetEnemiesInRange(_position, 600);
                     // if (!_choosingNewWalkingTargetIsLocked) Console.WriteLine($"List Enemies: {listE.Count}");
                     _trudeWalkingSpeed = 2.6f;
                     _runtimeAction += Globals.GameTime.ElapsedGameTime.TotalSeconds;
@@ -723,7 +723,7 @@ public class Trude : Collidable
                         }
                         
                         // Enemies in Reichweite der Waffe abrufen:
-                        List<Enemy> listEnemiesInRange = Globals.RoomScene.GetEnemiesInRange(_position, _weaponRange);
+                        List<Enemy> listEnemiesInRange = Globals.InGameScene.GetEnemiesInRange(_position, _weaponRange);
                         
                         // Schlag ausführen/Schaden berechnen:
                         foreach (var Enemy in listEnemiesInRange)
