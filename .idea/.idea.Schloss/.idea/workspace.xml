@@ -7,9 +7,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Wächter kann jetzt von Rechts und Links schlagen und nicht nur von links">
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Draw debug weg">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/InGameScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/InGameScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/LevelScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/LevelScene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +28,7 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Game1.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Raetsel/PuzzleScene.cs" root0="FORCE_HIGHLIGHTING" />
@@ -168,15 +171,7 @@
       <workItem from="1738844888430" duration="1495000" />
       <workItem from="1738865651246" duration="7306000" />
       <workItem from="1739014954578" duration="402000" />
-      <workItem from="1739018388392" duration="3682000" />
-    </task>
-    <task id="LOCAL-00040" summary="Die Tool-Tipps für die Room Scene wurden jetzt hinzugefügt #325">
-      <option name="closed" value="true" />
-      <created>1737909233711</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1737909233711</updated>
+      <workItem from="1739018388392" duration="4843000" />
     </task>
     <task id="LOCAL-00041" summary="Fullscreen wurde nie richtig gepsiechert. Jetzt schon. #307">
       <option name="closed" value="true" />
@@ -562,7 +557,15 @@
       <option name="project" value="LOCAL" />
       <updated>1739022407272</updated>
     </task>
-    <option name="localTasksCounter" value="89" />
+    <task id="LOCAL-00089" summary="Draw debug weg">
+      <option name="closed" value="true" />
+      <created>1739022949026</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1739022949026</updated>
+    </task>
+    <option name="localTasksCounter" value="90" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -598,7 +601,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Türen haben jetzt verschiedene Texturen je nachdem ob der Raum durchgespielt wurde oder nicht #371&#10;&#10;Der Spieler spawnt jetzt jedesmal bei der Tür, wenn er einen Raum betritt. #372" />
     <MESSAGE value="Der Spieler Spawnt jetzt im levelscene immer mitten im Raum #372" />
     <MESSAGE value="Gegner sollten jetzt immer innerhalb vom Raum spawnen." />
     <MESSAGE value="Der Schütze wurde jetzt verbessert #373&#10;&#10;- Er schießt jetzt erst ab einer bestimmten Distanz&#10;- Er bleibt jetzt immer ab einer bestimmten Distanz zum Spieler stehen&#10;- Wenn der Spieler wegläuft, dann folgt ihm der Schütze&#10;- Der Schütze trifft jetzt nicht mehr alle seine Schüsse" />
@@ -623,6 +625,7 @@
     <MESSAGE value="Alle Compiler Warnings sollten jetzt weg sein #394" />
     <MESSAGE value="Trude hat das Spiel zum abstürzen gebracht" />
     <MESSAGE value="Wächter kann jetzt von Rechts und Links schlagen und nicht nur von links" />
-    <option name="LAST_COMMIT_MESSAGE" value="Wächter kann jetzt von Rechts und Links schlagen und nicht nur von links" />
+    <MESSAGE value="Draw debug weg" />
+    <option name="LAST_COMMIT_MESSAGE" value="Draw debug weg" />
   </component>
 </project>

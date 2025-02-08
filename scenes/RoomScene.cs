@@ -235,10 +235,15 @@ namespace Schloss
 
         private void HandleSpeechBubbleUpdates()
         {
-            if (EnemiesAreAllDead && !SpeechBubbles[6].AlreadyShown)
+            if (EnemiesAreAllDead && !SpeechBubbles[6].AlreadyShown && Globals.Inventory.CountOfCurrentKeys > 0)
             {
                 SpeechBubbles[5].AlreadyShown = true;
                 CurrentSpeechBubble = SpeechBubbles[6];
+            }
+
+            if (!EnemiesAreAllDead && !SpeechBubbles[5].AlreadyShown && Globals.Inventory.CountOfCurrentKeys ==  0)
+            {
+                CurrentSpeechBubble = SpeechBubbles[5];
             }
 
             if (IsEnemyInRange(MinimumDistanceToPickUpItem, Chest.ChestRectangle) && EnemiesAreAllDead)
@@ -250,7 +255,7 @@ namespace Schloss
                 }
             }
 
-            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.CurrentBbox))
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.CurrentBbox) && Globals.Inventory.CountOfCurrentKeys <= 1)
             {
                 if (!SpeechBubbles[16].AlreadyShown)
                 {
