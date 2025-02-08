@@ -43,6 +43,7 @@ public class AchievementsScene
     private double _achievementBannerDuration = 2.3f;
     private double _achievementBannerRunTime = 0.0f;
     private List<string> _achievementsToShowBannerList;
+    private bool _bannerSoundPlayedOnce = false;
 
     // Reset-Button erstellen:
     private Button _resetButton;
@@ -450,6 +451,11 @@ public class AchievementsScene
         {
             if (_achievementBannerRunTime <= _achievementBannerDuration)
             {
+                if (!_bannerSoundPlayedOnce)
+                {
+                    Globals.SoundManager.EnvironmentSoundEffects["erfolg"].Play();
+                    _bannerSoundPlayedOnce = true;
+                }
                 int padding = 10;
                 int factorOfYMovement = 20;
                 string texttodraw = $"Achievement erledigt: {_achievementsToShowBannerList[0]}";
@@ -467,6 +473,8 @@ public class AchievementsScene
                 Console.WriteLine("Achievements lange genug gemalt!");
                 _achievementsToShowBannerList.RemoveAt(0); // Ersten String entfernen, weil wir ihn jetzt eine Zeit lang angezeigt haben.
                 _achievementBannerRunTime = 0.0f;
+                _bannerSoundPlayedOnce = false;
+                Globals.SoundManager.EnvironmentSoundEffects["erfolg"].Stop();
             }
         }
     }
