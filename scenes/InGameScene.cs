@@ -433,9 +433,8 @@ namespace Schloss
             Globals.Player.attacking = true;
             attackedEnemies.Clear(); // Leeren zu Beginn des Angriffs
 
-            
             // Logic for attacking Trude specifically:
-            if (IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO() &&
+            if (Globals.Trude != null && IsEnemyInRange(Globals.Inventory.CurrentWeapon.Range, Globals.Trude.GetBoundingBox()) && !Globals.Trude.CheckTrudeKO() &&
                 Globals.Trude.CheckIfTrudeIsInSameRoom())
             {
                 // play correct sound
