@@ -24,7 +24,7 @@ public class Controls
     private readonly Texture2D _MainmenuTexture;
     private MouseState _prevMouseState;
 
-    private readonly SpriteFont _font;
+    private SpriteFont _font;
     private readonly int _spaceBetweenTextLines;
 
     // Für Hintergrund hinter dem Tet:
@@ -43,7 +43,7 @@ public class Controls
         
         _graphics = graphics;
         _graphicsDevice = graphics.GraphicsDevice; // Zugriff auf GraphicsDevice
-        _font = content.Load<SpriteFont>("JerseyRegularFont");
+        _font = Globals.CurrentFont;
         _spaceBetweenTextLines = 10;
 
         _MainmenuTexture = content.Load<Texture2D>("Hauptmenu");
@@ -67,7 +67,9 @@ public class Controls
             new Vector2(_MainmenuTexture.Width, _MainmenuTexture.Height) * 1f, () =>
             {
                 ReturnToMainMenu();
-            });
+            });           
+        _font = Globals.CurrentFont;
+
         ScreenManager.ScreenWasAdjusted();
     }
     

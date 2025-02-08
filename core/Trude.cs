@@ -160,6 +160,10 @@ public class Trude : Collidable
     protected int frameRows;
     
     private DamageNumber _damageNumber;
+    // Burning Animations
+    private Texture2D burningSprite;
+    private Rectangle[] fireCastFrames;
+    private int currentFrame = 0;
 
     
     public Trude(int frameColumns, int frameRows)
@@ -200,6 +204,16 @@ public class Trude : Collidable
         
         // Projectile List initialisieren:
         _projectilesList = new List<Projectile>(_maxProjectiles);
+        // get everythign for animating enemy on fire
+        burningSprite = Globals.Content.Load<Texture2D>("fireEffect");
+        int frameWidth = burningSprite.Width / 4; // 30 Frames
+        int frameHeight = burningSprite.Height;
+
+        fireCastFrames = new Rectangle[4];
+        for (int i = 0; i < 4; i++)
+        {
+            fireCastFrames[i] = new Rectangle(i * frameWidth, 0, frameWidth, frameHeight);
+        }
         
         Initialize();
         CalculateMaxLifePointsTrude();
@@ -993,6 +1007,7 @@ public class Trude : Collidable
         {
             projectile.Update(Globals.GameTime);
         }
+        
     }
     
     public void Revive()
@@ -1087,6 +1102,8 @@ public class Trude : Collidable
     
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 worldPosition)
     {
+        // rot if burning blue if frozen:
+        Color color = IsBurning ? Color.Red : IsFrozen ? Color.CornflowerBlue : Color.White;
         if (_isWherePlayerIs)
         {
             int columns = _spriteSheetStanding.Width / _frameWidth;
@@ -1113,7 +1130,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetStanding,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        color,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1126,7 +1143,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetWalking,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        color,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1139,7 +1156,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetStanding,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        color,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1149,7 +1166,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_weaponTexture,
                         new Vector2(_position.X - worldPosition.X, _position.Y - worldPosition.Y - _weaponRaiseDistanceCurrent),
                         new Rectangle(0, 0, _weaponTexture.Width, _weaponTexture.Height),
-                        Color.White,
+                        color,
                         (float)_weaponRotationCurrent,
                         _originChange,
                         (float)_weaponScaleCurrent,
@@ -1162,7 +1179,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetWalking,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.Red,
+                        Color.OrangeRed,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1175,7 +1192,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetKO,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        color,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1191,7 +1208,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetAttacking,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        color,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1203,7 +1220,7 @@ public class Trude : Collidable
                     spriteBatch.Draw(_spriteSheetShooting,
                         _position - worldPosition,
                         sourceRectangle,
-                        Color.White,
+                        color,
                         0f,
                         _originChange,
                         _scaleTrude,
@@ -1241,7 +1258,20 @@ public class Trude : Collidable
             // Countdown für die K.O.-Zeit schreiben:
             spriteBatch.DrawString(_font, ($"Trude K.O.: {Math.Ceiling(Globals.TrudeKoTime)}s"), new Vector2(0, 0), Color.Black);
         }
-        
+        // draw fire flame if entity is burning
+        if (IsBurning && burningSprite != null)
+        {
+            currentFrame = (currentFrame + 1) % fireCastFrames.Length;
+ 
+            Console.WriteLine("drawing enemy on FIRE\n");
+            Vector2 flamePosition = new Vector2(
+                _position.X - Globals.World.Position.X-_spriteSheetStanding.Width/2, 
+                _position.Y -Globals.World.Position.Y+ _spriteSheetStanding.Height/2 
+            );
+                
+            Globals.SpriteBatch.Draw(burningSprite, flamePosition, fireCastFrames[currentFrame], Color.White);
+
+        }
         _damageNumber?.Draw();
 
     }

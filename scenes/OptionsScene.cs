@@ -279,18 +279,18 @@ public void UpdateGrphics(MouseState mouseState, MouseState _prevMouseState)
                 break;
             case OptionsSceneTypes.Graphics:
                 spriteBatch.Draw(_buttonTexture, _brightnessSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
-                spriteBatch.DrawString(Globals.CurrentFont, $"Bildschirm Helligkeit: {(int)(Globals.ScreenBrightness*100)}",_brightnessSliderTextPosition , Color.Black);
+                spriteBatch.DrawString(Globals.CurrentFont, $"Helligkeit: {(int)(Globals.ScreenBrightness*100)}",_brightnessSliderTextPosition , Color.Black);
                 _brightnessSlider.Draw(spriteBatch);                
                 _fullScreenButton.Draw(spriteBatch);
                 break;
             case OptionsSceneTypes.Audio:
                 spriteBatch.Draw(_buttonTexture, _volumeSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 _volumeSlider.Draw(spriteBatch);
-                spriteBatch.DrawString(Globals.CurrentFont, $"In Game Audio Lautstärke: {Globals.InGameSoundVolume}", _volumeSliderTextPosition, Color.Black);
+                spriteBatch.DrawString(Globals.CurrentFont, $"Ambient: {Globals.InGameSoundVolume}", _volumeSliderTextPosition, Color.Black);
         
                 spriteBatch.Draw(_buttonTexture, _musicSliderButtonPosition, null, Color.White, 0f, Vector2.Zero, 1f*ScreenManager.scaleFactor, SpriteEffects.None, 0f);
                 _musicSlider.Draw(spriteBatch);           
-                spriteBatch.DrawString(Globals.CurrentFont, $"Musik Audio Lautstärke: {Globals.MusicVolume}", _musicSliderTextPosition, Color.Black);
+                spriteBatch.DrawString(Globals.CurrentFont, $"Musik: {Globals.MusicVolume}", _musicSliderTextPosition, Color.Black);
                 break;
         }
         

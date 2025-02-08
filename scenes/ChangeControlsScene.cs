@@ -8,41 +8,43 @@ namespace Schloss;
 
 public class ChangeControlsScene
 {
-    private readonly SpriteFont _font;
+    private SpriteFont _font;
     private bool isWaitingForInput = false;
     private string clickedBindingKey = null;
     
     public ChangeControlsScene()
     {
-        _font = Globals.Content.Load<SpriteFont>("JerseyRegularFont");
+        _font = Globals.CurrentFont;
 
     }
     
     public void Draw()
     {
-        int y = 100;
+        int count = 0;
+        int letterHeight = (int)_font.MeasureString("A").Y;
         foreach (var binding in InputHandler.KeyBindings)
         {
-            Vector2 position = new Vector2(100, y);
+            count++;
+
+            Vector2 position = new Vector2(ScreenManager.currentScreen.X + ScreenManager.Pos1.X, count * letterHeight);
             string text = $"{binding.Key}: {binding.Value}";
 
             // Draw the text
-            Globals.SpriteBatch.DrawString(_font, text, position, Color.White);
+            Globals.SpriteBatch.DrawString(_font, text, position, Color.White, 0f, Vector2.Zero, 0.8f, SpriteEffects.None, 0f);
 
             // Check if the mouse is hovering over the text
             if (IsMouseOverText(position, _font.MeasureString(text)))
             {
                 // Optionally, change text color when hovered
-                Globals.SpriteBatch.DrawString(_font, text, position, Color.Yellow);
+                Globals.SpriteBatch.DrawString(_font, text, position, Color.Yellow, 0f, Vector2.Zero, 0.8f, SpriteEffects.None, 0f);
             }
 
-            y += 20; // Adjust vertical spacing
         }
         
         if (isWaitingForInput)
         {
             // Optionally, display some message to the user while waiting for input
-            Globals.SpriteBatch.DrawString(_font, "Press a key to bind...", new Vector2(100, y), Color.Red);
+            Globals.SpriteBatch.DrawString(_font, "Press a key to bind...", new Vector2(ScreenManager.Pos1.X, ScreenManager.Pos9.Y+ letterHeight), Color.Red, 0f, Vector2.Zero, 0.8f, SpriteEffects.None, 0f);
         }
     }
 
@@ -57,6 +59,8 @@ public class ChangeControlsScene
 
     public void Update()
     {
+        _font = Globals.CurrentFont;
+
         var mouseState = Mouse.GetState();
     
         if (isWaitingForInput)
