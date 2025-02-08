@@ -7,7 +7,19 @@ namespace Schloss;
 public class IntroScene
 {
 
-        private string _textToDisplay = "Sammle Schlüssel in den Räumen und überlebe.";
+        private string _textToDisplay = "Du bist eine mutige Ritterin und hast \n" +
+                                        "in der letzten Schlacht heldenhaft Schulter\n" +
+                                        "an Schulter mit deinen Bruder gekämpft.\n" +
+                                        "Doch dann wurde dieser von einer \n" +
+                                        "bösen Zauberin entführt!\n" +
+                                        "Nun liegt es an dir ihn zu befreien. \n" +
+                                        "Du hast dich auf den Weg zum Schloss \n" +
+                                        "der Zauberin gemacht und musst dich \n" +
+                                        "durch das Schloss kämpfen um zu deinem \n" +
+                                        "Bruder zu kommen. Um in die nächsten Etagen \n" +
+                                        "zu kommen musst du in jeder Etage 4 Schlüssel\n" +
+                                        "sammeln, die das Tor für das nächste Stockwerk öffnen. \n" +
+                                        "Doch du bist nicht allein...";
         private string _displayedText = "";
         private float _typingSpeed = 0.01f; // Je weniger desto schneller
         private float _timer;
@@ -63,7 +75,7 @@ public class IntroScene
 
         public void Draw()
         {
-            Globals.SpriteBatch.DrawString(Globals.fontSmall, _displayedText, new Vector2(100, 100), Color.White);
+            Globals.SpriteBatch.DrawString(Globals.fontSmall, _displayedText, new Vector2(ScreenManager.currentScreen.X +ScreenManager.Pos1.X, ScreenManager.currentScreen.Y +ScreenManager.Pos1.Y), Color.White);
             Globals.SpriteBatch.DrawString(Globals.fontSmall, "Leertaste drücken um fortzusetzen", new Vector2(100, Globals.Graphics.GraphicsDevice.Viewport.Height - 40), Color.White);
         }
     }
