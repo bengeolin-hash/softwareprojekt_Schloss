@@ -173,6 +173,9 @@ namespace Schloss
             doorPos[3] = new Vector2(left, (top + bottom) / 2);
             doorPos[4] = new Vector2((right + left) / 2 - 100, top - 95);
 
+            // Falls wir im ersten Level sind, wird sicherheitshalber nochmal das Room Dictionary zurückgesetzt:
+            if (Globals.Level == 1) Globals.ResetDictionaries();
+            
             for (int i = 0; i < maxDoors; i++)
             {
                 // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:

@@ -507,7 +507,6 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
-                Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
                 CreatingGame();
