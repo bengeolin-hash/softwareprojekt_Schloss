@@ -149,7 +149,7 @@ namespace Schloss
             _wallManager.MakeWall(Right,    Top, 1, Bottom - Top);
             _wallManager.MakeWall(Left, Top - 1, 375 - Left, 1);
             _wallManager.MakeWall(375 + _doorInRoom.getBoundingBox().Width, Top - 1, Right - (375 + _doorInRoom.getBoundingBox().Width), 1);
-            _wallManager.MakeWall(375, -19  * Scale - 1, _doorInRoom.getBoundingBox().Width, 1);
+            _wallManager.MakeWall(375, -10  * Scale - 1, _doorInRoom.getBoundingBox().Width, 1);
             _wallManager.MakeWall(Left, Bottom    , Right - Left, 1);
         }
         
