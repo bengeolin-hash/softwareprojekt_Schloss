@@ -103,7 +103,7 @@ namespace Schloss
 
             foreach (var pillar in _pillars)
             {
-                if (CollisonManager.CheckCollisionRectangle(pillar.CurrentBbox, enemy.CurrentBbox))
+                if (CollisonManager.CheckCollisionRectangle(pillar.CurrentBbox, enemy.CurrentBbox) || CollisonManager.CheckCollisionRectangle(_statue.CurrentBbox, enemy.CurrentBbox))
                 {
                     SpawnEnemy();
                     Console.WriteLine("Enemy spawned in pillar, trying again...");

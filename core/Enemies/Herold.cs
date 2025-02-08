@@ -27,9 +27,9 @@ public class Herold : Enemy
         FrameRate = 0.2f;
         
         //Stats
-        MaxLifePoints = 150 * Globals.Level;
+        MaxLifePoints = 200 + Globals.Level * 50;
         Speed = 2;
-        Damage = 6;
+        Damage = 15 + Globals.Level * 10;
         AttackRange = 200; // Demon has a ranged attack
         AttackCooldown = 0.25f;
 

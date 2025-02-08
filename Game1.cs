@@ -540,9 +540,11 @@ namespace Schloss
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
 
+            // Gewonnen
             if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
-                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
+                _introScene = new IntroScene();
+                Globals.CurrentlyActiveScene.activeScene = Scenes.OUTRO;
             }
             
             // SOUND
@@ -569,6 +571,7 @@ namespace Schloss
                     _pauseScene.Update();
                     break;
                 case Scenes.INTRO:
+                case Scenes.OUTRO:
                     _introScene.Update();
                     break;
                 case Scenes.LEVEL:
@@ -648,6 +651,7 @@ namespace Schloss
                     _pauseScene.Draw(_spriteBatch);
                     break;
                 case Scenes.INTRO:
+                case Scenes.OUTRO:
                     _introScene.Draw();
                     break;
                 case Scenes.LEVEL:

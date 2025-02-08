@@ -16,14 +16,10 @@ namespace Schloss;
 
 public class GameOverScene
 {
-    private Microsoft. Xna. Framework.Rectangle  _currentScreen;
-
-    // vars for the instances of the needed classes
-    public MainMenuChoice MainMenuChoice;
+    private Rectangle  _currentScreen;
+    
     
     private Texture2D _GameOverBackgroundTexture;
-    private readonly Texture2D _GameoverTexture;
-    private float _stretchBackgroundBy;
 
     private Button _newGameButton;
     private Vector2 _newGameButtonPosition;
@@ -40,7 +36,6 @@ public class GameOverScene
 
     public GameOverScene(bool win = false)
     {
-        _GameoverTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
         _win = win;
 
         // Screen size anpassungen
@@ -49,17 +44,6 @@ public class GameOverScene
         // Hintergrundbild über gesamtes Fenster strecken
         if (_win) _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameWonBackground");
         else _GameOverBackgroundTexture = Globals.Content.Load<Texture2D>("GameOverMenu_Background");
-        if (_GameOverBackgroundTexture.Width > Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = (float)_GameOverBackgroundTexture.Width / Globals.Graphics.PreferredBackBufferWidth;
-        } else if (_GameOverBackgroundTexture.Width < Globals.Graphics.PreferredBackBufferWidth)
-        {
-            _stretchBackgroundBy = Globals.Graphics.PreferredBackBufferWidth / (float)_GameOverBackgroundTexture.Width;
-        }
-        else
-        {
-            _stretchBackgroundBy = 1;
-        }
 
         _newgameTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
         _MainmenuTexture = Globals.Content.Load<Texture2D>("Hauptmenu");
@@ -127,7 +111,7 @@ public class GameOverScene
         if (SelectedGameOverOption == GameOverOptions.ReturnToMainMenu)
         {
 
-            MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             SelectedGameOverOption = GameOverOptions.NothingSelected;
             Globals.CurrentlyActiveScene.activeScene = Scenes.MAINMENU;
         }

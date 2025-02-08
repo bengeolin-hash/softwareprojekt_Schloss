@@ -253,13 +253,13 @@ public class Trude : Collidable
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
         if (Globals.Level >= 5)
         {
-            if(_endFightDifficulty <= 1) maxLifePoints = 500;
+            if(_endFightDifficulty <= 1) maxLifePoints = 600;
             if(_endFightDifficulty == 2) maxLifePoints = 1000;
             if(_endFightDifficulty >= 3) maxLifePoints = 3000;
         }
         else
         {
-            maxLifePoints = 100 + (50 * Globals.Level);
+            maxLifePoints = 300 + (50 * Globals.Level);
         }
     }
 

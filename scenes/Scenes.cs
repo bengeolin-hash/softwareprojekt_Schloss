@@ -26,7 +26,8 @@ public enum Scenes
     EXPLANATION,
     TECHDEMO,
     INTRO,
-    EXIT
+    EXIT,
+    OUTRO
 };
 
 public class ScenesClass

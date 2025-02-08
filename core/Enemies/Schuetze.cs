@@ -27,10 +27,10 @@ public class Schuetze : Enemy
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyDoctor");
         _bowTexture = Globals.Content.Load<Texture2D>("allSprites");
 
-        MaxLifePoints = 100 * Globals.Level;
+        MaxLifePoints = 300 + Globals.Level * 50;
         AttackRange = 100;
         Speed = 3;
-        Damage = 10;
+        Damage = 10 + Globals.Level * 10;
         AttackCooldown = 0.5f;
         _bowStatus = false;
         

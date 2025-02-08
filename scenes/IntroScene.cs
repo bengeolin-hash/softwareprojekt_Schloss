@@ -16,9 +16,16 @@ public class IntroScene
 
         public IntroScene()
         {
-            if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
+            Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            if (Globals.CurrentlyActiveScene.activeScene == Scenes.INTRO)
             {
                 _textToDisplay = "Ein Text beispiel für das Intro von unserem Spiel"; // Text für den Vorspann
+                Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
+            }
+
+            if (Globals.CurrentlyActiveScene.activeScene == Scenes.OUTRO)
+            {
+                _textToDisplay = "Ein Text beispiel für das Outro von unserem Spiel"; // Text für den Vorspann
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
         }
@@ -48,7 +55,9 @@ public class IntroScene
             // Check for spacebar press to change the scene
             if (Keyboard.GetState().IsKeyDown(Keys.Space))
             {
-                Game1.CreatingGame();
+                if  (Globals.CurrentlyActiveScene.activeScene == Scenes.INTRO) Game1.CreatingGame();
+                if (Globals.CurrentlyActiveScene.activeScene == Scenes.OUTRO)
+                    Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
             }
         }
 
@@ -56,6 +65,5 @@ public class IntroScene
         {
             Globals.SpriteBatch.DrawString(Globals.fontSmall, _displayedText, new Vector2(100, 100), Color.White);
             Globals.SpriteBatch.DrawString(Globals.fontSmall, "Leertaste drücken um fortzusetzen", new Vector2(100, Globals.Graphics.GraphicsDevice.Viewport.Height - 40), Color.White);
-
         }
     }
