@@ -27,7 +27,7 @@ public class Waechter : Enemy
 
         _weaponRectangle = new Rectangle(320, 40, 16, 24);
 
-        MaxLifePoints =  550 * (Globals.Level);
+        MaxLifePoints =  600 * (Globals.Level);
         AttackRange = 50;
         Speed = 2;
         Damage = 20;
@@ -62,7 +62,7 @@ public class Waechter : Enemy
 
         if (_hittingTimer >= HittingInterval)
         {
-            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position))
+            if (InGameScene.IsEnemyInRange(AttackRange, Globals.Player.CurrentBbox, Position + new Vector2(FrameWidth / 2f * Scale, FrameHeight / 2f * Scale)))
             {
                 Attack();
             }
@@ -92,12 +92,6 @@ public class Waechter : Enemy
     public override void Draw()
     {
         base.Draw();
-
-        // Bestimme den SpriteEffect basierend auf der Bewegungsrichtung
-        SpriteEffects spriteEffect = IsFacingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-        // Zeichne den Wächter
-        // Globals.SpriteBatch.Draw(SpriteSheet, Position, null, Color.White, 0f, Vector2.Zero, 1f, spriteEffect, 0f);
 
         // Zeichne die Waffe
         var weaponPosition = new Vector2(Position.X - Globals.World.Position.X + 45, Position.Y - Globals.World.Position.Y + 90);

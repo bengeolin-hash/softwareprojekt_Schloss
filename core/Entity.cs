@@ -87,16 +87,6 @@ public abstract class Entity : Collidable
     {
         return CurrentBbox;
     }
-
-    protected void DrawDebugBox()
-    {
-        if (true)
-        {
-            Rectangle r2 = CurrentBbox;
-            r2.Offset(-Globals.World.Position);
-            Globals.SpriteBatch.Draw(Pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
-        }
-    }
     
     // check
     public bool IsAlive()

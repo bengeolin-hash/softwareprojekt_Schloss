@@ -77,6 +77,8 @@ namespace Schloss
             CreateRoom();
             CurrentSpeechBubble = SpeechBubbles[0];
             Globals.World.Position = new (right / 2f - Globals.Player.Position.X, bottom / 2f - Globals.Player.Position.Y);
+            
+            Globals.PuzzleScene = new PuzzleScene();
         }
         
         public void CreateRoom()
@@ -117,6 +119,16 @@ namespace Schloss
             // LEVEL
             _gate.Update(Globals.GameTime, _enterLevel);
             if (_enterLevel > 0) _enterLevel--;
+
+            if (Globals.Inventory.CountOfCurrentKeys == 1)
+            {
+                // "Wiederhole das ganze bis du alle schlüssel hast"
+                if (!SpeechBubbles[4].AlreadyShown)
+                {
+                    CurrentSpeechBubble = SpeechBubbles[4];
+                    SpeechBubbles[1].AlreadyShown = true;
+                }
+            }
             
             RoomArea = new Rectangle(left, top, right - left,  bottom - top);
 
@@ -127,20 +139,10 @@ namespace Schloss
             if (Globals.Trude.CheckTrudeKO())
             {
                 // Trude ist jetzt K.O, also sagt die Sprechblase: "Lauf zur Tür und drücke Leertaste"
-                if (!SpeechBubbles[3].AlreadyShown)
+                if (!SpeechBubbles[1].AlreadyShown)
                 {
-                    CurrentSpeechBubble = SpeechBubbles[3];
+                    CurrentSpeechBubble = SpeechBubbles[1];
                     SpeechBubbles[2].AlreadyShown = true;
-                }
-            }
-
-            if (Globals.Inventory.CountOfCurrentKeys > 0)
-            {
-                // Trude ist jetzt K.O, also sagt die Sprechblase: "Lauf zur Tür und drücke Leertaste"
-                if (!SpeechBubbles[3].AlreadyShown)
-                {
-                    CurrentSpeechBubble = SpeechBubbles[11];
-                    SpeechBubbles[3].AlreadyShown = true;
                 }
             }
             
@@ -171,6 +173,9 @@ namespace Schloss
             doorPos[3] = new Vector2(left, (top + bottom) / 2);
             doorPos[4] = new Vector2((right + left) / 2 - 100, top - 95);
 
+            // Falls wir im ersten Level sind, wird sicherheitshalber nochmal das Room Dictionary zurückgesetzt:
+            if (Globals.Level == 1) Globals.ResetDictionaries();
+            
             for (int i = 0; i < maxDoors; i++)
             {
                 // Hier wird der neuen Tür gleichzeitig eine individuelle ID gegeben:

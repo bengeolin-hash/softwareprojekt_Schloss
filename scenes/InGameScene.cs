@@ -148,9 +148,9 @@ namespace Schloss
                 new SpeechBubble($"{InputHandler.KeyBindings["Nach oben"]} / {InputHandler.KeyBindings["Nach unten"]} / {InputHandler.KeyBindings["Nach links"]} / {InputHandler.KeyBindings["Nach rechts"]} drücken\nzum bewegen", speechBubblePosition.ToNumerics()), // 0
                 new SpeechBubble($"Lauf zur Tür\nund\ndrück {InputHandler.KeyBindings["Raum wechseln"]}", speechBubblePosition.ToNumerics()), // 1
                 new SpeechBubble("Trude bekämpfen", speechBubblePosition.ToNumerics()), // 2
-                new SpeechBubble("Lauf zur Tür\nund\ndrück leerzeichen", speechBubblePosition.ToNumerics()), // 3
+                new SpeechBubble($"s", speechBubblePosition.ToNumerics()), // 3
 
-                new SpeechBubble("Mit der rechten Maustaste schlagen", speechBubblePosition.ToNumerics()), // 4
+                new SpeechBubble("Wiederhole das ganze\nbis du alle schlüssel\nhast", speechBubblePosition.ToNumerics()), // 4
                 
                 new SpeechBubble("Erledige alle Gegner", speechBubblePosition.ToNumerics()), // 5
                 new SpeechBubble("Zur Truhe laufen", speechBubblePosition.ToNumerics()), // 6
@@ -550,7 +550,7 @@ namespace Schloss
             Globals.Inventory.CurrentCast.DrawAnimation();
             
             DrawItems(spriteBatch);
-            // DrawSpeechBubble();
+            DrawSpeechBubble();
             DrawHud(spriteBatch);
             DrawInventory(spriteBatch);
         }

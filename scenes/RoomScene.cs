@@ -55,6 +55,7 @@ namespace Schloss
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
+            Globals.PuzzleScene = new PuzzleScene();
         }
 
         private void Initialize(Door door)
@@ -90,7 +91,7 @@ namespace Schloss
         {
             _random = new Random();
             var enemyType = _random.Next(4); // Gibt Wert kleiner als maxValue zurück (deswegen hier 3).
-            
+
             Enemy enemy = enemyType switch
             {
                 0 => new Waechter(RoomArea),
@@ -234,10 +235,15 @@ namespace Schloss
 
         private void HandleSpeechBubbleUpdates()
         {
-            if (EnemiesAreAllDead && !SpeechBubbles[6].AlreadyShown)
+            if (EnemiesAreAllDead && !SpeechBubbles[6].AlreadyShown && Globals.Inventory.CountOfCurrentKeys > 0)
             {
                 SpeechBubbles[5].AlreadyShown = true;
                 CurrentSpeechBubble = SpeechBubbles[6];
+            }
+
+            if (!EnemiesAreAllDead && !SpeechBubbles[5].AlreadyShown && Globals.Inventory.CountOfCurrentKeys ==  0)
+            {
+                CurrentSpeechBubble = SpeechBubbles[5];
             }
 
             if (IsEnemyInRange(MinimumDistanceToPickUpItem, Chest.ChestRectangle) && EnemiesAreAllDead)
@@ -249,7 +255,7 @@ namespace Schloss
                 }
             }
 
-            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.CurrentBbox))
+            if (IsEnemyInRange(MinimumDistanceToPickUpItem + 50, _statue.CurrentBbox) && Globals.Inventory.CountOfCurrentKeys <= 1)
             {
                 if (!SpeechBubbles[16].AlreadyShown)
                 {

@@ -79,16 +79,6 @@ public class Ghost : Collidable
         _pixel.SetData(new[] { Color.White });
     }
     
-    protected void DrawDebugBox()
-    {
-        if (true)
-        {
-            Rectangle r2 = CurrentBbox;
-            r2.Offset(-Globals.World.Position);
-            Globals.SpriteBatch.Draw(_pixel, r2, Type == EntityType.Enemy ? new Color(255, 0, 0, 128) : new Color(0, 255, 0, 128));
-        }
-    }
-    
     public void Update(Rectangle roomSize, StarPointer starPointer)
     {
         switch (_ghostState)

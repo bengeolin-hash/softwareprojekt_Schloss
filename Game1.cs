@@ -89,11 +89,8 @@ namespace Schloss
         
         public static void DrawDebugBox(Rectangle boundingBox)
         {
-            if (true)
-            {
-                boundingBox.Offset(-Globals.World.Position);
-                SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
-            }
+            // boundingBox.Offset(-Globals.World.Position);
+            // SpriteBatch.Draw(Pixel, boundingBox,new Color(255, 0, 0, 128));
         }
 
         /// <summary>
@@ -382,6 +379,7 @@ namespace Schloss
         private ExplanationScene _explanationScene;
 
         private Texture2D _blackTexture;
+        private IntroScene _introScene;
        
 
         // Main game class responsible for initializing and managing the game loop and scenes
@@ -510,10 +508,10 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
-                Globals.ResetDictionaries();
+                Globals.CurrentlyActiveScene.activeScene = Scenes.INTRO;
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
-                CreatingGame();
+                _introScene = new IntroScene();
             }
             
             if (Globals.World != null) Globals.World.Update();
@@ -570,6 +568,9 @@ namespace Schloss
                 case Scenes.PAUSE:
                     _pauseScene.Update();
                     break;
+                case Scenes.INTRO:
+                    _introScene.Update();
+                    break;
                 case Scenes.LEVEL:
                     if (Globals.InGameScene != null && Globals.InGameScene.LevelFinished)
                     {
@@ -624,7 +625,6 @@ namespace Schloss
         {
             _spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap);
             Globals.Graphics.GraphicsDevice.Clear(Color.Black);
-
             
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
@@ -646,6 +646,9 @@ namespace Schloss
                     break;
                 case Scenes.PAUSE:
                     _pauseScene.Draw(_spriteBatch);
+                    break;
+                case Scenes.INTRO:
+                    _introScene.Draw();
                     break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
@@ -673,12 +676,16 @@ namespace Schloss
                 new Rectangle(0, 0, Globals.Graphics.GraphicsDevice.Viewport.Width, Globals.Graphics.GraphicsDevice.Viewport.Height), 
                 Color.Black * (1 - Globals.ScreenBrightness) // (1 - brightness) reguliert die Helligkeit
             );
+
+            // Achievements, die erreicht wurden malen:
+            Globals.AchievementsScene.DrawAchievementsReachedOnScreen(_spriteBatch);
             
             _spriteBatch.End();
             base.Draw(gameTime);
+            
         }
         
-        private void CreatingGame()
+        public static void CreatingGame()
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 
