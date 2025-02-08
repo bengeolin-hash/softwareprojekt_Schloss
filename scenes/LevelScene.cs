@@ -77,6 +77,8 @@ namespace Schloss
             CreateRoom();
             CurrentSpeechBubble = SpeechBubbles[0];
             Globals.World.Position = new (right / 2f - Globals.Player.Position.X, bottom / 2f - Globals.Player.Position.Y);
+            
+            Globals.PuzzleScene = new PuzzleScene();
         }
         
         public void CreateRoom()

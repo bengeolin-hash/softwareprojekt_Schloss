@@ -55,6 +55,7 @@ namespace Schloss
 
             SpeechBubbles[4].AlreadyShown = true;
             CurrentSpeechBubble = SpeechBubbles[5];
+            Globals.PuzzleScene = new PuzzleScene();
         }
 
         private void Initialize(Door door)
