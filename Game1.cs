@@ -196,6 +196,9 @@ namespace Schloss
                 DictionaryOfRooms.Remove(roomIdRooms);
             }
             SaveDictionariesToJson();
+            
+            // Last Level auch wieder auf 0 schalten:
+            Globals.LastLevel = 0;
         }
         
         // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind
