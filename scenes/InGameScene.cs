@@ -222,9 +222,9 @@ namespace Schloss
 
             if (Globals.Trude != null)
             {
-                Globals.Input.HandleKeyInput(keyboardState, Keys.O, Globals.Trude.ToggleIfTrudeIsWherePlayerIs); //Toggle?
+                Globals.Input.HandleKeyInput(keyboardState, Keys.O, Globals.Trude.ToggleIfTrudeIsWherePlayerIs); // Toggle = Hin- und Herschalten
                 Globals.Input.HandleKeyInput(keyboardState, Keys.Z, Globals.Trude.Revive);
-                Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 75; });
+                Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 100; });
             }
 
             // Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
