@@ -7,7 +7,7 @@ namespace Schloss;
 public class IntroScene
 {
 
-        private string _textToDisplay = "Ein Text beispiel für das Intro von unserem Spiel!";
+        private string _textToDisplay = "Sammle Schlüssel in den Räumen und überlebe.";
         private string _displayedText = "";
         private float _typingSpeed = 0.01f; // Je weniger desto schneller
         private float _timer;
@@ -19,13 +19,13 @@ public class IntroScene
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.INTRO)
             {
-                _textToDisplay = "Ein Text beispiel für das Intro von unserem Spiel"; // Text für den Vorspann
+                _textToDisplay = "Sammle Schlüssel in den Räumen und überlebe."; // Text für den Vorspann
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
 
             if (Globals.CurrentlyActiveScene.activeScene == Scenes.OUTRO)
             {
-                _textToDisplay = "Ein Text beispiel für das Outro von unserem Spiel"; // Text für den Vorspann
+                _textToDisplay = "Vielen Dank fürs Spielen!"; // Text für das Ende
                 Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
             }
         }
