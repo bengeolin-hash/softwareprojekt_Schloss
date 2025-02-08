@@ -118,6 +118,7 @@ public class Enemy : Entity
     {
         if (LifePoints <= 0)
         {
+            Globals.SoundManager.EnvironmentSoundEffects["enemydead"].Play();
             IsDead = true;
             return;
         }

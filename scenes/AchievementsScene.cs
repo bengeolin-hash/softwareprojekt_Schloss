@@ -315,34 +315,42 @@ public class AchievementsScene
         switch (achievementsType)
         {
             case AchievementsType.lichtgeschwDone:
+                if (_boolAchievements[0] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[0] = state;
                 _achievementsData.Lichtgeschwindigkeit = _boolAchievements[0];
                 break;
             case AchievementsType.unantastbarDone:
+                if (_boolAchievements[1] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[1] = state;
                 _achievementsData.Unantastbar = _boolAchievements[1];
                 break;
             case AchievementsType.raetselIDone:
+                if (_boolAchievements[2] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[2] = state;
                 _achievementsData.RaeselmeisterI = _boolAchievements[2];
                 break;
             case AchievementsType.raetselIIDone:
+                if (_boolAchievements[3] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[3] = state;
                 _achievementsData.RaeselmeisterII = _boolAchievements[3];
                 break;
             case AchievementsType.raetselIIIDone:
+                if (_boolAchievements[4] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[4] = state;
                 _achievementsData.RaeselmeisterIII = _boolAchievements[4];
                 break;
             case AchievementsType.kampflustigDone:
+                if (_boolAchievements[5] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[5] = state;
                 _achievementsData.Kampflustig = _boolAchievements[5];
                 break;
             case AchievementsType.geschwindigkeitIstAllesDone:
+                if (_boolAchievements[6] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[6] = state;
                 _achievementsData.GescheindigkeitIstAlles = _boolAchievements[6];
                 break;
             case AchievementsType.championDone:
+                if (_boolAchievements[7] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[7] = state;
                 _achievementsData.Champion = _boolAchievements[7];
                 break;

@@ -81,6 +81,7 @@ public class Book : Collidable
         {
             // Originalgeschwindigkeit speichern
             Globals.Player.Speed = Globals.Player.OriginalSpeed * 2;
+            Globals.SoundManager.EnvironmentSoundEffects["bookpickup"].Play();
             _effectTimer = _effectDuration; // 5 Sekunden
             _hasEffect = true;
         }

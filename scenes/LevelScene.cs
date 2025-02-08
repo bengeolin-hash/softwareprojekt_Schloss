@@ -256,7 +256,7 @@ namespace Schloss
             bool isColliding = CollisonManager.CheckCollisionRectangle(_gate.GetBoundingBox(), Globals.Player.GetBoundingBox());
             if (isColliding && Globals.DoorList.Count <= Globals.Inventory.CountOfCurrentKeys)
             {
-                Globals.SoundManager.EnvironmentSoundEffects["door"].Play();
+                Globals.SoundManager.EnvironmentSoundEffects["levelup"].Play();
                 CreateDoors();
                 
                 // Anzahl Schlüssel zurücksetzen:

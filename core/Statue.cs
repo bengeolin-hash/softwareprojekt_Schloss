@@ -113,6 +113,7 @@ public class Statue: Collidable
         else if (LifePoints <= 0)
         {
             IsBroken = true;
+            Globals.SoundManager.EnvironmentSoundEffects["enemydead"].Play();
             LoadTexture();
             Globals.TileManager.Unregister(this);
 
