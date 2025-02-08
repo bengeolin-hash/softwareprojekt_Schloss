@@ -141,7 +141,7 @@ namespace Schloss
         public void UpdateSpeechBubble()
         {
             
-            Vector2 speechBubblePosition = new(Globals.Player.Position.ToNumerics().X + 140,
+            Vector2 speechBubblePosition = new Vector2(Globals.Player.Position.ToNumerics().X + 140,
                 Globals.Player.Position.ToNumerics().Y - 40);
             
             SpeechBubbles = [
