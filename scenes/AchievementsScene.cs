@@ -59,24 +59,15 @@ public class AchievementsScene
 
 
     // Achievements Variablen:
+
     private bool _lichtgeschwZeitWarAbgelaufen; // True, wenn bereits einmal die Zeit abgelaufen ist - dann kann '_LichtgeschwDone' nicht mehr ausgelöst werden.
-
     private bool _unantastbarDidGetDamage; // Wird auf false gesetzt, sobald einmal Schaden erlitten wurde.
-
     private int _raetselCounter; // Wie viele Rätsel insgesamt schon gelöst wurden.
     private readonly int _raetselThreshholdI = 5;
     private int _raetselThreshholdIi = 10;
     private int _raetselThreshholdIii = 15;
+    private bool _kampflustigTrudeKilledOneEnemy = false;
 
-    private string _currentExplanation;
-    private string _explanation1;
-    private string _explanation2;
-    private string _explanation3;
-    private string _explanation4;
-    private string _explanation5;
-    private string _explanation6;
-    private string _explanation7;
-    private string _explanation8;
 
 
     private bool _championDone; // Wenn alle anderen Achievements auf TRUE sind.
@@ -114,12 +105,20 @@ public class AchievementsScene
         championDone
     };
     
+    private string _currentExplanation;
+    private string _explanation1;
+    private string _explanation2;
+    private string _explanation3;
+    private string _explanation4;
+    private string _explanation5;
+    private string _explanation6;
+    private string _explanation7;
+    private string _explanation8;
+
     // Schrift (wird reingegeben):
     private SpriteFont _font;
     private int _spaceBetweenTextLines;
 
-    // Für Hintergrund hinter dem Tet:
-    
     // Variablen für das Speichern und Laden:
     private SavedAchievementsData _achievementsData;
     private const string Path = "savedAchievementsData.json";
@@ -257,6 +256,12 @@ public class AchievementsScene
         // (Es ist Schaden erlitten worden.)
         _unantastbarDidGetDamage = true;
     }
+
+    public void SetTrudeKilledAnEnemy()
+    {
+        // Das Achievement kann jetzt nicht mehr erreicht werden:
+        _kampflustigTrudeKilledOneEnemy = true;
+    }
     
     public void RaiseRaetselGeloest(int amount)
     {
@@ -299,6 +304,12 @@ public class AchievementsScene
         if (!_unantastbarDidGetDamage)
         {
             RaiseAchievement(true, AchievementsType.unantastbarDone);
+        }
+        
+        // Kampflustig wird hier erreicht, wenn bis zu diesem Punkt '_kampflustigTrudeKilledOneEnemy' nicht true war:
+        if (!_kampflustigTrudeKilledOneEnemy)
+        {
+            RaiseAchievement(true, AchievementsType.kampflustigDone);
         }
         
         // Hier setzen wir alle bools und Zähler wieder zurück, die pro Level laufen:

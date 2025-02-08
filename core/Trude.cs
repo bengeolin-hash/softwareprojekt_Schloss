@@ -749,11 +749,12 @@ public class Trude : Collidable
                                 Enemy.IsDead = true;
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
                                 List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Globals.AchievementsScene.SetTrudeKilledAnEnemy(); // Da Trude einen Gegner erledigt hat, kann 'Kampflustig' nicht mehr erreicht werden.
                                 // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                             }
                             else
                             {
-                                Enemy.LifePoints -= Enemy.MaxLifePoints;
+                                Enemy.LifePoints -= Enemy.MaxLifePoints / 2;
                                 Globals.SoundManager.WeaponSoundEffects[WeaponType.Speer].Play();
                             }
                         }
