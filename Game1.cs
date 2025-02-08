@@ -336,8 +336,8 @@ namespace Schloss
                 // (Nur wenn der Song gerade noch nicht spielt.)
                 if (Globals.Level >= 5)
                 {
-                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
-                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["endboss"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["endboss"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["endboss"];
                 }
                 else if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
                 {

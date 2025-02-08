@@ -37,7 +37,8 @@ public class SoundManager
             { "puzzle", Globals.Content.Load<Song>("Sounds/musik_bedohlich_puzzle") },
             { "ambient", Globals.Content.Load<Song>("backgroundMusic") },
             { "heiterbauern", Globals.Content.Load<Song>("Sounds/musik_heiter_bauern") },
-            { "heiterburgfest", Globals.Content.Load<Song>("Sounds/musik_heiter_burgfest") }
+            { "heiterburgfest", Globals.Content.Load<Song>("Sounds/musik_heiter_burgfest") },
+            { "endboss", Globals.Content.Load<Song>("Sounds/musik_endboss") }
         };
 
         WeaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>
