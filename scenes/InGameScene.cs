@@ -119,7 +119,7 @@ namespace Schloss
             _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
             _whitePixel.SetData([Color.White]);
             _lifelineTexture = Globals.Content.Load<Texture2D>("LifelineBackground");
-            _itemBackgroundTexture = Globals.Content.Load<Texture2D>("PotionBackground");
+            _itemBackgroundTexture = Globals.Content.Load<Texture2D>("potionBackground");
             
             // Random-Objekt:
             Random = new Random();
