@@ -19,7 +19,7 @@ public class Schurke : Enemy
         SpriteSheet = Globals.Content.Load<Texture2D>("enemyDemon");
         _explosionTexture = Globals.Content.Load<Texture2D>("explosionSchurke");
 
-        MaxLifePoints = 150 * Globals.Level;
+        MaxLifePoints = 200 * Globals.Level;
         Speed = 2;
         Damage = 10;
         AttackRange = 50;   // Damage in this radius

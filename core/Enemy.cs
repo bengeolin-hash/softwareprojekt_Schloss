@@ -14,7 +14,7 @@ public class Enemy : Entity
     public Texture2D _enemySpriteSheet;
     protected int Speed;
     public int Damage;
-    public int AttackRange = 100;
+    public int AttackRange;
     public float AttackCooldown;
     public float attackTimer = 0f;
     protected int framesPerMove = 0;
@@ -208,13 +208,6 @@ public class Enemy : Entity
         
         // Draw Debug Info
         Globals.DrawDebugBox(CurrentBbox);
-        
-        // Schaden anzeigen
-        if (showDamageTimer >= showDamageDuration)
-        {
-            Globals.SpriteBatch.DrawString(Globals.fontSmall, $"-{damageText}", Position - Globals.World.Position + new Vector2(50, -100), Color.Aquamarine);
-            showDamageTimer += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-        }
         
         /*if (_path is { Count: > 0 })
         {
