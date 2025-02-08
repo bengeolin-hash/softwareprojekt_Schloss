@@ -537,7 +537,8 @@ namespace Schloss
             Globals.Player.Draw(spriteBatch);
             if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.Position);
             
-            fps.DrawFps(new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 100, Globals.Graphics.GraphicsDevice.Viewport.Height - 30));
+            if (this is TechDemoScene)
+                fps.DrawFps(new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 100, Globals.Graphics.GraphicsDevice.Viewport.Height - 30));
             
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking)
