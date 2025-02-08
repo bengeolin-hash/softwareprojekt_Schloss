@@ -509,7 +509,6 @@ namespace Schloss
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
                 Globals.CurrentlyActiveScene.activeScene = Scenes.INTRO;
-                Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
                 _introScene = new IntroScene();
