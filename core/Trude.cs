@@ -803,7 +803,11 @@ public class Trude : Collidable
                     if (!_shootingInProgress)
                     {
                         // Trude läuft (zufällig) in eine der 4 Ecken, von der aus sie dann schießt:
-                        Vector2 roomSize = Globals.RoomScene.GetRoomSize();
+                        Vector2 roomSize = new Vector2(500, 500);
+                        if(Globals.RoomScene != null)
+                        {
+                            roomSize = Globals.RoomScene.GetRoomSize();
+                        }
                         int cornerToHealIn = _random.Next(1, 5);
                         if (cornerToHealIn == _lastCorner)
                         {

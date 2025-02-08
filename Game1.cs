@@ -328,21 +328,31 @@ namespace Schloss
         public static void PlayMusicFittingTheScene()
         {
             // Wenn die Scene sich von der vorherigen unterscheidet, wird die Musik abgespielt:
-            if (Globals.CurrentlyActiveScene.activeScene != Globals.LastScene.activeScene)
+            if (Globals.CurrentlyActiveScene.activeScene != Globals.LastScene.activeScene || Globals.Level >= 5)
             {
                 Globals.LastScene.activeScene = Globals.CurrentlyActiveScene.activeScene; // LastScene sichern.
                 
                 // Music entsprechend der Scene abspielen:
                 // (Nur wenn der Song gerade noch nicht spielt.)
-                if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
+                if (Globals.Level >= 5)
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
+                }
+                else if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
                 {
                     if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["puzzle"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["puzzle"]);
                     Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["puzzle"];
                 }
                 else if (Globals.CurrentlyActiveScene.activeScene == Scenes.LEVEL)
                 {
-                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
-                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["heiterbauern"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["heiterbauern"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["heiterbauern"];
+                }
+                else if (Globals.CurrentlyActiveScene.activeScene == Scenes.ROOM)
+                {
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["heiterburgfest"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["heiterburgfest"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["heiterburgfest"];
                 }
                 else
                 {

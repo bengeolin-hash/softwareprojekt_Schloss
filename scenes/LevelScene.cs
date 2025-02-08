@@ -295,6 +295,10 @@ namespace Schloss
         {
             if (Globals.Level >= 5 && !_difficultyChosen)
             {
+                
+                // Musik spielen:
+                Globals.PlayMusicFittingTheScene();
+                
                 // Trude erstmal ausschalten:
                 Globals.Trude.KickTrudeOutOfRoom();
                 

@@ -34,8 +34,10 @@ public class SoundManager
 
         SongsDictionary = new Dictionary<string, Song>
         {
-            { "puzzle", Globals.Content.Load<Song>("Sounds/music_puzzlegame") },
-            { "ambient", Globals.Content.Load<Song>("backgroundMusic") }
+            { "puzzle", Globals.Content.Load<Song>("Sounds/musik_bedohlich_puzzle") },
+            { "ambient", Globals.Content.Load<Song>("backgroundMusic") },
+            { "heiterbauern", Globals.Content.Load<Song>("Sounds/musik_heiter_bauern") },
+            { "heiterburgfest", Globals.Content.Load<Song>("Sounds/musik_heiter_burgfest") }
         };
 
         WeaponSoundEffects = new Dictionary<WeaponType, SoundEffectInstance>
