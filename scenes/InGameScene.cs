@@ -868,18 +868,12 @@ namespace Schloss
             Globals.SaveInGameData();
             // Debugging log after update
             Console.WriteLine($"[After] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
-            
-            // Musik abspielen entsprechend der neuen Scene:
-            
         }
 
         protected void ResetTimer()
         {
             Globals.CountdownTime = Globals.InitialCountdownTime;
         }
-        
-        // Kreis für Radius anzeigen
-
         
         // Draws a non-filled circle
         public void DrawCircle(Vector2 center, float radius, int segments, Color color, Texture2D pixelTexture)
@@ -901,7 +895,7 @@ namespace Schloss
             }
         }
 
-// Draws a line between two points
+        // Draws a line between two points
         private void DrawLine(Vector2 start, Vector2 end, Color color, Texture2D pixelTexture)
         {
             Vector2 edge = end - start;
