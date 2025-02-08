@@ -7,13 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="#399">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Schloss/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/Weapon.cs" beforeDir="false" afterPath="$PROJECT_DIR$/core/Weapon.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/RoomScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/RoomScene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/Scenes.cs" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/Scenes.cs" afterDir="false" />
-    </list>
+    <list default="true" id="bb866575-ec31-4093-a557-980b02f8fb75" name="Changes" comment="Outro Szene hinzugefügt. #401&#10;&#10;und gegner stärker gemacht. Deren Leben steigt um 50HP jedes Level&#10;&#10;spieler kriegt 25HP mehr pro level" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,10 +26,14 @@
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/Game1.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Raetsel/PuzzleScene.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Raetsel/Tile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/core/Cast.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/core/Door.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Herold.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/core/Enemies/Herold.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/core/Enemies/Schuetze.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock:///Users/albawani/Documents/sopra01/core/Enemies/Schurke.cs" root0="SKIP_HIGHLIGHTING" />
@@ -172,23 +170,7 @@
       <workItem from="1738844888430" duration="1495000" />
       <workItem from="1738865651246" duration="7306000" />
       <workItem from="1739014954578" duration="402000" />
-      <workItem from="1739018388392" duration="7431000" />
-    </task>
-    <task id="LOCAL-00042" summary="Neue Sprechblasentextur hinzugefügt #325">
-      <option name="closed" value="true" />
-      <created>1737974262556</created>
-      <option name="number" value="00042" />
-      <option name="presentableId" value="LOCAL-00042" />
-      <option name="project" value="LOCAL" />
-      <updated>1737974262556</updated>
-    </task>
-    <task id="LOCAL-00043" summary="Bei der Statue wird jetzt ein Tool-Tip abgeben, was den Spieler darauf hinweist, dass er sie zerstören kann #325">
-      <option name="closed" value="true" />
-      <created>1737987129684</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1737987129684</updated>
+      <workItem from="1739018388392" duration="11045000" />
     </task>
     <task id="LOCAL-00044" summary="Textur ist jetzt zentriert, aber die Hitbox noch nicht #326">
       <option name="closed" value="true" />
@@ -566,7 +548,23 @@
       <option name="project" value="LOCAL" />
       <updated>1739024199541</updated>
     </task>
-    <option name="localTasksCounter" value="91" />
+    <task id="LOCAL-00091" summary="Es gibt jetzt eine Intro Szene in der Text mit einer Animation angezeigt wird #400">
+      <option name="closed" value="true" />
+      <created>1739026697891</created>
+      <option name="number" value="00091" />
+      <option name="presentableId" value="LOCAL-00091" />
+      <option name="project" value="LOCAL" />
+      <updated>1739026697891</updated>
+    </task>
+    <task id="LOCAL-00092" summary="Outro Szene hinzugefügt. #401&#10;&#10;und gegner stärker gemacht. Deren Leben steigt um 50HP jedes Level&#10;&#10;spieler kriegt 25HP mehr pro level">
+      <option name="closed" value="true" />
+      <created>1739033412431</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1739033412431</updated>
+    </task>
+    <option name="localTasksCounter" value="93" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -602,8 +600,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Gegner sollten jetzt immer innerhalb vom Raum spawnen." />
-    <MESSAGE value="Der Schütze wurde jetzt verbessert #373&#10;&#10;- Er schießt jetzt erst ab einer bestimmten Distanz&#10;- Er bleibt jetzt immer ab einer bestimmten Distanz zum Spieler stehen&#10;- Wenn der Spieler wegläuft, dann folgt ihm der Schütze&#10;- Der Schütze trifft jetzt nicht mehr alle seine Schüsse" />
     <MESSAGE value="Allgemeiner Bug fix" />
     <MESSAGE value="Der Blutdurstzauber wurde hinzugefügt. Aber noch ohne richtige Textur #366" />
     <MESSAGE value="Der Speer kann jetzt auch von der Truhe gedroppt werden" />
@@ -627,6 +623,8 @@
     <MESSAGE value="Wächter kann jetzt von Rechts und Links schlagen und nicht nur von links" />
     <MESSAGE value="Draw debug weg" />
     <MESSAGE value="#399" />
-    <option name="LAST_COMMIT_MESSAGE" value="#399" />
+    <MESSAGE value="Es gibt jetzt eine Intro Szene in der Text mit einer Animation angezeigt wird #400" />
+    <MESSAGE value="Outro Szene hinzugefügt. #401&#10;&#10;und gegner stärker gemacht. Deren Leben steigt um 50HP jedes Level&#10;&#10;spieler kriegt 25HP mehr pro level" />
+    <option name="LAST_COMMIT_MESSAGE" value="Outro Szene hinzugefügt. #401&#10;&#10;und gegner stärker gemacht. Deren Leben steigt um 50HP jedes Level&#10;&#10;spieler kriegt 25HP mehr pro level" />
   </component>
 </project>

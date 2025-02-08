@@ -253,13 +253,13 @@ public class Trude : Collidable
         // Das Leben von Trude richtet sich nach dem Spiel-Level:
         if (Globals.Level >= 5)
         {
-            if(_endFightDifficulty <= 1) maxLifePoints = 500;
+            if(_endFightDifficulty <= 1) maxLifePoints = 600;
             if(_endFightDifficulty == 2) maxLifePoints = 1000;
             if(_endFightDifficulty >= 3) maxLifePoints = 3000;
         }
         else
         {
-            maxLifePoints = 100 + (50 * Globals.Level);
+            maxLifePoints = 300 + (50 * Globals.Level);
         }
     }
 
@@ -749,11 +749,12 @@ public class Trude : Collidable
                                 Enemy.IsDead = true;
                                 Globals.InGameScene.SetKillCounterPlayerTrude(1, 1);
                                 List<int> kills = Globals.InGameScene.ReturnKillCounterPlayerTrude();
+                                Globals.AchievementsScene.SetTrudeKilledAnEnemy(); // Da Trude einen Gegner erledigt hat, kann 'Kampflustig' nicht mehr erreicht werden.
                                 // Console.WriteLine($"Aktueller Killcounter -> Player {kills[0]} | {kills[1]} Trude");
                             }
                             else
                             {
-                                Enemy.LifePoints -= Enemy.MaxLifePoints;
+                                Enemy.LifePoints -= Enemy.MaxLifePoints / 2;
                                 Globals.SoundManager.WeaponSoundEffects[WeaponType.Speer].Play();
                             }
                         }

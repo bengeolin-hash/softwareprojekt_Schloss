@@ -46,9 +46,9 @@ namespace Schloss
             _floorColors[1] = Color.White;
             _floorColors[2] = Color.BlanchedAlmond;
             _floorColors[3] = Color.Firebrick;
-
+            
             // Wenn wir seit dem letzten Mal ein Level aufgestiegen sind, werden neue Türen erschaffen:
-            if(Globals.Level > Globals.LastLevel)
+            if(Globals.Level > Globals.LastLevel && !CheckIfChestIsMarkedAsOpenedInDictionaryOfRooms())
             {
                 CreateDoors();
                 Globals.LastLevel = Globals.Level;
@@ -92,6 +92,19 @@ namespace Schloss
             // _wallManager.DrawFloor();
         }
 
+        public bool CheckIfChestIsMarkedAsOpenedInDictionaryOfRooms()
+        {
+            if (Globals.DictionaryOfRooms.Count > 0)
+            {
+                foreach (var key in Globals.DictionaryOfRooms.Keys)
+                {
+                    List<int> value = Globals.DictionaryOfRooms[key];
+                    if (value[0] > 0) return true;
+                }
+            }
+            return false;
+        }
+        
         /// <summary>
         /// Gibt zufällige XY-Koordinaten aus dem Hauptraum aus.
         /// </summary>

@@ -119,7 +119,7 @@ namespace Schloss
             _whitePixel = new Texture2D(Globals.Graphics.GraphicsDevice, 1, 1);
             _whitePixel.SetData([Color.White]);
             _lifelineTexture = Globals.Content.Load<Texture2D>("LifelineBackground");
-            _itemBackgroundTexture = Globals.Content.Load<Texture2D>("PotionBackground");
+            _itemBackgroundTexture = Globals.Content.Load<Texture2D>("potionBackground");
             
             // Random-Objekt:
             Random = new Random();
@@ -222,9 +222,9 @@ namespace Schloss
 
             if (Globals.Trude != null)
             {
-                Globals.Input.HandleKeyInput(keyboardState, Keys.O, Globals.Trude.ToggleIfTrudeIsWherePlayerIs); //Toggle?
+                Globals.Input.HandleKeyInput(keyboardState, Keys.O, Globals.Trude.ToggleIfTrudeIsWherePlayerIs); // Toggle = Hin- und Herschalten
                 Globals.Input.HandleKeyInput(keyboardState, Keys.Z, Globals.Trude.Revive);
-                Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 75; });
+                Globals.Input.HandleKeyInput(keyboardState, Keys.T, () => { Globals.Trude.lifePoints -= 100; });
             }
 
             // Globals.Input.HandleKeyInput(keyboardState, Keys.L, () => { Globals.Player.LifePoints -= 30; Globals.AchievementsScene.SetUnantastbarDidGetDamage();});
@@ -537,7 +537,8 @@ namespace Schloss
             Globals.Player.Draw(spriteBatch);
             if (this is not TechDemoScene) Globals.Trude.Draw(Globals.GameTime, spriteBatch, Globals.World.Position);
             
-            fps.DrawFps(new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 100, Globals.Graphics.GraphicsDevice.Viewport.Height - 30));
+            if (this is TechDemoScene)
+                fps.DrawFps(new Vector2(Globals.Graphics.GraphicsDevice.Viewport.Width - 100, Globals.Graphics.GraphicsDevice.Viewport.Height - 30));
             
             // Der rote Kreis der die Richtung anpasst
             if (Globals.Player.attacking)
@@ -867,18 +868,12 @@ namespace Schloss
             Globals.SaveInGameData();
             // Debugging log after update
             Console.WriteLine($"[After] BonusTime: {BonusTime}, CountdownTime: {Globals.CountdownTime}");
-            
-            // Musik abspielen entsprechend der neuen Scene:
-            
         }
 
         protected void ResetTimer()
         {
             Globals.CountdownTime = Globals.InitialCountdownTime;
         }
-        
-        // Kreis für Radius anzeigen
-
         
         // Draws a non-filled circle
         public void DrawCircle(Vector2 center, float radius, int segments, Color color, Texture2D pixelTexture)
@@ -900,7 +895,7 @@ namespace Schloss
             }
         }
 
-// Draws a line between two points
+        // Draws a line between two points
         private void DrawLine(Vector2 start, Vector2 end, Color color, Texture2D pixelTexture)
         {
             Vector2 edge = end - start;

@@ -196,6 +196,9 @@ namespace Schloss
                 DictionaryOfRooms.Remove(roomIdRooms);
             }
             SaveDictionariesToJson();
+            
+            // Last Level auch wieder auf 0 schalten:
+            Globals.LastLevel = 0;
         }
         
         // Die Daten die für die Leveldaten (z. B. Lebenspunkte vom Spieler, Inventar, etc.) zuständig sind
@@ -333,8 +336,8 @@ namespace Schloss
                 // (Nur wenn der Song gerade noch nicht spielt.)
                 if (Globals.Level >= 5)
                 {
-                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["ambient"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["ambient"]);
-                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["ambient"];
+                    if (Globals.SongCurrentlyPlaying != Globals.SoundManager.SongsDictionary["endboss"]) MediaPlayer.Play(Globals.SoundManager.SongsDictionary["endboss"]);
+                    Globals.SongCurrentlyPlaying = Globals.SoundManager.SongsDictionary["endboss"];
                 }
                 else if (Globals.CurrentlyActiveScene.activeScene == Scenes.PUZZLE)
                 {
@@ -540,9 +543,11 @@ namespace Schloss
                 Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEOVER;
             }
 
+            // Gewonnen
             if (Globals.Level == 5 && Globals.Trude.CheckTrudeKO() && Globals.CurrentlyActiveScene.activeScene is Scenes.LEVEL or Scenes.ROOM)
             {
-                Globals.CurrentlyActiveScene.activeScene = Scenes.GAMEWON;
+                _introScene = new IntroScene();
+                Globals.CurrentlyActiveScene.activeScene = Scenes.OUTRO;
             }
             
             // SOUND
@@ -569,6 +574,7 @@ namespace Schloss
                     _pauseScene.Update();
                     break;
                 case Scenes.INTRO:
+                case Scenes.OUTRO:
                     _introScene.Update();
                     break;
                 case Scenes.LEVEL:
@@ -648,6 +654,7 @@ namespace Schloss
                     _pauseScene.Draw(_spriteBatch);
                     break;
                 case Scenes.INTRO:
+                case Scenes.OUTRO:
                     _introScene.Draw();
                     break;
                 case Scenes.LEVEL:

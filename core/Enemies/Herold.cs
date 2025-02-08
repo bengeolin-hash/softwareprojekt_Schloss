@@ -8,8 +8,8 @@ namespace Schloss;
 public class Herold : Enemy
 {
     private Texture2D _portalTexture;
-    private float _teleportCooldown = 15f;     // Time between Teleports
-    private float _teleportTimer;
+    private float _teleportCooldown = 20f;     // Time between Teleports
+    private float _teleportTimer = 0f;
 
     private float _rangedAttackCooldown = 3f;
     private float _rangedAttackTimer;
@@ -27,9 +27,9 @@ public class Herold : Enemy
         FrameRate = 0.2f;
         
         //Stats
-        MaxLifePoints = 150 * Globals.Level;
+        MaxLifePoints = 200 + Globals.Level * 50;
         Speed = 2;
-        Damage = 6;
+        Damage = 15 + Globals.Level * 10;
         AttackRange = 200; // Demon has a ranged attack
         AttackCooldown = 0.25f;
 

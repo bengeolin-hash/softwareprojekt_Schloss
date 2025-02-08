@@ -959,6 +959,12 @@
 /processorParam:Quality=Best
 /build:Sounds/musik_bedohlich_puzzle.mp3
 
+#begin Sounds/musik_endboss.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:Sounds/musik_endboss.mp3
+
 #begin Sounds/musik_heiter_bauern.mp3
 /importer:Mp3Importer
 /processor:SongProcessor
