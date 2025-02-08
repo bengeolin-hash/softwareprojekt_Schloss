@@ -625,7 +625,6 @@ namespace Schloss
         {
             _spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap);
             Globals.Graphics.GraphicsDevice.Clear(Color.Black);
-
             
             switch (Globals.CurrentlyActiveScene.activeScene)
             {
@@ -677,9 +676,13 @@ namespace Schloss
                 new Rectangle(0, 0, Globals.Graphics.GraphicsDevice.Viewport.Width, Globals.Graphics.GraphicsDevice.Viewport.Height), 
                 Color.Black * (1 - Globals.ScreenBrightness) // (1 - brightness) reguliert die Helligkeit
             );
+
+            // Achievements, die erreicht wurden malen:
+            Globals.AchievementsScene.DrawAchievementsReachedOnScreen(_spriteBatch);
             
             _spriteBatch.End();
             base.Draw(gameTime);
+            
         }
         
         public static void CreatingGame()

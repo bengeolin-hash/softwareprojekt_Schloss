@@ -33,20 +33,16 @@ public class AchievementsScene
 {
     // Positionierung und Größe der Buttons
     private Vector2 _buttonSize;
-
+    
     private double _roomTime;
     private Microsoft. Xna. Framework.Rectangle  _currentScreen;
-
     
     // Variablen für das Malen der Achievement-Banner, wenn ein Achievement erreicht wurde:
-    // private Vector2 _achievementBannerPosition;
-    // private Texture2D _achievementBannerTexture;
-    // private double _achievementBannerDuration = 3.0f;
-    // private double _achievementBannerRunTime = 0.0f;
-//     private List<string> _achievementsToShowBannerList;
-    
-    // Background Variablen:
-
+    private Vector2 _achievementBannerPosition;
+    private Texture2D _achievementBannerTexture;
+    private double _achievementBannerDuration = 2.3f;
+    private double _achievementBannerRunTime = 0.0f;
+    private List<string> _achievementsToShowBannerList;
 
     // Reset-Button erstellen:
     private Button _resetButton;
@@ -144,9 +140,9 @@ public class AchievementsScene
         _achievementsData = AchievementsToJsonLoad();
         
         // Achievement-Banner anlegen:
-        //_achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
-       // _achievementBannerPosition = new Vector2(50, 50);
-        // _achievementsToShowBannerList = new List<string>();
+        _achievementBannerTexture = Globals.Content.Load<Texture2D>("TimerBackgroundNeuErstellt");
+        _achievementBannerPosition = new Vector2(50, 50);
+        _achievementsToShowBannerList = new List<string>();
         
         // Reset Button :
         _resetButtonTexture = Globals.Content.Load<Texture2D>("MainMenuButton_NeuesSpiel");
@@ -318,65 +314,89 @@ public class AchievementsScene
                 if (_boolAchievements[0] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[0] = state;
                 _achievementsData.Lichtgeschwindigkeit = _boolAchievements[0];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Lichtgeschwindigkeit");
+                }
                 break;
             case AchievementsType.unantastbarDone:
                 if (_boolAchievements[1] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[1] = state;
                 _achievementsData.Unantastbar = _boolAchievements[1];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Unantastbar");
+                }
                 break;
             case AchievementsType.raetselIDone:
                 if (_boolAchievements[2] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[2] = state;
                 _achievementsData.RaeselmeisterI = _boolAchievements[2];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Rätselmeister I");
+                }
                 break;
             case AchievementsType.raetselIIDone:
                 if (_boolAchievements[3] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[3] = state;
                 _achievementsData.RaeselmeisterII = _boolAchievements[3];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Rätselmeister II");
+                }
                 break;
             case AchievementsType.raetselIIIDone:
                 if (_boolAchievements[4] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[4] = state;
                 _achievementsData.RaeselmeisterIII = _boolAchievements[4];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Rätselmeister III");
+                }
                 break;
             case AchievementsType.kampflustigDone:
                 if (_boolAchievements[5] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[5] = state;
                 _achievementsData.Kampflustig = _boolAchievements[5];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Kampflustig");
+                }
                 break;
             case AchievementsType.geschwindigkeitIstAllesDone:
                 if (_boolAchievements[6] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[6] = state;
                 _achievementsData.GescheindigkeitIstAlles = _boolAchievements[6];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Geschwindigkeit ist alles");
+                }
                 break;
             case AchievementsType.championDone:
                 if (_boolAchievements[7] != state) Globals.SoundManager.EnvironmentSoundEffects["achievement"].Play(); // Sound abspielen.
                 _boolAchievements[7] = state;
                 _achievementsData.Champion = _boolAchievements[7];
+                // Neuer Eintrag in Liste mit erreichten Achievements:
+                if (!_achievementsToShowBannerList.Contains($"{achievementsType}"))
+                {
+                    _achievementsToShowBannerList.Add($"Champion");
+                }
                 break;
         }
-
-        // Neuer Eintrag in Liste mit erreichten Achievements:
-        /*if (_achievementsToShowBannerList.Contains($"{achievementsType}"))
-        {
-            // skip
-        }
-        else
-        {
-            _achievementsToShowBannerList.Add($"{achievementsType}");
-        }*/
 
         // Prüfe, ob alle Achievements erledigt sind:
         if(!_championDone) CheckChampionDone();
         
         // Debuginfo - welche Achievements müssen noch angezeigt werden:
         Console.WriteLine($"Achievement hinzugefuegt: {achievementsType}");
-        Console.Write("Achievements anzuzeigen: ");
-        /*foreach (var str in _achievementsToShowBannerList)
-        {
-            Console.Write($"{str} ");
-        }
-        Console.WriteLine("-");*/
         
         // Aktuelle Achievements speichern:
         AchievementsToJsonSave();
@@ -422,23 +442,38 @@ public class AchievementsScene
         AchievementsToJsonLoad();
         _championDone = false;
     }
+
+    public void DrawAchievementsReachedOnScreen(SpriteBatch spriteBatch)
+    {
+        // Achievement-Unlocked malen, wenn es in der Liste '_achievementsToShowBannerList' steht:
+        if (_achievementsToShowBannerList.Count >= 1)
+        {
+            if (_achievementBannerRunTime <= _achievementBannerDuration)
+            {
+                int padding = 10;
+                int factorOfYMovement = 20;
+                string texttodraw = $"Achievement erledigt: {_achievementsToShowBannerList[0]}";
+                // Banner Hintergrund malen:
+                spriteBatch.Draw(
+                    _achievementBannerTexture, 
+                    new Rectangle((int)_achievementBannerPosition.X, (int)(_achievementBannerPosition.Y + (_achievementBannerRunTime * factorOfYMovement)), (int)_font.MeasureString(texttodraw).X + padding * 6, (int)_font.MeasureString(texttodraw).Y + padding * 2),
+                    Color.White);
+                // Banner Text malen:
+                spriteBatch.DrawString(_font, texttodraw, new Vector2((int)_achievementBannerPosition.X + padding * 2, (int)_achievementBannerPosition.Y + padding + (int)(_achievementBannerRunTime * factorOfYMovement)), Color.Black);
+                _achievementBannerRunTime += Globals.GameTime.ElapsedGameTime.TotalSeconds;
+            }
+            else
+            {
+                Console.WriteLine("Achievements lange genug gemalt!");
+                _achievementsToShowBannerList.RemoveAt(0); // Ersten String entfernen, weil wir ihn jetzt eine Zeit lang angezeigt haben.
+                _achievementBannerRunTime = 0.0f;
+            }
+        }
+    }
     
     public void Draw(SpriteBatch spriteBatch)
     {
         Globals.Graphics.GraphicsDevice.Clear(Color.Black);
-
-        /*if (_achievementBannerRunTime <= _achievementBannerDuration)
-        {
-            // Achievement-Unlocked malen, nachdem ein Achievement erreicht wurde:
-            spriteBatch.Draw(_achievementBannerTexture, _achievementBannerPosition, null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, ($"Achievement erledigt"), new Vector2((int)_achievementBannerPosition.X + _paddingInside, (int)_achievementBannerPosition.Y + _paddingInside), Color.Black);
-            _achievementBannerRunTime += Globals.GameTime.ElapsedGameTime.TotalSeconds;
-        }
-        else
-        {
-            _achievementBannerRunTime = 0.0f;
-        }
-        */
         
         /*
         // Hintergrundbild malen:
