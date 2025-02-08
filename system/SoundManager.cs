@@ -23,6 +23,13 @@ public class SoundManager
             { "fire", Globals.Content.Load<SoundEffect>("Sounds/fire").CreateInstance() },
             { "magic", Globals.Content.Load<SoundEffect>("Sounds/MagicProjectile").CreateInstance() },
             { "footstep", Globals.Content.Load<SoundEffect>("Sounds/footstep_normal").CreateInstance() },
+            { "levelup", Globals.Content.Load<SoundEffect>("Sounds/sound_levelup").CreateInstance() },
+            { "achievement", Globals.Content.Load<SoundEffect>("Sounds/sound_achievement").CreateInstance() },
+            { "bookpickup", Globals.Content.Load<SoundEffect>("Sounds/sound_bookpickup").CreateInstance() },
+            { "donewithstuff", Globals.Content.Load<SoundEffect>("Sounds/sound_donewithstuff").CreateInstance() },
+            { "eating", Globals.Content.Load<SoundEffect>("Sounds/sound_eating").CreateInstance() },
+            { "enemydead", Globals.Content.Load<SoundEffect>("Sounds/sound_enemy_dead").CreateInstance() },
+            { "erfolg", Globals.Content.Load<SoundEffect>("Sounds/sound_erfolg").CreateInstance() }
         };
 
         SongsDictionary = new Dictionary<string, Song>

@@ -47,6 +47,8 @@ public class Chest
         
         ChestOpened = true;
         
+        Globals.SoundManager.EnvironmentSoundEffects["levelup"].Play(); // Sound der Chest abspielen.
+        
         // Schlüssel auswerfen, bzw. anrechnen
         List<int> killCount = Globals.InGameScene.ReturnKillCounterPlayerTrude();
         // Spielfigur hat mehr Schlüssel:

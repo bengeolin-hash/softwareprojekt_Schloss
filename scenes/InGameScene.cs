@@ -506,6 +506,7 @@ namespace Schloss
             if (Globals.Inventory.CurrentPotion.PotionType == PotionType.Healing)
             {
                 Globals.Inventory.CurrentPotion.UseHealing();
+                Globals.SoundManager.EnvironmentSoundEffects["eating"].Play(); // Sound abspielen.
                 Globals.Inventory.CurrentPotion =
                     new Potion(PotionType.None, new(0, 0), ItemType.Potion); // Potion nach einmaligem Nutzen entfernen.
             }
