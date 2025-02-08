@@ -379,6 +379,7 @@ namespace Schloss
         private ExplanationScene _explanationScene;
 
         private Texture2D _blackTexture;
+        private IntroScene _introScene;
        
 
         // Main game class responsible for initializing and managing the game loop and scenes
@@ -507,10 +508,11 @@ namespace Schloss
 
             if (Globals.MainMenuScene.MainMenuChoice == MainMenuChoice.NEWGAME)
             {
+                Globals.CurrentlyActiveScene.activeScene = Scenes.INTRO;
                 Globals.ResetDictionaries();
                 Globals.ResetInGameData();
                 Globals.SaveInGameData();
-                CreatingGame();
+                _introScene = new IntroScene();
             }
             
             if (Globals.World != null) Globals.World.Update();
@@ -566,6 +568,9 @@ namespace Schloss
                     break;
                 case Scenes.PAUSE:
                     _pauseScene.Update();
+                    break;
+                case Scenes.INTRO:
+                    _introScene.Update();
                     break;
                 case Scenes.LEVEL:
                     if (Globals.InGameScene != null && Globals.InGameScene.LevelFinished)
@@ -644,6 +649,9 @@ namespace Schloss
                 case Scenes.PAUSE:
                     _pauseScene.Draw(_spriteBatch);
                     break;
+                case Scenes.INTRO:
+                    _introScene.Draw();
+                    break;
                 case Scenes.LEVEL:
                 case Scenes.ROOM:
                     if (Globals.InGameScene != null) Globals.InGameScene.Draw(_spriteBatch);
@@ -675,7 +683,7 @@ namespace Schloss
             base.Draw(gameTime);
         }
         
-        private static void CreatingGame()
+        public static void CreatingGame()
         {
             Globals.MainMenuScene.MainMenuChoice = MainMenuChoice.NOTCHOSEN;
 

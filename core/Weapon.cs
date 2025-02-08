@@ -65,14 +65,14 @@ public class Weapon : Item
                 _attackCooldown = 0;
                 break;
             case WeaponType.Sword:
-                Damage = 20 * _weapongradeMultiplyer;
+                Damage = 13 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 100;
                 Position = new Vector2(48f, 32f);
                 _attackCooldown = 0.35f;
                 break;
             case WeaponType.Speer:
-                Damage = 30 * _weapongradeMultiplyer;
+                Damage = 20 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Slow;
                 Range = 200;
                 Position = new Vector2(45f, 30f);
@@ -80,14 +80,14 @@ public class Weapon : Item
                 _attackCooldown = 0.6f;
                 break;
             case WeaponType.Dagger:
-                Damage = 13 * _weapongradeMultiplyer;
+                Damage = 4 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 60;
                 Position = new Vector2(25f, 25f);
-                _attackCooldown = 0.1f;
+                _attackCooldown = 0.2f;
                 break;
             case WeaponType.Axe:
-                Damage = 45 * _weapongradeMultiplyer;
+                Damage = 32 * _weapongradeMultiplyer;
                 _attackSpeed = AttackSpeed.Fast;
                 Range = 150;
                 Position = new Vector2(45f, 30f);
